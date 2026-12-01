@@ -2,7 +2,7 @@
 
 Historical ModelData/ModelConfig fields and v1 input identities are unchanged.
 The new extension has its own seal, source identity and physical interpretation.
-Nothing in this module imports an engine or admits a native execution.
+Nothing in this module imports an engine or starts an optimization.
 """
 
 from __future__ import annotations
@@ -193,12 +193,22 @@ def verify_case(data, config):
 
 
 def require_execution_withheld(data, config=None, solver=None):
-    """Only an active literal-public S1-Q lease can admit S1-I construction."""
+    """Keep public leases scoped; admit the explicit scientific reference profile.
+
+    The retained native entry validates the sealed case before engine import.
+    Generic dispatch without a complete configuration remains withheld.
+    """
     if is_s1i(data):
         from src.logic.s1q_public_admission import S1QPublicConfig, require_active
 
         if type(solver) is S1QPublicConfig and config is not None:
             require_active(data, config, solver)
+            return
+        from src.logic.model_config import SolverConfig
+        from src.logic.native_effective import check_reference_config
+
+        if type(solver) is SolverConfig and config is not None:
+            check_reference_config(solver)
             return
         raise RuntimeError("S1-I native execution is withheld pending separate S1-Q admission.")
 
@@ -231,8 +241,8 @@ def next_K(state, mode):
     return item["next_K"] if item["status"] == "active" else None
 
 
-def record_result(state, data, config, result):
-    """Revalidate a supplied vector before deciding whether this mode stops."""
+def record_result(state, data, config, result, *, revalidate=True):
+    """Validate supplied vectors, or reuse the immediate native-entry validation."""
     from src.logic.native_effective import (
         finish_effective_result,
         prepare_effective_native,
@@ -247,11 +257,23 @@ def record_result(state, data, config, result):
     baseline = state["modes"][config.mode]["baseline_input_sha256"]
     if baseline is not None and baseline != case["source_input_sha256"]:
         raise ValueError("S1-I baseline changed within the K sequence.")
-    context = prepare_effective_native(data, config, reference_solver_config())
-    finish_effective_result(context, result)
+    if revalidate:
+        context = prepare_effective_native(data, config, reference_solver_config())
+        finish_effective_result(context, result)
+    elif (
+        result.metadata.get("mvp3_s1i_source_sha256") != case["source_sha256"]
+        or result.metadata.get("effective_input_sha256")
+        != data.metadata["effective_baseline"]["input_sha256"]
+        or "effective_validation" not in result.metadata
+        or "effective_dense_coverage" not in result.metadata
+    ):
+        raise ValueError("A matching native-entry validation is required for reuse.")
     validation = result.metadata["effective_validation"]
-    satisfactory = validation["status"] == "accepted" and validation.get(
-        "s1i_zero_penalties", {}).get("satisfactory") is True
+    satisfactory = (
+        result.status in {"optimal", "feasible", "time_limit"} and result.has_solution
+        and validation["status"] == "accepted"
+        and validation.get("s1i_zero_penalties", {}).get("satisfactory") is True
+    )
     updated = copy.deepcopy(state)
     item = updated["modes"][config.mode]
     item["baseline_input_sha256"] = case["source_input_sha256"]

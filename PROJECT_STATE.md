@@ -1,4 +1,26 @@
-## MVP3 PR167 resumed under the academic contract — 1 December 2026
+## MVP3 PR167 merged; scientific single-case manual delivery — 1 December 2026
+
+PR167/head8c75081 was explicitly approved and merged atd0692bbc656b77c9bb39d6dc98be00f2d3e58201.
+Read docs/checkpoints/20261201_pr167_merged_single_case_ready.md and
+docs/mvp3_single_case_manual_20261201.md. A new branch provides one-case P0
+DET/STO/K1..6 execution for the researcher's manual NPAD control. Reference
+profile only; next active K required, stop per mode, one child, child-only
+license, original input bundle, existing builder/validator, no automatic sweep.
+Sixteen focused no-optimizer tests pass. No additional merge or agent model/
+NPAD execution. Private code+data transfer ZIP is ignored by Git; receipt and
+commands are documented. User controls CLI; do not request permission again
+to supply ready commands. Future merges still require their own approval.
+
+## Historical PR167 resumption — 1 December 2026
+
+PR167 is now Ready for review at8c7508112495a17a4f569a4f96d1dd4d585c42bc,
+unmerged, with all six workflows successful at that exact head. Quality:
+2689passed/78 optional skips; full Scalar R1:2785passed/zero skips. Read
+docs/checkpoints/20261201_pr167_ready_for_merge.md. Scientific runtime matches
+the accepted NPAD capsule; only mocked-test portability and historical CI
+dependency pins changed during integration. Merge requires explicit approval.
+No new NPAD/scientific execution; the explicit single-case scientific entry is
+the next small increment. Post-CI checkpoint/receipt are local, not a new head.
 
 The researcher explicitly resumes autonomous work on PR167. Read
 docs/checkpoints/20261201_pr167_academic_resumed.md. Consolidate the qualified

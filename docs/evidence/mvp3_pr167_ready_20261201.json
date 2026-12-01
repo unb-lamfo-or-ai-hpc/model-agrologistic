@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-01",
+  "status": "ready_for_review_awaiting_explicit_merge_approval",
+  "pr": {
+    "url": "https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/pull/167",
+    "number": 167,
+    "head": "8c7508112495a17a4f569a4f96d1dd4d585c42bc",
+    "base": "22fd493fd74f99320b9f2757d9c4927ffb7551bc",
+    "draft": false,
+    "merged": false,
+    "commits": 10
+  },
+  "workflows": [
+    {
+      "id": 46632967396,
+      "name": "Effective data contract without solver",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 65,
+      "jobs_url": "https://api.github.com/repos/unb-lamfo-or-ai-hpc/model-agrologistic/actions/runs/46632967396/jobs",
+      "logs_url": "https://api.github.com/repos/unb-lamfo-or-ai-hpc/model-agrologistic/actions/runs/46632967396/logs",
+      "workflow_id": 423082320
+    },
+    {
+      "id": 46632967661,
+      "name": "Resource and lifecycle analytical qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 505,
+      "jobs_url": "https://api.github.com/repos/unb-lamfo-or-ai-hpc/model-agrologistic/actions/runs/46632967661/jobs",
+      "logs_url": "https://api.github.com/repos/unb-lamfo-or-ai-hpc/model-agrologistic/actions/runs/46632967661/logs",
+      "workflow_id": 373864957
+    },
+    {
+      "id": 46632967476,
+      "name": "SCIP analytical qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 540,
+      "jobs_url": "https://api.github.com/repos/unb-lamfo-or-ai-hpc/model-agrologistic/actions/runs/46632967476/jobs",
+      "logs_url": "https://api.github.com/repos/unb-lamfo-or-ai-hpc/model-agrologistic/actions/runs/46632967476/logs",
+      "workflow_id": 361648220
+    },
+    {
+      "id": 46632967373,
+      "name": "Pyomo multisolver qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 164,
+      "jobs_url": "https://api.github.com/repos/unb-lamfo-or-ai-hpc/model-agrologistic/actions/runs/46632967373/jobs",
+      "logs_url": "https://api.github.com/repos/unb-lamfo-or-ai-hpc/model-agrologistic/actions/runs/46632967373/logs",
+      "workflow_id": 399487935
+    },
+    {
+      "id": 46632967194,
+      "name": "Quality",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 768,
+      "jobs_url": "https://api.github.com/repos/unb-lamfo-or-ai-hpc/model-agrologistic/actions/runs/46632967194/jobs",
+      "logs_url": "https://api.github.com/repos/unb-lamfo-or-ai-hpc/model-agrologistic/actions/runs/46632967194/logs",
+      "workflow_id": 352356157
+    },
+    {
+      "id": 46632967392,
+      "name": "Scalar R1 qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 272,
+      "jobs_url": "https://api.github.com/repos/unb-lamfo-or-ai-hpc/model-agrologistic/actions/runs/46632967392/jobs",
+      "logs_url": "https://api.github.com/repos/unb-lamfo-or-ai-hpc/model-agrologistic/actions/runs/46632967392/logs",
+      "workflow_id": 389848700
+    }
+  ],
+  "local_checks": {
+    "launcher_serialization": 23,
+    "ruff": "passed",
+    "qualified_runtime_blobs_preserved": 60
+  },
+  "quality_summary": [
+    "11:07:38.3021652Z =========== 2689 passed, 78 skipped, 2 warnings in 103.04s (0:01:43) ===========\\n2026-12-01T11:07:38.9582961Z ##[group]Run python -m build\\n2026-12-01T1"
+  ],
+  "scalar_summary": [
+    "n2026-12-01T11:06:55.7829861Z 409 passed, 1 warning in 55.20s\\n2026-12-01T11:06:56.2697328Z ##[group]Run python -B -m pytest -p no:cacheprovider --junitxml=/tmp/scalar-r1",
+    "39.0349004Z ================= 2785 passed, 2 warnings in 161.39s (0:02:41) =================\\n2026-12-01T11:09:39.8985010Z ##[group]Run python -B -c 'import xml.etree.Elem"
+  ],
+  "source_sha256": "2150e63a74c734ec8063f33a27c2752f698aa16df05fd963c318134fcedfc09d",
+  "reused_public_job": 2303214,
+  "new_npad_cohort_runs": 0,
+  "new_scientific_runs": 0,
+  "merge_actions": 0,
+  "note": "Existing repository CI ran public software fixtures; no new NPAD or scientific campaign. Post-CI receipt is local and not a new commit."
+}

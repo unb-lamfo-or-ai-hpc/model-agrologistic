@@ -1,4 +1,20 @@
-# Current project status — 30 November 2026
+# Current project status — 1 December 2026
+
+**01/12: PR167 integrada em d0692bbc; código de caso único pronto para execução
+manual.** Ver a [receita completa](mvp3_single_case_manual_20261201.md) e o
+[checkpoint](checkpoints/20261201_pr167_merged_single_case_ready.md).
+O pacote privado inclui código e o bundle original normalizado. Primeiro caso
+P0/DET/K1, depois STO sob controle humano; K2..6 somente com ledger do modo
+ativo.16 testes direcionados passaram sem solver; nenhum modelo/NPAD foi
+executado pelo agente. Novo código em branch própria, sem outro merge.
+
+**01/12/2026: PR167 Ready, seis workflows aprovados no head8c75081, sem merge.**
+Quality2689 passed; Scalar R1 completo2785 passed/zero skips. A fonte científica
+qualificada no NPAD foi preservada; as correções novas afetam teste mockado e
+versões de CI histórico. Ver o [checkpoint final](checkpoints/20261201_pr167_ready_for_merge.md).
+Próximo: decisão explícita de merge e preparação mínima do caso P0/K1 DET/STO,
+sem repetir a coorte NPAD ou exigir uma sprint operacional. Registros pós-CI
+permanecem locais para não reabrir os checks do head aprovado.
 
 **Retomada em 01/12/2026: consolidar S1-M/I/Q na PR167.** O pesquisador solicitou
 máxima autonomia sob o contrato acadêmico. Reutilizar a qualificação aceita do

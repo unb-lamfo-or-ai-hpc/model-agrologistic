@@ -27,5 +27,13 @@ def test_new_variant_refuses_before_license_import_allocation_and_optimizer(
         "native": optimization_gurobipy.solve_model_gurobipy,
         "extensive": optimization_gurobipy_stochastic.solve_stochastic_model_gurobipy,
     }[entry]
-    with pytest.raises(RuntimeError, match="S1-I native execution is withheld"):
-        call(data, cfg, reference_solver_config())
+    solver = reference_solver_config()
+    if entry == "facade":
+        with pytest.raises(RuntimeError, match="S1-I native execution is withheld"):
+            call(data, cfg, solver)
+    else:
+        # Explicit native scientific entry is now enabled only for the reference
+        # profile. A changed budget must still fail before license/engine seams.
+        solver.time_limit = 60
+        with pytest.raises(ValueError, match="approved Rev4"):
+            call(data, cfg, solver)

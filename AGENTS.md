@@ -1,4 +1,4 @@
-## Current MVP3 academic contract; PR167 resumed — 1 December 2026
+## Current MVP3 academic contract; PR167 merged, manual case entry — 1 December 2026
 
 Read docs/mvp3_academic_working_contract_20261130.md and
 docs/checkpoints/20261130_pause_academic_contract_revised.md first for MVP3.
@@ -14,13 +14,17 @@ Affinity/memory measurements gate only claims that depend on those measures.
 Existing repository merge requirements and explicit execution/merge permissions
 remain. K1..6 first-success stopping per mode and all consumed claims remain.
 
-RESUMED: the researcher explicitly requests autonomous continuation of PR167
-under the academic contract. Consolidate the already qualified S1-M/I/Q
-increment into PR167, preserving prior commits and original receipts. Ordinary
-review, proportionate checks, commit/push and existing PR checks are in scope.
-Reuse accepted numerical evidence; do not repeat the NPAD cohort or run a
-scientific campaign. NPAD remains human-only; each merge still requires approval.
-Read docs/checkpoints/20261201_pr167_academic_resumed.md for the current handoff.
+The researcher explicitly resumed under the academic contract. Reuse accepted
+scientific evidence and proportional checks; do not repeat the NPAD cohort.
+Ordinary code preparation, checks and versioning remain in scope. NPAD and
+actual scientific CLI execution stay under the researcher's manual control.
+PR167's head8c75081 was explicitly approved and merged into develop at
+d0692bbc656b77c9bb39d6dc98be00f2d3e58201. The researcher now requests ready code
+for their own manual CLI execution; do not ask again for permission to provide
+those commands and do not execute models/NPAD on their behalf. Prepare the
+single-case P0 entry and reuse accepted scientific checks. Other merges still
+need separate approval. Read docs/checkpoints/20261201_pr167_merged_single_case_ready.md
+and docs/mvp3_single_case_manual_20261201.md for the current handoff.
 This current MVP3 mandate supersedes conflicting operational requirements in
 older MVP3 planning/checkpoints; historical evidence remains unchanged.
 

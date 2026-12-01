@@ -118,3 +118,13 @@ As regras científicas acima permanecem. Não repetir a coorte NPAD aceita nem
 iniciar campanha científica por esta retomada da PR. NPAD continua humano e
 cada merge exige autorização própria. A pausa de 30/11 permanece registrada
 como histórico, substituída por este mandato de 01/12.
+
+## 7. PR167 integrada e execução manual sob controle do pesquisador
+
+O head8c75081 da PR167 foi explicitamente autorizado e integrado em develop
+no commitd0692bbc. O pesquisador solicitou o código pronto para sua própria
+execução manual. Preparar a entrada de caso único e os comandos, sem pedir
+novamente aprovação da CLI que ele controla. O agente não executa modelos
+ou ações no NPAD; outros merges continuam exigindo autorização própria.
+O pacote de caso único e a receita estão em
+[execução manual](mvp3_single_case_manual_20261201.md).
