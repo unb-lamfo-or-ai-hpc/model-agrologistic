@@ -1,0 +1,337 @@
+# AGRO-MVP3-S1M-20261127 — REVISÃO 3
+## Consolidação matemática e planejamento adaptativo dos experimentos
+
+**Projeto:** 01 — Pós-doc | Research Portfolio 2026–27  
+**Subprojeto:** R01 — Model Agrologistic  
+**Destino:** Codex  
+**Data:** 27/11/2026  
+**Natureza:** especificação metodológica, sem implementação ou novas otimizações.
+
+### 1. Objetivo
+
+Revisar o planejamento experimental do Agrologistic MVP3.0 para investigar quais oportunidades de investimento em capacidade permitem reduzir as quatro penalidades da função objetivo a valores residuais praticamente nulos.
+
+Substituir a grade fixa de K por um procedimento adaptativo de exploração e refinamento, preservando a função objetivo escalar.
+
+A preparação S1-M deverá resultar em um contrato metodológico objetivo, pronto para implementação posterior.
+
+Não revisar apresentações, manuscritos ou materiais editoriais nesta etapa.
+
+### 2. Decisões científicas obrigatórias
+
+Preservar:
+
+1. Modelos DET e STO, exclusivamente topologia W.
+2. Produtos soja e milho e horizonte de 60 períodos.
+3. Nove cenários equiprováveis no STO.
+4. Gurobi 14 nativo em Python, CPU.
+5. `Method=-1` e `Threads=0`.
+6. Função objetivo única de custos econômicos mais penalidades.
+7. Quatro níveis de MIP gap: 10%, 5%, 1% e 0,01%.
+8. Validação independente e diagnósticos A1–A5.
+9. Análise multivariada de eficiência agrícola.
+10. Ampliação para h300–h500 condicionada aos resultados h215.
+
+Não introduzir Benders, outros solvers, speedup ou otimização multiobjetivo.
+
+### 3. Nova folga de expedição
+
+Adotar exclusivamente a formulação penalizada:
+
+\[
+q^{H,s}_{wt}\geq0.
+\]
+
+A restrição de expedição será:
+
+\[
+\sum_p
+\left(
+\sum_c x^{WD,s}_{wcpt}
++
+\sum_v x^{WW,s}_{wvpt}
+\right)
+\leq d_tH_w(X)+q^{H,s}_{wt}.
+\]
+
+Fixar:
+
+\[
+\boxed{\lambda_H=45.000\ \mathrm{BRL/t}.}
+\]
+
+A função objetivo incorporará quatro penalidades:
+
+- Demanda doméstica não atendida;
+- Excesso de armazenagem estática;
+- Excesso de recepção;
+- Excesso de expedição.
+
+Não realizar sensibilidade dos coeficientes de penalização.
+
+Especificar a ativação das folgas nos armazéns candidatos, os limites válidos, as unidades e os requisitos de validação independente.
+
+Preservar a conservação de massa.
+
+Resultados com utilização de folgas físicas deverão ser identificados como planos penalizados, e não automaticamente como operações fisicamente executáveis.
+
+### 4. Interpretação do parâmetro K
+
+Preservar exclusivamente K-A.
+
+K multiplica os tetos de investimento em abertura e expansão, sem alterar diretamente as capacidades iniciais.
+
+As capacidades efetivamente instaladas permanecem decisões do otimizador e seus investimentos são contabilizados pelos respectivos custos.
+
+Não multiplicar os preços unitários por K nem introduzir capacidade gratuita.
+
+Preservar separadamente o controle de granelização.
+
+### 5. Nova hipótese sobre K_ref
+
+Adotar como hipótese inicial:
+
+\[
+K_{\mathrm{ref}}>2.
+\]
+
+Essa hipótese deverá orientar a região inicial de investigação, mas não poderá ser apresentada como resultado demonstrado.
+
+O objetivo será encontrar uma região de K na qual as penalidades da função objetivo se aproximem de zero.
+
+Definir:
+
+\[
+C_{\mathrm{pen}}(K)
+=
+C_D(K)+C_K(K)+C_R(K)+C_H(K).
+\]
+
+Investigar separadamente as quantidades físicas correspondentes às quatro penalidades.
+
+**Não adotar como critério principal:**
+
+- Reduções prefixadas de 90%, 95%, 97,5% ou 99%.
+- Penalidades simplesmente inferiores ao custo econômico.
+- Redução da participação percentual das penalidades no objetivo.
+- Escolha automática do maior K disponível.
+
+### 6. Critério operacional de K_ref
+
+Propor uma definição verificável de penalidades residuais praticamente nulas, fundamentada em:
+
+1. Quantidades físicas residuais de cada folga;
+2. Unidades correspondentes;
+3. Precisão e tolerâncias numéricas;
+4. Materialidade agrícola dos resíduos;
+5. Qualidade computacional;
+6. Validação independente.
+
+Considerar prioritariamente a ausência, ou valor operacionalmente desprezível, de demanda doméstica não atendida.
+
+A definição deverá evitar que uma penalidade monetária residual baixa oculte uma violação física relevante.
+
+Não estabelecer tolerâncias arbitrárias sem apresentar sua interpretação.
+
+Selecionar o menor K investigado que satisfaça o critério aprovado.
+
+Essa seleção constituirá um limiar experimental observado, não uma prova de mínimo global de K.
+
+### 7. Investigação adaptativa da região de K
+
+Substituir a grade fixa anterior:
+
+\[
+K\in\{1;1,25;1,5;2\}
+\]
+
+por um protocolo de investigação adaptativa.
+
+O Codex deverá propor:
+
+**Etapa A0 — Referência neutra**
+
+Preservar uma referência própria do MVP3.0 com K=1 e β/α desativados, exclusivamente para estabelecer a comparação física e econômica.
+
+Não importar soluções MVP2.0.
+
+**Etapa A1 — Estimativa preliminar**
+
+Examinar os parâmetros de capacidade, os limites de investimento e os mecanismos de gargalo para propor uma região inicial de K, considerando a hipótese K>2.
+
+Identificar quais restrições não são relaxadas pelo aumento de K.
+
+**Etapa A2 — Exploração**
+
+Propor uma pequena sequência inicial de valores de K na região estimada, com β/α desativados.
+
+A sequência deve permitir ampliar ou reduzir a faixa conforme os resultados.
+
+Não fixar antecipadamente uma grade extensa nem iniciar buscas automáticas ilimitadas.
+
+**Etapa A3 — Refinamento**
+
+Quando as penalidades apresentarem uma região de redução acentuada ou se tornarem praticamente nulas, propor avaliações adicionais próximas ao limiar identificado.
+
+O refinamento deverá buscar o menor K observado que satisfaça o critério de aceite.
+
+**Etapa A4 — Diagnóstico de impossibilidade ou estagnação**
+
+Se o aumento de K não produzir a redução desejada, investigar:
+
+- Limitações de expedição e recepção;
+- Capacidade estática;
+- Limites de granelização;
+- Conectividade da rede;
+- Sazonalidade da oferta;
+- Demanda doméstica;
+- Exportações;
+- Custos e incentivos da função objetivo;
+- Restrições que permanecem ativas independentemente de K.
+
+Não concluir que penalidades nulas são inviáveis apenas porque não foram obtidas no tempo disponível.
+
+Não ampliar K indefinidamente.
+
+### 8. Uma propriedade matemática importante
+
+Aumentar K-A expande ou preserva o conjunto de soluções admissíveis, mantidos os demais dados e restrições.
+
+Consequentemente, o valor ótimo da função objetivo escalar não deverá aumentar.
+
+**Entretanto, isso não garante que as penalidades diminuam monotonicamente.**
+
+O otimizador pode selecionar soluções com diferentes investimentos, custos e distribuições das quatro folgas.
+
+Assim, o Codex não deverá utilizar busca binária ou outro procedimento que pressuponha monotonicidade de \(C_{\mathrm{pen}}(K)\), salvo demonstração específica.
+
+Quando houver soluções censuradas, distinguir valores de incumbentes de valores ótimos certificados.
+
+### 9. Etapa B — Avaliação das políticas agrícolas
+
+Após identificar e aprovar K_ref, avaliar os oito perfis P1–P8 com os parâmetros β e α definidos no contrato atual.
+
+A referência P0 deverá corresponder à mesma configuração K_ref, quando essa execução tiver sido realizada e validada.
+
+Caso DET e STO indiquem diferentes valores de K_ref, apresentar os efeitos sobre a comparabilidade dos dois modelos.
+
+A Etapa B não será iniciada automaticamente se a investigação de K permanecer inconclusiva.
+
+### 10. Quantidade de experimentos
+
+Abandonar a obrigação de executar exatamente 24 casos h215.
+
+O número de casos deverá resultar do protocolo adaptativo aprovado.
+
+Distinguir:
+
+- Referência neutra;
+- Exploração inicial de K;
+- Refinamento da região de interesse;
+- Políticas P1–P8;
+- Contrastes complementares eventualmente necessários;
+- Repetições destinadas à avaliação de estabilidade.
+
+Não implementar planejamento fatorial completo.
+
+Apresentar uma proposta de orçamento mínimo para cada bloco, condicionada aos resultados da etapa anterior.
+
+### 11. Diagnósticos A1–A5
+
+Preservar os diagnósticos:
+
+**A1 — Balanço físico:** oferta, fluxos, estoques, demanda atendida e conservação de massa.
+
+**A2 — Destinação da oferta:** distribuição entre consumo doméstico, exportação e estoque final, por produto, cenário e período.
+
+**A3 — Penalidades:** decomposição das quatro penalidades, em quantidades físicas e valores monetários, distinguindo falta, estoque, recepção e expedição.
+
+**A4 — Alternativas marginais:** identificação de mudanças fisicamente admissíveis e seus efeitos em custos, capacidades e penalidades.
+
+**A5 — Comparação entre políticas:** efeitos de K, β e α sobre os planos validados, investimentos, exportações, atendimento e custos.
+
+A interpretação deverá distinguir restrições físicas, incentivos econômicos e limitações computacionais.
+
+### 12. Estudo de eficiência multivariada
+
+Investigar uma análise empírica de eficiência que considere:
+
+- Custo econômico;
+- Atendimento doméstico;
+- Penalidades físicas e monetárias;
+- Investimento efetivamente realizado;
+- Exportação efetiva;
+- Capacidade instalada;
+- Controles K, β e α.
+
+Distinguir os parâmetros de política dos resultados endógenos.
+
+Propor:
+
+1. Uma definição matematicamente coerente de dominância multivariada.
+2. Os indicadores que devem constituir dimensões de eficiência.
+3. Os indicadores que devem ser apenas controles ou variáveis descritivas.
+4. Representações gráficas capazes de mostrar simultaneamente as dimensões relevantes.
+5. Critérios de comparação separados para DET e STO.
+6. Procedimento de seleção das alternativas para up-scale.
+
+Não presumir que maior investimento ou maior exportação represente necessariamente uma melhoria.
+
+Preservar a função objetivo escalar original.
+
+Não reivindicar fronteira de Pareto global certificada a partir de um conjunto finito de soluções.
+
+### 13. Limitações e decisões de continuidade
+
+O Codex deverá explicitar que:
+
+- A existência de K_ref depende dos resultados.
+- K maior pode não eliminar penalidades.
+- Penalidades praticamente nulas não significam necessariamente custo econômico mínimo.
+- Valores observados em uma configuração não determinam automaticamente o comportamento de outras.
+- Aumento do teto de investimento não garante instalação adicional de capacidade.
+- A viabilidade de políticas mais exigentes depende também de β, α, rede e sazonalidade.
+
+Se não houver K_ref na região investigada, apresentar alternativas de continuidade justificadas, sem modificar a função objetivo ou liberar automaticamente novos experimentos.
+
+### 14. Entregáveis da S1-M
+
+Apresentar:
+
+**E1.** Contrato matemático da quarta folga de expedição.
+
+**E2.** Definição operacional proposta para penalidades praticamente nulas.
+
+**E3.** Procedimento adaptativo de investigação de K e seleção de K_ref.
+
+**E4.** Proposta de faixa inicial de K, com justificativa baseada nos dados e na estrutura física do modelo.
+
+**E5.** Matriz experimental adaptativa e orçamento por etapa.
+
+**E6.** Protocolo dos diagnósticos A1–A5.
+
+**E7.** Proposta de análise de eficiência multivariada.
+
+**E8.** Identificação das condições que podem impedir a eliminação das penalidades.
+
+**E9.** Alterações necessárias no contrato de dados, código e validadores.
+
+**E10.** Recomendações priorizadas para o próximo mandato de implementação.
+
+Apresentar somente decisões científicas ainda necessárias.
+
+### 15. Limites de autorização
+
+Esta etapa é exclusivamente documental e de especificação.
+
+Preservar a PR #167 e os resultados históricos.
+
+Não modificar código, datasets, planilhas, repositórios, PRs, manuscritos ou apresentações.
+
+Não executar Gurobi, testes de otimização ou jobs HPC.
+
+Não realizar merge.
+
+A implementação e as campanhas dependerão de aprovação específica.
+
+**Critério de encerramento:** fornecer um protocolo cientificamente consistente para investigar adaptativamente K, identificar condições de penalidades residuais praticamente nulas e avaliar a eficiência multivariada das políticas agrícolas, sem ampliar desnecessariamente o desenho experimental.

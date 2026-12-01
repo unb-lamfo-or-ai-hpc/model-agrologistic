@@ -1,0 +1,115 @@
+{
+  "schema": "agrologistic-mvp3-s1i-input-check-v1",
+  "status": "accepted",
+  "source_sha256": "f7e7d994e6f4eaa888148afd4bd6346b183d653e31e7b5b7dbb182da3b85003c",
+  "preflight": {
+    "workbooks": {
+      "baseline": {
+        "sha256": "92698e05b869d67292cf7b080f56b43f7ccc93a27470b2eee559eadbeebd4a3d",
+        "workbook_version": 2,
+        "presentation_schema": "agrologistic-workbook-view-v2"
+      },
+      "registry": {
+        "sha256": "68b9933cc171541b151b7ea60c5d0501d5cecc01675819777af1ffefc11cbe7b",
+        "workbook_version": 2,
+        "presentation_schema": "agrologistic-warehouse-view-v2"
+      }
+    },
+    "normalized_manifest_sha256": "4889bfee9928c86d91319edbbfca46c6be847f45898cae40f62f9b17c3861354",
+    "normalized_files_verified": 7,
+    "h215_input_identities": {
+      "det": "fed875c1d239fc0282eeaf5b8656ed6511facd328f81b926698863a9f3b2fd3b",
+      "sto": "b2f44950d3b6f9b5185e033a29993b6a0b94805543e09046c5d5c8603826be53"
+    }
+  },
+  "controls": [
+    {
+      "mode": "det",
+      "K": 1,
+      "profile": "P0",
+      "source_baseline_sha256": "fed875c1d239fc0282eeaf5b8656ed6511facd328f81b926698863a9f3b2fd3b",
+      "effective_input_sha256": "fed875c1d239fc0282eeaf5b8656ed6511facd328f81b926698863a9f3b2fd3b",
+      "s1i_input_sha256": "89bc9f50bf8e87fa026b427504fce407e5bf26edba09d0e7a1bc2d363e42b7a5",
+      "native_embedding_sha256": "653fb5a62730890fbf3c423e19b0613e0258c000699dfd79a97db4e2bfb30e06",
+      "policy_rows": 0,
+      "reference_capacity_count": 69,
+      "availability_values": 60,
+      "unchanged_prices_and_initial_capacities": true
+    },
+    {
+      "mode": "det",
+      "K": 6,
+      "profile": "P0",
+      "source_baseline_sha256": "fed875c1d239fc0282eeaf5b8656ed6511facd328f81b926698863a9f3b2fd3b",
+      "effective_input_sha256": "82c33929dfb5b2292ba20cafba387fa9cfd29e4cf4ce34ac5c19ae11351f78d3",
+      "s1i_input_sha256": "f20469b9474b5eb6aeee6b27a9d10af92a9c146f674c802ca3777d2c5474a139",
+      "native_embedding_sha256": "700a65723811d2537308d9f0859976b7267caa33b764f536fdf6c19d1954e88c",
+      "policy_rows": 0,
+      "reference_capacity_count": 69,
+      "availability_values": 60,
+      "unchanged_prices_and_initial_capacities": true
+    },
+    {
+      "mode": "det",
+      "K": 1,
+      "profile": "P8",
+      "source_baseline_sha256": "fed875c1d239fc0282eeaf5b8656ed6511facd328f81b926698863a9f3b2fd3b",
+      "effective_input_sha256": "fed875c1d239fc0282eeaf5b8656ed6511facd328f81b926698863a9f3b2fd3b",
+      "s1i_input_sha256": "252e7be0777259ee33461c14b60abceaca178abf9f97957397706376c55e3662",
+      "native_embedding_sha256": "653fb5a62730890fbf3c423e19b0613e0258c000699dfd79a97db4e2bfb30e06",
+      "policy_rows": 4,
+      "reference_capacity_count": 69,
+      "availability_values": 60,
+      "unchanged_prices_and_initial_capacities": true
+    },
+    {
+      "mode": "sto",
+      "K": 1,
+      "profile": "P0",
+      "source_baseline_sha256": "b2f44950d3b6f9b5185e033a29993b6a0b94805543e09046c5d5c8603826be53",
+      "effective_input_sha256": "b2f44950d3b6f9b5185e033a29993b6a0b94805543e09046c5d5c8603826be53",
+      "s1i_input_sha256": "caf9dcf046dedf3ff814f60424c9ddf8a04e37551cffa1bf15e98ebe4d734c36",
+      "native_embedding_sha256": "b2f44950d3b6f9b5185e033a29993b6a0b94805543e09046c5d5c8603826be53",
+      "policy_rows": 0,
+      "reference_capacity_count": 69,
+      "availability_values": 540,
+      "unchanged_prices_and_initial_capacities": true
+    },
+    {
+      "mode": "sto",
+      "K": 6,
+      "profile": "P0",
+      "source_baseline_sha256": "b2f44950d3b6f9b5185e033a29993b6a0b94805543e09046c5d5c8603826be53",
+      "effective_input_sha256": "cb7a0f70d6e2db637a7d450c8cedca3c4e8ca6ed42c1f3148a4fafb2071e73f9",
+      "s1i_input_sha256": "d87622663688e8b4b88bcb1fd4d1b66f94cf66fe8246ccf68525c8207e12448c",
+      "native_embedding_sha256": "cb7a0f70d6e2db637a7d450c8cedca3c4e8ca6ed42c1f3148a4fafb2071e73f9",
+      "policy_rows": 0,
+      "reference_capacity_count": 69,
+      "availability_values": 540,
+      "unchanged_prices_and_initial_capacities": true
+    },
+    {
+      "mode": "sto",
+      "K": 1,
+      "profile": "P8",
+      "source_baseline_sha256": "b2f44950d3b6f9b5185e033a29993b6a0b94805543e09046c5d5c8603826be53",
+      "effective_input_sha256": "b2f44950d3b6f9b5185e033a29993b6a0b94805543e09046c5d5c8603826be53",
+      "s1i_input_sha256": "637ffb80256dddfb5ca3b7ab341d78bf7512f4a888a762b2aebde7aa3177e8a0",
+      "native_embedding_sha256": "b2f44950d3b6f9b5185e033a29993b6a0b94805543e09046c5d5c8603826be53",
+      "policy_rows": 36,
+      "reference_capacity_count": 69,
+      "availability_values": 540,
+      "unchanged_prices_and_initial_capacities": true
+    }
+  ],
+  "source_tree": "local_S1I_not_remote_PR167_runtime",
+  "optimizer_calls": 0,
+  "native_models_allocated": 0,
+  "native_import_attempts": 0,
+  "forbidden_execution_attempts": 0,
+  "originals_unchanged": true,
+  "source_consistency_certified": false,
+  "scientific_execution_authorized": false,
+  "native_qualification": false,
+  "scope": "Frozen v2 input/identity/policy/link assumptions only, not numerical outcomes"
+}

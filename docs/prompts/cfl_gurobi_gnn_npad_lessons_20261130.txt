@@ -1,0 +1,9 @@
+No projeto cfl-gurobi-gnn, incorpore estas lições do NPAD ao planejamento e aos scripts, preservando o contrato e os dados do próprio projeto:
+
+Consulte os tutoriais oficiais e confirme versões e recursos disponíveis antes de preparar comandos. Em 30/11/2026 observamos clientes Slurm 22.05.11: scontrol --json indisponível e squeue --json funcional. Verifique cada ferramenta separadamente, com alternativa textual.
+
+Diferencie solicitação, estimativa pendente e alocação real. Nessa versão, squeue pode mostrar dois nós enquanto scontrol mostra 1-1; confira campos brutos, máximos, ReqTRES/AllocTRES, NodeList e o script armazenado com SHA-256. Investigue a versão antes de alterar recursos ou reenviar. Para um processo com threads, use um nó/uma tarefa e dimensione cpus-per-task; MPI e múltiplos nós exigem suporte da aplicação. Dimensione memória, tempo e GPU conforme o CFL, sem copiar limites do Agrologistic.
+
+Use o usuário vrrcelestino; a associação padrão pode aparecer como sxdsouza. Não force --account sem necessidade confirmada. Prepare transferência manual pelo MobaXterm já configurado com porta/chave; mantenha arquivos em subpasta própria do CFL, nunca diretamente em /home/vrrcelestino.
+
+Reutilize ambiente validado, valide execução/licença no compute e preserve originais e recibos de execução única. test-only, metadados instalados e ExitCode=0:0 isolado não certificam qualificação. Prepare comandos completos para execução humana; não execute no NPAD nem altere/libere/reenvie jobs ou faça merge sem autorização específica. Não leia nem divulgue credenciais/licenças.

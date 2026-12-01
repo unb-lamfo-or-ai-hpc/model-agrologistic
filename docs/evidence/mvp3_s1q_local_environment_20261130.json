@@ -1,0 +1,35 @@
+{
+  "schema": "agrologistic-s1q-environment-metadata-v1",
+  "status": "metadata_ready_native_compute_check_pending",
+  "python": [
+    3,
+    13,
+    15
+  ],
+  "executable": "C:\\ProgramData\\miniconda3\\envs\\venv313\\python.exe",
+  "prefix": "C:\\ProgramData\\miniconda3\\envs\\venv313",
+  "expected_prefix_matches": true,
+  "platform": "win32",
+  "conda_environment": true,
+  "packages": {
+    "gurobipy": "14.0.0",
+    "numpy": "2.5.2",
+    "pandas": "2.3.3",
+    "openpyxl": "3.1.5",
+    "PyYAML": "6.0.3",
+    "psutil": "7.2.2"
+  },
+  "allocation_present": false,
+  "affinity_cpus": null,
+  "optimizer_calls": 0,
+  "native_imports": 0,
+  "license_session_opened": false,
+  "license_contents_read_or_hashed": false,
+  "scheduler_calls": 0,
+  "environment_modified": false,
+  "scope": "Distribution metadata only; not native binary/license/compute qualification",
+  "barrier": {
+    "native_import_attempts": 0,
+    "execution_attempts": 0
+  }
+}

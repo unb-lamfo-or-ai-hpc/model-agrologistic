@@ -53,6 +53,12 @@ def validate_solution(
         raise ValueError("Validation tolerances must be positive and finite.")
     if sample_limit < 1:
         raise ValueError("sample_limit must be positive.")
+    from src.logic.mvp3_s1i import verify_identity
+
+    s1i = verify_identity(data, config)
+    if s1i is not None and (absolute_tolerance, relative_tolerance) != (1e-5, 1e-8):
+        raise ValueError("S1-I zero criteria require the frozen independent tolerances.")
+    cost_names = (*COST_NAMES, "emergency_shipping") if s1i is not None else COST_NAMES
     families: dict[str, dict[str, Any]] = {}
     failures: list[dict[str, Any]] = []
 
@@ -99,7 +105,29 @@ def validate_solution(
     periods, products = set(data.periods), set(data.products)
     warehouses = set(data.warehouses)
     incoming, outgoing, supplied, delivered = (defaultdict(float) for _ in range(4))
-    costs = dict.fromkeys(COST_NAMES, 0.0)
+    costs = dict.fromkeys(cost_names, 0.0)
+    if s1i is not None:
+        from src.logic.native_effective import dense_vector_coverage
+
+        check("dense_coverage", "s1i", float(
+            dense_vector_coverage(data, config, result)["status"] == "accepted"), 1.0)
+    # Reconstruct availability independently, without the construction helper.
+    available = {}
+    if s1i is not None:
+        for s in scenarios:
+            cumulative = math.fsum(data.initial_inventory.values())
+            for t in data.periods:
+                cumulative = math.fsum((cumulative, math.fsum(
+                    data.supply_s[s, o, p, t] if s is not None else data.supply[o, p, t]
+                    for o in data.origins for p in data.products
+                )))
+                available[s, t] = cumulative
+    zero_values = {s: {kind: [] for kind in ("domestic", "static", "reception", "shipping")}
+                   for s in scenarios}
+    zero_physical = {s: {kind: [] for kind in ("domestic", "static", "reception", "shipping")}
+                     for s in scenarios}
+    zero_negative = {s: {kind: [] for kind in ("domestic", "static", "reception", "shipping")}
+                     for s in scenarios}
     frozen = data.metadata.get("_frozen_routes", {})
     check("frozen_network", "present", float(bool(frozen)), 1.0)
     routes = {
@@ -168,7 +196,8 @@ def validate_solution(
         result.emergency_capacity,
         "emergency",
         ("scenario", "warehouse", "period", "capacity_type"),
-        (weights, warehouses, periods, {"static", "reception"}),
+        (weights, warehouses, periods,
+         {"static", "reception", "shipping"} if s1i is not None else {"static", "reception"}),
     )
     decisions = {}
     fields = (
@@ -238,13 +267,15 @@ def validate_solution(
                 outbound = sum(outgoing[s, w, p, t] for p in data.products)
                 es = emergency.get((s, w, t, "static"), 0.0)
                 er = emergency.get((s, w, t, "reception"), 0.0)
+                eh = emergency.get((s, w, t, "shipping"), 0.0) if s1i is not None else 0.0
                 if not config.allow_emergency_static_capacity:
                     check("disabled_static_slack", (s, w, t), es, 0.0)
                 if not config.allow_emergency_reception_capacity:
                     check("disabled_reception_slack", (s, w, t), er, 0.0)
                 if opened < 0.5:
                     check(
-                        "closed_facility_operation", (s, w, t), stock + inbound + outbound + es + er
+                        "closed_facility_operation", (s, w, t),
+                        stock + inbound + outbound + es + er + eh,
                     )
                 days = config.operating_days(t)
                 reception = data.reception_capacity.get(w, 0.0) * days
@@ -265,13 +296,37 @@ def validate_solution(
                     )
                 check("static_capacity", (s, w, t), stock, nominal_static + es, "le")
                 check("reception_capacity", (s, w, t), inbound, reception + er, "le")
-                check("shipping_capacity", (s, w, t), outbound, shipping, "le")
+                check("shipping_capacity", (s, w, t), outbound, shipping + eh, "le")
                 costs["emergency_static"] += (
                     weights[s] * es * data.emergency_static_capacity_penalty.get(w, 1e6)
                 )
                 costs["emergency_reception"] += (
                     weights[s] * er * data.emergency_reception_capacity_penalty.get(w, 1e6)
                 )
+                if s1i is not None:
+                    # This threshold concerns resolution, never an industrial minimum.
+                    zero_tol = absolute_tolerance / (1 - relative_tolerance)
+                    activity = math.fsum(max(v, 0.0) for v in (
+                        stock, inbound, outbound, es, er, eh))
+                    check("physical_static_basis", (s, w, t), float(
+                        nominal_static > zero_tol or activity <= zero_tol), 1.0)
+                    for kind, value, excess in (
+                        ("static", es, stock - nominal_static),
+                        ("reception", er, inbound - reception),
+                        ("shipping", eh, outbound - shipping),
+                    ):
+                        check("s1i_availability_bound", (s, w, t, kind),
+                              value, available[s, t], "le")
+                        if w in data.candidate_warehouses:
+                            ref = s1i["reference_candidate_tonnes"][w]
+                            check("s1i_reference_capacity", w,
+                                  ref * s1i["K"], data.max_candidate_capacity[w])
+                            check("s1i_candidate_link", (s, w, t, kind), value,
+                                  available[s, t] / ref * candidate, "le")
+                        zero_values[s][kind].append(max(0.0, value))
+                        zero_negative[s][kind].append(max(0.0, -value))
+                        zero_physical[s][kind].append(max(0.0, excess))
+                    costs["emergency_shipping"] += weights[s] * eh * 45000.0
             for p in data.products:
                 previous = data.initial_inventory.get((w, p), 0.0)
                 for t in data.periods:
@@ -318,6 +373,10 @@ def validate_solution(
                         costs["unmet_demand"] += (
                             weights[s] * shortage * data.unmet_demand_penalty.get((c, p), 1e6)
                         )
+                        if s1i is not None:
+                            zero_values[s]["domestic"].append(max(0.0, shortage))
+                            zero_negative[s]["domestic"].append(max(0.0, -shortage))
+                            zero_physical[s]["domestic"].append(max(0.0, target - arrival))
                     else:
                         check(
                             "export_bound",
@@ -339,7 +398,7 @@ def validate_solution(
     # Native sparse exports omit values <= 1e-7. A conservative, explicit
     # coefficient-based budget bounds their possible monetary contribution.
     # Investment records are dense and receive no such allowance.
-    budgets = dict.fromkeys(COST_NAMES, 0.0)
+    budgets = dict.fromkeys(cost_names, 0.0)
     count_periods = len(data.periods)
     for kind, arcs in routes.items():
         distance_map = getattr(data, "dist_" + kind.lower())
@@ -374,7 +433,10 @@ def validate_solution(
         budgets["emergency_" + kind] = (
             sum(abs(rates.get(w, 1e6)) for w in data.warehouses) * count_periods * 1e-7
         )
-    for component in COST_NAMES:
+    if s1i is not None:
+        # Dense full-precision vectors receive no sparse omission allowance.
+        budgets = dict.fromkeys(cost_names, 0.0)
+    for component in cost_names:
         reported = result.cost_breakdown.get(component, math.nan)
         check(
             "cost_reconstruction",
@@ -392,7 +454,7 @@ def validate_solution(
         rounding_budget=sum(budgets.values()),
     )
     failed = sum(stats["failed"] for stats in families.values())
-    return {
+    report = {
         "schema_version": 1,
         "validator_version": VALIDATION_VERSION,
         "status": "accepted" if not failed else "rejected",
@@ -409,3 +471,24 @@ def validate_solution(
         "mathematical_contract": data.metadata.get("mathematical_contract", {}),
         "scope": "primal_feasibility_and_costs_not_global_optimality_or_historical_replication",
     }
+    if s1i is not None:
+        zero_tol = absolute_tolerance / (1 - relative_tolerance)
+        report["sparse_export_value_threshold"] = 0.0
+        report["export_vector_policy"] = "dense_full_precision_no_omission_budget"
+        totals = {
+            str(s): {kind: {"declared": math.fsum(values),
+                            "negative_residue": math.fsum(zero_negative[s][kind]),
+                            "physical": math.fsum(zero_physical[s][kind]),
+                            "max_local": max(values, default=0.0)}
+                     for kind, values in kinds.items()}
+            for s, kinds in zero_values.items()
+        }
+        report["validator_version"] = "mvp3-s1i-independent-residuals-v1"
+        report["s1i_zero_penalties"] = {
+            "satisfactory": not failed and all(
+                value <= zero_tol for kinds in totals.values() for item in kinds.values()
+                for value in (item["declared"], item["physical"], item["negative_residue"])),
+            "threshold": zero_tol, "scenario_totals": totals,
+            "units": {"domestic": "t", "static": "t-period", "reception": "t", "shipping": "t"},
+        }
+    return report

@@ -1,0 +1,128 @@
+{
+  "schema": "agrologistic-mvp3-s1i-local-closeout-v1",
+  "date": "2026-11-28",
+  "status": "implementation_locally_checked_native_execution_withheld",
+  "branch": "codex/mvp3-s1i-20261128",
+  "base_head": "1a794cfc8bf7655d2007926a4432271e39d5bae4",
+  "source_sha256": "f7e7d994e6f4eaa888148afd4bd6346b183d653e31e7b5b7dbb182da3b85003c",
+  "source_state": "local_uncommitted_not_PR167_qualified_runtime",
+  "source_files_sha256": {
+    "src/logic/mvp3_s1i.py": "0b61bcdc0ec2cfce3b191dbed8fe05f9fa2193717e44714b2e731fc082678c5b",
+    "src/logic/native_effective.py": "d84e492d17ca2d5a1323ea329fe653fc2666d80d7e9efd9437a91eb154e13b94",
+    "src/logic/solution_validation.py": "bda33ccd54cca8cbfc0cf0f55857f4dd0d94ddb2e90c65456ed7695eb737c639",
+    "src/logic/optimization.py": "6a0c1825f41ec7d1970222f7572b2a75194651fe7bdf728ffd71d74168a46e06",
+    "src/logic/optimization_gurobipy.py": "2a4a23455c7c8dc08714447ea2ae42debde27942ec474466a8640112b76bb1d0",
+    "src/logic/optimization_gurobipy_stochastic.py": "b77ca0256b4d9990a071008dbab4decfa57a28e5c29408062e757b1254ea6365",
+    "src/logic/optimization_pyomo.py": "d35dca7fd59d91b418adadf128c4c462bf8c37bf7b3c6c7f11c54b77b1dec675",
+    "src/logic/effective_baseline.py": "0e7f2800b9f20e6bd408faa6e867147201a59c235f85b202e9480193ff7ac54d",
+    "scripts/check_mvp3_s1i.py": "fe69bc849099aaac8ee42716b7a1429161b3607c8163e633101d621d99d0ab8b",
+    "scripts/check_effective_contract.py": "e04dd38712f39bff47dfa193164d89aee1cf1bad815cb05f25fd3eeae33938e5",
+    "scripts/no_solver_guard.py": "80517dd908991eba938d8a1270f3c8ec2fc952b1ee5aa9040d07274a0ac75bc5",
+    "tests/test_mvp3_s1i.py": "c65464ccca71938fb68e98db514cbd603a1cd8d3663f834f173728c6515393a7",
+    "tests/test_mvp3_s1i_refusal.py": "53f69c26fe0978d986823aac93fc5fcf5eaedb5e0b0e3b0156353791324f688c",
+    "tests/test_effective_ci.py": "6c4d35532f8ad4f9baac73cda2a15f91b3ef5c402a3a93112a2bf56d1a5c27be"
+  },
+  "documents_sha256": {
+    "docs/mvp3_s1i_implementation_20261128.md": "7f0192175676316b9183438af241e6f8739592c1596b722296b0cb8f5149245e",
+    "docs/checkpoints/20261128_s1i_local_implementation.md": "c6255c68df26a4bb0becac0570e8898f445095cf5c3a487712b68f7cc97470f7",
+    "PROJECT_STATE.md": "8cc943946a9b3a8eda6ab10aa638965e35b34a63cf415efd0b0ab1ee5d3198b8",
+    "docs/current_status.md": "64b53ac76991b7fb3b185d9061d8d5735639c3d808843136c0d6095261329b0e"
+  },
+  "tests": {
+    "data_algebra": {
+      "tests": 150,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "e94ac2b968758036fd9b686fb312e66e00ca47c313b95cebf2ff221167a73b54",
+      "guard_sha256": "820431a6bf6fa83da6e9a6aa398a60223c5f3cd6678283153deceefcde107410",
+      "barrier": {
+        "pytest_exit": 0,
+        "forbidden_execution_attempts": 0,
+        "native_import_attempts": 0,
+        "optimizer_modules_loaded": []
+      }
+    },
+    "mocked_facade": {
+      "tests": 43,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "2e157fa1c8abf64f1ce95fd19b944531c72588c5ee5c0687591dd56facad0b09",
+      "guard_sha256": "c5a3275bc8fe40216a1102f72c028bff0b0cb254c2b5fad18fdee3bdf65f71e0",
+      "barrier": {
+        "pytest_exit": 0,
+        "scope": "Mocked admission/facade controls; actual license/import/model/optimizer seams forbidden",
+        "forbidden_child_processes": 0,
+        "native_import_attempts": 0
+      }
+    },
+    "ci_routing": {
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml_sha256": "a4b3fed69b4ac2e170ad0753b3e542282f609276356a7bbded8d763492239745",
+      "guard_sha256": "1a79d40982c141279d021549997e7a0c515a7004ab5e62c9d84b726ff19d1ebd",
+      "barrier": {
+        "pytest_exit": 0,
+        "forbidden_execution_attempts": 0,
+        "native_import_attempts": 0
+      }
+    }
+  },
+  "tests_total": 214,
+  "real_input_check": {
+    "sha256": "cd40f3a217bcc994b5b527bc7fd36375009b8aac3ace0fcfb12735ffb7fc6e70",
+    "status": "accepted",
+    "input_only_controls": 6,
+    "levels_P0": [
+      1,
+      6
+    ],
+    "combined_policy": "P8/K1",
+    "modes": [
+      "det",
+      "sto"
+    ],
+    "native_models": 0,
+    "K_ref_observed": false,
+    "scope": "Identity, input and policy assembly; middle K2..5 covered by symbolic tests"
+  },
+  "ruff": "passed_changed_files",
+  "git_diff_check": "passed",
+  "python": "3.13.15",
+  "originals_evidence_sha256": "2b57d3a1ebbafe73de92545ad9e7c28c52d5c471d2eee07233be6689c51ca6d3",
+  "pr167_status_sha256": "67645c3348e95ca25830989496a9770e6e53b10700ba7c7b8c3a3b6b58ef7f26",
+  "originals_unchanged": true,
+  "historical_receipts_logical_diff": false,
+  "historical_modeldata_modelconfig_and_catalog_logical_diff": false,
+  "PR167_recommendation": "Keep open Draft; retain foundation and evidence; no closure or merge performed",
+  "permissions": {
+    "optimization": false,
+    "HPC": false,
+    "merge": false,
+    "remote_PR_mutation": false,
+    "remote_CI": false
+  },
+  "activity": {
+    "optimizer_calls": 0,
+    "native_model_allocations": 0,
+    "native_import_attempts": 0,
+    "HPC_actions": 0,
+    "claims_or_starts": 0,
+    "merges": 0,
+    "commit_or_push": 0,
+    "presentation_or_manuscript_edits": 0
+  },
+  "preliminary_checks": "One read-only input verifier interrupted for source-integrity correction before acceptance; final fresh report preserved separately",
+  "limitations": [
+    "No S1-Q numerical qualification or native execution admission",
+    "No production memory, license capacity or target-environment qualification",
+    "Dominance links depend on frozen coefficients and are not full historical feasible-set identity",
+    "New aggregated zero threshold requires numerical qualification",
+    "Ledger is not a claim/queue manager",
+    "No live-source consistency or empirical calibration certified"
+  ],
+  "source_consistency_certified": false
+}

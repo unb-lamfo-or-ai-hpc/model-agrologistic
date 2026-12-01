@@ -1,0 +1,16 @@
+{
+  "schema": "agrologistic-s1q-2303214-reconciliation-preparation-v1",
+  "status": "guarded_human_same_job_reconciliation_ready",
+  "job_id": "2303214",
+  "before_after_discrepancy": "confirmed 1-1 versus 2; cause unknown",
+  "requested_update": "NumNodes=1-1 on same held job",
+  "release_condition": "both one-node readings plus all personal-user/resource/hold guards",
+  "script_sha256": "9181298591516a50ce764113790c4419867f93810495a42238ab2e4d6c9b61a6",
+  "bash_syntax": "passed; not executed",
+  "package_unchanged": true,
+  "new_submission_allowed": false,
+  "agent_NPAD_actions": 0,
+  "actual_update_or_release_observed": false,
+  "h215_runs": 0,
+  "merges": 0
+}

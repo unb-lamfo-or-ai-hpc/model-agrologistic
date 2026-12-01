@@ -1,0 +1,19 @@
+Operator report in the Codex chat — 30 November 2026
+This is a transcription of the supplied terminal output, not an original remote stdout file.
+
+Job 2303214, 2303214.batch, 2303214.extern and 2303214.0: COMPLETED / 0:0.
+Collection directory:
+/home/vrrcelestino/model-agrologistic-mvp30/.s1q-collect-2303214-tFqqTSXp
+
+Collector:
+{"claim_consumed": true, "finished_at_utc": "2026-11-30T20:59:30.793782+00:00", "new_hpc_jobs": 0, "parent_error_class": null, "plan_sha256": "bc6a59dfa13c6a8218cd2844258e1ab52ffb3bfe01b6db61ca99d3978bec068e", "production_admission": false, "status": "accepted", "wall_elapsed_seconds": 9.780351046007127, "worker_failure_sha256": null, "worker_returncode": 0, "no_solver_guard": {"native_import_attempts": 0, "forbidden_execution_attempts": 0}}
+
+Summary:
+{"job_id": 2303214, "plan_sha256": "bc6a59dfa13c6a8218cd2844258e1ab52ffb3bfe01b6db61ca99d3978bec068e", "collector_exit": 0, "collector_status": "accepted", "native_models": 16, "non_native_guards": 16, "record_count": 32, "production_admission": false, "all_reported_records_completed_zero": true, "expected_scheduler_records_present": true, "public_qualification_accepted": true}
+
+EVIDENCE_ZIP=/home/vrrcelestino/model-agrologistic-mvp30/.s1q-collect-2303214-tFqqTSXp/s1q-2303214-evidence.zip
+EVIDENCE_SHA256=fa8b2979f22faa073047ffadf221ed3ed6c99448978a758b5d957fe9c007cc61
+PUBLIC_ONLY; NO_PRODUCTION_OR_H215_ADMISSION; NEVER_RESUBMIT_THIS_CLAIM
+
+The complete original accounting, queue error and collector stdout are retained
+inside the byte-identical returned evidence ZIP, rather than reconstructed here.

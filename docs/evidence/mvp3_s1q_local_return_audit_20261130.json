@@ -1,0 +1,1175 @@
+{
+  "schema": "agrologistic-s1q-readonly-return-audit-v1",
+  "status": "accepted_by_independent_readonly_revalidation",
+  "original_terminal_status_preserved": "rejected",
+  "original_terminal": {
+    "claim_consumed": true,
+    "finished_at_utc": "2026-11-30T18:27:45.727265+00:00",
+    "new_hpc_jobs": 0,
+    "parent_error_class": "ValueError",
+    "plan_sha256": "23d27bb7d79ff8476930660ef18a92e428e9ed207f6941ed861016bfa5cddeb3",
+    "production_admission": false,
+    "status": "rejected",
+    "wall_elapsed_seconds": 95.83205770002678,
+    "worker_failure_sha256": null,
+    "worker_returncode": 0
+  },
+  "original_file_sha256": {
+    "manifest.json": "282f29123a77bad90671ab4e3eae0e463175d4b064a765d1b082e89dc4b4174e",
+    "plan.json": "23d27bb7d79ff8476930660ef18a92e428e9ed207f6941ed861016bfa5cddeb3",
+    "preparation-check.json": "9de35e75708c56c4f5c5b560404aabf939505469da667c3c09f64ffc3e4deb66",
+    "s1q-det-candidate_K1.json": "93c91c3b44786a1b7103a5c56c61c9de28b0ab766a7f1a48c9258b0e05dcc968",
+    "s1q-det-candidate_K2.json": "368dd52f64ce8f97aa393e4339545a84a0fbb4941563774ec098a0546bcc7f9e",
+    "s1q-det-carryover_shipping.json": "cd3e0f68ceb1a480d911c3362446c62ea076edeaeb9317af31f3c6b63667b323",
+    "s1q-det-changed_shipping_penalty.json": "8965adbd0a8be9c4a4e68f0123520494d0bb38609e3d695bf793acda618780e1",
+    "s1q-det-closed_candidate.json": "cf46f3529ef59849d3813e3961eebc672bdd85430f53c5457dda79c1d8475aa3",
+    "s1q-det-duplicate_shipping.json": "944371ca3914bfc41809efad44b4a180f8ad79f473b458ee51107fdaeea3129f",
+    "s1q-det-missing_shipping.json": "706689b90d22e10587d7da7adcc484a3070953409f065f24047acfa2218472fb",
+    "s1q-det-negative_residue_sum.json": "2d5825aebff39806ecd2780d79e3f6eb71ca54bf251533e3b30c8c994381c90a",
+    "s1q-det-open_zero_static.json": "116428eefb9720f0978f43a0142c3c8a2f2b7c8fd78c6e9b6610b03b9e88cc45",
+    "s1q-det-positive_residue_sum.json": "682b41f473516df6b3f4e4ca848357d889a0b568ea43e518ab135c1050c0876a",
+    "s1q-det-reception_overflow.json": "105e13d55bb8deab960146ea6c427b8498c23a8c39d23a6816792bf24519df01",
+    "s1q-det-shared_products.json": "3bcf687622c4875b57e1741e0d2870a619f5f93c89083ed99c131c77bfef3bf4",
+    "s1q-det-shipping_overflow.json": "08090cb88c976baee916a0978a2dc100dcaf3f1568561629ede1e18f2a9b322e",
+    "s1q-det-static_overflow.json": "3c318bf6d2cb0166b4313ff920776222871d148b6d209057ead41b34a83e7a95",
+    "s1q-det-wrong_case_identity.json": "25cf16060738f986351ee0d51939d5b6a5ae55c1a60e2cb0f9409c36f2120abf",
+    "s1q-det-zero_reference.json": "966deebe984e75d7704959fa1b8b60e8ec3245e180006b2ee8fbfaf1a74908fc",
+    "s1q-sto-candidate_K1.json": "78022a1b4080e15306a9b32f3ec2931dfd90ff11deb0768a66491d75b3c76cb6",
+    "s1q-sto-candidate_K2.json": "198657070e647801574079adadea1705fbcbba769db69a3f502ebf462b278217",
+    "s1q-sto-carryover_shipping.json": "c22b71119b5d62623ddfb51fde6876ddad8a7567416273bfbd52056520b0c728",
+    "s1q-sto-changed_shipping_penalty.json": "8b93431672fa1341b174afab40914c975c7ae2194d3fc702c3329ab3eef67098",
+    "s1q-sto-closed_candidate.json": "87493a0f10a057b6e9a19e1166e89bdc394f0ec8c346ed98e8ae0e0dca9bab89",
+    "s1q-sto-duplicate_shipping.json": "e8a5d0fd6d0a0da0a265f0583141c0669aa6dea295088dd2f18fb83a8547f0b8",
+    "s1q-sto-missing_shipping.json": "f378b4009a73c8cb2811eda0e0d1e6d361d5a95ea2c6d51a721cbefe8eaef392",
+    "s1q-sto-negative_residue_sum.json": "701a37a25c91bd6cc1f246f4b0c24f2a299c5fed09acf34a7d6dae109bc75313",
+    "s1q-sto-open_zero_static.json": "444b7a7dde55d051a026a37a4696e6d3b7d923acfb441cd29216afb0053104ba",
+    "s1q-sto-positive_residue_sum.json": "cf13cc98bc1125b2b19e13299feef7a8c705bf690b73430a37f8c41f2efd722d",
+    "s1q-sto-reception_overflow.json": "bc6937f23871b1b73a6f7bfd4d74a6a6d5bad9923bcf61f7e6fc64058aba6672",
+    "s1q-sto-shared_products.json": "08ec7071b5b7c13502cfea97b986841cc41380033920d87b5bd330b9064a3edb",
+    "s1q-sto-shipping_overflow.json": "0e4bf308e16852fba34c25f009e38dd7a2bfac308942ffdc4b5b02714196d9f0",
+    "s1q-sto-static_overflow.json": "bfd19ec90f9299be26cd87f1bb6bdcc09c5a78b67d35dbe6ddbb2a6b4062a2b4",
+    "s1q-sto-wrong_case_identity.json": "c18590bcace6abaf90a015ae6f4cddcb74ecefeb006605d79452fd0c48be5a80",
+    "s1q-sto-zero_reference.json": "54ffd261a2738505a61e5172a6cc476d005217d8c07f2e68c673f4a5898d1493",
+    "started.json": "ba07300ce42607cffdfbf34e29228de176a649b7839b9bacac2137c245fec565",
+    "terminal.json": "e28c91921f29156c8085902b2162c530b6e35d1f38dba048c1f6f66fd26b9a0a",
+    "worker-result.json": "b7a6960bd41d8965ccd167e2384484b3c9b1b8cdbc1d149b4874512a169f802b",
+    "worker-started.json": "dd4eae36a918f64dc1983ba9a91d5fa6ebbbc6d62aa48538aa41a97da1d8cc89"
+  },
+  "plan_sha256": "23d27bb7d79ff8476930660ef18a92e428e9ed207f6941ed861016bfa5cddeb3",
+  "source_sha256": "2150e63a74c734ec8063f33a27c2752f698aa16df05fd963c318134fcedfc09d",
+  "controls": [
+    {
+      "id": "s1q-det-closed_candidate",
+      "kind": "non_native_guard",
+      "sha256": "cf46f3529ef59849d3813e3961eebc672bdd85430f53c5457dda79c1d8475aa3",
+      "native_calls": 0,
+      "validation_status": "rejected"
+    },
+    {
+      "id": "s1q-det-open_zero_static",
+      "kind": "non_native_guard",
+      "sha256": "116428eefb9720f0978f43a0142c3c8a2f2b7c8fd78c6e9b6610b03b9e88cc45",
+      "native_calls": 0,
+      "validation_status": "rejected"
+    },
+    {
+      "id": "s1q-det-missing_shipping",
+      "kind": "non_native_guard",
+      "sha256": "706689b90d22e10587d7da7adcc484a3070953409f065f24047acfa2218472fb",
+      "native_calls": 0,
+      "validation_status": "rejected"
+    },
+    {
+      "id": "s1q-det-duplicate_shipping",
+      "kind": "non_native_guard",
+      "sha256": "944371ca3914bfc41809efad44b4a180f8ad79f473b458ee51107fdaeea3129f",
+      "native_calls": 0,
+      "validation_status": "rejected"
+    },
+    {
+      "id": "s1q-det-wrong_case_identity",
+      "kind": "non_native_guard",
+      "sha256": "25cf16060738f986351ee0d51939d5b6a5ae55c1a60e2cb0f9409c36f2120abf",
+      "native_calls": 0,
+      "validation_status": "rejected"
+    },
+    {
+      "id": "s1q-det-changed_shipping_penalty",
+      "kind": "non_native_guard",
+      "sha256": "8965adbd0a8be9c4a4e68f0123520494d0bb38609e3d695bf793acda618780e1",
+      "native_calls": 0,
+      "validation_status": "expected_preconstruction_rejection"
+    },
+    {
+      "id": "s1q-det-positive_residue_sum",
+      "kind": "non_native_guard",
+      "sha256": "682b41f473516df6b3f4e4ca848357d889a0b568ea43e518ab135c1050c0876a",
+      "native_calls": 0,
+      "validation_status": "accepted"
+    },
+    {
+      "id": "s1q-det-negative_residue_sum",
+      "kind": "non_native_guard",
+      "sha256": "2d5825aebff39806ecd2780d79e3f6eb71ca54bf251533e3b30c8c994381c90a",
+      "native_calls": 0,
+      "validation_status": "accepted"
+    },
+    {
+      "id": "s1q-sto-closed_candidate",
+      "kind": "non_native_guard",
+      "sha256": "87493a0f10a057b6e9a19e1166e89bdc394f0ec8c346ed98e8ae0e0dca9bab89",
+      "native_calls": 0,
+      "validation_status": "rejected"
+    },
+    {
+      "id": "s1q-sto-open_zero_static",
+      "kind": "non_native_guard",
+      "sha256": "444b7a7dde55d051a026a37a4696e6d3b7d923acfb441cd29216afb0053104ba",
+      "native_calls": 0,
+      "validation_status": "rejected"
+    },
+    {
+      "id": "s1q-sto-missing_shipping",
+      "kind": "non_native_guard",
+      "sha256": "f378b4009a73c8cb2811eda0e0d1e6d361d5a95ea2c6d51a721cbefe8eaef392",
+      "native_calls": 0,
+      "validation_status": "rejected"
+    },
+    {
+      "id": "s1q-sto-duplicate_shipping",
+      "kind": "non_native_guard",
+      "sha256": "e8a5d0fd6d0a0da0a265f0583141c0669aa6dea295088dd2f18fb83a8547f0b8",
+      "native_calls": 0,
+      "validation_status": "rejected"
+    },
+    {
+      "id": "s1q-sto-wrong_case_identity",
+      "kind": "non_native_guard",
+      "sha256": "c18590bcace6abaf90a015ae6f4cddcb74ecefeb006605d79452fd0c48be5a80",
+      "native_calls": 0,
+      "validation_status": "rejected"
+    },
+    {
+      "id": "s1q-sto-changed_shipping_penalty",
+      "kind": "non_native_guard",
+      "sha256": "8b93431672fa1341b174afab40914c975c7ae2194d3fc702c3329ab3eef67098",
+      "native_calls": 0,
+      "validation_status": "expected_preconstruction_rejection"
+    },
+    {
+      "id": "s1q-sto-positive_residue_sum",
+      "kind": "non_native_guard",
+      "sha256": "cf13cc98bc1125b2b19e13299feef7a8c705bf690b73430a37f8c41f2efd722d",
+      "native_calls": 0,
+      "validation_status": "accepted"
+    },
+    {
+      "id": "s1q-sto-negative_residue_sum",
+      "kind": "non_native_guard",
+      "sha256": "701a37a25c91bd6cc1f246f4b0c24f2a299c5fed09acf34a7d6dae109bc75313",
+      "native_calls": 0,
+      "validation_status": "accepted"
+    },
+    {
+      "id": "s1q-det-zero_reference",
+      "kind": "prospective_native_positive",
+      "sha256": "966deebe984e75d7704959fa1b8b60e8ec3245e180006b2ee8fbfaf1a74908fc",
+      "status": "optimal",
+      "objective": 20.0,
+      "runtime_seconds": 0.6187328000087291,
+      "matrix": {
+        "indicators": 0,
+        "linear_rows": 16,
+        "variables": 16
+      },
+      "parameter_audit": {
+        "configured": {
+          "Method": -1,
+          "Threads": 0,
+          "TimeLimit": 60
+        },
+        "defaults": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": "inf"
+        },
+        "effective": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": 60.0
+        },
+        "full_public_default_audit": {
+          "checked": 181,
+          "connection_parameter_values_read_or_exported": false,
+          "nondefaults": [
+            "OutputFlag",
+            "TimeLimit"
+          ]
+        },
+        "gurobi_version": [
+          14,
+          0,
+          0
+        ],
+        "scope": "Selected parameter readback; broader telemetry is a later gate"
+      },
+      "zero_penalties": true
+    },
+    {
+      "id": "s1q-det-shipping_overflow",
+      "kind": "prospective_native_positive",
+      "sha256": "08090cb88c976baee916a0978a2dc100dcaf3f1568561629ede1e18f2a9b322e",
+      "status": "optimal",
+      "objective": 450020.0,
+      "runtime_seconds": 0.7035639999667183,
+      "matrix": {
+        "indicators": 0,
+        "linear_rows": 7,
+        "variables": 8
+      },
+      "parameter_audit": {
+        "configured": {
+          "Method": -1,
+          "Threads": 0,
+          "TimeLimit": 60
+        },
+        "defaults": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": "inf"
+        },
+        "effective": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": 60.0
+        },
+        "full_public_default_audit": {
+          "checked": 181,
+          "connection_parameter_values_read_or_exported": false,
+          "nondefaults": [
+            "OutputFlag",
+            "TimeLimit"
+          ]
+        },
+        "gurobi_version": [
+          14,
+          0,
+          0
+        ],
+        "scope": "Selected parameter readback; broader telemetry is a later gate"
+      },
+      "zero_penalties": false
+    },
+    {
+      "id": "s1q-det-reception_overflow",
+      "kind": "prospective_native_positive",
+      "sha256": "105e13d55bb8deab960146ea6c427b8498c23a8c39d23a6816792bf24519df01",
+      "status": "optimal",
+      "objective": 450020.0,
+      "runtime_seconds": 0.6416174999903888,
+      "matrix": {
+        "indicators": 0,
+        "linear_rows": 7,
+        "variables": 8
+      },
+      "parameter_audit": {
+        "configured": {
+          "Method": -1,
+          "Threads": 0,
+          "TimeLimit": 60
+        },
+        "defaults": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": "inf"
+        },
+        "effective": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": 60.0
+        },
+        "full_public_default_audit": {
+          "checked": 181,
+          "connection_parameter_values_read_or_exported": false,
+          "nondefaults": [
+            "OutputFlag",
+            "TimeLimit"
+          ]
+        },
+        "gurobi_version": [
+          14,
+          0,
+          0
+        ],
+        "scope": "Selected parameter readback; broader telemetry is a later gate"
+      },
+      "zero_penalties": false
+    },
+    {
+      "id": "s1q-det-static_overflow",
+      "kind": "prospective_native_positive",
+      "sha256": "3c318bf6d2cb0166b4313ff920776222871d148b6d209057ead41b34a83e7a95",
+      "status": "optimal",
+      "objective": 405460.0,
+      "runtime_seconds": 0.6506090000038967,
+      "matrix": {
+        "indicators": 0,
+        "linear_rows": 7,
+        "variables": 8
+      },
+      "parameter_audit": {
+        "configured": {
+          "Method": -1,
+          "Threads": 0,
+          "TimeLimit": 60
+        },
+        "defaults": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": "inf"
+        },
+        "effective": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": 60.0
+        },
+        "full_public_default_audit": {
+          "checked": 181,
+          "connection_parameter_values_read_or_exported": false,
+          "nondefaults": [
+            "OutputFlag",
+            "TimeLimit"
+          ]
+        },
+        "gurobi_version": [
+          14,
+          0,
+          0
+        ],
+        "scope": "Selected parameter readback; broader telemetry is a later gate"
+      },
+      "zero_penalties": false
+    },
+    {
+      "id": "s1q-det-carryover_shipping",
+      "kind": "prospective_native_positive",
+      "sha256": "cd3e0f68ceb1a480d911c3362446c62ea076edeaeb9317af31f3c6b63667b323",
+      "status": "optimal",
+      "objective": 450470.0,
+      "runtime_seconds": 0.7433276999508962,
+      "matrix": {
+        "indicators": 0,
+        "linear_rows": 14,
+        "variables": 16
+      },
+      "parameter_audit": {
+        "configured": {
+          "Method": -1,
+          "Threads": 0,
+          "TimeLimit": 60
+        },
+        "defaults": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": "inf"
+        },
+        "effective": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": 60.0
+        },
+        "full_public_default_audit": {
+          "checked": 181,
+          "connection_parameter_values_read_or_exported": false,
+          "nondefaults": [
+            "OutputFlag",
+            "TimeLimit"
+          ]
+        },
+        "gurobi_version": [
+          14,
+          0,
+          0
+        ],
+        "scope": "Selected parameter readback; broader telemetry is a later gate"
+      },
+      "zero_penalties": false
+    },
+    {
+      "id": "s1q-det-shared_products",
+      "kind": "prospective_native_positive",
+      "sha256": "3bcf687622c4875b57e1741e0d2870a619f5f93c89083ed99c131c77bfef3bf4",
+      "status": "optimal",
+      "objective": 450020.0,
+      "runtime_seconds": 1.1026440999703482,
+      "matrix": {
+        "indicators": 0,
+        "linear_rows": 11,
+        "variables": 13
+      },
+      "parameter_audit": {
+        "configured": {
+          "Method": -1,
+          "Threads": 0,
+          "TimeLimit": 60
+        },
+        "defaults": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": "inf"
+        },
+        "effective": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": 60.0
+        },
+        "full_public_default_audit": {
+          "checked": 181,
+          "connection_parameter_values_read_or_exported": false,
+          "nondefaults": [
+            "OutputFlag",
+            "TimeLimit"
+          ]
+        },
+        "gurobi_version": [
+          14,
+          0,
+          0
+        ],
+        "scope": "Selected parameter readback; broader telemetry is a later gate"
+      },
+      "zero_penalties": false
+    },
+    {
+      "id": "s1q-det-candidate_K1",
+      "kind": "prospective_native_positive",
+      "sha256": "93c91c3b44786a1b7103a5c56c61c9de28b0ab766a7f1a48c9258b0e05dcc968",
+      "status": "optimal",
+      "objective": 361270.0,
+      "runtime_seconds": 1.0038873999146745,
+      "matrix": {
+        "indicators": 3,
+        "linear_rows": 11,
+        "variables": 10
+      },
+      "parameter_audit": {
+        "configured": {
+          "Method": -1,
+          "Threads": 0,
+          "TimeLimit": 60
+        },
+        "defaults": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": "inf"
+        },
+        "effective": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": 60.0
+        },
+        "full_public_default_audit": {
+          "checked": 181,
+          "connection_parameter_values_read_or_exported": false,
+          "nondefaults": [
+            "OutputFlag",
+            "TimeLimit"
+          ]
+        },
+        "gurobi_version": [
+          14,
+          0,
+          0
+        ],
+        "scope": "Selected parameter readback; broader telemetry is a later gate"
+      },
+      "zero_penalties": false
+    },
+    {
+      "id": "s1q-det-candidate_K2",
+      "kind": "prospective_native_positive",
+      "sha256": "368dd52f64ce8f97aa393e4339545a84a0fbb4941563774ec098a0546bcc7f9e",
+      "status": "optimal",
+      "objective": 2103.3333333333335,
+      "runtime_seconds": 1.0326705999905244,
+      "matrix": {
+        "indicators": 3,
+        "linear_rows": 11,
+        "variables": 10
+      },
+      "parameter_audit": {
+        "configured": {
+          "Method": -1,
+          "Threads": 0,
+          "TimeLimit": 60
+        },
+        "defaults": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": "inf"
+        },
+        "effective": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": 60.0
+        },
+        "full_public_default_audit": {
+          "checked": 181,
+          "connection_parameter_values_read_or_exported": false,
+          "nondefaults": [
+            "OutputFlag",
+            "TimeLimit"
+          ]
+        },
+        "gurobi_version": [
+          14,
+          0,
+          0
+        ],
+        "scope": "Selected parameter readback; broader telemetry is a later gate"
+      },
+      "zero_penalties": true
+    },
+    {
+      "id": "s1q-sto-zero_reference",
+      "kind": "prospective_native_positive",
+      "sha256": "54ffd261a2738505a61e5172a6cc476d005217d8c07f2e68c673f4a5898d1493",
+      "status": "optimal",
+      "objective": 19.999999999999996,
+      "runtime_seconds": 0.6396243000635877,
+      "matrix": {
+        "indicators": 0,
+        "linear_rows": 144,
+        "variables": 144
+      },
+      "parameter_audit": {
+        "configured": {
+          "Method": -1,
+          "Threads": 0,
+          "TimeLimit": 60
+        },
+        "defaults": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": "inf"
+        },
+        "effective": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": 60.0
+        },
+        "full_public_default_audit": {
+          "checked": 181,
+          "connection_parameter_values_read_or_exported": false,
+          "nondefaults": [
+            "OutputFlag",
+            "TimeLimit"
+          ]
+        },
+        "gurobi_version": [
+          14,
+          0,
+          0
+        ],
+        "scope": "Selected parameter readback; broader telemetry is a later gate"
+      },
+      "zero_penalties": true
+    },
+    {
+      "id": "s1q-sto-shipping_overflow",
+      "kind": "prospective_native_positive",
+      "sha256": "0e4bf308e16852fba34c25f009e38dd7a2bfac308942ffdc4b5b02714196d9f0",
+      "status": "optimal",
+      "objective": 450020.0,
+      "runtime_seconds": 0.6848953999578953,
+      "matrix": {
+        "indicators": 0,
+        "linear_rows": 63,
+        "variables": 72
+      },
+      "parameter_audit": {
+        "configured": {
+          "Method": -1,
+          "Threads": 0,
+          "TimeLimit": 60
+        },
+        "defaults": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": "inf"
+        },
+        "effective": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": 60.0
+        },
+        "full_public_default_audit": {
+          "checked": 181,
+          "connection_parameter_values_read_or_exported": false,
+          "nondefaults": [
+            "OutputFlag",
+            "TimeLimit"
+          ]
+        },
+        "gurobi_version": [
+          14,
+          0,
+          0
+        ],
+        "scope": "Selected parameter readback; broader telemetry is a later gate"
+      },
+      "zero_penalties": false
+    },
+    {
+      "id": "s1q-sto-reception_overflow",
+      "kind": "prospective_native_positive",
+      "sha256": "bc6937f23871b1b73a6f7bfd4d74a6a6d5bad9923bcf61f7e6fc64058aba6672",
+      "status": "optimal",
+      "objective": 450020.0,
+      "runtime_seconds": 0.7225969999562949,
+      "matrix": {
+        "indicators": 0,
+        "linear_rows": 63,
+        "variables": 72
+      },
+      "parameter_audit": {
+        "configured": {
+          "Method": -1,
+          "Threads": 0,
+          "TimeLimit": 60
+        },
+        "defaults": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": "inf"
+        },
+        "effective": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": 60.0
+        },
+        "full_public_default_audit": {
+          "checked": 181,
+          "connection_parameter_values_read_or_exported": false,
+          "nondefaults": [
+            "OutputFlag",
+            "TimeLimit"
+          ]
+        },
+        "gurobi_version": [
+          14,
+          0,
+          0
+        ],
+        "scope": "Selected parameter readback; broader telemetry is a later gate"
+      },
+      "zero_penalties": false
+    },
+    {
+      "id": "s1q-sto-static_overflow",
+      "kind": "prospective_native_positive",
+      "sha256": "bfd19ec90f9299be26cd87f1bb6bdcc09c5a78b67d35dbe6ddbb2a6b4062a2b4",
+      "status": "optimal",
+      "objective": 405460.0,
+      "runtime_seconds": 0.8499883000040427,
+      "matrix": {
+        "indicators": 0,
+        "linear_rows": 63,
+        "variables": 72
+      },
+      "parameter_audit": {
+        "configured": {
+          "Method": -1,
+          "Threads": 0,
+          "TimeLimit": 60
+        },
+        "defaults": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": "inf"
+        },
+        "effective": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": 60.0
+        },
+        "full_public_default_audit": {
+          "checked": 181,
+          "connection_parameter_values_read_or_exported": false,
+          "nondefaults": [
+            "OutputFlag",
+            "TimeLimit"
+          ]
+        },
+        "gurobi_version": [
+          14,
+          0,
+          0
+        ],
+        "scope": "Selected parameter readback; broader telemetry is a later gate"
+      },
+      "zero_penalties": false
+    },
+    {
+      "id": "s1q-sto-carryover_shipping",
+      "kind": "prospective_native_positive",
+      "sha256": "c22b71119b5d62623ddfb51fde6876ddad8a7567416273bfbd52056520b0c728",
+      "status": "optimal",
+      "objective": 450470.0,
+      "runtime_seconds": 0.900128599954769,
+      "matrix": {
+        "indicators": 0,
+        "linear_rows": 126,
+        "variables": 144
+      },
+      "parameter_audit": {
+        "configured": {
+          "Method": -1,
+          "Threads": 0,
+          "TimeLimit": 60
+        },
+        "defaults": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": "inf"
+        },
+        "effective": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": 60.0
+        },
+        "full_public_default_audit": {
+          "checked": 181,
+          "connection_parameter_values_read_or_exported": false,
+          "nondefaults": [
+            "OutputFlag",
+            "TimeLimit"
+          ]
+        },
+        "gurobi_version": [
+          14,
+          0,
+          0
+        ],
+        "scope": "Selected parameter readback; broader telemetry is a later gate"
+      },
+      "zero_penalties": false
+    },
+    {
+      "id": "s1q-sto-shared_products",
+      "kind": "prospective_native_positive",
+      "sha256": "08ec7071b5b7c13502cfea97b986841cc41380033920d87b5bd330b9064a3edb",
+      "status": "optimal",
+      "objective": 450020.0,
+      "runtime_seconds": 0.8801514999940991,
+      "matrix": {
+        "indicators": 0,
+        "linear_rows": 99,
+        "variables": 117
+      },
+      "parameter_audit": {
+        "configured": {
+          "Method": -1,
+          "Threads": 0,
+          "TimeLimit": 60
+        },
+        "defaults": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": "inf"
+        },
+        "effective": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": 60.0
+        },
+        "full_public_default_audit": {
+          "checked": 181,
+          "connection_parameter_values_read_or_exported": false,
+          "nondefaults": [
+            "OutputFlag",
+            "TimeLimit"
+          ]
+        },
+        "gurobi_version": [
+          14,
+          0,
+          0
+        ],
+        "scope": "Selected parameter readback; broader telemetry is a later gate"
+      },
+      "zero_penalties": false
+    },
+    {
+      "id": "s1q-sto-candidate_K1",
+      "kind": "prospective_native_positive",
+      "sha256": "78022a1b4080e15306a9b32f3ec2931dfd90ff11deb0768a66491d75b3c76cb6",
+      "status": "optimal",
+      "objective": 361270.0,
+      "runtime_seconds": 0.6108451000181958,
+      "matrix": {
+        "indicators": 27,
+        "linear_rows": 91,
+        "variables": 74
+      },
+      "parameter_audit": {
+        "configured": {
+          "Method": -1,
+          "Threads": 0,
+          "TimeLimit": 60
+        },
+        "defaults": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": "inf"
+        },
+        "effective": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": 60.0
+        },
+        "full_public_default_audit": {
+          "checked": 181,
+          "connection_parameter_values_read_or_exported": false,
+          "nondefaults": [
+            "OutputFlag",
+            "TimeLimit"
+          ]
+        },
+        "gurobi_version": [
+          14,
+          0,
+          0
+        ],
+        "scope": "Selected parameter readback; broader telemetry is a later gate"
+      },
+      "zero_penalties": false
+    },
+    {
+      "id": "s1q-sto-candidate_K2",
+      "kind": "prospective_native_positive",
+      "sha256": "198657070e647801574079adadea1705fbcbba769db69a3f502ebf462b278217",
+      "status": "optimal",
+      "objective": 2103.3333333333353,
+      "runtime_seconds": 0.5767666000174358,
+      "matrix": {
+        "indicators": 27,
+        "linear_rows": 91,
+        "variables": 74
+      },
+      "parameter_audit": {
+        "configured": {
+          "Method": -1,
+          "Threads": 0,
+          "TimeLimit": 60
+        },
+        "defaults": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": "inf"
+        },
+        "effective": {
+          "ConcurrentMIP": 1,
+          "FeasibilityTol": 1e-06,
+          "Heuristics": 0.05,
+          "IntFeasTol": 1e-05,
+          "MIPGap": 0.0001,
+          "Method": -1,
+          "Presolve": -1,
+          "Seed": 0,
+          "SoftMemLimit": "inf",
+          "Threads": 0,
+          "TimeLimit": 60.0
+        },
+        "full_public_default_audit": {
+          "checked": 181,
+          "connection_parameter_values_read_or_exported": false,
+          "nondefaults": [
+            "OutputFlag",
+            "TimeLimit"
+          ]
+        },
+        "gurobi_version": [
+          14,
+          0,
+          0
+        ],
+        "scope": "Selected parameter readback; broader telemetry is a later gate"
+      },
+      "zero_penalties": true
+    }
+  ],
+  "native_controls_revalidated": 16,
+  "guard_controls_revalidated": 16,
+  "json_roundtrip_equality_failures_in_original_collector": [
+    "s1q-det-closed_candidate",
+    "s1q-det-open_zero_static",
+    "s1q-det-positive_residue_sum",
+    "s1q-det-negative_residue_sum",
+    "s1q-sto-closed_candidate",
+    "s1q-sto-open_zero_static",
+    "s1q-sto-positive_residue_sum",
+    "s1q-sto-negative_residue_sum"
+  ],
+  "root_cause": "Python tuple/list equality after JSON round trip; complete wire bytes agree",
+  "claim_consumed": true,
+  "claim_unchanged": true,
+  "engine_imported_or_optimizer_called_by_audit": false,
+  "new_native_runs": 0,
+  "new_hpc_jobs": 0,
+  "production_admission": false,
+  "scope": "Original Windows public observations only; not NPAD or scientific qualification",
+  "audit_script_sha256": "0629b0f1081884388399417f3c50fb04bdc858d785649377adeda2a2749fb558",
+  "barrier": {
+    "native_import_attempts": 0,
+    "forbidden_execution_attempts": 0
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "agrologistic-s1q-mobaxterm-transfer-refactor-v1",
+  "date": "2026-11-30",
+  "status": "manual_transfer_commands_ready",
+  "transfer_method": "manual MobaXterm SFTP existing connection; no PowerShell SCP",
+  "local_zip": "tmp/s1q-npad-public-20261130-v2.zip",
+  "zip_bytes": 238486,
+  "zip_sha256": "25d8aba901a53bb9cb01f6d3e91f80427b0f763e1d3b466ea430b041d546c1f0",
+  "remote_zip": "/home/vrrcelestino/model-agrologistic-mvp30/s1q-npad-public-20261130-v2.zip",
+  "operator_report": "Only .ps1 helper listed; old hidden ZIP path missing at SHA check",
+  "zip_worker_plan_unchanged": true,
+  "bundle_files_verified": 63,
+  "old_windows_claim_unchanged": true,
+  "presence_and_hash_checked_before_staging": true,
+  "bash_syntax": "corrected preparation block passed; not executed",
+  "documents_sha256": {
+    "docs/mvp3_s1q_npad_mvp30_commands_20261130.md": "fe33565440fc8f7ea7187715029e6977eee215c1d812386c98590648388f3675",
+    "docs/checkpoints/20261130_s1q_mobaxterm_manual_upload.md": "4426d6f9a4e538f080308c870df20bf3f892773258bfd014099af4be354dc7a6",
+    "PROJECT_STATE.md": "3d947d077d7d1188b5e9afdc67df0694b28bebf24d757f8a9dd0ee15aab110e0",
+    "docs/current_status.md": "ae311ca68a44bc4675b0e9d3493a1b58955e5d7b056ba02dd5bb4581560e3fdd"
+  },
+  "agent_remote_actions": 0,
+  "new_native_runs": 0,
+  "HPC_actions": 0,
+  "h215_runs": 0,
+  "merges": 0
+}

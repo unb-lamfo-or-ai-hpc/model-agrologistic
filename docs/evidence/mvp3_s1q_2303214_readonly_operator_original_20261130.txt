@@ -1,0 +1,182 @@
+DIAGNOSTIC_DIR=/home/vrrcelestino/model-agrologistic-mvp30/.s1q-readonly-2303214-HdScTxEY
+01-scontrol-version exit=0
+02-squeue-version exit=0
+03-sacct-version exit=0
+04-job-before exit=0
+05-queue-fields exit=0
+06-queue-local exit=0
+07-queue-limits exit=0
+08-job-json exit=1
+09-queue-json exit=0
+10-accounting exit=0
+11-submitted-script exit=0
+12-partition exit=0
+13-job-after exit=0
+{
+  "scope": "read_only_job_2303214; no scheduler mutation or solver invocation",
+  "diagnostic_directory": "/home/vrrcelestino/model-agrologistic-mvp30/.s1q-readonly-2303214-HdScTxEY",
+  "started_utc": "2026-11-30T20:37:17Z",
+  "finished_utc": "2026-11-30T20:37:18Z",
+  "client_paths": [
+    "/usr/bin/scontrol",
+    "/usr/bin/squeue",
+    "/usr/bin/sacct"
+  ],
+  "probe_exit_codes": {
+    "01-scontrol-version": 0,
+    "02-squeue-version": 0,
+    "03-sacct-version": 0,
+    "04-job-before": 0,
+    "05-queue-fields": 0,
+    "06-queue-local": 0,
+    "07-queue-limits": 0,
+    "08-job-json": 1,
+    "09-queue-json": 0,
+    "10-accounting": 0,
+    "11-submitted-script": 0,
+    "12-partition": 0,
+    "13-job-after": 0
+  },
+  "versions": {
+    "01-scontrol-version": "slurm 22.05.11",
+    "02-squeue-version": "slurm 22.05.11",
+    "03-sacct-version": "slurm 22.05.11"
+  },
+  "text_readbacks": {
+    "04-job-before": "JobId=2303214 JobName=s1q-public UserId=vrrcelestino(1271) GroupId=sxdsouza(1106) MCS_label=N/A Priority=0 Nice=0 Account=sxdsouza QOS=preempt JobState=PENDING Reason=JobHeldUser Dependency=(null) Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 DerivedExitCode=0:0 RunTime=00:00:00 TimeLimit=00:46:00 TimeMin=N/A SubmitTime=2026-11-30T17:04:39 EligibleTime=Unknown AccrueTime=Unknown StartTime=Unknown EndTime=Unknown Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-11-30T17:04:39 Scheduler=Main Partition=intel-256 AllocNode:Sid=master0:3550280 ReqNodeList=(null) ExcNodeList=(null) NodeList= NumNodes=1-1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:1 TRES=cpu=4,mem=4G,node=1,billing=4 Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=4 MinMemoryNode=4G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null) Command=/home/vrrcelestino/model-agrologistic-mvp30/.mvp3-s1q-public-source-20261130-v2/scripts/npad_s1q_public_job.sh /home/vrrcelestino/model-agrologistic-mvp30/.mvp3-s1q-public-20261130-v2 bc6a59dfa13c6a8218cd2844258e1ab52ffb3bfe01b6db61ca99d3978bec068e WorkDir=/home/vrrcelestino/model-agrologistic-mvp30 StdErr=/home/vrrcelestino/model-agrologistic-mvp30/.mvp3-s1q-public-20261130-v2/slurm-2303214.err StdIn=/dev/null StdOut=/home/vrrcelestino/model-agrologistic-mvp30/.mvp3-s1q-public-20261130-v2/slurm-2303214.out Power=",
+    "05-queue-fields": "2303214|vrrcelestino|PENDING|2|4|(JobHeldUser)",
+    "06-queue-local": "2303214|vrrcelestino|PENDING|2|4|(JobHeldUser)",
+    "07-queue-limits": "2303214     vrrcelestino      PENDING         2         1         4         1         4             JobHeldUser",
+    "10-accounting": "2303214|vrrcelestino|sxdsouza|intel-256|preempt|PENDING|1|1|4|4|4G|billing=4,cpu=4,mem=4G,node=1||None assigned|2026-11-30T17:04:39|Unknown|Unknown|sbatch --parsable --hold --no-requeue --partition=intel-256 --qos=preempt /home/vrrcelestino/model-agrologistic-mvp30/.mvp3-s1q-public-source-20261130-v2/scripts/npad_s1q_public_job.sh /home/vrrcelestino/model-agrologistic-mvp30/.mvp3-s1q-public-20261130-v2 bc6a59dfa13c6a8218cd2844258e1ab52ffb3bfe01b6db61ca99d3978bec068e",
+    "12-partition": "PartitionName=intel-256 AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL AllocNodes=ALL Default=NO QoS=compute DefaultTime=00:00:00 DisableRootJobs=NO ExclusiveUser=NO GraceTime=0 Hidden=NO MaxNodes=UNLIMITED MaxTime=20-00:00:00 MinNodes=0 LLN=NO MaxCPUsPerNode=UNLIMITED Nodes=r1i3n[3-7,9-10] PriorityJobFactor=0 PriorityTier=0 RootOnly=NO ReqResv=NO OverSubscribe=YES:4 OverTimeLimit=NONE PreemptMode=CANCEL State=UP TotalCPUs=448 TotalNodes=7 SelectTypeParameters=NONE JobDefaults=(null) DefMemPerCPU=4000 MaxMemPerCPU=8000 TRES=cpu=448,mem=1750G,node=7,billing=448 TRESBillingWeights=CPU=1.0",
+    "13-job-after": "JobId=2303214 JobName=s1q-public UserId=vrrcelestino(1271) GroupId=sxdsouza(1106) MCS_label=N/A Priority=0 Nice=0 Account=sxdsouza QOS=preempt JobState=PENDING Reason=JobHeldUser Dependency=(null) Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 DerivedExitCode=0:0 RunTime=00:00:00 TimeLimit=00:46:00 TimeMin=N/A SubmitTime=2026-11-30T17:04:39 EligibleTime=Unknown AccrueTime=Unknown StartTime=Unknown EndTime=Unknown Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-11-30T17:04:39 Scheduler=Main Partition=intel-256 AllocNode:Sid=master0:3550280 ReqNodeList=(null) ExcNodeList=(null) NodeList= NumNodes=1-1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:1 TRES=cpu=4,mem=4G,node=1,billing=4 Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=4 MinMemoryNode=4G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null) Command=/home/vrrcelestino/model-agrologistic-mvp30/.mvp3-s1q-public-source-20261130-v2/scripts/npad_s1q_public_job.sh /home/vrrcelestino/model-agrologistic-mvp30/.mvp3-s1q-public-20261130-v2 bc6a59dfa13c6a8218cd2844258e1ab52ffb3bfe01b6db61ca99d3978bec068e WorkDir=/home/vrrcelestino/model-agrologistic-mvp30 StdErr=/home/vrrcelestino/model-agrologistic-mvp30/.mvp3-s1q-public-20261130-v2/slurm-2303214.err StdIn=/dev/null StdOut=/home/vrrcelestino/model-agrologistic-mvp30/.mvp3-s1q-public-20261130-v2/slurm-2303214.out Power="
+  },
+  "raw_resource_fields": {
+    "08-job-json": {
+      "parse_error_class": "JSONDecodeError",
+      "note": "Preserved stdout/stderr; no plugin installation or retry."
+    },
+    "09-queue-json": {
+      "server_slurm_metadata": null,
+      "matching_job_records": 1,
+      "jobs": [
+        {
+          "array_job_id": 0,
+          "array_task_id": null,
+          "array_max_tasks": 0,
+          "array_task_string": "",
+          "burst_buffer_state": "",
+          "billable_tres": null,
+          "cpus_per_task": null,
+          "cpu_frequency_minimum": null,
+          "cpu_frequency_maximum": null,
+          "cpu_frequency_governor": null,
+          "cpus_per_tres": "",
+          "excluded_nodes": "",
+          "job_id": 2303214,
+          "job_state": "PENDING",
+          "max_cpus": 0,
+          "max_nodes": 1,
+          "memory_per_tres": "",
+          "nodes": "",
+          "tasks_per_core": null,
+          "tasks_per_node": 0,
+          "tasks_per_socket": null,
+          "tasks_per_board": 0,
+          "cpus": 4,
+          "node_count": 2,
+          "tasks": 1,
+          "het_job_id": 0,
+          "het_job_id_set": "",
+          "memory_per_node": 4096,
+          "memory_per_cpu": null,
+          "minimum_cpus_per_node": 4,
+          "minimum_tmp_disk_per_node": 0,
+          "required_nodes": "",
+          "sockets_per_node": null,
+          "state_description": "",
+          "state_reason": "JobHeldUser",
+          "tres_bind": "",
+          "tres_freq": "",
+          "tres_per_job": "",
+          "tres_per_node": "",
+          "tres_per_socket": "",
+          "tres_per_task": "",
+          "tres_req_str": "cpu=4,mem=4G,node=1,billing=4",
+          "tres_alloc_str": ""
+        }
+      ]
+    }
+  },
+  "failed_probe_stderr": {
+    "08-job-json": "scontrol: unrecognized option '--json'\nTry \"scontrol --help\" for more information"
+  },
+  "submitted_script": {
+    "sha256": "0ad8548b6fe21ca6a61e632dffd742750cde5afbfadb2c71ca7a84d08c8b375a",
+    "staged_sha256": "0ad8548b6fe21ca6a61e632dffd742750cde5afbfadb2c71ca7a84d08c8b375a",
+    "byte_identical": true,
+    "newline_normalized_equal": true,
+    "batch_directives": [
+      "#SBATCH --job-name=s1q-public",
+      "#SBATCH --nodes=1",
+      "#SBATCH --ntasks=1",
+      "#SBATCH --cpus-per-task=4",
+      "#SBATCH --hint=nomultithread",
+      "#SBATCH --mem=4G",
+      "#SBATCH --time=00:46:00",
+      "#SBATCH --export=NONE",
+      "#SBATCH --chdir=/home/vrrcelestino/model-agrologistic-mvp30",
+      "#SBATCH --output=/home/vrrcelestino/model-agrologistic-mvp30/.mvp3-s1q-public-20261130-v2/slurm-%j.out",
+      "#SBATCH --error=/home/vrrcelestino/model-agrologistic-mvp30/.mvp3-s1q-public-20261130-v2/slurm-%j.err"
+    ]
+  },
+  "evidence_sha256": {
+    "01-scontrol-version.exit-code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "01-scontrol-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "01-scontrol-version.stdout": "bc8cda598e61ebb498a3521f4acf5a6ea1117d33cb71d68a6c04d2e5d9726125",
+    "02-squeue-version.exit-code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "02-squeue-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "02-squeue-version.stdout": "bc8cda598e61ebb498a3521f4acf5a6ea1117d33cb71d68a6c04d2e5d9726125",
+    "03-sacct-version.exit-code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "03-sacct-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "03-sacct-version.stdout": "bc8cda598e61ebb498a3521f4acf5a6ea1117d33cb71d68a6c04d2e5d9726125",
+    "04-job-before.exit-code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "04-job-before.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "04-job-before.stdout": "348612041c2d767f3ad5cc40a96ee3dac56f1271b542d3c1ab24af48cdadc17d",
+    "05-queue-fields.exit-code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "05-queue-fields.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "05-queue-fields.stdout": "b968f7a3faa97c329760c8c7827284b0dfe19cd2cad2d9282aa67109420f9e26",
+    "06-queue-local.exit-code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "06-queue-local.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "06-queue-local.stdout": "b968f7a3faa97c329760c8c7827284b0dfe19cd2cad2d9282aa67109420f9e26",
+    "07-queue-limits.exit-code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "07-queue-limits.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "07-queue-limits.stdout": "ef8808523f4b1693e7f2bce8ce8be13b792a2416b1346ade601cf37f351b1d8a",
+    "08-job-json.exit-code": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "08-job-json.stderr": "91e1c5340b02d5314e3fbbff2cac46d81ef2e51d406f5037dd995963be338317",
+    "08-job-json.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "09-queue-json.exit-code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "09-queue-json.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "09-queue-json.stdout": "a8a6639e6aba3e957b6e0863f7ace79a7b20a61e566c200959935817bd446b31",
+    "10-accounting.exit-code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "10-accounting.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "10-accounting.stdout": "184ac413073a6a0557943b6974b1159d07adab1098e29628d4a69e10fbc048f1",
+    "11-submitted-script.exit-code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "11-submitted-script.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "11-submitted-script.stdout": "0ad8548b6fe21ca6a61e632dffd742750cde5afbfadb2c71ca7a84d08c8b375a",
+    "12-partition.exit-code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "12-partition.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "12-partition.stdout": "474a8ab4d1185881def72bb8104548f244dc89e71c808ec0422c28aca19e4399",
+    "13-job-after.exit-code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "13-job-after.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "13-job-after.stdout": "348612041c2d767f3ad5cc40a96ee3dac56f1271b542d3c1ab24af48cdadc17d",
+    "client-paths.txt": "37f16c89e72630431c5f88f1cd3be7dc61d54474672488a6f4d1090021087e59",
+    "finished-utc.txt": "7afb5e9cfde1fb6f195477ed09c2e6db0eda423242dc5f1e2c606cd65a0042aa",
+    "started-utc.txt": "694292bb55b127c2d767a2ec34be6f2a57fa440a5fdb210bf46f7713b828c7d4"
+  }
+}
+READ_ONLY_DIAG_COMPLETE=/home/vrrcelestino/model-agrologistic-mvp30/.s1q-readonly-2303214-HdScTxEY/summary.json
+(venv313_g14)[vrrcelestino@service0 model-agrologistic-mvp30]$ ```
+> 
+> ^C
+(venv313_g14)[vrrcelestino@service0 model-agrologistic-mvp30]$ 

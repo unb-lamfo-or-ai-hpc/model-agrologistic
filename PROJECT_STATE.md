@@ -1,3 +1,465 @@
+## MVP3 PR167 resumed under the academic contract — 1 December 2026
+
+The researcher explicitly resumes autonomous work on PR167. Read
+docs/checkpoints/20261201_pr167_academic_resumed.md. Consolidate the qualified
+S1-M/I/Q changes into that existing PR, preserving all prior commits and v1–v4
+receipts. No extra dependent/operational PR is required. Reuse NPAD2303214's
+accepted 16 native/16 guard results; do not repeat that cohort. Proportionate
+integration checks and ordinary PR publication/checks are in scope. No agent
+NPAD action, scientific campaign, h215 or merge is authorized here.
+
+## Historical pause: academic MVP3 contract revised — 30 November 2026
+
+Read docs/mvp3_academic_working_contract_20261130.md and
+docs/checkpoints/20261130_pause_academic_contract_revised.md first.
+The researcher requires an academic MVP, without deployment/real operation,
+focused on robust research results and progress. Preserve formulation/data/unit
+consistency, physical/cost validation, tolerances, status/gap/censoring and
+sufficient reproducibility. Reuse accepted S1-Q; target verification to material
+scientific changes. Do not repeat whole-source audits, native cohorts or add
+operational barriers without a concrete need. S1-O is minimal experiment
+preparation, not a mandatory separate sprint/PR. Affinity/memory telemetry
+conditions only scientific claims that depend on it, not all experimentation.
+
+The accepted 2303214 result and originals/v1–v4 remain preserved. PR167 and the
+local PR draft are unchanged; integration organization is for resumption.
+K1..6 first-success stopping per mode, existing merge requirements and explicit
+execution/merge permissions remain. No development or PR advancement now:
+documentation only; resume solely on explicit researcher return. This mandate
+supersedes conflicting operational gates in the historical records below.
+
+## Historical pause: S1-Q public NPAD 2303214 accepted — 30 November 2026
+
+The researcher requests a checkpoint and pause. Read
+docs/checkpoints/20261130_pause_s1q_2303214_accepted.md and
+docs/mvp3_s1q_npad_2303214_closeout_20261130.md. Resume only on explicit return.
+The returned original ZIP fa8b2979 matches: 123 members / 122 inventory hashes /
+60 frozen runtime files. Independent no-solver revalidation accepts 16 native
+optimal controls and 16 non-native guards. All four Slurm records COMPLETED/0:0;
+actual allocation one node/four CPUs, root18s/step13s/parent9.780351046s.
+
+Public S1-Q target software qualification is accepted for source2150e63a,
+not a new committed PR head or production admission. The binding mask0x10 has
+one bit; actual affinity and validated memory telemetry remain S1-O gates.
+PR167 is freshly confirmed open Draft/unmerged at1a794cfc, base22fd493; queried
+statuses/workflow lists are empty. Keep it as foundation. A dependent S1-I/Q
+PR description is prepared locally; no successor PR is published or numbered.
+
+All originals/v1–v4/source/receipts are preserved. Job2303214 and its claim are
+consumed and terminal: never repeat prepare/submit/release/execute/worker.
+After resumption prioritize reviewable integration increments/CI, then S1-O,
+then separately authorized active-mode K1..6 with first-success stopping.
+No automatic continuation, optimizer/NPAD action, h215, commit/push, PR mutation,
+merge or publication during this pause. No real-data K_ref is observed.
+
+## Historical MVP3 S1-Q 2303214 one human release prepared — 30 November 2026
+
+Read docs/checkpoints/20261130_s1q_2303214_release_prepared.md and
+docs/mvp3_s1q_2303214_release_commands_20261130.md. The researcher requests
+complete commands to release existing job 2303214 once and observe/collect.
+A separate operator helper verifies unchanged source/plan/job/held resources
+then delegates one release to the frozen exclusive-intent phase. No resource
+update, submission, requeue, cancellation or direct execute is introduced.
+
+The withdrawn update/release helper stays disabled. Status is read-only;
+collection waits for terminal accounting, verifies original control receipts
+and prepares a SHA-bound public evidence ZIP for manual MobaXterm return.
+Local Bash/Python syntax and 14 unsafe-snapshot/four accounting-case checks
+passed. No actual release/result is reported. No agent cluster/optimizer action,
+h215, commit/push or merge. Preserve PR167, originals, v1–v4, ZIP and claims.
+
+## Historical MVP3 S1-Q 2303214 read-only diagnostic received — 30 November 2026
+
+Read docs/checkpoints/20261130_s1q_2303214_readonly_diagnostic_received.md and
+docs/mvp3_s1q_2303214_readonly_analysis_20261130.md. The operator's bounded
+snapshot reports 12 successful reads and unsupported scontrol --json on
+Slurm 22.05.11. Job 2303214 remained PENDING/JobHeldUser with no allocation.
+Stored/staged/local batch hashes agree; the request remains one node/task.
+
+Matching upstream client source explains squeue raw two/max one versus the
+scontrol displayed 1-1. An upstream controller fallback reproduces the raw
+count, but its use and deployed controller patches are not independently
+proved. Do not modify resources to reconcile display fields. The previous
+update/release helper stays disabled. A short cfl-gurobi-gnn prompt is prepared
+at docs/prompts/cfl_gurobi_gnn_npad_lessons_20261130.txt, not sent elsewhere.
+No release, resubmission, solver/NPAD action or merge; qualification remains
+pending execution receipts. Preserve PR167, originals, v1–v4, ZIP and claims.
+
+## Historical MVP3 S1-Q 2303214 read-only diagnostic preparation — 30 November 2026
+
+Read docs/checkpoints/20261130_s1q_2303214_readonly_diagnostic_prepared.md and
+docs/mvp3_s1q_2303214_readonly_diagnostic_20261130.md. The researcher requests
+read-only diagnosis only. A human-only block collects 13 bounded reads and
+prints/saves a resource-only summary plus evidence inside the chosen MVP3 root.
+No job update, release, resubmission or solver call exists in the block. The
+prior resource-update/release proposal remains withdrawn and disabled.
+
+Local syntax/command-scope audits and two guarded synthetic formatter controls
+passed. No real Slurm command or NPAD connection was executed by the agent.
+Actual results are pending; keep the last held-job/node discrepancy unaltered.
+Preserve PR167, originals, v1–v4, source ZIP/plan/worker and all claims. No h215
+or merge. Do not infer current state beyond the last operator report.
+
+## Historical MVP3 S1-Q portal review — 30 November 2026
+
+Read docs/checkpoints/20261130_s1q_npad_portal_review.md and
+docs/mvp3_s1q_npad_portal_review_20261130.md. The official index and all 20
+linked tutorial articles were retrieved/read; no examples were executed.
+The single-node/single-task/four-CPU script matches the relevant pattern.
+Keep manual MobaXterm, existing interpreter and reviewed source/resources;
+do not adopt example resource sizes, MPI, arrays or historical partitions.
+
+The pending squeue/scontrol discrepancy is not resolved by the portal.
+The earlier resource-reassertion/conditional-release proposal stays withdrawn,
+its helper disabled. Latest reported job 2303214 remains held. Read-only raw
+field/client-version diagnosis or site clarification is the next gate; no
+new submission/update/release is directed. Preserve PR167, originals, v1–v4
+and all claims. No agent cluster action, optimization, h215 or merge.
+
+## Historical MVP3 S1-Q part-3 review — 30 November 2026
+
+Read docs/checkpoints/20261130_s1q_npad_tutorial_review.md and
+docs/mvp3_s1q_npad_tutorial_review_20261130.md. The official NPAD page was read.
+Our batch directives already use nodes=1/ntasks=1/cpus-per-task=4, consistent
+with the multithreading pattern. NumNodes=1-1 is a distinct documented scontrol
+bound representation; it is not a batch directive or a two-node request.
+
+The earlier unchanged-bounds update/conditional-release proposal is withdrawn:
+it did not establish the cause of pending squeue %D=2 versus one-node bounds.
+The local helper is disabled and historical text preserved. Do not execute
+old copied versions. Job 2303214 remains held in the last operator snapshot;
+no update/release is reported. Further diagnostics must be read-only. Preserve
+the package, PR167, originals, v1–v4 and all claims; no agent HPC action or merge.
+
+## Historical MVP3 S1-Q reconciliation proposal, now withdrawn — 30 November 2026
+
+Read docs/checkpoints/20261130_s1q_2303214_nodes_recheck.md and its evidence.
+Explicit queries still show pending %D=2 against scontrol bounds 1-1/TRES node=1.
+No allocation or root cause is inferred. A human-only command preserves
+before/after evidence and reasserts the original one-node bounds on the SAME
+held job. It releases once only if both readings then agree on one node and
+all existing ownership/resource/hold guards pass; otherwise it stops held.
+
+No update/release has been reported yet. Never submit a replacement job or
+repeat the consumed submission. The prepared package/claim, PR167 and all
+originals/v1–v4 remain preserved. No agent HPC action, h215 or merge.
+
+## Historical MVP3 S1-Q initial held-job review — 30 November 2026
+
+Read docs/checkpoints/20261130_s1q_2303214_held_review.md and its evidence.
+The human submitted actual job 2303214 under vrrcelestino, default Account
+sxdsouza/QOS preempt. It is PENDING/JobHeldUser, Requeue=0, Restarts=0,
+four CPUs/4G/46 minutes, with correct command/plan/root paths. Test-only
+identifiers 2303213 and 2303201 are not actual submissions.
+
+Do not resubmit: the submission opportunity is consumed. No release or native
+result is reported. Before release reconcile scontrol NumNodes=1-1/TRES node=1
+against the supplied squeue NODES=2 using read-only explicit-format queries.
+No node is allocated in the supplied scontrol record. Preserve PR167, all
+originals, v1–v4 and every claim. No agent NPAD action, h215 or merge.
+
+## Historical MVP3 S1-Q user-default submission preparation — 30 November 2026
+
+Read docs/checkpoints/20261130_s1q_personal_user_default_association.md and
+the updated docs/mvp3_s1q_npad_mvp30_commands_20261130.md. The previous
+test-only request accepted four CPUs on intel-256 and displayed prediction
+2303201; no actual submission is inferred. Never release that test identifier.
+
+The researcher requires submission through vrrcelestino without explicit
+--account. A human-only recipe now retests the default association, checks
+id -un, preserves the package/old admission and can submit one held job using
+the same exclusive submission-intent/job-id receipts. Do not use the frozen
+controller submit phase, which retains the old explicit billing option.
+Default Slurm accounting may still display sxdsouza. Release/status/collect
+are unchanged and must use the actual returned job ID. No agent HPC action,
+optimization, h215 or merge; PR167 and every original/consumed claim preserved.
+
+## Historical MVP3 S1-Q explicit association test recipe — 30 November 2026
+
+Read docs/checkpoints/20261130_s1q_npad_scheduler_reported.md. Fresh operator
+outputs observe account sxdsouza, QOS preempt and CPU partition intel-256 up.
+Use admit sxdsouza intel-256 preempt, scoped with SBATCH_NO_REQUEUE=1 and without
+inherited SBATCH_REQUEUE. This requests no restart; final eligibility and site
+policy still require actual admission/held-job review. Later submit uses the
+same scope; require Requeue=0 before manual release. No package/claim changes.
+
+No job ID or native result is reported. Preserve the prepared claim, PR167,
+originals, v1–v4 and all consumed attempts. No agent NPAD action, h215 or merge.
+
+## Historical MVP3 S1-Q NPAD preparation report — 30 November 2026
+
+Read docs/checkpoints/20261130_s1q_npad_prepared_reported.md and
+docs/evidence/mvp3_s1q_npad_prepared_reported_20261130.json. Operator output
+confirms successful ZIP/plan hashes and 32 guarded preparation checks in the
+selected MVP3 root. The claim is prepared and unconsumed, with no native call,
+license session or scheduler job. Do not repeat transfer/extraction/prepare.
+
+Next: fresh account/partition/QOS evidence, then non-submitting admission and
+the already prepared human-only held submit/manual release/collect phases.
+The 24-CPU login affinity is not a compute allocation. No target native result
+or job ID is inferred. Preserve PR167, originals, v1–v4 and all existing claims.
+No agent remote action, optimization, h215 or merge.
+
+## Historical MVP3 S1-Q manual MobaXterm transfer correction — 30 November 2026
+
+Read docs/checkpoints/20261130_s1q_mobaxterm_manual_upload.md and the updated
+docs/mvp3_s1q_npad_mvp30_commands_20261130.md. Use the existing MobaXterm SFTP
+session, not the superseded PowerShell SCP helper. The supplied remote listing
+shows only that helper; the actual ZIP was absent at the hash check.
+
+Upload s1q-npad-public-20261130-v2.zip (238486 bytes, unchanged SHA 25d8aba9...)
+directly inside /home/vrrcelestino/model-agrologistic-mvp30. The corrected
+commands check presence/hash before creating staging and refuse existing
+staging/claims. No new worker/plan/qualification attempt is introduced.
+Preserve PR167, originals, all v1–v4 and existing claims. No agent transfer,
+optimization, HPC, h215 or merge. Subsequent human-only phases are unchanged.
+
+## Historical MVP3 S1-Q NPAD metadata and first transfer commands — 30 November 2026
+
+Read docs/checkpoints/20261130_s1q_npad_mvp30_commands.md and
+docs/mvp3_s1q_npad_mvp30_commands_20261130.md. Fresh operator-supplied metadata
+accepts the existing NPAD venv313_g14 packages. All new remote artifacts must
+stay below /home/vrrcelestino/model-agrologistic-mvp30; no top-level home files.
+Prepared a new v2 public ZIP and complete human-only transfer, prepare, test-only
+admission, one held submit, one release and collect commands. The old path recipe
+is superseded; old bundles and every consumed claim remain preserved.
+
+Final v2 ZIP: 25d8aba901a53bb9cb01f6d3e91f80427b0f763e1d3b466ea430b041d546c1f0.
+The 32 local preparation assertions, script syntax and payload/path/hash checks
+passed without native import/optimization. No agent transfer or NPAD action.
+PR167, originals and v1–v4 remain preserved. Current scheduler eligibility and
+actual public compute evidence remain pending; no h215 or merge.
+
+## Historical MVP3 S1-Q Windows return and first NPAD preparation — 30 November 2026
+
+Read docs/checkpoints/20261130_s1q_local_return_npad_prepared.md and
+docs/mvp3_s1q_local_return_npad_20261130.md. The operator consumed the Windows
+claim once. Preserve its rejected original terminal (worker rc=0, parent
+ValueError). A separate read-only certificate accepts all 16 native results
+and 16 guards: the collector failed only on tuple/list equality after JSON.
+Never restart or edit that claim. No new optimization was performed.
+
+Current collector fixes complete JSON comparison, with 44 passing targeted
+tests, zero native imports/execution attempts. Local venv313 already contains
+gurobipy14.0.0; no new local environment. NPAD venv313_g14 is historically
+reported, not freshly inspected. Human-only metadata and single public compute
+commands/source bundle are prepared; no agent NPAD access or job action.
+
+PR167 remains open Draft at unchanged 1a794cf; preserve originals and all v1–v4
+evidence. Scientific source remains 2150e63a..., operational script hashes/NPAD
+plan are new. NPAD target qualification, S1-O and scientific execution are
+separate pending gates. No h215, commit/push, remote mutation/CI or merge.
+
+## Historical MVP3 S1-Q public admission/worker preparation — 30 November 2026
+
+Read docs/checkpoints/20261130_s1q_native_admission_prepared.md and
+docs/mvp3_s1q_native_admission_20261130.md. The new exact-literal gate and one-use
+worker/launcher are prepared locally. The frozen capsule in
+tmp/s1q-native-20261130-v1 has 16 prospective native models and 16 non-native
+guards; preparation and its 32-control frozen-source check passed without
+native imports/solver calls. The claim is unconsumed; execution remains
+unauthorized under the current preparation-only request.
+
+Source fingerprint: 2150e63a74c734ec8063f33a27c2752f698aa16df05fd963c318134fcedfc09d.
+This explicitly supersedes the earlier f7e7d994 local source, preserving all old
+receipts. The 399 unique local tests passed without failures/errors/skips or
+native imports/execution; a repeated 21-test routing check also passed and is
+not double-counted. Full evidence is linked from the checkpoint. Ordinary
+scientific S1-I execution is still withheld; no new K_ref exists. PR167 remains
+open Draft/unmerged at unchanged 1a794cf and must be preserved. Original files,
+normalized-v2 inputs and public v1–v4 receipts retain their verified hashes.
+No optimization, HPC, commit/push, remote mutation, CI dispatch or merge.
+
+## Historical MVP3 S1-Q inert public preparation — 30 November 2026
+
+Local access resumed without system/sandbox/package changes. Read
+docs/checkpoints/20261130_s1q_preparation.md and
+docs/mvp3_s1q_preparation_20261130.md. The researcher authorizes local preparation
+only, preserving PR167/originals and excluding optimization, HPC and merge.
+
+The new literal cohort has 16 prospective native-positive targets and 16
+non-native guard controls. Its 32 preparation assertions and 33 final symbolic/
+validator tests passed without native imports/optimizer calls. The packet is
+inert JSON, with no native worker/entry point and execution_authorized=false.
+Actual S1-Q numerical qualification is still pending; do not call it accepted.
+Native admission/worker source needs separate review before any execution.
+
+S1-I production source fingerprint remains f7e7d994e6f4eaa888148afd4bd6346b183d653e31e7b5b7dbb182da3b85003c.
+The original execution refusal and scientific profile remain unchanged. The
+214 checks from 28 November are historical, not rerun today. PR167 was observed
+open Draft at unchanged head 1a794cf; no remote mutation or merge. No source
+input rewrite, new K_ref or scientific observation is introduced.
+
+## Historical MVP3 S1-I implemented and locally checked — 28 November 2026
+
+The researcher authorizes S1-I implementation and local checks only, without
+optimization, HPC or merge. Work is isolated on codex/mvp3-s1i-20261128 from
+PR167 head 1a794cfc8bf7655d2007926a4432271e39d5bae4. Read
+docs/mvp3_s1i_implementation_20261128.md and src/logic/mvp3_s1i.py.
+
+S1-I is an opt-in sealed metadata extension: fourth penalty, guarded physical
+activation/availability links, dense independent validation and a non-executing
+per-mode K1..6 decision ledger. Native execution is explicitly withheld until
+separate S1-Q admission. Do not treat symbolic/hand-assigned checks as solves.
+Original v2 schemas/workbooks and historical receipts are preserved.
+PR167 was observed open Draft, unmerged, at the same head, with no head workflow
+runs. Keep it open as the foundational dependency; no remote PR action or merge.
+Read docs/checkpoints/20261128_s1i_local_implementation.md. The final software
+inventories passed 150 guarded algebra/data checks + 43 mocked admission/facade
+controls + 21 CI-routing/barrier controls, with no failures/errors/skips and no
+native import or optimizer. Ruff passed. Real-input preparation is checked
+separately from any numerical qualification; no K_ref was observed.
+The final real-input receipt accepts six h215 K1/K6/P8 assembly controls, with
+the original v2 identities and no native model allocation. Read
+docs/evidence/mvp3_s1i_local_20261128.json and
+docs/evidence/mvp3_s1i_inputs_20261128.json. All six K values are covered by
+symbolic derivation tests; none is an optimized scientific observation.
+
+## Historical MVP3 S1-M documentary specification complete — 28 November 2026
+
+Read docs/checkpoints/20261128_s1m_documentary_complete.md and
+docs/mvp3_s1m_specification_20261128.md. The researcher authorized S1-M and
+read-only data verification, then required K=1,2,3,4,5,6 with first-success
+stopping. This supersedes the previous wait and the 1,3,4,6 proposal.
+The data audit, finite documentary protocol and sprint/PR plan are saved locally.
+No scientific solve was performed and no K_ref is known.
+
+Physical handling requires a real static-capacity basis. No industrial minimum
+was found or invented. Candidate links use K1 reference capacities and
+availability bounds, with explicit optimality-preserving dominance proof for
+the frozen coefficients, not full historical feasible-set identity. Revalidate
+all proof assumptions and qualify the new model before any execution.
+K=1 cannot have zero reception excess under even optimistic aggregate capacities;
+this is arithmetic screening, not solver infeasibility or proof K=2 suffices.
+Stop each mode once validated satisfactory; do not run its higher K to force a
+common reference. At most 12 A + 16 B cases, all execution withheld.
+
+S1-M is complete as a specification, not implementation/public qualification.
+S1-I is the proposed next mandate. Preserve PR167, runtime 74ba024, v1/v2/v3/v4,
+v2 workbooks, original TeX and prior catalogs. No optimizer, HPC, production
+source/data change, presentation, manuscript, remote CI, commit, push or merge.
+
+## Historical MVP3 S1-M recommendations recorded; not started — 27 November 2026
+
+Read docs/checkpoints/20261127_s1m_recommendations_received_not_started.md.
+The researcher explicitly requests recording the attached 01.01 recommendations
+only, for later critical analysis. S1-M has NOT started. Preserve the integral
+source and its SHA-256; the six S1M-01 through S1M-06 items are recommendations
+received, not inferred approvals or implementation/execution authorization.
+Do not initiate specification work, implementation, optimization or HPC, or
+revise the methodology, manuscript or presentation under this recording request.
+PR167, its qualified v4 runtime and all historical attempts remain preserved.
+This local checkpoint adds no commit, push, remote PR update, CI or merge.
+Await explicit continuation before beginning S1-M; older continuation directions
+below do not override this current limited instruction.
+
+## MVP3 S1 public native v4 accepted, 32/32 — 26 November 2026
+
+Read docs/checkpoints/20261126_s1_native_public_v4_accepted.md. The single
+authorized v4 cohort at runtime 74ba024 / plan f9e69634 passed all 32 literal
+public controls in 20.590 s: 26 optima and six expected native infeasibilities.
+All 26 positive JSON vectors were independently revalidated without a solver;
+all 32 models show disposed status and 181 software-parameter checks each.
+Only OutputFlag/TimeLimit differ from native defaults. Original JSONs are
+preserved losslessly in the public receipt archive; v1/v2/v3 remain unchanged.
+
+The supplied license path was selected through GRB_LICENSE_FILE only in the
+owned child. This accepts the exact-source local tiny numerical-software gate,
+not large-license capacity, production memory/telemetry, source consistency or
+scientific execution admission. The v4 start is consumed; no repeat or follow-on
+is authorized. Keep runtime bytes unchanged during evidence closeout. PR167
+remains Draft, remote CI withheld, and no h215, HPC, shared-setting change or merge.
+Continue only non-executing S2 gate/queue preparation under the approved EN Rev4.
+
+## Historical v3 return — 26 November 2026
+
+Read docs/checkpoints/20261126_s1_native_public_v3_return.md. The authorized v3
+child explicitly selected C:\gurobi1400\gurobi.lic through GRB_LICENSE_FILE and
+started its native environment. It then returned ValueError at the first DET
+control_solve, in 0.837 s, with zero control receipts. The exact error origin and
+optimizer activity counts are unknown. All v1/v2/v3 starts are consumed and their
+original sources/receipts preserved. No retry or further native execution.
+
+Only solver-free follow-up is admitted: fix the case-sensitive connection-name
+exclusion (Username versus API UserName), retain safe error origin/audit reason
+and forward the existing native phase hook. The defect's causal role in v3 is
+not proven. Keep the strict optimizer/default gate, scientific eight-hour profile
+and finite public limits. A fresh capsule needs new CLI authorization. Keep
+PR167 Draft, CI withheld, and no h215, HPC, shared-setting changes or merge.
+
+## Historical v2 return — 26 November 2026
+
+Read docs/checkpoints/20261126_s1_native_public_v2_license_return.md. The single
+authorized v2 execution returned rejected in 0.508 s at environment_start, with
+GurobiError/NO_LICENSE 10009 and no completed environment or model/optimizer call.
+Its failure receipt is hash-bound and audited; all original v1/v2 sources and
+receipts are preserved. V1's unknown cause/activity counts remain unknown.
+
+Existence-only inspection found an absent file selected by the process/user
+GRB_LICENSE_FILE and an existing C:\gurobi1400\gurobi.lic candidate. Its contents
+and validity were not inspected. Prepare explicit license-path selection only for
+a fresh owned child; keep parent/user/machine settings unchanged. The prospective
+correction has only solver-free tests. Both prior authorizations are consumed;
+any new native attempt requires a fresh capsule and explicit CLI approval. Keep
+PR167 Draft, remote CI withheld, and no h215, HPC or merge.
+
+## Historical v1 return — 26 November 2026
+
+Read docs/checkpoints/20261126_s1_native_public_v1_return.md. The researcher
+authorized exactly one local run of the prepared 32 public controls. Its original
+aff3d69 capsule/plan 2e17397d returned rejected in 0.578 s, with a consumed start
+and zero control receipts. All source hashes and original start/terminal records
+are preserved. No retry is authorized. This is not numerical qualification or an
+observed infeasibility/license diagnosis; the v1 worker failure detail was not
+retained, so native import/license/optimizer activity counts remain unknown.
+
+Only solver-free diagnosis and a safe failure-receipt correction follow the
+return. A future native attempt requires its own fresh capsule and explicit CLI
+authorization. Keep PR167 Draft; no h215, HPC, merge or remote CI. Native builder,
+scientific budgets, data, existing environments and prior claims are unchanged.
+
+## Historical S1 public qualification preparation — 26 November 2026
+
+PR167 remains Draft on the isolated S1 branch from develop 22fd493. Read
+docs/mvp3_s1_public_native_qualification_20261126.md. A source-bound capsule now
+prepares 32 literal public DET/STO controls, with a distinct 60-second software
+profile, one sequential worker and a 2,700-second wall ceiling. The scientific
+reference remains 28,800 seconds. Exact-fixture checks prevent the public budget
+from selecting private or modified input. No native execution is reported.
+
+Preparation and guarded local checks are authorized. The researcher must
+explicitly authorize the concrete public CLI before native import, environment
+initialization or optimization. A public return would not establish large-license
+capacity, production admission or source consistency. Preserve all prior receipts
+and checkouts; do not retry consumed claims. Remote CI remains withheld, every
+merge needs separate approval, and all NPAD actions remain human-only.
+
+## MVP3 S1 native integration preparation — 26 November 2026
+
+The researcher authorizes an isolated S1 PR from merged develop
+22fd493fd74f99320b9f2757d9c4927ffb7551bc, with local verification only. PR164 is
+merged; prior Draft164 statements below are dated historical records. Preserve
+the previous dirty checkout and the approved English EN Rev4 scientific plan.
+
+Read docs/mvp3_s1_native_integration_20261126.md. S1 connects the sealed effective
+data and full-horizon beta/alpha rows to the retained native DET/STO W builder,
+keeps K as a one-time investment-ceiling transformation, and adds dense decision
+coverage before independent validation. Automatic Method=-1/Threads=0 remains
+the reference, with MIPGap/Seed left at native defaults by a fresh configuration.
+
+Software construction/export checks are distinct from licensed native/public
+qualification, production memory, source consistency and execution admission.
+Remote CI is withheld under the local-checks-only instruction. No optimizer,
+license test, NPAD action, environment modification, merge or publication is
+authorized by S1 preparation. Keep the PR Draft while these qualification gates
+remain open; every merge and scientific CLI execution requires authorization.
+
+The initial catalog remains 24 h215 cases: 8 P0/K cases and 16 additional P1-P8
+cases at K=1, reusing P0/K=1. The Rev4 evidence-based schedule governs progression;
+repetitions and selected h300/h400/h500 cases remain conditional. Preserve the
+complete registry, frozen arcs, accepted receipts and consumed claims, and keep
+source_consistency_certified=false. No Benders, GPU or thread-speedup study.
+
 ## T2 reconciliation and same-machine handoff — 26 November 2026
 
 PR166's approved English EN Rev4 is merged into develop at
