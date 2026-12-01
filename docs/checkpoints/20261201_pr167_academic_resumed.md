@@ -36,3 +36,9 @@ Arquivos temporários, casos privados e o checkout anterior ficam fora do commit
 Checks remotos existentes serão acompanhados no head publicado. A preparação
 simples do primeiro caso científico ainda precisa de uma entrada S1-I explícita;
 o runtime atual mantém sua barreira geral e só permite os fixtures públicos.
+
+No primeiro CI do head901a901, Quality passou 2687 testes e teve duas falhas
+por versão: contratos históricos MVP2 exigem Gurobi13.0.3, enquanto o intervalo
+do pacote instalou14. O workflow Quality foi alinhado à versão histórica, como
+o workflow Pyomo já fazia. Nenhuma tolerância, teste ou contrato foi relaxado;
+o ambiente local/NPAD e o runtime científico permanecem inalterados.
