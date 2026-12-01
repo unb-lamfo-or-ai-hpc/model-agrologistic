@@ -1,0 +1,48 @@
+{
+  "schema": "agrologistic-s1q-2303214-human-release-preparation-v1",
+  "date": "2026-11-30",
+  "status": "human_commands_ready_not_executed_on_NPAD",
+  "helper": "tmp\\s1q-release-monitor-2303214-20261130.sh",
+  "helper_sha256": "dc3768205987fd10e420d53bd06ebd31da51720c8f809837f827f095bc9ee200",
+  "bash_syntax": "passed using bash -n only; sandbox startup denial then approved syntax check",
+  "embedded_python_blocks_parsed": 5,
+  "received_held_snapshot_accepted": true,
+  "unsafe_snapshot_cases_refused": [
+    "wrong_job",
+    "wrong_owner",
+    "already_running",
+    "not_user_held",
+    "requeue_enabled",
+    "already_restarted",
+    "different_nodes",
+    "different_cpus",
+    "different_tasks",
+    "different_task_cpus",
+    "different_memory",
+    "different_time",
+    "wrong_plan",
+    "allocated_nodes"
+  ],
+  "accounting_gate_cases": [
+    "completed_all_steps",
+    "missing_root",
+    "active_step",
+    "unknown_end"
+  ],
+  "frozen_release_phase_invocations_in_helper": 1,
+  "frozen_zip_sha256": "25d8aba901a53bb9cb01f6d3e91f80427b0f763e1d3b466ea430b041d546c1f0",
+  "frozen_batch_sha256": "0ad8548b6fe21ca6a61e632dffd742750cde5afbfadb2c71ca7a84d08c8b375a",
+  "frozen_operator_sha256": "fa775e980ca9d6062cc5cef4336588b45d0845ec5866ceddb5351be817bf8039",
+  "original_release_exclusive_intent_precedes_single_scheduler_call": true,
+  "idempotency": "original exclusive release-intent.txt; do not remove or retry ambiguous release",
+  "frozen_batch_plan_zip_or_runtime_changed": false,
+  "new_jobs_submitted": 0,
+  "agent_Slurm_calls": 0,
+  "agent_NPAD_connections": 0,
+  "native_imports_or_optimizer_calls": 0,
+  "merge_or_remote_mutations": 0,
+  "limitations": [
+    "Local parser/refusal checks are not scheduler execution or native qualification",
+    "Release and actual results remain pending the human operator receipts"
+  ]
+}

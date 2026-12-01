@@ -1,0 +1,17 @@
+{
+  "source_sha256": "f7e7d994e6f4eaa888148afd4bd6346b183d653e31e7b5b7dbb182da3b85003c",
+  "preparation_sources": {
+    "scripts/s1q_public_controls.py": "5d1e28364ae28d5ab6213e91b718eceaab8f9409a75c7d3fe56c0246e2dfd53b",
+    "scripts/prepare_s1q_public.py": "bdca5f93ed9fa3368d70ce4b424a7139234ee8c0d0f31d333722ce04dc9d1953",
+    "src/logic/mvp3_s1i.py": "0b61bcdc0ec2cfce3b191dbed8fe05f9fa2193717e44714b2e731fc082678c5b",
+    "src/logic/native_effective.py": "d84e492d17ca2d5a1323ea329fe653fc2666d80d7e9efd9437a91eb154e13b94",
+    "src/logic/optimization_gurobipy_stochastic.py": "b77ca0256b4d9990a071008dbab4decfa57a28e5c29408062e757b1254ea6365",
+    "src/logic/solution_validation.py": "bda33ccd54cca8cbfc0cf0f55857f4dd0d94ddb2e90c65456ed7695eb737c639"
+  },
+  "files": {
+    "plan.json": "b9b5a159d2cc725ccf9162ec019d0d6ab9f874a8c07aa883a2dadb3099746787",
+    "preparation-check.json": "dad5f591be8ccd04bfdc1613ca26bef927e3ca4dce78c402fd63d00e3ffaea9f"
+  },
+  "execution_authorized": false,
+  "native_worker_present": false
+}

@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-28",
+  "status": "documentary_specification_complete_static_checks_passed_not_native_qualification",
+  "authorization": "Complete S1-M autonomously; read data; sequential K1..6 stop per mode; no optimization/HPC/merge",
+  "git_head_observed": "1a794cfc8bf7655d2007926a4432271e39d5bae4",
+  "checks": {
+    "workbook_hashes_preserved": {
+      "agrologistic_effective_baseline_v2.xlsx": "92698e05b869d67292cf7b080f56b43f7ccc93a27470b2eee559eadbeebd4a3d",
+      "agrologistic_warehouse_registry_v2.xlsx": "68b9933cc171541b151b7ea60c5d0501d5cecc01675819777af1ffefc11cbe7b"
+    },
+    "inspected_source_hashes_preserved": {
+      "src/logic/model_config.py": "7a2bae4ae6e46448847689c092fd8dce9b8d2e186b56107ffe05dc09ca7ab172",
+      "src/logic/model_data.py": "0c833e67e9e47e4809865b655fd24289acabcd37d38a59a720f430d15f2db975",
+      "src/logic/solution_validation.py": "1260f22598c0021e1456368e030c37c2940220e65eb29da09a0505b60096a4e0",
+      "src/logic/optimization_gurobipy.py": "e0df7d669dba7a9c0ead30512ad6c73157986ac1e32af5de8116f0614226d504",
+      "src/logic/optimization_gurobipy_stochastic.py": "a515fc9872c80272a6f8b423c4f5971519c9f3073f55c82625fc8d38a5cf1704",
+      "src/logic/native_effective.py": "73522cf79aa35664b588e2fcf97a3f26d54b97996afe57ae650ee5729d9d3e7f",
+      "src/logic/effective_baseline.py": "b63ec53c2ad6066d193882d5d6e2b0e24935b1de010355706b51fd5675f9d09a",
+      "src/logic/mvp3_preparation.py": "dd35dd7e4394e3fe482a1f0df4c453422c0df666f73951c70e2876545ba5d531",
+      "experiments/proposals/mvp3_t3_staged_design_20261124.json": "73de553c5572a4d5d6d32700200bf2d683d57b7fb6524313f6108c2e56ad6d91",
+      "docs/mvp3_methodology_20261123/plan.tex": "1982be78ad4f23c106732095872006300812db7f34b358802bdbb14a29dab801",
+      "src/logic/effective_policy_validation.py": "68fea6a0ffacfe3a31bc40ea04abe5edfe5ddad6dc032ba8d1fb28bddc8e3813",
+      "src/logic/parametric_scenarios.py": "ec7c242c78916e5193860d5588906a3438411fb394aebc91e51e9e20193db434"
+    },
+    "historical_runtime_and_catalog_diff_quiet_exit": 0,
+    "original_attachments_byte_identical": true,
+    "E1_E10_mapped": true,
+    "local_links_checked": 12,
+    "broken_links": [],
+    "trailing_whitespace_in_reviewed_documents": [],
+    "JSON_and_budget_consistency": true,
+    "no_optimizer_modules_loaded_in_verification": true
+  },
+  "output_sha256": {
+    "docs/mvp3_s1m_specification_20261128.md": "d291aa114661f6c045b3585cefc9d4c381f2e0eb99ecf3373739fd17a235d81d",
+    "docs/mvp3_sprints_prs_20261128.md": "cc2eea0265a53646a03865af9496921ed9d118a3d5381ce118fd3e38b147123b",
+    "docs/checkpoints/20261128_s1m_documentary_complete.md": "b9f47b0486892735d55fb8aa4d434fe0ec7ff419ed47e0d7112295447b29ef69",
+    "PROJECT_STATE.md": "1e537883b437f40976087407bf580e9a54ce08b658f97c688029303f1a5593da",
+    "docs/current_status.md": "c561c1490a367f636d889cf4aa288b9d2dec9eb7758944a526625918bc85a9e0",
+    "docs/evidence/mvp3_s1m_data_audit_20261128.json": "dd531f8726d0792da5a93a98b900e89ed7d6ebd922617fb32bfc13f2209d712c",
+    "docs/evidence/mvp3_s1m_sequential_protocol_20261128.json": "4e8693254121b40413d8c88c703e205adfe3095dc22411b5bc7592b52f48dbee",
+    "docs/evidence/mvp3_s1m_mandate_rev3_20261127_original.txt": "d302d7b566a6723f8ad72cb903de7bd5c4efb7f54524973df9f0187b04803906"
+  },
+  "scope": {
+    "optimizer_calls": 0,
+    "model_builds": 0,
+    "optimization_tests": 0,
+    "HPC_actions": 0,
+    "production_code_edits": 0,
+    "workbook_edits": 0,
+    "remote_PR_updates": 0,
+    "merge_actions": 0,
+    "commit_or_push": 0,
+    "presentation_or_manuscript_edits": 0
+  },
+  "limitations": [
+    "Documentary and arithmetic verification, not a model execution or target runtime qualification",
+    "Dominance strengthening assumes frozen coefficients and guards; not identity of every historical feasible solution",
+    "Per-scenario aggregate zero threshold is specified but requires future public numerical qualification",
+    "No observed K_ref; no claim K2 suffices"
+  ]
+}

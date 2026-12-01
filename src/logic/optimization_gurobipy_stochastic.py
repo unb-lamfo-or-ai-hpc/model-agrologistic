@@ -68,6 +68,13 @@ def solve_stochastic_model_gurobipy(
         effective_context = prepare_effective_native(data, model_config, solver_config)
     else:
         check_native_embedding(effective_context, data, model_config, solver_config)
+    from src.logic.mvp3_s1i import require_execution_withheld
+
+    require_execution_withheld(
+        effective_context.data if effective_context is not None else data,
+        effective_context.config if effective_context is not None else model_config,
+        solver_config,
+    )
     gp, GRB = _import_gurobi()
     started_at = perf_counter()
 
@@ -105,6 +112,7 @@ def solve_stochastic_model_gurobipy(
     unmet_demand = built.unmet_demand
     emergency_static_capacity = built.emergency_static_capacity
     emergency_reception_capacity = built.emergency_reception_capacity
+    emergency_shipping_capacity = built.emergency_shipping_capacity
     investment_costs = built.investment_costs
     scenario_costs = built.scenario_costs
     expected_costs = built.expected_costs
@@ -136,6 +144,8 @@ def solve_stochastic_model_gurobipy(
             emergency_reception_capacity,
         ):
             mapping.clean()
+        if emergency_shipping_capacity is not None:
+            emergency_shipping_capacity.clean()
         event("python_index_compaction", python_index_entries=released_entries)
         phase("model_build_complete")
 
@@ -183,6 +193,9 @@ def solve_stochastic_model_gurobipy(
     }
     if effective_context is not None:
         common_metadata["effective_native_parameters"] = parameter_audit
+        if effective_context.s1i is not None:
+            common_metadata["mvp3_s1i_input_sha256"] = effective_context.s1i["input_sha256"]
+            common_metadata["mvp3_s1i_source_sha256"] = effective_context.s1i["source_sha256"]
     if model.SolCount == 0:
         result = OptimizationResult(
             status=status,
@@ -224,6 +237,7 @@ def solve_stochastic_model_gurobipy(
         expected_costs=expected_costs,
         scenario_costs=scenario_costs,
         metadata=common_metadata,
+        emergency_shipping_capacity=emergency_shipping_capacity,
     )
     result.metadata["timings"]["result_extraction_seconds"] = perf_counter() - extraction_started
     result.metadata["timings"]["solver_reported_runtime_seconds"] = float(model.Runtime)
@@ -250,6 +264,11 @@ def populate_native_model(gp, GRB, model, data, model_config, solver_config, *,
         check_native_embedding(effective_context, data, model_config, solver_config)
     elif "effective_baseline" in data.metadata:
         raise ValueError("Sealed effective data require a verified native context.")
+    from src.logic.mvp3_s1i import is_s1i
+
+    s1i = effective_context.s1i if effective_context is not None else None
+    if is_s1i(data) and s1i is None:
+        raise ValueError("S1-I construction requires a verified native extension context.")
     scenarios = list(data.scenarios)
     routes = select_routes(data, model_config)
     od_keys = [
@@ -357,17 +376,28 @@ def populate_native_model(gp, GRB, model, data, model_config, solver_config, *,
     emergency_static_capacity = model.addVars(
         emergency_keys,
         lb=0.0,
-        ub=(GRB.INFINITY if model_config.allow_emergency_static_capacity else 0.0),
+        ub=({key: s1i["availability_tonnes"][key[0]][key[2]] for key in emergency_keys}
+            if s1i is not None else
+            GRB.INFINITY if model_config.allow_emergency_static_capacity else 0.0),
         vtype=GRB.CONTINUOUS,
         name="emergency_static_capacity",
     )
     emergency_reception_capacity = model.addVars(
         emergency_keys,
         lb=0.0,
-        ub=(GRB.INFINITY if model_config.allow_emergency_reception_capacity else 0.0),
+        ub=({key: s1i["availability_tonnes"][key[0]][key[2]] for key in emergency_keys}
+            if s1i is not None else
+            GRB.INFINITY if model_config.allow_emergency_reception_capacity else 0.0),
         vtype=GRB.CONTINUOUS,
         name="emergency_reception_capacity",
     )
+    emergency_shipping_capacity = None
+    if s1i is not None:
+        emergency_shipping_capacity = model.addVars(
+            emergency_keys, lb=0.0, vtype=GRB.CONTINUOUS,
+            ub={key: s1i["availability_tonnes"][key[0]][key[2]] for key in emergency_keys},
+            name="emergency_shipping_capacity",
+        )
 
     investment_costs = _build_investment_costs(
         gp=gp,
@@ -403,6 +433,8 @@ def populate_native_model(gp, GRB, model, data, model_config, solver_config, *,
         unmet_demand=unmet_demand,
         emergency_static_capacity=emergency_static_capacity,
         emergency_reception_capacity=emergency_reception_capacity,
+        emergency_shipping_capacity=emergency_shipping_capacity,
+        shipping_penalty=s1i["shipping_penalty_BRL_t"] if s1i is not None else None,
     )
     expected_costs = {
         component: gp.quicksum(
@@ -448,7 +480,25 @@ def populate_native_model(gp, GRB, model, data, model_config, solver_config, *,
             candidate_capacity=candidate_capacity,
             expand_capacity=expand_capacity,
             bulk_capacity=bulk_capacity,
+            emergency_shipping_capacity=emergency_shipping_capacity,
         )
+
+    if s1i is not None:
+        for scenario, warehouse, period in emergency_keys:
+            if warehouse not in s1i["reference_candidate_tonnes"]:
+                continue
+            factor = (s1i["availability_tonnes"][scenario][period]
+                      / s1i["reference_candidate_tonnes"][warehouse])
+            for kind, variables in (
+                ("static", emergency_static_capacity),
+                ("reception", emergency_reception_capacity),
+                ("shipping", emergency_shipping_capacity),
+            ):
+                model.addConstr(
+                    variables[scenario, warehouse, period]
+                    <= factor * candidate_capacity[warehouse],
+                    name=f"s1i_candidate_{kind}[{scenario},{warehouse},{period}]",
+                )
 
     if effective_context is not None:
         attach_native_policies(
@@ -476,6 +526,7 @@ def populate_native_model(gp, GRB, model, data, model_config, solver_config, *,
         unmet_demand=unmet_demand,
         emergency_static_capacity=emergency_static_capacity,
         emergency_reception_capacity=emergency_reception_capacity,
+        emergency_shipping_capacity=emergency_shipping_capacity,
         investment_costs=investment_costs,
         scenario_costs=scenario_costs,
         expected_costs=expected_costs,
@@ -546,6 +597,8 @@ def _build_scenario_costs(
     unmet_demand: Any,
     emergency_static_capacity: Any,
     emergency_reception_capacity: Any,
+    emergency_shipping_capacity: Any = None,
+    shipping_penalty: float | None = None,
 ) -> dict[str, dict[str, Any]]:
     result: dict[str, dict[str, Any]] = {}
     for scenario in scenarios:
@@ -600,6 +653,13 @@ def _build_scenario_costs(
                 if key[0] == scenario
             ),
         }
+        if emergency_shipping_capacity is not None:
+            if shipping_penalty is None:
+                raise ValueError("S1-I shipping penalty must be explicit.")
+            result[scenario]["emergency_shipping"] = gp.quicksum(
+                emergency_shipping_capacity[key] * shipping_penalty
+                for key in emergency_keys if key[0] == scenario
+            )
     return result
 
 
@@ -682,6 +742,7 @@ def _add_scenario_constraints(
     candidate_capacity: Any,
     expand_capacity: Any,
     bulk_capacity: Any,
+    emergency_shipping_capacity: Any = None,
 ) -> None:
     for origin in data.origins:
         for product in data.products:
@@ -790,11 +851,20 @@ def _add_scenario_constraints(
                     + flow_dd.sum(scenario, warehouse, "*", product, period)
                     for product in data.products
                 )
-                <= shipping_capacity,
+                <= shipping_capacity + (
+                    emergency_shipping_capacity[scenario, warehouse, period]
+                    if emergency_shipping_capacity is not None else 0.0
+                ),
                 name=f"shipping_capacity[{scenario},{warehouse},{period}]",
             )
 
             if warehouse in data.candidate_warehouses:
+                if emergency_shipping_capacity is not None:
+                    model.addGenConstrIndicator(
+                        open_candidate[warehouse], False,
+                        emergency_shipping_capacity[scenario, warehouse, period] == 0.0,
+                        name=f"emergency_shipping_only_if_active[{scenario},{warehouse},{period}]",
+                    )
                 model.addGenConstrIndicator(
                     open_candidate[warehouse],
                     False,
@@ -880,6 +950,7 @@ def _extract_stochastic_result(
     expected_costs: dict[str, Any],
     scenario_costs: dict[str, dict[str, Any]],
     metadata: dict[str, Any],
+    emergency_shipping_capacity: Any = None,
 ) -> OptimizationResult:
     dense = "effective_baseline" in data.metadata
     flows: list[dict[str, Any]] = []
@@ -960,10 +1031,16 @@ def _extract_stochastic_result(
         dense=dense,
     )
     emergency_records: list[dict[str, Any]] = []
-    for capacity_type, variables in (
+    physical_variables = [
         ("static", emergency_static_capacity),
         ("reception", emergency_reception_capacity),
-    ):
+    ]
+    if emergency_shipping_capacity is not None:
+        physical_variables.append(("shipping", emergency_shipping_capacity))
+        extension = data.metadata["mvp3_s1i"]
+        metadata = {**metadata, "mvp3_s1i_input_sha256": extension["input_sha256"],
+                    "mvp3_s1i_source_sha256": extension["source_sha256"]}
+    for capacity_type, variables in physical_variables:
         for scenario, warehouse, period in variables.keys():
             value = _value(variables[scenario, warehouse, period])
             if dense or value > VALUE_TOL:
@@ -1023,7 +1100,8 @@ def _extract_stochastic_result(
         value
         for name, value in cost_breakdown.items()
         if name not in investment_costs
-        and name not in {"unmet_demand", "emergency_static", "emergency_reception"}
+        and name not in {"unmet_demand", "emergency_static", "emergency_reception",
+                         "emergency_shipping"}
     )
     penalized_cost = sum(cost_breakdown.values())
     objective_values = {
@@ -1032,6 +1110,20 @@ def _extract_stochastic_result(
         "economic_cost": economic_cost,
         "penalized_cost": penalized_cost,
     }
+    if emergency_shipping_capacity is not None:
+        objective_values.pop("expected_emergency_capacity")
+        for kind, _variables in physical_variables:
+            name = f"emergency_{kind}_" + ("tonne_period" if kind == "static" else "tonnes")
+            objective_values[f"expected_{name}"] = sum(
+                data.scenario_prob[row["scenario"]] * row["value"]
+                for row in emergency_records if row["capacity_type"] == kind
+            )
+            for scenario in data.scenarios:
+                scenario_metrics[scenario][name] = sum(
+                    row["value"] for row in emergency_records
+                    if row["scenario"] == scenario and row["capacity_type"] == kind
+                )
+                scenario_metrics[scenario].pop("total_emergency_capacity", None)
 
     return OptimizationResult(
         status=status,
@@ -1077,6 +1169,8 @@ def _extract_stochastic_result(
                 "unmet_demand",
                 "emergency_static_capacity",
                 "emergency_reception_capacity",
+                *(["emergency_shipping_capacity"]
+                  if emergency_shipping_capacity is not None else []),
             ],
         },
     )

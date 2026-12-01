@@ -19,6 +19,7 @@ def test_data_scope_routes_without_native_qualification(path):
 
 @pytest.mark.parametrize("path", [
     "src/logic/optimization_pyomo.py", "src/logic/mathematical_contract.py",
+    "src/logic/mvp3_s1i.py",
     "src/logic/pyomo_bounds.py", "scripts/h300_gurobi_root_campaign.py",
     "tests/test_scalar_contract.py", "data/processed/model_input.xlsx", "pyproject.toml",
 ])

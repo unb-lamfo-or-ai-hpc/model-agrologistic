@@ -1,0 +1,300 @@
+{
+  "schema": "agrologistic-s1q-preparation-check-v1",
+  "status": "accepted",
+  "source_sha256": "f7e7d994e6f4eaa888148afd4bd6346b183d653e31e7b5b7dbb182da3b85003c",
+  "controls": [
+    {
+      "control_id": "s1q-det-zero_reference",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "accepted",
+      "validation_sha256": "1da6ba6f70cf3115a74e93370fc7cfae9ba7f7156600d8e920c9c88ef4dacd0a",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-det-shipping_overflow",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "accepted",
+      "validation_sha256": "f227e69b9228605e9b022aa7edb2ea8f33de231bc3e6794231168ddeeb0ee332",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-det-reception_overflow",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "accepted",
+      "validation_sha256": "f9dcbd9e823c9ceff421ad0a6901c8ab2c36942c79b59b5948fc9f012ae8232e",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-det-static_overflow",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "accepted",
+      "validation_sha256": "39157ea51c6b02f3c71e12babf782dea60d77ad44088436f91e84a3b212ba13c",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-det-carryover_shipping",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "accepted",
+      "validation_sha256": "505f67b197f8569b98edd1f275188a567ab933530199958a8ea58586b0f6ce6d",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-det-shared_products",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "accepted",
+      "validation_sha256": "52e0b28e5d22acfb5260a2574af80287d29e6d589f18e17e044c2c862e7005a4",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-det-candidate_K1",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "accepted",
+      "validation_sha256": "31e84eacfc82923a44130fda930f07dc03cb36c7fc2c2b64fa91871f1137a253",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-det-candidate_K2",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "accepted",
+      "validation_sha256": "6efdceb468a79bc349e3e9df50286aae57e33ce1b3819d208eedbea2fb4d8165",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-det-closed_candidate",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "rejected",
+      "validation_sha256": "955a106f4965fe6a85cdf5f18052c383f8ff903e87ef11d1370944994f6d09db",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-det-open_zero_static",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "rejected",
+      "validation_sha256": "4c1476e3aee9ebf914eb879bbd86f0834e3b254cf9aeec96e981b24b36de4d6a",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-det-missing_shipping",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "rejected",
+      "validation_sha256": "273087a412403cc0e192ae2e548852bf4c56e3215fd8d2f7a4772fe757328446",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-det-duplicate_shipping",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "rejected",
+      "validation_sha256": "273087a412403cc0e192ae2e548852bf4c56e3215fd8d2f7a4772fe757328446",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-det-wrong_case_identity",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "rejected",
+      "validation_sha256": "05cf8e84b8e6fb563ee492e2f258dbf59f97f47bedc3b49be58468db1a4023af",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-det-changed_shipping_penalty",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "expected_preconstruction_rejection",
+      "validation_sha256": "4364e94fa566d39d8481388f43482445192f5c24b92fdd48cef849996f83775a",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-det-positive_residue_sum",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "accepted",
+      "validation_sha256": "8ed195a9228997a99ed68bb1ae4a85944464feb6fa57471e6da4e9116eaaf55d",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-det-negative_residue_sum",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "accepted",
+      "validation_sha256": "e9c1e1c4b110acd070c32c46bb2de16b8a2fdafec727aa7475ff3711d1ca90e5",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-sto-zero_reference",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "accepted",
+      "validation_sha256": "81e4cde5316e6b4098a2156239301409ec0050816d54acc2599aeeef4d11848d",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-sto-shipping_overflow",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "accepted",
+      "validation_sha256": "f639f24a87e3806a609382b302e80750953b565f8760c73f19dda0240805b225",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-sto-reception_overflow",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "accepted",
+      "validation_sha256": "9093d2390217dea269b9cc9affa591d30939237f36ce2eb2755ae9ab0db3c71d",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-sto-static_overflow",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "accepted",
+      "validation_sha256": "e6eaa162e20743e808ae12f51edc9c854f8be4002915c723a08298358e33967b",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-sto-carryover_shipping",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "accepted",
+      "validation_sha256": "40bd90630fcb04fa96793f2061796c7bcdff4f218d7256d76e56b44554a01d1d",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-sto-shared_products",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "accepted",
+      "validation_sha256": "b35993cdbda066b08464aa9d8c0633b1e7eb1678748ba38f442a87aa72e482c9",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-sto-candidate_K1",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "accepted",
+      "validation_sha256": "c9ce4f0230cadf642e90bd519ca1b6457ec56b732368445db9315de64b917a32",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-sto-candidate_K2",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "accepted",
+      "validation_sha256": "cd9c5cf54d6b4ef009f0382fa70881e5bb5d20ded1d9fb8afc8ea162e81464db",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-sto-closed_candidate",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "rejected",
+      "validation_sha256": "272e190aefde90675b49def5544b21409c1c969f0d48c166ad9a73650dcab9e5",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-sto-open_zero_static",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "rejected",
+      "validation_sha256": "0e9bc83f5864ea35715d3c5e94f51c4b949942daa91d6b3c328593b70fcffa90",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-sto-missing_shipping",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "rejected",
+      "validation_sha256": "273087a412403cc0e192ae2e548852bf4c56e3215fd8d2f7a4772fe757328446",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-sto-duplicate_shipping",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "rejected",
+      "validation_sha256": "273087a412403cc0e192ae2e548852bf4c56e3215fd8d2f7a4772fe757328446",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-sto-wrong_case_identity",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "rejected",
+      "validation_sha256": "05cf8e84b8e6fb563ee492e2f258dbf59f97f47bedc3b49be58468db1a4023af",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-sto-changed_shipping_penalty",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "expected_preconstruction_rejection",
+      "validation_sha256": "4364e94fa566d39d8481388f43482445192f5c24b92fdd48cef849996f83775a",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-sto-positive_residue_sum",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "accepted",
+      "validation_sha256": "f3e86ea0de7347fa1682c56ecf2fb88d50cb66cf8051215c75d9cb3e26235666",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    },
+    {
+      "control_id": "s1q-sto-negative_residue_sum",
+      "status": "accepted_preparation_assertion",
+      "validation_status": "accepted",
+      "validation_sha256": "a45115c065cd67a61bac95af13f85440b047a65cdd7df17e553341a6de6e9e3b",
+      "native_status": null,
+      "native_objective": null,
+      "evidence_kind": "analytical_witness_or_validator_fault_not_native_result"
+    }
+  ],
+  "optimizer_calls": 0,
+  "native_models_allocated": 0,
+  "native_import_attempts": 0,
+  "forbidden_execution_attempts": 0,
+  "scope": "Preparation/analytical witnesses only, not numerical qualification"
+}

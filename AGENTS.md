@@ -1,3 +1,29 @@
+## Current MVP3 academic contract; PR167 resumed — 1 December 2026
+
+Read docs/mvp3_academic_working_contract_20261130.md and
+docs/checkpoints/20261130_pause_academic_contract_revised.md first for MVP3.
+The researcher defines an academic research MVP with no deployment or real
+operation planned. Prioritize scientifically robust results and progress.
+Keep mathematical/data/unit consistency, physical/cost validation, tolerances,
+honest status/gap/censoring, sufficient reproducibility and original evidence.
+Reuse accepted S1-Q and prior checks. Verify material changes proportionately;
+do not require repeated full audits/native cohorts or infrastructure hardening
+without a concrete scientific uncertainty or execution failure to resolve.
+S1-O is minimal experiment preparation, not a mandatory separate sprint/PR.
+Affinity/memory measurements gate only claims that depend on those measures.
+Existing repository merge requirements and explicit execution/merge permissions
+remain. K1..6 first-success stopping per mode and all consumed claims remain.
+
+RESUMED: the researcher explicitly requests autonomous continuation of PR167
+under the academic contract. Consolidate the already qualified S1-M/I/Q
+increment into PR167, preserving prior commits and original receipts. Ordinary
+review, proportionate checks, commit/push and existing PR checks are in scope.
+Reuse accepted numerical evidence; do not repeat the NPAD cohort or run a
+scientific campaign. NPAD remains human-only; each merge still requires approval.
+Read docs/checkpoints/20261201_pr167_academic_resumed.md for the current handoff.
+This current MVP3 mandate supersedes conflicting operational requirements in
+older MVP3 planning/checkpoints; historical evidence remains unchanged.
+
 ## Approved MVP2 closeout and pending main publication — 20 November 2026
 
 PR157 was explicitly authorized and merged into develop at 32cfa1846ebde278ba4ebbb4eea990a14b461770 after six passing exact-head workflows and researcher PDF approval. Preserve the final h300 audit, author-reviewed LaTeX and historical evidence. Read docs/mvp2_main_pages_promotion_20261120.md. The next Pages edition uses manuscript/author-review and its frozen dependency manifest; it must not silently substitute the separate Quarto text. Publication preparation and the develop-to-main promotion require their own explicit merge approvals. Keep the promotion Draft until its dependencies and ancestry pass. No Pages dispatch, data deposit, journal submission or HPC action is authorized by preparation. The unrelated h215 policy and Gurobi14 work remain independent.

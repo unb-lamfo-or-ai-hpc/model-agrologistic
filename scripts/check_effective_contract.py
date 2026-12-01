@@ -25,6 +25,12 @@ TESTS = (
     "tests/test_effective_h215_preparation.py",
     "tests/test_mvp3_preparation.py",
     "tests/test_native_effective.py",
+    "tests/test_mvp3_s1i.py",
+    "tests/test_s1q_public_preparation.py",
+    "tests/test_s1q_native_admission.py",
+    "tests/test_s1q_capsule_integrity.py",
+    "tests/test_s1q_receipt_serialization.py",
+    "tests/test_s1q_environment_metadata.py",
     "tests/test_native_public_qualification.py",
 )
 
@@ -37,6 +43,12 @@ def main():
     args = parser.parse_args()
     tests = (
         ("tests/test_native_effective.py", "tests/test_model_config.py",
+         "tests/test_mvp3_s1i.py",
+         "tests/test_s1q_public_preparation.py",
+         "tests/test_s1q_native_admission.py",
+         "tests/test_s1q_capsule_integrity.py",
+         "tests/test_s1q_receipt_serialization.py",
+         "tests/test_s1q_environment_metadata.py",
          "tests/test_native_public_qualification.py")
         if args.native_only else TESTS
     )
@@ -67,6 +79,15 @@ def main():
                                 "scripts/effective_ci_scope.py",
                                 "scripts/prepare_mvp3_t3.py",
                                 "scripts/qualify_mvp3_native.py",
+                                "scripts/check_mvp3_s1i.py",
+                                "scripts/s1q_public_controls.py",
+                                "scripts/prepare_s1q_public.py",
+                                "scripts/qualify_s1q_native.py",
+                                "scripts/audit_s1q_native_return.py",
+                                "scripts/check_s1q_environment.py",
+                                "scripts/prepare_s1q_npad_bundle.py",
+                                "scripts/npad_s1q_public_job.sh",
+                                "docs/evidence/mvp3_s1m_sequential_protocol_20261128.json",
                                 "experiments/proposals/mvp3_t3_staged_design_20261124.json")})
     report = {"status": "accepted" if accepted else "rejected", **counts,
               "test_inventory": tests, "source_files": hashes,

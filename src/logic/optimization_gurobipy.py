@@ -23,6 +23,9 @@ def _finite_attribute(model, name):
 def solve_model_gurobipy(data, model_config, solver_config, *, native_environment=None,
                        native_phase_hook=None):
     """Use one extensive-form builder for DET and STO, with one scalar solve."""
+    from src.logic.mvp3_s1i import require_execution_withheld
+
+    require_execution_withheld(data, model_config, solver_config)
     from src.logic.mathematical_contract import extensive_form_inputs
     from src.logic.native_effective import finish_effective_result, prepare_effective_native
     from src.logic.native_public_controls import check_native_environment

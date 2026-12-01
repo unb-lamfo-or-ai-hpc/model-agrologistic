@@ -1,0 +1,176 @@
+# **Agrologistic MVP3.0 — Decisões científicas para encerramento da S1-M**
+
+**Parecer:** recomendo aprovar as seis decisões abaixo, com critérios simples, verificáveis e compatíveis com o orçamento computacional. O objetivo é encerrar as ambiguidades metodológicas e permitir que o Codex avance para a implementação, sem prolongar desnecessariamente a fase de planejamento.
+
+Não prepararei um novo mandato até sua apreciação.
+
+## **1. Significado e ativação da folga de expedição**
+
+**Recomendação: APROVAR a folga como excesso operacional penalizado.**
+
+A variável \\(q^H\_{wts}\\) representará toneladas expedidas além da capacidade disponível do armazém, no período e cenário correspondentes.
+
+\\[ \text{Expedição}\_{wts} \leq d_tH_w(X)+q^H\_{wts} \\]
+
+com:
+
+\\[ q^H\_{wts}\geq0,\qquad \lambda_H=45.000\ \text{BRL/t}. \\]
+
+Proponho as seguintes regras:
+
+- Armazéns existentes podem utilizar a folga.
+- Armazéns candidatos somente podem utilizá-la quando efetivamente ativados e com capacidade física positiva instalada.
+- A folga não cria grãos, não substitui o balanço de massa e não pode viabilizar operações em instalações fechadas.
+- O Codex deverá estabelecer um vínculo linear válido entre ativação, capacidade instalada e folga, evitando limites artificiais arbitrários.
+
+**Interpretação científica:** a folga identifica uma necessidade adicional de expedição. Sua utilização não significa que essa capacidade esteja fisicamente disponível.
+
+Não recomendo criar uma segunda variante experimental com expedição rígida. A formulação histórica permanece preservada como referência documental.
+
+## **2. Resíduos aceitáveis das penalidades**
+
+**Recomendação: buscar penalidades efetivamente nulas, dentro das tolerâncias numéricas qualificadas, sem estabelecer novos percentuais arbitrários.**
+
+O objetivo experimental será:
+
+\\[ \boxed{C\_{\mathrm{pen}}(K\_{\mathrm{ref}})\approx0} \\]
+
+com as quatro componentes verificadas individualmente:
+
+\\[ C_D\approx0,\quad C_K\approx0,\quad C_R\approx0,\quad C_H\approx0. \\]
+
+Como todas possuem coeficientes positivos, uma solução com as quatro folgas nulas também apresenta penalidade total nula.
+
+A avaliação deverá preservar a distribuição física dos resíduos, especialmente:
+
+**Demanda doméstica:** prioridade máxima. Verificar a falta por produto e cenário, bem como sua distribuição mensal. Não aceitar que uma pequena média nacional oculte uma escassez relevante de soja em determinado período.
+
+**Capacidades:** registrar separadamente excesso estático, recepção e expedição, em suas unidades originais.
+
+Não recomendo utilizar 0,1% ou 1% de falta como definição de penalidade nula. A referência deve ser **zero dentro das tolerâncias de validação**, com resíduos pequenos, porém materiais, identificados como resultados não plenamente satisfatórios.
+
+Essa decisão estabelece um objetivo exigente, sem transformar sua obtenção em condição para declarar que toda a pesquisa fracassou.
+
+## **3. Qualidade computacional para selecionar K_ref**
+
+**Recomendação: validação independente obrigatória; não exigir antecipadamente MIP gap de 0,01%.**
+
+A escolha de K_ref deverá considerar:
+
+| Evidência                                                                                 | Tratamento                                                                    |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Incumbente com as quatro penalidades praticamente nulas e validação independente aprovada | Demonstra a existência de um plano admissível nessa configuração              |
+| MIP gap de 10%, 5%, 1% ou 0,01%                                                           | Qualifica o grau de certificação do objetivo total, conforme o nível atingido |
+| Tempo esgotado com incumbente válida, mas penalidades relevantes                          | Resultado inconclusivo quanto à existência de uma alternativa sem penalidades |
+| Tempo esgotado sem incumbente                                                             | Não demonstra infactibilidade                                                 |
+| `INFEASIBLE` certificado                                                                  | Evidência de infactibilidade para aquela formulação e aqueles parâmetros      |
+
+É importante distinguir duas afirmações:
+
+**Encontrar um plano com penalidades nulas** demonstra que ele é matematicamente viável.
+
+**Afirmar que aquele é o menor K possível** exigiria evidência adicional.
+
+Portanto, proponho definir K_ref como o **menor K investigado que produza um plano validado com penalidades residuais nulas**, sem reivindicar que seja o mínimo matemático global.
+
+Os quatro limiares de gap continuarão sendo registrados, mas não impedirão o reconhecimento da viabilidade física de uma incumbente validada.
+
+## **4. Exploração adaptativa de K**
+
+**Recomendação: iniciar acima de K=2, preservando apenas K=1 como referência.**
+
+Proponho uma investigação finita e econômica:
+
+| Etapa              | Valores propostos                                   | Finalidade                                              |
+| ------------------ | --------------------------------------------------- | ------------------------------------------------------- |
+| Referência         | K=1                                                 | Medir o comportamento da nova formulação                |
+| Exploração inicial | K=3, 4 e 6                                          | Localizar a região de redução das penalidades           |
+| Refinamento        | Até dois valores intermediários adicionais por modo | Investigar a transição observada                        |
+| Encerramento       | K=6 como limite inicial                             | Parar e diagnosticar caso não haja solução satisfatória |
+
+Os valores 3, 4 e 6 são uma proposta de sondagem, não uma estimativa empírica de K_ref. Sua admissibilidade econômica e física deverá ser examinada na especificação.
+
+Não recomendo uma busca binária automática, porque o aumento de K não garante redução monotônica das penalidades da solução ótima.
+
+**Caso as penalidades não se aproximem de zero até K=6**, a investigação deverá parar e identificar quais gargalos continuam ativos, antes de propor uma nova faixa.
+
+Isso evita transformar o experimento em uma busca ilimitada por um valor que talvez não exista sob a função objetivo vigente.
+
+## **5. Comparação DET/STO**
+
+**Recomendação: adotar um K_ref comum quando houver um nível investigado que satisfaça o critério nos dois modelos.**
+
+Essa opção facilita a comparação dos resultados determinísticos e estocásticos, pois ambos estarão sujeitos à mesma oportunidade de investimento.
+
+O procedimento será:
+
+- Investigar os mesmos níveis iniciais de K em DET e STO.
+- Identificar separadamente os níveis que produzem penalidades nulas em cada modo.
+- Escolher o menor nível comum investigado que satisfaça o critério em ambos.
+- Se não existir um K comum satisfatório, informar os resultados específicos e não forçar uma comparação como se as condições fossem equivalentes.
+
+Para a Etapa B, recomendo **priorizar o K_ref comum**, se identificado.
+
+Isso não elimina as diferenças entre as realizações de demanda e oferta de DET e STO, mas evita acrescentar uma diferença de K à comparação.
+
+## **6. Eficiência multivariada**
+
+**Recomendação: manter K e α como dimensões explícitas da política e utilizar três indicadores principais de desempenho para a análise de dominância.**
+
+Proponho:
+
+\\[ \boxed{ \left( C\_{\mathrm{econ}}\downarrow,\quad S\_{\mathrm{dom}}\uparrow,\quad C\_{\mathrm{pen,cap}}\downarrow \right) } \\]
+
+Onde:
+
+- \\(C\_{\mathrm{econ}}\\): investimento, transporte e armazenagem.
+- \\(S\_{\mathrm{dom}}\\): atendimento doméstico efetivo.
+- \\(C\_{\mathrm{pen,cap}}\\): penalidades de estoque, recepção e expedição, excluindo a penalidade de demanda, já representada no indicador de serviço.
+
+Essa separação reduz a redundância entre atendimento doméstico e sua correspondente penalidade.
+
+Os demais indicadores permanecem disponíveis para interpretar cada alternativa.
+
+**Representação multivariada proposta**
+
+Resultados de eficiência
+
+- Custo econômico
+- Serviço doméstico
+- Excedentes de capacidade
+
+Políticas e decisões
+
+- K permitido
+- α e β
+- Investimento realizado
+- Exportação efetiva
+
+A análise poderá combinar gráficos custo–serviço, mapas de calor por \\((K,\alpha)\\) e representações de investimentos e exportações.
+
+**Uma ressalva importante:** K e α são parâmetros de controle, não medidas diretas de eficiência. Uma política com menor α não é automaticamente superior, assim como um maior K não significa necessariamente maior investimento realizado.
+
+Por isso, recomendo que a fronteira formal seja construída com resultados validados, enquanto K, α e β identifiquem as políticas que produziram cada solução.
+
+A análise deve permanecer **empírica e multicritério**, sem introduzir uma nova função objetivo ou reivindicar uma fronteira global de Pareto.
+
+## **7. Síntese para aprovação**
+
+| Decisão                   | Recomendação                                                                                                               |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| **S1M-01 — Folga**        | Folga penalizada única; λ_H=45.000 BRL/t; utilização apenas em instalações operacionalmente habilitadas                    |
+| **S1M-02 — Resíduos**     | Meta de zerar as quatro penalidades dentro das tolerâncias; prioridade ao atendimento doméstico e exame de resíduos locais |
+| **S1M-03 — Qualidade**    | Incumbente independentemente validada; registrar os quatro gaps, sem exigir 0,01% para demonstrar viabilidade              |
+| **S1M-04 — K adaptativo** | K=1 como referência; investigar inicialmente 3, 4 e 6; até dois refinamentos; não ampliar automaticamente além de 6        |
+| **S1M-05 — DET/STO**      | Priorizar K_ref comum; se não identificado, preservar resultados separados e explicitar a limitação                        |
+| **S1M-06 — Eficiência**   | Três indicadores principais de desempenho, com K, α e β como dimensões do espaço de políticas                              |
+
+### **Recomendação de continuidade**
+
+**Proponho aprovar esse conjunto como decisão científica de referência para a S1-M.**
+
+O Codex deverá então concluir a especificação matemática, verificar a aplicabilidade dos vínculos de ativação e estimar o orçamento do procedimento finito, sem executar otimizações.
+
+A implementação poderá começar após essa qualificação, sem necessidade de atualizar antecipadamente a apresentação aos coautores.
+
+**O principal critério de sucesso científico será identificar se, e sob quais oportunidades de investimento e políticas agrícolas, a rede pode atender à demanda doméstica sem depender de penalidades físicas relevantes.**

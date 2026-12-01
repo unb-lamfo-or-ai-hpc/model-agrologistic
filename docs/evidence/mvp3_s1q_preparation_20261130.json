@@ -1,0 +1,125 @@
+{
+  "schema": "agrologistic-s1q-local-preparation-closeout-v1",
+  "date": "2026-11-30",
+  "status": "prepared_non_executable_native_qualification_pending",
+  "environment": {
+    "responding": true,
+    "recovery_commands_required": false,
+    "root_cause_identified": false,
+    "system_or_sandbox_changes": false
+  },
+  "source_sha256": "f7e7d994e6f4eaa888148afd4bd6346b183d653e31e7b5b7dbb182da3b85003c",
+  "S1I_production_source_matches_20261128": true,
+  "new_test_counts": {
+    "tests": 33,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "tests_xml_sha256": "79111138c88ee00aff34ac1393eb015ecc6aee1c8231ea397f52ca12b710972b",
+  "execution_barrier": {
+    "pytest_exit": 0,
+    "forbidden_execution_attempts": 0,
+    "native_import_attempts": 0,
+    "optimizer_modules_loaded": []
+  },
+  "preparation_assertions": 32,
+  "prospective_native_controls": 16,
+  "non_native_guard_controls": 16,
+  "historical_214_tests": "28 November record, not rerun or relabelled today",
+  "source_files_sha256": {
+    "scripts/s1q_public_controls.py": "5d1e28364ae28d5ab6213e91b718eceaab8f9409a75c7d3fe56c0246e2dfd53b",
+    "scripts/prepare_s1q_public.py": "bdca5f93ed9fa3368d70ce4b424a7139234ee8c0d0f31d333722ce04dc9d1953",
+    "scripts/check_effective_contract.py": "fe81047cbcc7bc29ff4aa78a54c07085b3589c5d180e36d7b1b8f50ba5e7ecbd",
+    "tests/test_s1q_public_preparation.py": "d1cd2ebe1eadbc77cf1621323b98cc4643a12f1fe5736abc48238e2f139d9fe1"
+  },
+  "documents_sha256": {
+    "docs/mvp3_s1q_preparation_20261130.md": "0eb45e0e9dd05213b8e59f452d872f9071edcc733b4bbba96d3752b4d5a0ff07",
+    "docs/local_access_20261130.md": "4ff68f0073e0922c4ba75d84daa4d39488c147dfad76877b1642990ffcfed7d5",
+    "docs/checkpoints/20261130_s1q_preparation.md": "01899f9a89fc26eb4ebcba8a538c17b2df6ef818f28d6f828ed9d039c9ab8adc",
+    "PROJECT_STATE.md": "ac5ed8b185d9c39b0c1869438ca7af8ec77602d1cfde14da478bf4a7cecaca04",
+    "docs/current_status.md": "57bc036924f3baeef18c04811b13c3263f2561560332c305519ffb7cb543dd8f"
+  },
+  "packet_manifest_sha256": "a7158eceb220ea1570e8ba4b25b7edd2a1622b90612b3779efe7376cfd5396c4",
+  "original_files": {
+    "OPENING_PROMPT_EN.txt": {
+      "sha256": "14091198675438079d7d67a6623d5920dcbf0986983c801d409d19b6fd58ac01",
+      "matches_20261128": true
+    },
+    "CHECKPOINT_EN.md": {
+      "sha256": "0ecb4967eab908dc42c66ea8d099a09a59040f573489d7db1e0219bc4400dc1c",
+      "matches_20261128": true
+    },
+    "Agrologistic_MVP3_DELL5300_Handoff_Merged_20261126.zip": {
+      "sha256": "3d6435d5ec0415d71839e74ac3d638e389d4ee81aafe91d1fcd8e9a37e5e4f5e",
+      "matches_20261128": true
+    },
+    "Agrologistic_MVP3_Methodological_Plan_EN_Rev4_20261124.zip": {
+      "sha256": "f7aa5ed69f7336c8fce9e874d3e5321f061f4a1b745026046d1549fc55986f91",
+      "matches_20261128": true
+    },
+    "Agrologistic_MVP3_Methodological_Plan_EN_Rev4_20261124.pdf": {
+      "sha256": "63a467115b1b8cfd8f91097c01966fa25b60a14e3ed2b7d4552499c513b4c7e5",
+      "matches_20261128": true
+    },
+    "Agrologistic_MVP3_Plano_Metodologico_PTBR_Rev2_20261124.pdf": {
+      "sha256": "15cfa057c0180c492523ad929947fb78f8924b8535e166bbd602ad1401d8a4d2",
+      "matches_20261128": true
+    },
+    "agrologistic_warehouse_registry_v2.xlsx": {
+      "sha256": "68b9933cc171541b151b7ea60c5d0501d5cecc01675819777af1ffefc11cbe7b",
+      "matches_20261128": true
+    },
+    "agrologistic_effective_baseline_v2.xlsx": {
+      "sha256": "92698e05b869d67292cf7b080f56b43f7ccc93a27470b2eee559eadbeebd4a3d",
+      "matches_20261128": true
+    }
+  },
+  "historical_receipts": {
+    "mvp3_s1_public_native_v1_rejected_20261126.json": "052ad447d14783db01a7e72c13fc0c47a1faeeb8cb87f10453474b3e3a735d6a",
+    "mvp3_s1_public_native_v2_rejected_20261126.json": "360da58aeffee34f779ef939a3d4b67011e2d523f5e44140a48502dfbe05ffb3",
+    "mvp3_s1_public_native_v3_rejected_20261126.json": "dcf114fde39ca61570b82cad9162bb9e19c1a4a9ed969eabc978c25ce261ffbc",
+    "mvp3_s1_public_native_v4_accepted_20261126.json": "9ed2c4c7899c2cb9ed5c51fb0e2eb6b6d35f01b8c5183b4ed9e6d645ed0a676a",
+    "mvp3_s1_public_native_v4_originals_20261126.zip": "0571c4872aa285f946e9e1b569ec7aca5b3e454054db97dabac91361d527ea44"
+  },
+  "normalized_bundle": {
+    "manifest_sha256": "4889bfee9928c86d91319edbbfca46c6be847f45898cae40f62f9b17c3861354",
+    "support_files_verified": 7,
+    "unchanged": true
+  },
+  "PR167": {
+    "date": "2026-11-30",
+    "operation": "GitHub GET only",
+    "number": 167,
+    "url": "https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/pull/167",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "1a794cfc8bf7655d2007926a4432271e39d5bae4",
+    "head_ref": "codex/mvp3-s1-native-policy-20261126",
+    "base": "develop",
+    "base_sha": "22fd493fd74f99320b9f2757d9c4927ffb7551bc",
+    "commits": 7,
+    "changed_files": 35,
+    "remote_mutations": 0
+  },
+  "ruff": "passed",
+  "scope": {
+    "optimizer_calls": 0,
+    "native_model_allocations": 0,
+    "HPC_actions": 0,
+    "remote_mutations": 0,
+    "merge_actions": 0,
+    "commit_or_push": 0,
+    "licenses_read_or_hashed": 0,
+    "original_data_writes": 0
+  },
+  "limitations": [
+    "No executable native worker/admission is included",
+    "Future native execution requires reviewed source and separate authorization",
+    "Analytical witnesses are not native results or optimization certificates",
+    "No new K_ref or scientific observation",
+    "No live-source consistency certified"
+  ],
+  "source_consistency_certified": false
+}

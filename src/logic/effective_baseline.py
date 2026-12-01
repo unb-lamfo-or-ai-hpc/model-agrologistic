@@ -400,6 +400,10 @@ def seal(data, config, provenance):
 
 def write_bundle(directory, cases, sources):
     """Write local normalized effective data, preserving binary64 round trips."""
+    from src.logic.mvp3_s1i import is_s1i
+
+    if any(is_s1i(data) for data, _cfg in cases.values()):
+        raise ValueError("S1-I derivatives cannot be exported as historical baseline bundles.")
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=False)
     set_rows, parameter_rows, arc_rows, configs, metadata, nodes = [], [], [], {}, {}, {}

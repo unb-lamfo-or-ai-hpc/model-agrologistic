@@ -50,6 +50,7 @@ class EffectiveNativeContext:
     config: object
     rows: tuple
     native_input_sha256: str
+    s1i: dict | None = None
 
 
 def prepare_effective_native(data, config, solver_config):
@@ -58,9 +59,15 @@ def prepare_effective_native(data, config, solver_config):
     DET verification precedes embedding; the original DET seal must never be
     checked against an invented stochastic input or silently replaced by one.
     """
+    from src.logic.mvp3_s1i import is_s1i, verify_case
     from src.logic.native_public_controls import PublicNativeConfig, verify_public_control
+    from src.logic.s1q_public_admission import S1QPublicConfig, verify_literal
 
-    if isinstance(solver_config, PublicNativeConfig):
+    if is_s1i(data) and "effective_baseline" not in data.metadata:
+        raise ValueError("S1-I requires the retained effective input seal.")
+    if type(solver_config) is S1QPublicConfig:
+        verify_literal(data, config, solver_config)
+    elif isinstance(solver_config, PublicNativeConfig):
         verify_public_control(data, config)
     if "effective_baseline" not in data.metadata:
         return None
@@ -70,7 +77,9 @@ def prepare_effective_native(data, config, solver_config):
     verify_scenario_record(data, config)
     rows = native_policy_rows(data, config)
     native_data, native_config = extensive_form_inputs(data, config)
-    return EffectiveNativeContext(data, config, rows, identity(native_data, native_config))
+    return EffectiveNativeContext(
+        data, config, rows, identity(native_data, native_config), verify_case(data, config),
+    )
 
 
 def check_native_embedding(context, data, config, solver_config):
@@ -125,6 +134,10 @@ def audit_reference_parameters(model, gp, config):
 
 def dense_vector_coverage(data, config, result):
     """Require full vectors, using period bitmaps instead of a second dense vector."""
+    from src.logic.mvp3_s1i import is_s1i
+
+    capacity_types = (
+        {"static", "reception", "shipping"} if is_s1i(data) else {"static", "reception"})
     if not result.has_solution:
         return {"status": "no_usable_incumbent", "vectors": {}}
     scenarios = set(data.scenarios) if config.mode == "sto" else {None}
@@ -184,9 +197,9 @@ def dense_vector_coverage(data, config, result):
         ((r.get("scenario"), r.get("warehouse"), r.get("capacity_type")),
          periods.get(r.get("period"), 0),
          r.get("scenario") in scenarios and r.get("warehouse") in warehouses
-         and r.get("capacity_type") in {"static", "reception"} and r.get("period") in periods)
+         and r.get("capacity_type") in capacity_types and r.get("period") in periods)
         for r in result.emergency_capacity
-    ), len(scenarios) * len(warehouses) * len(periods) * 2)
+    ), len(scenarios) * len(warehouses) * len(periods) * len(capacity_types))
     check("warehouse_decisions", (
         (r.get("warehouse"), 0, r.get("warehouse") in warehouses and r.get("scenario") is None)
         for r in result.warehouse_decisions
@@ -198,6 +211,7 @@ def dense_vector_coverage(data, config, result):
 def finish_effective_result(context, result):
     """Validate original-unit decisions against the original DET or STO seal."""
     from src.logic.effective_policy_validation import validate_effective_solution
+    from src.logic.mvp3_s1i import verify_identity
 
     data, config = context.data, context.config
     coverage = dense_vector_coverage(data, config, result)
@@ -206,7 +220,21 @@ def finish_effective_result(context, result):
     result.metadata["effective_scenario_sha256"] = data.metadata["effective_baseline"].get(
         "scenario_sha256"
     )
-    if coverage["status"] == "no_usable_incumbent":
+    extension_changed = False
+    if context.s1i is not None:
+        try:
+            current = verify_identity(data, config)
+            extension_changed = current is None or current != context.s1i
+        except ValueError:
+            extension_changed = True
+    if context.s1i is not None and (
+        extension_changed
+        or
+        result.metadata.get("mvp3_s1i_input_sha256") != context.s1i["input_sha256"]
+        or result.metadata.get("mvp3_s1i_source_sha256") != context.s1i["source_sha256"]
+    ):
+        report = {"status": "rejected", "reason": "s1i_return_identity_differs"}
+    elif coverage["status"] == "no_usable_incumbent":
         report = {"status": "no_usable_incumbent"}
     elif coverage["status"] == "rejected":
         report = {"status": "rejected", "reason": "incomplete_or_duplicate_dense_vectors"}
