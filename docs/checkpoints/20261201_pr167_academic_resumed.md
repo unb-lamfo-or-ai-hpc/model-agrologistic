@@ -42,3 +42,8 @@ por versão: contratos históricos MVP2 exigem Gurobi13.0.3, enquanto o interval
 do pacote instalou14. O workflow Quality foi alinhado à versão histórica, como
 o workflow Pyomo já fazia. Nenhuma tolerância, teste ou contrato foi relaxado;
 o ambiente local/NPAD e o runtime científico permanecem inalterados.
+
+O workflow Scalar R1 apresentou a mesma divergência nos testes completos
+(2777 aprovados, oito falhas vinculadas à versão histórica). Sua instalação
+também foi alinhada a Gurobi13.0.3/Pyomo6.10.1/HiGHS1.15.1, preservando o gate
+de zero skips. A fonte S1-I/Q não mudou em nenhuma dessas correções de CI.
