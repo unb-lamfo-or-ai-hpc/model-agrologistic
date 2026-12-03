@@ -1,5 +1,6 @@
 """Scientific stopping/admission and beta accounting; no native engine or solver."""
 import argparse
+import builtins
 import json
 import os
 import sys
@@ -11,6 +12,19 @@ import pytest
 from scripts import run_mvp3_beta_frontier as runner
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.fixture(autouse=True)
+def reject_native_imports(monkeypatch):
+    """Detect new imports without assuming global suite import order."""
+    original = builtins.__import__
+
+    def guarded(name, *args, **kwargs):
+        if name.split(".")[0] in {"gurobipy", "highspy", "pyscipopt"}:
+            raise AssertionError("Beta test attempted a native solver import.")
+        return original(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", guarded)
 
 
 def previous(profile="P1", K=1, decision="target_met", beta95=False):
@@ -130,7 +144,13 @@ def test_real_reference_check_K1_no_alpha_or_native(tmp_path, mode, profile):
     assert (result["K"], result["beta"], result["alpha"]) == (1, runner.BETAS[profile], None)
     assert result["mode"] == mode and not result["optimizer_called"]
     assert result["reference_ledger_sha256"] == runner.base.REFERENCE_LEDGER[mode]
-    assert "gurobipy" not in sys.modules
+
+
+def test_preflight_with_preexisting_native_module_still_blocks_new_imports(tmp_path, monkeypatch):
+    monkeypatch.setitem(sys.modules, "gurobipy", SimpleNamespace())
+    assert not runner.check(args_for(tmp_path))["optimizer_called"]
+    with pytest.raises(AssertionError, match="native solver import"):
+        __import__("gurobipy")
 
 
 def test_child_only_license_single_manual_start_and_original_preservation(tmp_path, monkeypatch):
@@ -208,4 +228,3 @@ def test_worker_derives_requested_K1_profile_instead_of_fixed_K4(
     assert len(calls) == 1 and summary["decision"] == "target_met"
     assert summary["K"] == 1 and summary["minimum_K_proven_for_target"]
     assert summary["beta_095_met"] and not summary["original_ledger_modified"]
-    assert "gurobipy" not in sys.modules

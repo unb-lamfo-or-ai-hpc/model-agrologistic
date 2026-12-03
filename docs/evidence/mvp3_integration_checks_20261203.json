@@ -9,5 +9,6 @@
   "private_packages_vectors_licenses_tmp_output_published": false,
   "new_NPAD_jobs": 0,
   "new_solver_calls": 0,
-  "merge_performed": false
+  "merge_performed": false,
+  "post_CI_import_order_repair": {"targeted_tests_passed": 60, "failures": 0, "seconds": 42.06, "solver_called": false, "ruff": "passed", "scientific_source_unchanged": true}
 }

@@ -1,5 +1,6 @@
 """Policy entry checks without importing a native engine or executing a model."""
 import argparse
+import builtins
 import json
 import os
 import sys
@@ -16,6 +17,19 @@ REVIEWS = {
     "det": "mvp3_det_k4_v2_2305484_review_20261201.json",
     "sto": "mvp3_sto_k4_mem384_2307824_review_20261202.json",
 }
+
+
+@pytest.fixture(autouse=True)
+def reject_native_imports(monkeypatch):
+    """Check this test's behavior even if another suite already loaded Gurobi."""
+    original = builtins.__import__
+
+    def guarded(name, *args, **kwargs):
+        if name.split(".")[0] in {"gurobipy", "highspy", "pyscipopt"}:
+            raise AssertionError("Policy test attempted a native solver import.")
+        return original(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", guarded)
 
 
 def args_for(tmp_path, mode="det", profile="P3"):
@@ -39,7 +53,13 @@ def test_reviewed_reference_profile_and_source_without_native(tmp_path, mode, pr
     assert result["K"] == 4 and result["alpha"] == alpha and result["beta"] is None
     assert result["reference_ledger_sha256"] == runner.REFERENCE_LEDGER[mode]
     assert not result["optimizer_called"]
-    assert "gurobipy" not in sys.modules
+
+
+def test_preflight_with_preexisting_native_module_still_blocks_new_imports(tmp_path, monkeypatch):
+    monkeypatch.setitem(sys.modules, "gurobipy", SimpleNamespace())
+    assert not runner.check(args_for(tmp_path))["optimizer_called"]
+    with pytest.raises(AssertionError, match="native solver import"):
+        __import__("gurobipy")
 
 
 @pytest.mark.parametrize("change", ["unsatisfied", "other_mode", "resealed_different_ledger", "P0"])
@@ -117,4 +137,3 @@ def test_login_execution_refused_without_native(monkeypatch):
     monkeypatch.delenv("SLURM_STEP_ID", raising=False)
     with pytest.raises(ValueError, match="compute step"):
         runner.require_compute()
-    assert "gurobipy" not in sys.modules
