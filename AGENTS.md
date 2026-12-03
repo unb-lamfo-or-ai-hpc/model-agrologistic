@@ -1,4 +1,23 @@
-## Current: PR168 merged; PR157 prefix protected; all alpha returns accepted — 3 December 2026
+## Current: P5–P8 and A1–A5 numerical synthesis complete — 3 December 2026
+
+Read docs/checkpoints/20261203_P5_P8_A1_A5_robust_intervals_closed.md first.
+Current campaign fully collected:16accepted original vectors,no terminal collection
+pending. Eight DET/STO P5–P8 certificates reuse P3/P4 atK4; no new solve/status/time.
+STO/P4 exact minimum product/scenario service99.8090050108%,aggregate99.9764281981%.
+Keep positive shortages/excesses. All 160 horizon/9600 monthly/3440 warehouse rows
+and conservative coordinate reconstruction envelopes are in
+docs/evidence/mvp3_a1_a5_20261203. Strict interval dominance screens policy
+admissibility in common targetK4 menus,keeping sourceK and modes separate.
+Overlapping equal-service intervals remain unresolved,not global efficiency proof.
+P0Kref4/betaK1 searches stay stopped; no K5/K6,no job/collect repeats.
+PR168 merged;PR169 remains Draft/open against develop. PR157 protected prefix
+remains byte-identical; only methodology onward revised. ES deck48slides/state25,
+two observed scatter panels plus standalone multivariate HTML exhibits.
+No solver/NPAD/CFL/merge action. Preserve originals,all attempts/ledgers/PR167.
+Five targeted no-solver tests and Ruff passed. Coauthor/editorial review next.
+If the5h ordinary allowance is exhausted,ask before using credits or resets.
+
+## Historical: PR168 merged; PR157 prefix protected; all alpha returns accepted — 3 December 2026
 
 Read docs/checkpoints/20261203_PR168_merged_PR169_protected_alpha_closed.md first.
 User explicitly approved PR168 merge; develop merge is3f751902d5e3e755b3fab9edaf69149920f01c13.
