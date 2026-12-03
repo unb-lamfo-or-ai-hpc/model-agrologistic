@@ -1,5 +1,9 @@
 # Retomada, PR168 e revisão editorial EN/ES — 03/12/2026
 
+Atualização posterior: ler `20261203_PR168_green_PR169_editorial_Draft.md`.
+PR168 agora head e7902bd com CI aplicável aprovada;PR169 criada em Draft.
+O head36d2567 e a CI pendente descritos abaixo são o registro inicial.
+
 O pesquisador pediu continuidade autônoma, plano de Sprints/PRs e preparação
 da integração em develop, mantendo aberta a revisão editorial EN com a
 apresentação ES e os resultados mais recentes. A pausa anterior foi encerrada.

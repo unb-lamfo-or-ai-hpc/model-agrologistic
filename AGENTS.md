@@ -1,3 +1,18 @@
+## Current integration: PR168 green; PR169 editorial Draft — 3 December 2026
+
+Read docs/checkpoints/20261203_PR168_green_PR169_editorial_Draft.md first.
+PR168 targets develop at e7902bd286e40c9cf5d98cd2fccecc39ceed4bd4; all five
+active CI validation jobs passed, six scope jobs passed, data-only job skipped
+by routing. 60 local no-solver tests passed. Initial import-order test failures
+and their test-only repair are preserved. Scientific source6426d1b7 unchanged.
+Own merge approval for PR168 is pending; do not reuse PR167's approval.
+PR169 EN/ES editorial must remain Draft/open; retarget to develop after the
+functional merge before deleting its base branch. Presentation ES saved in
+existing Spaces page, state17,43slides. Preserve originals and all attempts.
+Beta minima K1 with emergencies are closed; P0 Kref4 closed; no new solves,
+NPAD action, job intervention, CFL change or merge by this checkpoint.
+STO alpha50/2309702 still needs its original intact archive; no repeat collect.
+
 ## Current RESUMED: beta/K1 window CLOSED, all four accepted — 3 December 2026
 
 Read docs/checkpoints/20261203_beta_K1_all_four_accepted_closed.md.
