@@ -935,7 +935,7 @@
     "human_submissions_reported": 4,
     "authorization_consumed_for_all_four_starts": true,
     "repeat_submission_authorized": false,
-    "resume_at": "Manual item 3: Consultar após a pausa",
+    "resume_at": "Manual item 3: Consultar ap\u00f3s a pausa",
     "evidence": "docs/evidence/mvp3_beta_K1_four_submitted_20261202.json",
     "status": "closed_all_four_accepted_minimum_K1_with_emergency_capacities",
     "proven_minimum_K_by_mode_and_target": {
@@ -951,5 +951,15 @@
     "next_action": "Consolidate scientific results; no higher K for these beta minima. Prior alpha/P4 transfer is separate.",
     "scientific_results_complete": true
   },
-  "previous_beta_partial_checkpoint": "docs/checkpoints/20261203_beta_K1_three_accepted_STO95_transfer_pending.md"
+  "previous_beta_partial_checkpoint": "docs/checkpoints/20261203_beta_K1_three_accepted_STO95_transfer_pending.md",
+  "alpha_window_closeout_20261203": {
+    "status": "all_four_accepted",
+    "accepted_unique_vectors_in_current_menu": 16,
+    "STO_P4_job": 2309702,
+    "review": "docs/evidence/mvp3_sto_P4_K4_2309702_review_20261203.json",
+    "transfer_pending": false,
+    "P6_P8_reuse": "sufficient scenario-shortage bound by product, positive shortage preserved",
+    "new_solver_calls": 0,
+    "P0_Kref4_preserved": true
+  }
 }

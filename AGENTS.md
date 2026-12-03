@@ -1,3 +1,23 @@
+## Current: PR168 merged; PR157 prefix protected; all alpha returns accepted — 3 December 2026
+
+Read docs/checkpoints/20261203_PR168_merged_PR169_protected_alpha_closed.md first.
+User explicitly approved PR168 merge; develop merge is3f751902d5e3e755b3fab9edaf69149920f01c13.
+PR169 is retargeted to develop and must remain Draft/open. No PR169 merge.
+Do not alter PR157 title,abstract,Introduction,question,objectives or Related Work.
+Derivative manuscript/mvp3-review/main.tex preserves first32,417bytes exactly;
+only Materials and methods onward may change. Original approved PDF/source intact.
+STO alpha50/2309702 retransmission is now correct,51,138,736bytes,SHA e09d925f,
+accepted/zero validation failures,gap0.0051380245%,aggregate service99.9764282%.
+Positive expected shortage159749.0305t in4scenarios; never report100% for this case.
+P6/P8 reuse via sufficient per-scenario positive-shortage upper bounds for each
+product,beta95 proven; conservative service lower bound99.7249827%,not exact min.
+16unique accepted vectors collected; no new solves or transfer-related rerun.
+P0 Kref4 and beta minima K1 with emergencies remain closed. Presentation ES now
+48slides,state21,original research question restored,Greek font corrected,K1..4
+only,five added empirical frontier slides. Pareto global/robust dominance not proven.
+Continue A1-A5 and numerical intervals; no HPC/CFL intervention or automatic jobs.
+Older pending-merge/truncated-STO-alpha50 headers below are historical.
+
 ## Current integration: PR168 green; PR169 editorial Draft — 3 December 2026
 
 Read docs/checkpoints/20261203_PR168_green_PR169_editorial_Draft.md first.

@@ -1,8 +1,14 @@
 # MVP3.0 methodological and results update — editorial draft
 
+Author scope clarification,3December2026: this is a working note, not a new
+article title or abstract. The article derivative is now in
+`manuscript/mvp3-review/`; it restores the approved PR157 prefix byte-for-byte.
+Only Materials and methods and subsequent sections are edited. PR168 has
+merged; this PR169 editorial revision remains Draft against develop.
+
 **Cut-off: 3 December 2026. Meeting: 14 December 2026.**
 This update supplements the historical Rev4 methodological plan. It remains
-open for coauthor review and the remaining original STO/α50 return. It is not
+open for coauthor review and the continuing vector-based synthesis. It is not
 a new optimization campaign or a revision of the preserved MVP2 manuscript.
 
 ## Revised experimental questions
@@ -73,16 +79,15 @@ cost BRL 404.892323 billion and expected static excess 175.458544 million
 t-period. Its positive reception and shipping excesses, 13.3333 t and
 282.9013 t, must not be rounded to zero.
 
-**STO α50 remains pending an intact transfer of the existing job2309702
-archive.** Scheduler completion alone does not establish numerical acceptance.
-Do not repeat its job or collection to repair a download. This is distinct
-from the now resolved STO β95 job2309974 transfer.
+STO α50/2309702 is now accepted after intact retransmission (SHA e09d925f...). Economic cost is BRL429.156412billion, aggregate service99.976428%, and native gap0.005138%. Expected shortage159,749.0305t is positive in four scenarios; static excess799.496175million t-period, reception13.3333t and shipping2,701.7228t remain positive. The original failure was a transfer problem, not a reason to repeat the solve.
+
+The scenario shortage total bounds each product shortage from above. Each such bound is below5% of its product/scenario demand, proving beta90/95 and allowing P6/P8 reuse without a new native solve. Minimum product/scenario service is conservatively bounded below by99.724983%; this is not its exact disaggregated service.
 
 At K4, accepted P0 vectors satisfy β90/95 and can be reused with their original
 lower bounds. Accepted α vectors with zero domestic shortage also satisfy
 the combined β controls. Record vector reuse and transferred bounds explicitly;
 do not fabricate a new native status, gap, runtime, or solve count. DET P5/P7
-reuse P3, DET P6/P8 reuse P4, and STO P5/P7 reuse P3. STO P6/P8 await α50.
+reuse P3, DET P6/P8 reuse P4, and STO P5/P7 reuse P3. STO P6/P8 reuse P4 with the sufficient bound above.
 
 ## Interpretation and remaining editorial work
 
@@ -95,7 +100,7 @@ question and has not been run.
 
 The 43-slide Spanish presentation has been updated in its existing editable
 session. Keep that deck and this English text aligned through the 11–13 December
-cut-off. Recover STO α50, complete vector-based investment/disposition summaries,
+cut-off. Complete vector-based investment/disposition summaries,
 and review claims with coauthors before closing this editorial PR. Larger
 populations and additional contrasts require a scientific decision after the
 meeting; no automatic continuation is planned.

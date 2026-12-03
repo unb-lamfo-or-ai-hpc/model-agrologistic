@@ -1,3 +1,7 @@
+## Atualização vigente — 03/12/2026
+
+PR168 integrada em develop/3f751902. PR169 Draft em develop; texto protegido PR157 preservado, edição apenas da metodologia em diante. STO/alfa50 retransmitido e aceito:16 vetores únicos coletados. Apresentação ES48slides/estado21,K1–4. Ler docs/checkpoints/20261203_PR168_merged_PR169_protected_alpha_closed.md.
+
 ## Current RESUMED: beta/K1 window CLOSED, all four accepted — 3 December 2026
 
 Read docs/checkpoints/20261203_beta_K1_all_four_accepted_closed.md.
