@@ -40,7 +40,8 @@ def main():
         check=True,
     )
     suffix = original[original.index(b"\\section{Acknowledgements}") :]
-    body = (TARGET / "methodology-onward.tex").read_bytes()
+    body = (TARGET / "methodology-onward.tex").read_bytes().replace(b"\r\n", b"\n")
+    (TARGET / "methodology-onward.tex").write_bytes(body)
     output = prefix + body + b"\n" + suffix
     assert output[: len(prefix)] == prefix
     (TARGET / "main.tex").write_bytes(output)
