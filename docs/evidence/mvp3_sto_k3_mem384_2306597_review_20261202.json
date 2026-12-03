@@ -1,0 +1,3098 @@
+{
+  "schema": "agrologistic-mvp3-scientific-return-review-v1",
+  "review_date": "2026-12-02",
+  "archive": {
+    "local_path": "C:\\Users\\cvict\\OneDrive - unb.br\\Posdoc\\Temp Codex\\model-agrologistic\\mvp3-P0-sto-K3-results-v2-m384-terminal.tgz",
+    "sha256": "87d8b771814839027f824b4e5c47b015dc278850c922ba250259519b970467d7",
+    "bytes": 51036734,
+    "sha256_verified": true,
+    "original_modified_by_agent": false
+  },
+  "request": {
+    "bundle": "/home/vrrcelestino/model-agrologistic-mvp30/mvp3-single-case-20261201-v2/inputs/normalized-v2",
+    "population": 215,
+    "mode": "sto",
+    "input_derivation": "agrologistic-mvp3-calendar-month-order-v1",
+    "K": 3,
+    "profile": "P0",
+    "source_sha256": "6426d1b705872d148955839005d95f4aff06b6d6992d1e435fe2e252474afe7b",
+    "previous_ledger": "/home/vrrcelestino/model-agrologistic-mvp30/mvp3-sto-K2-m384-r1-20261201/P0-sto-K2/ledger.json",
+    "started_at_utc": "2026-12-01T22:44:18.830075+00:00",
+    "allocation": {
+      "SLURM_JOB_ID": "2306597",
+      "SLURM_STEP_ID": "0",
+      "SLURM_CPUS_PER_TASK": "32",
+      "SLURM_JOB_NODELIST": "r1i3n12"
+    },
+    "affinity_cpus": 32,
+    "native_time_limit_seconds": 28800,
+    "wall_limit_seconds": 43140
+  },
+  "summary": {
+    "mode": "sto",
+    "profile": "P0",
+    "K": 3,
+    "chronology_sha256": "a992bde3db13f0f040cd7e1af9a1b865552551af295987183ab89bf1334fcc8f",
+    "corrected_baseline_input_sha256": "44f9c67270be5c4446c2355ad61ef89b16e6ec7fbed137f932fff4b0eab151ed",
+    "status": "optimal",
+    "has_solution": true,
+    "objective": 702831252712.4854,
+    "common_relative_gap": 3.058454682984061e-05,
+    "objective_bound": 702809756937.1233,
+    "independent_validation": "accepted",
+    "satisfactory": false,
+    "continuation": {
+      "status": "active",
+      "next_K": 4,
+      "K_ref": null,
+      "baseline_input_sha256": "44f9c67270be5c4446c2355ad61ef89b16e6ec7fbed137f932fff4b0eab151ed",
+      "receipts": [
+        {
+          "K": 1,
+          "input_sha256": "e78b596e21ba8904fb34d161f3227d69d3c04d3ce3cac18a17ed446b211f45ed",
+          "validation_sha256": "de22c429f433e03b30c03721cd4c112c8f90d842412c91c66f10c19935195bfc",
+          "status": "optimal",
+          "satisfactory": false
+        },
+        {
+          "K": 2,
+          "input_sha256": "4ee1d00d647d5edafc1dc73013f50340d61cfe0b47cf96daf9a5c7ede216dab6",
+          "validation_sha256": "1b7490849df162174727731fdcf060bb16a134ba7313977a6ff9826e5123a12c",
+          "status": "optimal",
+          "satisfactory": false
+        },
+        {
+          "K": 3,
+          "input_sha256": "306ffbf15d110ecea0481085a0d65fc107cdc653db2215ec053479bc64f63793",
+          "validation_sha256": "9b27e4632703674430de5370dc81919aab603aafcefc1ba1539ea4b694817c42",
+          "status": "optimal",
+          "satisfactory": false
+        }
+      ]
+    },
+    "wall_seconds": 5603.387176182121,
+    "new_case_automatically_launched": false
+  },
+  "terminal": {
+    "status": "collected",
+    "error_class": null,
+    "worker_returncode": 0,
+    "summary": {
+      "mode": "sto",
+      "profile": "P0",
+      "K": 3,
+      "chronology_sha256": "a992bde3db13f0f040cd7e1af9a1b865552551af295987183ab89bf1334fcc8f",
+      "corrected_baseline_input_sha256": "44f9c67270be5c4446c2355ad61ef89b16e6ec7fbed137f932fff4b0eab151ed",
+      "status": "optimal",
+      "has_solution": true,
+      "objective": 702831252712.4854,
+      "common_relative_gap": 3.058454682984061e-05,
+      "objective_bound": 702809756937.1233,
+      "independent_validation": "accepted",
+      "satisfactory": false,
+      "continuation": {
+        "status": "active",
+        "next_K": 4,
+        "K_ref": null,
+        "baseline_input_sha256": "44f9c67270be5c4446c2355ad61ef89b16e6ec7fbed137f932fff4b0eab151ed",
+        "receipts": [
+          {
+            "K": 1,
+            "input_sha256": "e78b596e21ba8904fb34d161f3227d69d3c04d3ce3cac18a17ed446b211f45ed",
+            "validation_sha256": "de22c429f433e03b30c03721cd4c112c8f90d842412c91c66f10c19935195bfc",
+            "status": "optimal",
+            "satisfactory": false
+          },
+          {
+            "K": 2,
+            "input_sha256": "4ee1d00d647d5edafc1dc73013f50340d61cfe0b47cf96daf9a5c7ede216dab6",
+            "validation_sha256": "1b7490849df162174727731fdcf060bb16a134ba7313977a6ff9826e5123a12c",
+            "status": "optimal",
+            "satisfactory": false
+          },
+          {
+            "K": 3,
+            "input_sha256": "306ffbf15d110ecea0481085a0d65fc107cdc653db2215ec053479bc64f63793",
+            "validation_sha256": "9b27e4632703674430de5370dc81919aab603aafcefc1ba1539ea4b694817c42",
+            "status": "optimal",
+            "satisfactory": false
+          }
+        ]
+      },
+      "wall_seconds": 5603.387176182121,
+      "new_case_automatically_launched": false
+    }
+  },
+  "chronology": {
+    "schema": "agrologistic-mvp3-calendar-month-order-v1",
+    "source_input_sha256": "b2f44950d3b6f9b5185e033a29993b6a0b94805543e09046c5d5c8603826be53",
+    "source_bundle_manifest_sha256": "4889bfee9928c86d91319edbbfca46c6be847f45898cae40f62f9b17c3861354",
+    "original_periods": [
+      "2021-01",
+      "2021-02",
+      "2021-03",
+      "2021-04",
+      "2021-05",
+      "2021-06",
+      "2022-01",
+      "2022-02",
+      "2022-03",
+      "2022-04",
+      "2022-05",
+      "2022-06",
+      "2021-07",
+      "2021-08",
+      "2021-09",
+      "2021-10",
+      "2021-11",
+      "2021-12",
+      "2023-01",
+      "2023-02",
+      "2023-03",
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2022-07",
+      "2022-08",
+      "2022-09",
+      "2022-10",
+      "2022-11",
+      "2022-12",
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04",
+      "2024-05",
+      "2024-06",
+      "2023-07",
+      "2023-08",
+      "2023-09",
+      "2023-10",
+      "2023-11",
+      "2023-12",
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2024-07",
+      "2024-08",
+      "2024-09",
+      "2024-10",
+      "2024-11",
+      "2024-12",
+      "2025-07",
+      "2025-08",
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12"
+    ],
+    "corrected_periods": [
+      "2021-01",
+      "2021-02",
+      "2021-03",
+      "2021-04",
+      "2021-05",
+      "2021-06",
+      "2021-07",
+      "2021-08",
+      "2021-09",
+      "2021-10",
+      "2021-11",
+      "2021-12",
+      "2022-01",
+      "2022-02",
+      "2022-03",
+      "2022-04",
+      "2022-05",
+      "2022-06",
+      "2022-07",
+      "2022-08",
+      "2022-09",
+      "2022-10",
+      "2022-11",
+      "2022-12",
+      "2023-01",
+      "2023-02",
+      "2023-03",
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2023-07",
+      "2023-08",
+      "2023-09",
+      "2023-10",
+      "2023-11",
+      "2023-12",
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04",
+      "2024-05",
+      "2024-06",
+      "2024-07",
+      "2024-08",
+      "2024-09",
+      "2024-10",
+      "2024-11",
+      "2024-12",
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12"
+    ],
+    "backward_edges_removed": [
+      [
+        "2022-06",
+        "2021-07"
+      ],
+      [
+        "2023-06",
+        "2022-07"
+      ],
+      [
+        "2024-06",
+        "2023-07"
+      ],
+      [
+        "2025-06",
+        "2024-07"
+      ]
+    ],
+    "changed_fields": [
+      "periods"
+    ],
+    "parameter_keys_values_units_preserved": true,
+    "initial_inventory_policy": "original_initial_inventory_at_first_calendar_month",
+    "original_files_modified": false,
+    "corrected_input_sha256": "44f9c67270be5c4446c2355ad61ef89b16e6ec7fbed137f932fff4b0eab151ed",
+    "sha256": "a992bde3db13f0f040cd7e1af9a1b865552551af295987183ab89bf1334fcc8f"
+  },
+  "original_ledger": {
+    "schema": "agrologistic-mvp3-s1i-v1-ledger",
+    "source_sha256": "6426d1b705872d148955839005d95f4aff06b6d6992d1e435fe2e252474afe7b",
+    "execution_authorized": false,
+    "modes": {
+      "det": {
+        "status": "active",
+        "next_K": 1,
+        "K_ref": null,
+        "baseline_input_sha256": null,
+        "receipts": []
+      },
+      "sto": {
+        "status": "active",
+        "next_K": 4,
+        "K_ref": null,
+        "baseline_input_sha256": "44f9c67270be5c4446c2355ad61ef89b16e6ec7fbed137f932fff4b0eab151ed",
+        "receipts": [
+          {
+            "K": 1,
+            "input_sha256": "e78b596e21ba8904fb34d161f3227d69d3c04d3ce3cac18a17ed446b211f45ed",
+            "validation_sha256": "de22c429f433e03b30c03721cd4c112c8f90d842412c91c66f10c19935195bfc",
+            "status": "optimal",
+            "satisfactory": false
+          },
+          {
+            "K": 2,
+            "input_sha256": "4ee1d00d647d5edafc1dc73013f50340d61cfe0b47cf96daf9a5c7ede216dab6",
+            "validation_sha256": "1b7490849df162174727731fdcf060bb16a134ba7313977a6ff9826e5123a12c",
+            "status": "optimal",
+            "satisfactory": false
+          },
+          {
+            "K": 3,
+            "input_sha256": "306ffbf15d110ecea0481085a0d65fc107cdc653db2215ec053479bc64f63793",
+            "validation_sha256": "9b27e4632703674430de5370dc81919aab603aafcefc1ba1539ea4b694817c42",
+            "status": "optimal",
+            "satisfactory": false
+          }
+        ]
+      }
+    },
+    "sha256": "f6c6e8f86b8e56e6faa10caa3c46a59553a572d618c23ab129c89b2d8bd86755"
+  },
+  "case_identity": {
+    "mode": "sto",
+    "K": 3,
+    "profile": "P0",
+    "source_sha256": "6426d1b705872d148955839005d95f4aff06b6d6992d1e435fe2e252474afe7b",
+    "input_sha256": "306ffbf15d110ecea0481085a0d65fc107cdc653db2215ec053479bc64f63793",
+    "source_input_sha256": "44f9c67270be5c4446c2355ad61ef89b16e6ec7fbed137f932fff4b0eab151ed",
+    "effective_input_sha256": "9eb184d45efc014298ddb5e90107e200395797f0f01d4d0e7cfda48b8ddcfd61"
+  },
+  "consistency": {
+    "same_source_and_baseline_as_K2": true,
+    "same_model_and_solver_except_log_path": true,
+    "case_reference_capacity_and_availability_unchanged": true,
+    "previous_receipts_exact": true,
+    "validation_hash_matches_ledger": true,
+    "dense_coverage_accepted": true
+  },
+  "review_scope": "Reuses conclusive independent validation of original dense vectors; verifies identities, receipts, complete metrics/metadata and accounting arithmetic without repeating full vector validation or loading all vectors into RAM.",
+  "validation": {
+    "schema_version": 1,
+    "validator_version": "mvp3-s1i-independent-residuals-v1",
+    "status": "accepted",
+    "failed_check_count": 0,
+    "absolute_tolerance": 1e-05,
+    "relative_tolerance": 1e-08,
+    "families": {
+      "usable_incumbent": {
+        "checked": 1,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "scenario_set": {
+        "checked": 1,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "finite_nonnegative": {
+        "checked": 27811839,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "probabilities": {
+        "checked": 1,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "dense_coverage": {
+        "checked": 1,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "frozen_network": {
+        "checked": 1,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "flow_indices": {
+        "checked": 13560480,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "duplicate_flow": {
+        "checked": 13560480,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "record_indices": {
+        "checked": 609660,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "duplicate_record": {
+        "checked": 609660,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "decision_indices": {
+        "checked": 215,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "duplicate_decision": {
+        "checked": 215,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "decision_complete": {
+        "checked": 215,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "binary_decision": {
+        "checked": 645,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "binary_upper": {
+        "checked": 645,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "existing_active": {
+        "checked": 146,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "noncandidate_capacity": {
+        "checked": 146,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "expansion_eligibility": {
+        "checked": 215,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "bulkification_eligibility": {
+        "checked": 215,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "expansion_bound": {
+        "checked": 215,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "bulkification_bound": {
+        "checked": 215,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "investment_activation": {
+        "checked": 215,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "static_capacity": {
+        "checked": 116100,
+        "failed": 0,
+        "max_residual": 5.820766091346741e-11
+      },
+      "reception_capacity": {
+        "checked": 116100,
+        "failed": 0,
+        "max_residual": 4.656612873077393e-10
+      },
+      "shipping_capacity": {
+        "checked": 116100,
+        "failed": 0,
+        "max_residual": 4.656612873077393e-10
+      },
+      "physical_static_basis": {
+        "checked": 116100,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "s1i_availability_bound": {
+        "checked": 348300,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "inventory_balance": {
+        "checked": 232200,
+        "failed": 0,
+        "max_residual": 6.984919309616089e-10
+      },
+      "candidate_activation": {
+        "checked": 69,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "candidate_zero_base": {
+        "checked": 207,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "s1i_reference_capacity": {
+        "checked": 111780,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "s1i_candidate_link": {
+        "checked": 111780,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "supply_balance": {
+        "checked": 39960,
+        "failed": 0,
+        "max_residual": 1.862645149230957e-09
+      },
+      "domestic_balance": {
+        "checked": 29160,
+        "failed": 0,
+        "max_residual": 4.656612873077393e-10
+      },
+      "export_bound": {
+        "checked": 10800,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "cost_reconstruction": {
+        "checked": 15,
+        "failed": 0,
+        "max_residual": 0.000133514404296875
+      },
+      "objective_reconstruction": {
+        "checked": 1,
+        "failed": 0,
+        "max_residual": 0.011474609375
+      }
+    },
+    "failure_samples": [],
+    "sample_limit": 30,
+    "reconstructed_costs": {
+      "opening": 0.0,
+      "candidate_capacity": 27781665000.0,
+      "expansion_fixed": 0.0,
+      "expansion_variable": 1347735375.0,
+      "bulkification_fixed": 0.0,
+      "bulkification_variable": 15605200.0,
+      "transport_od": 119273092338.89708,
+      "transport_dc": 205376601046.97028,
+      "transport_dd": 15942287854.53069,
+      "transport_oc": 0.0,
+      "storage": 29142936013.811028,
+      "unmet_demand": 27939970197.578644,
+      "emergency_static": 276011359685.7091,
+      "emergency_reception": 0.0,
+      "emergency_shipping": 0.0
+    },
+    "sparse_export_value_threshold": 0.0,
+    "cost_reconstruction_sparse_rounding_budgets": {
+      "opening": 0.0,
+      "candidate_capacity": 0.0,
+      "expansion_fixed": 0.0,
+      "expansion_variable": 0.0,
+      "bulkification_fixed": 0.0,
+      "bulkification_variable": 0.0,
+      "transport_od": 0.0,
+      "transport_dc": 0.0,
+      "transport_dd": 0.0,
+      "transport_oc": 0.0,
+      "storage": 0.0,
+      "unmet_demand": 0.0,
+      "emergency_static": 0.0,
+      "emergency_reception": 0.0,
+      "emergency_shipping": 0.0
+    },
+    "service_by_scenario": [
+      {
+        "scenario": "oferta_baixo__demanda_baixo",
+        "probability": 0.1111111111111111,
+        "input_demand_tons": 643826804.3691735,
+        "served_tons": 643826804.3691735,
+        "unmet_tons": 0.0,
+        "service_level": 1.0
+      },
+      {
+        "scenario": "oferta_baixo__demanda_base",
+        "probability": 0.1111111111111111,
+        "input_demand_tons": 677712425.6517606,
+        "served_tons": 677565246.6944315,
+        "unmet_tons": 147178.9573290807,
+        "service_level": 0.9997828297788881
+      },
+      {
+        "scenario": "oferta_baixo__demanda_alto",
+        "probability": 0.1111111111111111,
+        "input_demand_tons": 711598046.9343487,
+        "served_tons": 709779374.9581932,
+        "unmet_tons": 1818671.9761554813,
+        "service_level": 0.9974442425973615
+      },
+      {
+        "scenario": "oferta_base__demanda_baixo",
+        "probability": 0.1111111111111111,
+        "input_demand_tons": 643826804.3691735,
+        "served_tons": 643826804.3691735,
+        "unmet_tons": 0.0,
+        "service_level": 1.0
+      },
+      {
+        "scenario": "oferta_base__demanda_base",
+        "probability": 0.1111111111111111,
+        "input_demand_tons": 677712425.6517606,
+        "served_tons": 677712425.6517606,
+        "unmet_tons": 0.0,
+        "service_level": 1.0
+      },
+      {
+        "scenario": "oferta_base__demanda_alto",
+        "probability": 0.1111111111111111,
+        "input_demand_tons": 711598046.9343487,
+        "served_tons": 710769900.8480754,
+        "unmet_tons": 828146.0862733028,
+        "service_level": 0.9988362164710245
+      },
+      {
+        "scenario": "oferta_alto__demanda_baixo",
+        "probability": 0.1111111111111111,
+        "input_demand_tons": 643826804.3691735,
+        "served_tons": 643826804.3691735,
+        "unmet_tons": 0.0,
+        "service_level": 1.0
+      },
+      {
+        "scenario": "oferta_alto__demanda_base",
+        "probability": 0.1111111111111111,
+        "input_demand_tons": 677712425.6517606,
+        "served_tons": 677712425.6517606,
+        "unmet_tons": 0.0,
+        "service_level": 1.0
+      },
+      {
+        "scenario": "oferta_alto__demanda_alto",
+        "probability": 0.1111111111111111,
+        "input_demand_tons": 711598046.9343487,
+        "served_tons": 711598046.9343487,
+        "unmet_tons": 0.0,
+        "service_level": 1.0
+      }
+    ],
+    "mathematical_contract": {
+      "version": "mvp2-scalar-economic-det-sto-v1",
+      "route_policy": {
+        "route_filter_strategy": "connectivity_preserving_pareto",
+        "pareto_fraction": 0.2,
+        "route_top_k": null,
+        "connectivity_export_policy": "one_sink_per_product",
+        "use_direct_origin_customer": false,
+        "use_warehouse_transshipment": true
+      },
+      "selected_network_sha256": "7352445b5c816be485e70358e4abe2b8f2c96d6f3ab05f07ac266cf06b53f6ca",
+      "penalty_vector_sha256": "e0f93593659c35d14b85cdaddecbe020edb375376f5e30ae99b05bed876d276f",
+      "penalty_scope": "explicit_effective_vector",
+      "emergency_static_unit": "stock_tonnes_at_warehouse_period",
+      "emergency_reception_unit": "overflow_tonnes_in_period",
+      "objective": "investment_once_plus_expected_operation_and_three_penalties",
+      "historical_shared_slack_equivalent": false,
+      "terminal_inventory_policy": "free",
+      "penalty_vector": {
+        "unmet": [
+          [
+            "Aracaju - SE",
+            "Milho",
+            90000.0
+          ],
+          [
+            "Aracaju - SE",
+            "Soja",
+            90000.0
+          ],
+          [
+            "Belo Horizonte - MG",
+            "Milho",
+            90000.0
+          ],
+          [
+            "Belo Horizonte - MG",
+            "Soja",
+            90000.0
+          ],
+          [
+            "Belém - PA",
+            "Milho",
+            90000.0
+          ],
+          [
+            "Belém - PA",
+            "Soja",
+            90000.0
+          ],
+          [
+            "Boa Vista - RR",
+            "Milho",
+            90000.0
+          ],
+          [
+            "Boa Vista - RR",
+            "Soja",
+            90000.0
+          ],
+          [
+            "Brasília - DF",
+            "Milho",
+            90000.0
+          ],
+          [
+            "Brasília - DF",
+            "Soja",
+            90000.0
+          ],
+          [
+            "Campo Grande - MS",
+            "Milho",
+            90000.0
+          ],
+          [
+            "Campo Grande - MS",
+            "Soja",
+            90000.0
+          ],
+          [
+            "Cuiabá - MT",
+            "Milho",
+            90000.0
+          ],
+          [
+            "Cuiabá - MT",
+            "Soja",
+            90000.0
+          ],
+          [
+            "Curitiba - PR",
+            "Milho",
+            90000.0
+          ],
+          [
+            "Curitiba - PR",
+            "Soja",
+            90000.0
+          ],
+          [
+            "Florianópolis - SC",
+            "Milho",
+            90000.0
+          ],
+          [
+            "Florianópolis - SC",
+            "Soja",
+            90000.0
+          ],
+          [
+            "Fortaleza - CE",
+            "Milho",
+            90000.0
+          ],
+          [
+            "Fortaleza - CE",
+            "Soja",
+            90000.0
+          ],
+          [
+            "Goiânia - GO",
+            "Milho",
+            90000.0
+          ],
+          [
+            "Goiânia - GO",
+            "Soja",
+            90000.0
+          ],
+          [
+            "João Pessoa - PB",
+            "Milho",
+            90000.0
+          ],
+          [
+            "João Pessoa - PB",
+            "Soja",
+            90000.0
+          ],
+          [
+            "Macapá - AP",
+            "Milho",
+            90000.0
+          ],
+          [
+            "Macapá - AP",
+            "Soja",
+            90000.0
+          ],
+          [
+            "Maceió - AL",
+            "Milho",
+            90000.0
+          ],
+          [
+            "Maceió - AL",
+            "Soja",
+            90000.0
+          ],
+          [
+            "Manaus - AM",
+            "Milho",
+            90000.0
+          ],
+          [
+            "Manaus - AM",
+            "Soja",
+            90000.0
+          ],
+          [
+            "Natal - RN",
+            "Milho",
+            90000.0
+          ],
+          [
+            "Natal - RN",
+            "Soja",
+            90000.0
+          ],
+          [
+            "Palmas - TO",
+            "Milho",
+            90000.0
+          ],
+          [
+            "Palmas - TO",
+            "Soja",
+            90000.0
+          ],
+          [
+            "Porto Alegre - RS",
+            "Milho",
+            90000.0
+          ],
+          [
+            "Porto Alegre - RS",
+            "Soja",
+            90000.0
+          ],
+          [
+            "Porto Velho - RO",
+            "Milho",
+            90000.0
+          ],
+          [
+            "Porto Velho - RO",
+            "Soja",
+            90000.0
+          ],
+          [
+            "Recife - PE",
+            "Milho",
+            90000.0
+          ],
+          [
+            "Recife - PE",
+            "Soja",
+            90000.0
+          ],
+          [
+            "Rio Branco - AC",
+            "Milho",
+            90000.0
+          ],
+          [
+            "Rio Branco - AC",
+            "Soja",
+            90000.0
+          ],
+          [
+            "Rio de Janeiro - RJ",
+            "Milho",
+            90000.0
+          ],
+          [
+            "Rio de Janeiro - RJ",
+            "Soja",
+            90000.0
+          ],
+          [
+            "Salvador - BA",
+            "Milho",
+            90000.0
+          ],
+          [
+            "Salvador - BA",
+            "Soja",
+            90000.0
+          ],
+          [
+            "São Luís - MA | DOMESTICA",
+            "Milho",
+            90000.0
+          ],
+          [
+            "São Luís - MA | DOMESTICA",
+            "Soja",
+            90000.0
+          ],
+          [
+            "São Paulo - SP",
+            "Milho",
+            90000.0
+          ],
+          [
+            "São Paulo - SP",
+            "Soja",
+            90000.0
+          ],
+          [
+            "Teresina - PI",
+            "Milho",
+            90000.0
+          ],
+          [
+            "Teresina - PI",
+            "Soja",
+            90000.0
+          ],
+          [
+            "Vitória - ES | DOMESTICA",
+            "Milho",
+            90000.0
+          ],
+          [
+            "Vitória - ES | DOMESTICA",
+            "Soja",
+            90000.0
+          ]
+        ],
+        "static": [
+          [
+            "35.0287.0002-6",
+            45000.0
+          ],
+          [
+            "36.0287.0002-4",
+            45000.0
+          ],
+          [
+            "36.0287.0016-4",
+            45000.0
+          ],
+          [
+            "37.0287.0022-7",
+            45000.0
+          ],
+          [
+            "37.0287.0023-5",
+            45000.0
+          ],
+          [
+            "38.F781.0001-0",
+            45000.0
+          ],
+          [
+            "39.0000.0997-6",
+            45000.0
+          ],
+          [
+            "39.0287.0002-9",
+            45000.0
+          ],
+          [
+            "39.0287.0003-7",
+            45000.0
+          ],
+          [
+            "39.0287.0004-5",
+            45000.0
+          ],
+          [
+            "39.0287.0005-3",
+            45000.0
+          ],
+          [
+            "39.0287.0014-2",
+            45000.0
+          ],
+          [
+            "39.0287.0015-0",
+            45000.0
+          ],
+          [
+            "39.0287.0028-2",
+            45000.0
+          ],
+          [
+            "39.0287.0032-0",
+            45000.0
+          ],
+          [
+            "39.A473.0003-2",
+            45000.0
+          ],
+          [
+            "39.E052.0002-9",
+            45000.0
+          ],
+          [
+            "39.E386.0004-2",
+            45000.0
+          ],
+          [
+            "39.G015.0003-0",
+            45000.0
+          ],
+          [
+            "39.G730.0005-0",
+            45000.0
+          ],
+          [
+            "39.G811.0001-7",
+            45000.0
+          ],
+          [
+            "45.0287.0009-0",
+            45000.0
+          ],
+          [
+            "45.0287.0031-7",
+            45000.0
+          ],
+          [
+            "45.0287.0038-4",
+            45000.0
+          ],
+          [
+            "45.0287.0061-9",
+            45000.0
+          ],
+          [
+            "45.0287.0062-7",
+            45000.0
+          ],
+          [
+            "45.0287.0093-7",
+            45000.0
+          ],
+          [
+            "45.0287.0109-7",
+            45000.0
+          ],
+          [
+            "45.0287.0129-1",
+            45000.0
+          ],
+          [
+            "45.0287.0132-1",
+            45000.0
+          ],
+          [
+            "45.0287.0141-0",
+            45000.0
+          ],
+          [
+            "45.0287.0156-9",
+            45000.0
+          ],
+          [
+            "46.0287.0001-3",
+            45000.0
+          ],
+          [
+            "46.0287.0004-8",
+            45000.0
+          ],
+          [
+            "46.0287.0005-6",
+            45000.0
+          ],
+          [
+            "46.0287.0007-2",
+            45000.0
+          ],
+          [
+            "46.0287.0009-9",
+            45000.0
+          ],
+          [
+            "47.0287.0007-0",
+            45000.0
+          ],
+          [
+            "47.0287.0011-9",
+            45000.0
+          ],
+          [
+            "47.0287.0015-1",
+            45000.0
+          ],
+          [
+            "47.0287.0017-8",
+            45000.0
+          ],
+          [
+            "47.9481.0001-6",
+            45000.0
+          ],
+          [
+            "48.0287.0056-7",
+            45000.0
+          ],
+          [
+            "48.0287.0064-8",
+            45000.0
+          ],
+          [
+            "48.0287.0068-0",
+            45000.0
+          ],
+          [
+            "48.0287.0245-4",
+            45000.0
+          ],
+          [
+            "48.0287.0279-9",
+            45000.0
+          ],
+          [
+            "48.7963.0012-1",
+            45000.0
+          ],
+          [
+            "48.8790.0004-4",
+            45000.0
+          ],
+          [
+            "48.F619.0001-5",
+            45000.0
+          ],
+          [
+            "48.F852.0001-3",
+            45000.0
+          ],
+          [
+            "48.G253.0002-1",
+            45000.0
+          ],
+          [
+            "49.0287.0212-6",
+            45000.0
+          ],
+          [
+            "49.0287.0213-4",
+            45000.0
+          ],
+          [
+            "49.0287.0214-2",
+            45000.0
+          ],
+          [
+            "49.0287.0215-0",
+            45000.0
+          ],
+          [
+            "49.0287.0221-5",
+            45000.0
+          ],
+          [
+            "49.0287.0224-0",
+            45000.0
+          ],
+          [
+            "49.7195.0008-0",
+            45000.0
+          ],
+          [
+            "54.0287.0001-4",
+            45000.0
+          ],
+          [
+            "54.0287.0002-2",
+            45000.0
+          ],
+          [
+            "54.0287.0003-0",
+            45000.0
+          ],
+          [
+            "54.0287.0004-9",
+            45000.0
+          ],
+          [
+            "54.0287.0005-7",
+            45000.0
+          ],
+          [
+            "54.0287.0006-5",
+            45000.0
+          ],
+          [
+            "54.0287.0012-0",
+            45000.0
+          ],
+          [
+            "54.0287.0018-9",
+            45000.0
+          ],
+          [
+            "54.0287.0019-7",
+            45000.0
+          ],
+          [
+            "54.0287.0021-9",
+            45000.0
+          ],
+          [
+            "54.0287.0022-7",
+            45000.0
+          ],
+          [
+            "54.0287.0024-3",
+            45000.0
+          ],
+          [
+            "54.0287.0025-1",
+            45000.0
+          ],
+          [
+            "54.0287.0038-3",
+            45000.0
+          ],
+          [
+            "54.8634.0003-4",
+            45000.0
+          ],
+          [
+            "54.C642.0006-4",
+            45000.0
+          ],
+          [
+            "55.0287.0010-1",
+            45000.0
+          ],
+          [
+            "55.0287.0011-0",
+            45000.0
+          ],
+          [
+            "55.0287.0040-3",
+            45000.0
+          ],
+          [
+            "55.0287.0196-5",
+            45000.0
+          ],
+          [
+            "55.6751.0001-9",
+            45000.0
+          ],
+          [
+            "55.8684.0004-9",
+            45000.0
+          ],
+          [
+            "55.F764.0001-6",
+            45000.0
+          ],
+          [
+            "55.F764.0005-9",
+            45000.0
+          ],
+          [
+            "56.0000.1622-0",
+            45000.0
+          ],
+          [
+            "56.0287.0024-0",
+            45000.0
+          ],
+          [
+            "56.0287.0045-2",
+            45000.0
+          ],
+          [
+            "56.0287.0062-2",
+            45000.0
+          ],
+          [
+            "56.0287.0067-3",
+            45000.0
+          ],
+          [
+            "56.0287.0068-1",
+            45000.0
+          ],
+          [
+            "56.0287.0069-0",
+            45000.0
+          ],
+          [
+            "56.0287.0080-0",
+            45000.0
+          ],
+          [
+            "56.0287.0082-7",
+            45000.0
+          ],
+          [
+            "56.0287.0083-5",
+            45000.0
+          ],
+          [
+            "56.0287.0094-0",
+            45000.0
+          ],
+          [
+            "56.0287.0096-7",
+            45000.0
+          ],
+          [
+            "56.0287.0099-1",
+            45000.0
+          ],
+          [
+            "56.0287.0100-9",
+            45000.0
+          ],
+          [
+            "56.0287.0203-0",
+            45000.0
+          ],
+          [
+            "56.0287.0204-8",
+            45000.0
+          ],
+          [
+            "56.0287.0214-5",
+            45000.0
+          ],
+          [
+            "56.5104.0097-9",
+            45000.0
+          ],
+          [
+            "56.6158.0003-9",
+            45000.0
+          ],
+          [
+            "56.7681.0005-0",
+            45000.0
+          ],
+          [
+            "56.8634.0002-2",
+            45000.0
+          ],
+          [
+            "56.8643.0032-3",
+            45000.0
+          ],
+          [
+            "56.8643.0044-7",
+            45000.0
+          ],
+          [
+            "56.8643.0051-0",
+            45000.0
+          ],
+          [
+            "56.8643.0053-6",
+            45000.0
+          ],
+          [
+            "56.9180.0007-1",
+            45000.0
+          ],
+          [
+            "56.9691.0002-2",
+            45000.0
+          ],
+          [
+            "56.A873.0015-7",
+            45000.0
+          ],
+          [
+            "56.D757.0002-9",
+            45000.0
+          ],
+          [
+            "56.F091.0002-0",
+            45000.0
+          ],
+          [
+            "56.F194.0007-8",
+            45000.0
+          ],
+          [
+            "56.F194.0012-4",
+            45000.0
+          ],
+          [
+            "56.F764.0001-4",
+            45000.0
+          ],
+          [
+            "57.0287.0044-2",
+            45000.0
+          ],
+          [
+            "57.0287.0063-9",
+            45000.0
+          ],
+          [
+            "57.0287.0070-1",
+            45000.0
+          ],
+          [
+            "58.0287.0005-0",
+            45000.0
+          ],
+          [
+            "58.0287.0021-1",
+            45000.0
+          ],
+          [
+            "58.0287.0049-1",
+            45000.0
+          ],
+          [
+            "58.0287.0050-5",
+            45000.0
+          ],
+          [
+            "59.0287.0018-0",
+            45000.0
+          ],
+          [
+            "59.0287.0041-4",
+            45000.0
+          ],
+          [
+            "59.0287.0042-2",
+            45000.0
+          ],
+          [
+            "59.0287.0044-9",
+            45000.0
+          ],
+          [
+            "65.0287.0034-6",
+            45000.0
+          ],
+          [
+            "65.0287.0042-7",
+            45000.0
+          ],
+          [
+            "65.0287.0054-0",
+            45000.0
+          ],
+          [
+            "65.0287.0110-5",
+            45000.0
+          ],
+          [
+            "65.0287.0121-0",
+            45000.0
+          ],
+          [
+            "65.7651.0004-0",
+            45000.0
+          ],
+          [
+            "65.D826.0001-7",
+            45000.0
+          ],
+          [
+            "66.0287.0030-1",
+            45000.0
+          ],
+          [
+            "66.0287.0052-2",
+            45000.0
+          ],
+          [
+            "66.0287.0056-5",
+            45000.0
+          ],
+          [
+            "66.0287.0059-0",
+            45000.0
+          ],
+          [
+            "66.0287.0061-1",
+            45000.0
+          ],
+          [
+            "66.0287.0064-6",
+            45000.0
+          ],
+          [
+            "66.0287.0067-0",
+            45000.0
+          ],
+          [
+            "66.0287.0068-9",
+            45000.0
+          ],
+          [
+            "66.0287.0077-8",
+            45000.0
+          ],
+          [
+            "66.0333.0108-8",
+            45000.0
+          ],
+          [
+            "66.0446.0091-0",
+            45000.0
+          ],
+          [
+            "66.0461.0181-3",
+            45000.0
+          ],
+          [
+            "66.3566.0009-5",
+            45000.0
+          ],
+          [
+            "66.4902.0002-0",
+            45000.0
+          ],
+          [
+            "66.6923.0006-9",
+            45000.0
+          ],
+          [
+            "68.0287.0001-4",
+            45000.0
+          ],
+          [
+            "68.0287.0009-0",
+            45000.0
+          ],
+          [
+            "68.0287.0016-2",
+            45000.0
+          ],
+          [
+            "68.0287.0053-7",
+            45000.0
+          ],
+          [
+            "68.0287.0054-5",
+            45000.0
+          ],
+          [
+            "68.0287.0057-0",
+            45000.0
+          ],
+          [
+            "68.0287.0086-3",
+            45000.0
+          ],
+          [
+            "69.0287.0033-0",
+            45000.0
+          ],
+          [
+            "69.0287.0131-0",
+            45000.0
+          ],
+          [
+            "69.0287.0132-9",
+            45000.0
+          ],
+          [
+            "75.0287.0003-3",
+            45000.0
+          ],
+          [
+            "75.0287.0013-0",
+            45000.0
+          ],
+          [
+            "75.0287.0014-9",
+            45000.0
+          ],
+          [
+            "75.0287.0018-1",
+            45000.0
+          ],
+          [
+            "76.0287.0237-9",
+            45000.0
+          ],
+          [
+            "76.0399.0006-1",
+            45000.0
+          ],
+          [
+            "76.1276.0003-5",
+            45000.0
+          ],
+          [
+            "76.1685.0023-0",
+            45000.0
+          ],
+          [
+            "76.1685.0037-0",
+            45000.0
+          ],
+          [
+            "76.1812.0005-8",
+            45000.0
+          ],
+          [
+            "76.5641.0003-0",
+            45000.0
+          ],
+          [
+            "76.5641.0004-8",
+            45000.0
+          ],
+          [
+            "76.6026.0001-4",
+            45000.0
+          ],
+          [
+            "76.6026.0002-2",
+            45000.0
+          ],
+          [
+            "76.6628.0006-0",
+            45000.0
+          ],
+          [
+            "76.7556.0008-8",
+            45000.0
+          ],
+          [
+            "76.7556.0009-6",
+            45000.0
+          ],
+          [
+            "76.7556.0017-7",
+            45000.0
+          ],
+          [
+            "76.8280.0003-4",
+            45000.0
+          ],
+          [
+            "76.8711.0002-9",
+            45000.0
+          ],
+          [
+            "76.8855.0001-6",
+            45000.0
+          ],
+          [
+            "76.8855.0002-4",
+            45000.0
+          ],
+          [
+            "76.9370.0001-9",
+            45000.0
+          ],
+          [
+            "76.9370.0002-7",
+            45000.0
+          ],
+          [
+            "76.9474.0002-8",
+            45000.0
+          ],
+          [
+            "76.9862.0003-4",
+            45000.0
+          ],
+          [
+            "76.9862.0004-2",
+            45000.0
+          ],
+          [
+            "76.B753.0001-3",
+            45000.0
+          ],
+          [
+            "76.C543.0001-6",
+            45000.0
+          ],
+          [
+            "76.C543.0002-4",
+            45000.0
+          ],
+          [
+            "76.D598.0001-9",
+            45000.0
+          ],
+          [
+            "76.E585.0001-3",
+            45000.0
+          ],
+          [
+            "76.F503.0002-5",
+            45000.0
+          ],
+          [
+            "77.0287.0008-0",
+            45000.0
+          ],
+          [
+            "77.0287.0009-9",
+            45000.0
+          ],
+          [
+            "77.0287.0010-2",
+            45000.0
+          ],
+          [
+            "78.0287.0002-0",
+            45000.0
+          ],
+          [
+            "79.0287.0012-5",
+            45000.0
+          ],
+          [
+            "79.0287.0020-6",
+            45000.0
+          ],
+          [
+            "79.0300.0254-5",
+            45000.0
+          ],
+          [
+            "79.0300.0255-3",
+            45000.0
+          ],
+          [
+            "79.0466.0007-2",
+            45000.0
+          ],
+          [
+            "79.6296.0003-6",
+            45000.0
+          ],
+          [
+            "79.6690.0001-3",
+            45000.0
+          ],
+          [
+            "79.6753.0006-6",
+            45000.0
+          ],
+          [
+            "79.6753.0009-0",
+            45000.0
+          ],
+          [
+            "79.6753.0015-5",
+            45000.0
+          ],
+          [
+            "79.C376.0001-0",
+            45000.0
+          ],
+          [
+            "79.F828.0001-0",
+            45000.0
+          ],
+          [
+            "79.G140.0001-3",
+            45000.0
+          ],
+          [
+            "79.G239.0002-1",
+            45000.0
+          ],
+          [
+            "79.G438.0001-4",
+            45000.0
+          ],
+          [
+            "79.G448.0001-8",
+            45000.0
+          ],
+          [
+            "79.G590.0003-9",
+            45000.0
+          ],
+          [
+            "80.0287.0013-7",
+            45000.0
+          ],
+          [
+            "80.0287.0017-0",
+            45000.0
+          ]
+        ],
+        "reception": [
+          [
+            "35.0287.0002-6",
+            45000.0
+          ],
+          [
+            "36.0287.0002-4",
+            45000.0
+          ],
+          [
+            "36.0287.0016-4",
+            45000.0
+          ],
+          [
+            "37.0287.0022-7",
+            45000.0
+          ],
+          [
+            "37.0287.0023-5",
+            45000.0
+          ],
+          [
+            "38.F781.0001-0",
+            45000.0
+          ],
+          [
+            "39.0000.0997-6",
+            45000.0
+          ],
+          [
+            "39.0287.0002-9",
+            45000.0
+          ],
+          [
+            "39.0287.0003-7",
+            45000.0
+          ],
+          [
+            "39.0287.0004-5",
+            45000.0
+          ],
+          [
+            "39.0287.0005-3",
+            45000.0
+          ],
+          [
+            "39.0287.0014-2",
+            45000.0
+          ],
+          [
+            "39.0287.0015-0",
+            45000.0
+          ],
+          [
+            "39.0287.0028-2",
+            45000.0
+          ],
+          [
+            "39.0287.0032-0",
+            45000.0
+          ],
+          [
+            "39.A473.0003-2",
+            45000.0
+          ],
+          [
+            "39.E052.0002-9",
+            45000.0
+          ],
+          [
+            "39.E386.0004-2",
+            45000.0
+          ],
+          [
+            "39.G015.0003-0",
+            45000.0
+          ],
+          [
+            "39.G730.0005-0",
+            45000.0
+          ],
+          [
+            "39.G811.0001-7",
+            45000.0
+          ],
+          [
+            "45.0287.0009-0",
+            45000.0
+          ],
+          [
+            "45.0287.0031-7",
+            45000.0
+          ],
+          [
+            "45.0287.0038-4",
+            45000.0
+          ],
+          [
+            "45.0287.0061-9",
+            45000.0
+          ],
+          [
+            "45.0287.0062-7",
+            45000.0
+          ],
+          [
+            "45.0287.0093-7",
+            45000.0
+          ],
+          [
+            "45.0287.0109-7",
+            45000.0
+          ],
+          [
+            "45.0287.0129-1",
+            45000.0
+          ],
+          [
+            "45.0287.0132-1",
+            45000.0
+          ],
+          [
+            "45.0287.0141-0",
+            45000.0
+          ],
+          [
+            "45.0287.0156-9",
+            45000.0
+          ],
+          [
+            "46.0287.0001-3",
+            45000.0
+          ],
+          [
+            "46.0287.0004-8",
+            45000.0
+          ],
+          [
+            "46.0287.0005-6",
+            45000.0
+          ],
+          [
+            "46.0287.0007-2",
+            45000.0
+          ],
+          [
+            "46.0287.0009-9",
+            45000.0
+          ],
+          [
+            "47.0287.0007-0",
+            45000.0
+          ],
+          [
+            "47.0287.0011-9",
+            45000.0
+          ],
+          [
+            "47.0287.0015-1",
+            45000.0
+          ],
+          [
+            "47.0287.0017-8",
+            45000.0
+          ],
+          [
+            "47.9481.0001-6",
+            45000.0
+          ],
+          [
+            "48.0287.0056-7",
+            45000.0
+          ],
+          [
+            "48.0287.0064-8",
+            45000.0
+          ],
+          [
+            "48.0287.0068-0",
+            45000.0
+          ],
+          [
+            "48.0287.0245-4",
+            45000.0
+          ],
+          [
+            "48.0287.0279-9",
+            45000.0
+          ],
+          [
+            "48.7963.0012-1",
+            45000.0
+          ],
+          [
+            "48.8790.0004-4",
+            45000.0
+          ],
+          [
+            "48.F619.0001-5",
+            45000.0
+          ],
+          [
+            "48.F852.0001-3",
+            45000.0
+          ],
+          [
+            "48.G253.0002-1",
+            45000.0
+          ],
+          [
+            "49.0287.0212-6",
+            45000.0
+          ],
+          [
+            "49.0287.0213-4",
+            45000.0
+          ],
+          [
+            "49.0287.0214-2",
+            45000.0
+          ],
+          [
+            "49.0287.0215-0",
+            45000.0
+          ],
+          [
+            "49.0287.0221-5",
+            45000.0
+          ],
+          [
+            "49.0287.0224-0",
+            45000.0
+          ],
+          [
+            "49.7195.0008-0",
+            45000.0
+          ],
+          [
+            "54.0287.0001-4",
+            45000.0
+          ],
+          [
+            "54.0287.0002-2",
+            45000.0
+          ],
+          [
+            "54.0287.0003-0",
+            45000.0
+          ],
+          [
+            "54.0287.0004-9",
+            45000.0
+          ],
+          [
+            "54.0287.0005-7",
+            45000.0
+          ],
+          [
+            "54.0287.0006-5",
+            45000.0
+          ],
+          [
+            "54.0287.0012-0",
+            45000.0
+          ],
+          [
+            "54.0287.0018-9",
+            45000.0
+          ],
+          [
+            "54.0287.0019-7",
+            45000.0
+          ],
+          [
+            "54.0287.0021-9",
+            45000.0
+          ],
+          [
+            "54.0287.0022-7",
+            45000.0
+          ],
+          [
+            "54.0287.0024-3",
+            45000.0
+          ],
+          [
+            "54.0287.0025-1",
+            45000.0
+          ],
+          [
+            "54.0287.0038-3",
+            45000.0
+          ],
+          [
+            "54.8634.0003-4",
+            45000.0
+          ],
+          [
+            "54.C642.0006-4",
+            45000.0
+          ],
+          [
+            "55.0287.0010-1",
+            45000.0
+          ],
+          [
+            "55.0287.0011-0",
+            45000.0
+          ],
+          [
+            "55.0287.0040-3",
+            45000.0
+          ],
+          [
+            "55.0287.0196-5",
+            45000.0
+          ],
+          [
+            "55.6751.0001-9",
+            45000.0
+          ],
+          [
+            "55.8684.0004-9",
+            45000.0
+          ],
+          [
+            "55.F764.0001-6",
+            45000.0
+          ],
+          [
+            "55.F764.0005-9",
+            45000.0
+          ],
+          [
+            "56.0000.1622-0",
+            45000.0
+          ],
+          [
+            "56.0287.0024-0",
+            45000.0
+          ],
+          [
+            "56.0287.0045-2",
+            45000.0
+          ],
+          [
+            "56.0287.0062-2",
+            45000.0
+          ],
+          [
+            "56.0287.0067-3",
+            45000.0
+          ],
+          [
+            "56.0287.0068-1",
+            45000.0
+          ],
+          [
+            "56.0287.0069-0",
+            45000.0
+          ],
+          [
+            "56.0287.0080-0",
+            45000.0
+          ],
+          [
+            "56.0287.0082-7",
+            45000.0
+          ],
+          [
+            "56.0287.0083-5",
+            45000.0
+          ],
+          [
+            "56.0287.0094-0",
+            45000.0
+          ],
+          [
+            "56.0287.0096-7",
+            45000.0
+          ],
+          [
+            "56.0287.0099-1",
+            45000.0
+          ],
+          [
+            "56.0287.0100-9",
+            45000.0
+          ],
+          [
+            "56.0287.0203-0",
+            45000.0
+          ],
+          [
+            "56.0287.0204-8",
+            45000.0
+          ],
+          [
+            "56.0287.0214-5",
+            45000.0
+          ],
+          [
+            "56.5104.0097-9",
+            45000.0
+          ],
+          [
+            "56.6158.0003-9",
+            45000.0
+          ],
+          [
+            "56.7681.0005-0",
+            45000.0
+          ],
+          [
+            "56.8634.0002-2",
+            45000.0
+          ],
+          [
+            "56.8643.0032-3",
+            45000.0
+          ],
+          [
+            "56.8643.0044-7",
+            45000.0
+          ],
+          [
+            "56.8643.0051-0",
+            45000.0
+          ],
+          [
+            "56.8643.0053-6",
+            45000.0
+          ],
+          [
+            "56.9180.0007-1",
+            45000.0
+          ],
+          [
+            "56.9691.0002-2",
+            45000.0
+          ],
+          [
+            "56.A873.0015-7",
+            45000.0
+          ],
+          [
+            "56.D757.0002-9",
+            45000.0
+          ],
+          [
+            "56.F091.0002-0",
+            45000.0
+          ],
+          [
+            "56.F194.0007-8",
+            45000.0
+          ],
+          [
+            "56.F194.0012-4",
+            45000.0
+          ],
+          [
+            "56.F764.0001-4",
+            45000.0
+          ],
+          [
+            "57.0287.0044-2",
+            45000.0
+          ],
+          [
+            "57.0287.0063-9",
+            45000.0
+          ],
+          [
+            "57.0287.0070-1",
+            45000.0
+          ],
+          [
+            "58.0287.0005-0",
+            45000.0
+          ],
+          [
+            "58.0287.0021-1",
+            45000.0
+          ],
+          [
+            "58.0287.0049-1",
+            45000.0
+          ],
+          [
+            "58.0287.0050-5",
+            45000.0
+          ],
+          [
+            "59.0287.0018-0",
+            45000.0
+          ],
+          [
+            "59.0287.0041-4",
+            45000.0
+          ],
+          [
+            "59.0287.0042-2",
+            45000.0
+          ],
+          [
+            "59.0287.0044-9",
+            45000.0
+          ],
+          [
+            "65.0287.0034-6",
+            45000.0
+          ],
+          [
+            "65.0287.0042-7",
+            45000.0
+          ],
+          [
+            "65.0287.0054-0",
+            45000.0
+          ],
+          [
+            "65.0287.0110-5",
+            45000.0
+          ],
+          [
+            "65.0287.0121-0",
+            45000.0
+          ],
+          [
+            "65.7651.0004-0",
+            45000.0
+          ],
+          [
+            "65.D826.0001-7",
+            45000.0
+          ],
+          [
+            "66.0287.0030-1",
+            45000.0
+          ],
+          [
+            "66.0287.0052-2",
+            45000.0
+          ],
+          [
+            "66.0287.0056-5",
+            45000.0
+          ],
+          [
+            "66.0287.0059-0",
+            45000.0
+          ],
+          [
+            "66.0287.0061-1",
+            45000.0
+          ],
+          [
+            "66.0287.0064-6",
+            45000.0
+          ],
+          [
+            "66.0287.0067-0",
+            45000.0
+          ],
+          [
+            "66.0287.0068-9",
+            45000.0
+          ],
+          [
+            "66.0287.0077-8",
+            45000.0
+          ],
+          [
+            "66.0333.0108-8",
+            45000.0
+          ],
+          [
+            "66.0446.0091-0",
+            45000.0
+          ],
+          [
+            "66.0461.0181-3",
+            45000.0
+          ],
+          [
+            "66.3566.0009-5",
+            45000.0
+          ],
+          [
+            "66.4902.0002-0",
+            45000.0
+          ],
+          [
+            "66.6923.0006-9",
+            45000.0
+          ],
+          [
+            "68.0287.0001-4",
+            45000.0
+          ],
+          [
+            "68.0287.0009-0",
+            45000.0
+          ],
+          [
+            "68.0287.0016-2",
+            45000.0
+          ],
+          [
+            "68.0287.0053-7",
+            45000.0
+          ],
+          [
+            "68.0287.0054-5",
+            45000.0
+          ],
+          [
+            "68.0287.0057-0",
+            45000.0
+          ],
+          [
+            "68.0287.0086-3",
+            45000.0
+          ],
+          [
+            "69.0287.0033-0",
+            45000.0
+          ],
+          [
+            "69.0287.0131-0",
+            45000.0
+          ],
+          [
+            "69.0287.0132-9",
+            45000.0
+          ],
+          [
+            "75.0287.0003-3",
+            45000.0
+          ],
+          [
+            "75.0287.0013-0",
+            45000.0
+          ],
+          [
+            "75.0287.0014-9",
+            45000.0
+          ],
+          [
+            "75.0287.0018-1",
+            45000.0
+          ],
+          [
+            "76.0287.0237-9",
+            45000.0
+          ],
+          [
+            "76.0399.0006-1",
+            45000.0
+          ],
+          [
+            "76.1276.0003-5",
+            45000.0
+          ],
+          [
+            "76.1685.0023-0",
+            45000.0
+          ],
+          [
+            "76.1685.0037-0",
+            45000.0
+          ],
+          [
+            "76.1812.0005-8",
+            45000.0
+          ],
+          [
+            "76.5641.0003-0",
+            45000.0
+          ],
+          [
+            "76.5641.0004-8",
+            45000.0
+          ],
+          [
+            "76.6026.0001-4",
+            45000.0
+          ],
+          [
+            "76.6026.0002-2",
+            45000.0
+          ],
+          [
+            "76.6628.0006-0",
+            45000.0
+          ],
+          [
+            "76.7556.0008-8",
+            45000.0
+          ],
+          [
+            "76.7556.0009-6",
+            45000.0
+          ],
+          [
+            "76.7556.0017-7",
+            45000.0
+          ],
+          [
+            "76.8280.0003-4",
+            45000.0
+          ],
+          [
+            "76.8711.0002-9",
+            45000.0
+          ],
+          [
+            "76.8855.0001-6",
+            45000.0
+          ],
+          [
+            "76.8855.0002-4",
+            45000.0
+          ],
+          [
+            "76.9370.0001-9",
+            45000.0
+          ],
+          [
+            "76.9370.0002-7",
+            45000.0
+          ],
+          [
+            "76.9474.0002-8",
+            45000.0
+          ],
+          [
+            "76.9862.0003-4",
+            45000.0
+          ],
+          [
+            "76.9862.0004-2",
+            45000.0
+          ],
+          [
+            "76.B753.0001-3",
+            45000.0
+          ],
+          [
+            "76.C543.0001-6",
+            45000.0
+          ],
+          [
+            "76.C543.0002-4",
+            45000.0
+          ],
+          [
+            "76.D598.0001-9",
+            45000.0
+          ],
+          [
+            "76.E585.0001-3",
+            45000.0
+          ],
+          [
+            "76.F503.0002-5",
+            45000.0
+          ],
+          [
+            "77.0287.0008-0",
+            45000.0
+          ],
+          [
+            "77.0287.0009-9",
+            45000.0
+          ],
+          [
+            "77.0287.0010-2",
+            45000.0
+          ],
+          [
+            "78.0287.0002-0",
+            45000.0
+          ],
+          [
+            "79.0287.0012-5",
+            45000.0
+          ],
+          [
+            "79.0287.0020-6",
+            45000.0
+          ],
+          [
+            "79.0300.0254-5",
+            45000.0
+          ],
+          [
+            "79.0300.0255-3",
+            45000.0
+          ],
+          [
+            "79.0466.0007-2",
+            45000.0
+          ],
+          [
+            "79.6296.0003-6",
+            45000.0
+          ],
+          [
+            "79.6690.0001-3",
+            45000.0
+          ],
+          [
+            "79.6753.0006-6",
+            45000.0
+          ],
+          [
+            "79.6753.0009-0",
+            45000.0
+          ],
+          [
+            "79.6753.0015-5",
+            45000.0
+          ],
+          [
+            "79.C376.0001-0",
+            45000.0
+          ],
+          [
+            "79.F828.0001-0",
+            45000.0
+          ],
+          [
+            "79.G140.0001-3",
+            45000.0
+          ],
+          [
+            "79.G239.0002-1",
+            45000.0
+          ],
+          [
+            "79.G438.0001-4",
+            45000.0
+          ],
+          [
+            "79.G448.0001-8",
+            45000.0
+          ],
+          [
+            "79.G590.0003-9",
+            45000.0
+          ],
+          [
+            "80.0287.0013-7",
+            45000.0
+          ],
+          [
+            "80.0287.0017-0",
+            45000.0
+          ]
+        ]
+      }
+    },
+    "scope": "primal_feasibility_and_costs_not_global_optimality_or_historical_replication",
+    "export_vector_policy": "dense_full_precision_no_omission_budget",
+    "s1i_zero_penalties": {
+      "satisfactory": false,
+      "threshold": 1.0000000100000002e-05,
+      "scenario_totals": {
+        "oferta_baixo__demanda_baixo": {
+          "domestic": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 4.2764440877363086e-09,
+            "max_local": 0.0
+          },
+          "static": {
+            "declared": 3184594.0878794873,
+            "negative_residue": 0.0,
+            "physical": 3184594.0878794873,
+            "max_local": 566784.913277853
+          },
+          "reception": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 8.549250196665525e-10,
+            "max_local": 0.0
+          },
+          "shipping": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 8.831193554215133e-10,
+            "max_local": 0.0
+          }
+        },
+        "oferta_baixo__demanda_base": {
+          "domestic": {
+            "declared": 147178.9573290807,
+            "negative_residue": 0.0,
+            "physical": 147178.95732908478,
+            "max_local": 44308.29601206567
+          },
+          "static": {
+            "declared": 11130869.627587399,
+            "negative_residue": 0.0,
+            "physical": 11130869.627587399,
+            "max_local": 884404.92314687
+          },
+          "reception": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 6.521077011711895e-10,
+            "max_local": 0.0
+          },
+          "shipping": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 8.249116945080459e-10,
+            "max_local": 0.0
+          }
+        },
+        "oferta_baixo__demanda_alto": {
+          "domestic": {
+            "declared": 1818671.976155481,
+            "negative_residue": 0.0,
+            "physical": 1818671.9761554855,
+            "max_local": 167994.31727324147
+          },
+          "static": {
+            "declared": 18658186.417347506,
+            "negative_residue": 0.0,
+            "physical": 18658186.417347506,
+            "max_local": 1151226.2677469058
+          },
+          "reception": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 6.984919309616089e-10,
+            "max_local": 0.0
+          },
+          "shipping": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 8.36735125631094e-10,
+            "max_local": 0.0
+          }
+        },
+        "oferta_base__demanda_baixo": {
+          "domestic": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 3.919922164641321e-09,
+            "max_local": 0.0
+          },
+          "static": {
+            "declared": 329901.5522842462,
+            "negative_residue": 0.0,
+            "physical": 329901.5522842462,
+            "max_local": 302957.6991511792
+          },
+          "reception": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 1.2823875294998288e-09,
+            "max_local": 0.0
+          },
+          "shipping": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 1.8681021174415946e-09,
+            "max_local": 0.0
+          }
+        },
+        "oferta_base__demanda_base": {
+          "domestic": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 3.649802238214761e-09,
+            "max_local": 0.0
+          },
+          "static": {
+            "declared": 4239442.574274167,
+            "negative_residue": 0.0,
+            "physical": 4239442.574274167,
+            "max_local": 738775.8880850382
+          },
+          "reception": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 9.113136911764741e-10,
+            "max_local": 0.0
+          },
+          "shipping": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 9.958966984413564e-10,
+            "max_local": 0.0
+          }
+        },
+        "oferta_base__demanda_alto": {
+          "domestic": {
+            "declared": 828146.0862733027,
+            "negative_residue": 0.0,
+            "physical": 828146.086273307,
+            "max_local": 121085.06866345135
+          },
+          "static": {
+            "declared": 11892689.86543906,
+            "negative_residue": 0.0,
+            "physical": 11892689.86543906,
+            "max_local": 797093.1057744122
+          },
+          "reception": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 1.3515091268345714e-09,
+            "max_local": 0.0
+          },
+          "shipping": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 1.2732925824820995e-09,
+            "max_local": 0.0
+          }
+        },
+        "oferta_alto__demanda_baixo": {
+          "domestic": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 4.827597877010703e-09,
+            "max_local": 0.0
+          },
+          "static": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 0.0,
+            "max_local": 0.0
+          },
+          "reception": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 8.067218004725873e-10,
+            "max_local": 0.0
+          },
+          "shipping": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 1.861735654529184e-09,
+            "max_local": 0.0
+          }
+        },
+        "oferta_alto__demanda_base": {
+          "domestic": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 5.027686711400747e-09,
+            "max_local": 0.0
+          },
+          "static": {
+            "declared": 472296.7516611353,
+            "negative_residue": 0.0,
+            "physical": 472296.7516611353,
+            "max_local": 289860.9158439323
+          },
+          "reception": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 1.5306795830838382e-09,
+            "max_local": 0.0
+          },
+          "shipping": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 1.5670593711547554e-09,
+            "max_local": 0.0
+          }
+        },
+        "oferta_alto__demanda_alto": {
+          "domestic": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 4.787580110132694e-09,
+            "max_local": 0.0
+          },
+          "static": {
+            "declared": 5294291.060668853,
+            "negative_residue": 0.0,
+            "physical": 5294291.060668853,
+            "max_local": 524535.637944184
+          },
+          "reception": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 1.0804797057062387e-09,
+            "max_local": 0.0
+          },
+          "shipping": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 1.2141754268668592e-09,
+            "max_local": 0.0
+          }
+        }
+      },
+      "units": {
+        "domestic": "t",
+        "static": "t-period",
+        "reception": "t",
+        "shipping": "t"
+      }
+    }
+  },
+  "dense_coverage": {
+    "status": "accepted",
+    "vectors": {
+      "flows": {
+        "expected": 13560480,
+        "actual_unique": 13560480,
+        "missing": 0,
+        "extra": 0,
+        "duplicates": 0
+      },
+      "inventories": {
+        "expected": 232200,
+        "actual_unique": 232200,
+        "missing": 0,
+        "extra": 0,
+        "duplicates": 0
+      },
+      "unmet_demand": {
+        "expected": 29160,
+        "actual_unique": 29160,
+        "missing": 0,
+        "extra": 0,
+        "duplicates": 0
+      },
+      "emergency_capacity": {
+        "expected": 348300,
+        "actual_unique": 348300,
+        "missing": 0,
+        "extra": 0,
+        "duplicates": 0
+      },
+      "warehouse_decisions": {
+        "expected": 215,
+        "actual_unique": 215,
+        "missing": 0,
+        "extra": 0,
+        "duplicates": 0
+      }
+    }
+  },
+  "effective_parameters": {
+    "gurobi_version": [
+      14,
+      0,
+      0
+    ],
+    "configured": {
+      "Method": -1,
+      "Threads": 0,
+      "TimeLimit": 28800
+    },
+    "effective": {
+      "MIPGap": 0.0001,
+      "Seed": 0,
+      "Heuristics": 0.05,
+      "Presolve": -1,
+      "FeasibilityTol": 1e-06,
+      "IntFeasTol": 1e-05,
+      "ConcurrentMIP": 1,
+      "SoftMemLimit": "inf",
+      "Method": -1,
+      "Threads": 0,
+      "TimeLimit": 28800.0
+    },
+    "defaults": {
+      "MIPGap": 0.0001,
+      "Seed": 0,
+      "Heuristics": 0.05,
+      "Presolve": -1,
+      "FeasibilityTol": 1e-06,
+      "IntFeasTol": 1e-05,
+      "ConcurrentMIP": 1,
+      "SoftMemLimit": "inf",
+      "Method": -1,
+      "Threads": 0,
+      "TimeLimit": "inf"
+    },
+    "scope": "Selected parameter readback; broader telemetry is a later gate"
+  },
+  "cost_breakdown_BRL": {
+    "opening": 0.0,
+    "candidate_capacity": 27781665000.0,
+    "expansion_fixed": 0.0,
+    "expansion_variable": 1347735375.0,
+    "bulkification_fixed": 0.0,
+    "bulkification_variable": 15605200.0,
+    "transport_od": 119273092338.89708,
+    "transport_dc": 205376601046.97028,
+    "transport_oc": 0.0,
+    "transport_dd": 15942287854.53069,
+    "storage": 29142936013.810894,
+    "unmet_demand": 27939970197.578644,
+    "emergency_static": 276011359685.70917,
+    "emergency_reception": 0.0,
+    "emergency_shipping": 0.0
+  },
+  "aggregates": {
+    "expected_penalty_quantities": {
+      "domestic": 310444.11330642935,
+      "static": 6133585.770793539,
+      "reception": 0.0,
+      "shipping": 0.0
+    },
+    "units": {
+      "domestic": "t",
+      "static": "t-period",
+      "reception": "t",
+      "shipping": "t"
+    },
+    "scenarios_with_positive_penalty": {
+      "domestic": 3,
+      "static": 8,
+      "reception": 0,
+      "shipping": 0
+    },
+    "scenario_count": 9,
+    "expected_demand_t": 677712425.6517609,
+    "expected_served_t": 677401981.5384544,
+    "aggregate_service_ratio": 0.9995419235334102,
+    "min_scenario_service": {
+      "scenario": "oferta_baixo__demanda_alto",
+      "probability": 0.1111111111111111,
+      "input_demand_tons": 711598046.9343487,
+      "served_tons": 709779374.9581932,
+      "unmet_tons": 1818671.9761554813,
+      "service_level": 0.9974442425973615
+    },
+    "max_scenario_service": {
+      "scenario": "oferta_baixo__demanda_baixo",
+      "probability": 0.1111111111111111,
+      "input_demand_tons": 643826804.3691735,
+      "served_tons": 643826804.3691735,
+      "unmet_tons": 0.0,
+      "service_level": 1.0
+    },
+    "economic_cost_BRL": 398879922829.2089
+  },
+  "resources": {
+    "scheduler_elapsed_seconds": 5619,
+    "step_elapsed_seconds": 5618,
+    "root_cpus": 32,
+    "step_cpus": 64,
+    "node": "r1i3n12",
+    "memory_requested": "384G",
+    "step_MaxRSS_KiB": 217374740,
+    "step_MaxRSS_GiB": 207.30470657348633,
+    "solver_peak_memory_decimal_GB": 295.498700808,
+    "timings": {
+      "model_build_seconds": 266.21369539387524,
+      "optimization_seconds": 5026.678295103833,
+      "result_extraction_seconds": 67.45500547625124,
+      "solver_reported_runtime_seconds": 5020.452289104462
+    },
+    "wall_seconds": 5603.387176182121,
+    "resource_scope": "Slurm MaxRSS and solver peak memory are distinct measurements; not a matched hardware performance comparison."
+  },
+  "native_observations": {
+    "gurobi_status_code": 2,
+    "gurobi_status_name": "OPTIMAL",
+    "solution_count": 5,
+    "node_count": 82.0,
+    "iteration_count": 2614735.0
+  },
+  "continuation": {
+    "sto_status": "active",
+    "next_K": 4,
+    "K_ref": null,
+    "DET_preserved_K_ref": 4,
+    "same_source_package": true,
+    "prepared_resources": {
+      "partition": "intel-512",
+      "memory": "384G",
+      "cpus_per_task": 32,
+      "native_limit_seconds": 28800,
+      "allocation_limit_seconds": 43200
+    },
+    "new_job_submitted": false
+  },
+  "agent_actions": {
+    "optimizer_calls": 0,
+    "native_imports": 0,
+    "NPAD_actions": 0,
+    "merge": false
+  }
+}

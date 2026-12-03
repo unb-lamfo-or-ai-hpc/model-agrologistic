@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-02",
+  "package": "C:\\Users\\cvict\\.codex\\worktrees\\agro-mvp3-s1-native\\agro-gurobi-20261112\\output\\mvp3-policy-entry-20261202-v1.zip",
+  "sha256": "16b4f3ed6d57d4d5a2bd7824d647636a3156d926b9e7194731d7815927da1587",
+  "bytes": 6846,
+  "manifest": {
+    "schema": "agrologistic-mvp3-policy-entry-v1",
+    "date": "2026-12-02",
+    "scientific_source_sha256": "6426d1b705872d148955839005d95f4aff06b6d6992d1e435fe2e252474afe7b",
+    "reuse_existing_stage": "mvp3-single-case-20261201-v2",
+    "K": 4,
+    "first_window_cases": [
+      {
+        "mode": "det",
+        "profile": "P3"
+      },
+      {
+        "mode": "det",
+        "profile": "P4"
+      },
+      {
+        "mode": "sto",
+        "profile": "P3"
+      },
+      {
+        "mode": "sto",
+        "profile": "P4"
+      }
+    ],
+    "reference_ledger_sha256": {
+      "det": "9ceb2e40c54efb240734e05e8383c1c559ed1ab02a53a6cbfea008a15e04e234",
+      "sto": "7149d237fa1232541641c72095172a3d9b9a84147ce908c391f3a7844225b873"
+    },
+    "files": {
+      "scripts/run_mvp3_policy_case.py": "8be319b4c4f84286c2909dc9d0eaaa7f35e331b64a8e6ab798a38688bb4bf2b7",
+      "scripts/npad_mvp3_policy_job.sh": "bccc52c1d1a490e919d0ccd135f50a5ea3c4e70a798a17b03f5a9b434d3a3f0d",
+      "scripts/npad_mvp3_policy_manual.sh": "c291ca42d7f9cfaea360aac5c7c03a2c22444d6dc89f4bec435b82acc7fe3ed8"
+    },
+    "optimizer_calls_during_preparation": 0,
+    "execution_authorized": false,
+    "native_limit_seconds": 28800,
+    "allocation_limit_seconds": 43200,
+    "original_source_inputs_ledgers_modified": false,
+    "no_automatic_follow_on": true
+  },
+  "local_checks": {
+    "pytest": "11 passed; no native imports or solver",
+    "bash_syntax": "both scripts passed bash -n; no script execution",
+    "ruff": "All checks passed; policy entry and its targeted tests",
+    "handoff_consistency": "Reference stops, preserved OOM, profile rows, package manifest and manual hash checked"
+  },
+  "merge": false,
+  "NPAD_actions": 0,
+  "optimizer_calls": 0,
+  "new_jobs_submitted": 0
+}

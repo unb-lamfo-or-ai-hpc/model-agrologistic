@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-02",
+  "package": "C:\\Users\\cvict\\.codex\\worktrees\\agro-mvp3-s1-native\\agro-gurobi-20261112\\output\\mvp3-beta-frontier-20261202-v1.zip",
+  "sha256": "f26accbf3abc7a70dea6f8a6900a3f6c1e110834f1c4c8a0a1b1289ea0d550d3",
+  "bytes": 12579,
+  "manifest": {
+    "schema": "agrologistic-beta-frontier-manual-package-v1",
+    "date": "2026-12-02",
+    "scientific_source_sha256": "6426d1b705872d148955839005d95f4aff06b6d6992d1e435fe2e252474afe7b",
+    "authorization": "Researcher explicitly authorized beta90/K1 DET/STO, first-success stop, beta95 reuse and conditional K2",
+    "execution_authorized": true,
+    "execution_control": "Human-only NPAD; no automatic next case",
+    "initial_cases": [
+      {
+        "mode": "det",
+        "profile": "P1",
+        "beta": 0.9,
+        "alpha": null,
+        "K": 1
+      },
+      {
+        "mode": "sto",
+        "profile": "P1",
+        "beta": 0.9,
+        "alpha": null,
+        "K": 1
+      }
+    ],
+    "existing_stage": "mvp3-single-case-20261201-v2",
+    "P0_ledgers_modified": false,
+    "Kref_4_unchanged": true,
+    "native_limit_seconds": 28800,
+    "allocation_limit_seconds": 43200,
+    "cpus_per_task": 32,
+    "memory_by_mode": {
+      "det": "192G",
+      "sto": "384G"
+    },
+    "license_selected_in_owned_child_only": true,
+    "optimizer_calls_during_preparation": 0,
+    "files": {
+      "scripts/run_mvp3_beta_frontier.py": "c022d8fd75d55adbacedaaa190f56a24e1bb2d9d228d2bee560e8b317c598888",
+      "scripts/run_mvp3_policy_case.py": "8be319b4c4f84286c2909dc9d0eaaa7f35e331b64a8e6ab798a38688bb4bf2b7",
+      "scripts/npad_mvp3_beta_job.sh": "d7944651fbce48665681a22c9ade1ad4f65b096308429f37def512aa2e48723e",
+      "scripts/npad_mvp3_beta_manual.sh": "2da7a99da6304384fdbab3521ef5df3649d713f10f5eb4aae5be2c806b18d0b0",
+      "known-K3-witnesses.json": "498352d7e4587681af655c64f5eadc5ce6cf18162f17f39e72838e8c8c2ae5c8"
+    }
+  },
+  "checks": {
+    "targeted_pytest": "13 passed; native solver mocked or absent",
+    "ruff": "All checks passed",
+    "bash_syntax": "Both scripts passed bash -n"
+  },
+  "optimizer_calls": 0,
+  "native_imports": 0,
+  "NPAD_actions": 0,
+  "new_jobs_submitted": 0,
+  "merge": false
+}
