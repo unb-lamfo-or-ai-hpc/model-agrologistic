@@ -1,0 +1,523 @@
+{
+  "schema": "agrologistic-mvp3-scientific-return-review-v1",
+  "review_date": "2026-12-01",
+  "archive": {
+    "local_path": "C:\\Users\\cvict\\OneDrive - unb.br\\Posdoc\\Temp Codex\\model-agrologistic\\mvp3-P0-det-K1-results.tgz",
+    "sha256": "2ba827bc9db63850bbf6657621c436892bd252c21e8cbeb099e8fceaa1e7b411",
+    "sha256_verified": true,
+    "original_modified": false
+  },
+  "request": {
+    "bundle": "/home/vrrcelestino/model-agrologistic-mvp30/mvp3-single-case-20261201-v1/inputs/normalized-v2",
+    "population": 215,
+    "mode": "det",
+    "K": 1,
+    "profile": "P0",
+    "source_sha256": "74d54774a779ce2e4bdfd84f239b51d5640b0b68f300ca604d606ab72d7f5a8b",
+    "previous_ledger": null,
+    "started_at_utc": "2026-12-01T11:54:12.663848+00:00",
+    "allocation": {
+      "SLURM_JOB_ID": "2304980",
+      "SLURM_STEP_ID": "0",
+      "SLURM_CPUS_PER_TASK": "32",
+      "SLURM_JOB_NODELIST": "r1i3n3"
+    },
+    "affinity_cpus": 32,
+    "native_time_limit_seconds": 28800,
+    "wall_limit_seconds": 43140
+  },
+  "summary": {
+    "mode": "det",
+    "profile": "P0",
+    "K": 1,
+    "status": "optimal",
+    "has_solution": true,
+    "objective": 11112846511334.77,
+    "common_relative_gap": 1.1643283277177606e-05,
+    "objective_bound": 11112717121314.822,
+    "independent_validation": "accepted",
+    "satisfactory": false,
+    "continuation": {
+      "status": "active",
+      "next_K": 2,
+      "K_ref": null,
+      "baseline_input_sha256": "fed875c1d239fc0282eeaf5b8656ed6511facd328f81b926698863a9f3b2fd3b",
+      "receipts": [
+        {
+          "K": 1,
+          "input_sha256": "f60b59a50e915532c4716ee5de748b81e130ad1adc375206d4d930270a4e0a0e",
+          "validation_sha256": "9789990e3ad332db9454e3e259703a7ffdda266759658bd8c58800541b83002b",
+          "status": "optimal",
+          "satisfactory": false
+        }
+      ]
+    },
+    "wall_seconds": 217.6098772343248,
+    "new_case_automatically_launched": false
+  },
+  "scheduler": {
+    "job": 2304980,
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed_seconds": 223,
+    "root_cpus": 32,
+    "step_cpus": 64,
+    "step_MaxRSS_K": 5703000
+  },
+  "validation_scope": "Existing original-unit validator accepted the declared period sequence; no full replay performed in this review. Calendar chronology is a separate defect not covered by that acceptance.",
+  "validation": {
+    "schema_version": 1,
+    "validator_version": "mvp3-s1i-independent-residuals-v1",
+    "status": "accepted",
+    "failed_check_count": 0,
+    "absolute_tolerance": 1e-05,
+    "relative_tolerance": 1e-08,
+    "families": {
+      "usable_incumbent": {
+        "checked": 1,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "scenario_set": {
+        "checked": 1,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "finite_nonnegative": {
+        "checked": 3091351,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "probabilities": {
+        "checked": 1,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "dense_coverage": {
+        "checked": 1,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "frozen_network": {
+        "checked": 1,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "flow_indices": {
+        "checked": 1506720,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "duplicate_flow": {
+        "checked": 1506720,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "record_indices": {
+        "checked": 67740,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "duplicate_record": {
+        "checked": 67740,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "decision_indices": {
+        "checked": 215,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "duplicate_decision": {
+        "checked": 215,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "decision_complete": {
+        "checked": 215,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "binary_decision": {
+        "checked": 645,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "binary_upper": {
+        "checked": 645,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "existing_active": {
+        "checked": 146,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "noncandidate_capacity": {
+        "checked": 146,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "expansion_eligibility": {
+        "checked": 215,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "bulkification_eligibility": {
+        "checked": 215,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "expansion_bound": {
+        "checked": 215,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "bulkification_bound": {
+        "checked": 215,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "investment_activation": {
+        "checked": 215,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "static_capacity": {
+        "checked": 12900,
+        "failed": 0,
+        "max_residual": 5.820766091346741e-11
+      },
+      "reception_capacity": {
+        "checked": 12900,
+        "failed": 0,
+        "max_residual": 1.1641532182693481e-10
+      },
+      "shipping_capacity": {
+        "checked": 12900,
+        "failed": 0,
+        "max_residual": 1.1641532182693481e-10
+      },
+      "physical_static_basis": {
+        "checked": 12900,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "s1i_availability_bound": {
+        "checked": 38700,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "inventory_balance": {
+        "checked": 25800,
+        "failed": 0,
+        "max_residual": 2.3283064365386963e-10
+      },
+      "candidate_activation": {
+        "checked": 69,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "candidate_zero_base": {
+        "checked": 207,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "s1i_reference_capacity": {
+        "checked": 12420,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "s1i_candidate_link": {
+        "checked": 12420,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "supply_balance": {
+        "checked": 4440,
+        "failed": 0,
+        "max_residual": 1.862645149230957e-09
+      },
+      "domestic_balance": {
+        "checked": 3240,
+        "failed": 0,
+        "max_residual": 4.656612873077393e-10
+      },
+      "export_bound": {
+        "checked": 1200,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "cost_reconstruction": {
+        "checked": 15,
+        "failed": 0,
+        "max_residual": 0.0
+      },
+      "objective_reconstruction": {
+        "checked": 1,
+        "failed": 0,
+        "max_residual": 0.013671875
+      }
+    },
+    "failure_samples": [],
+    "sample_limit": 30,
+    "reconstructed_costs": {
+      "opening": 0.0,
+      "candidate_capacity": 9260555000.0,
+      "expansion_fixed": 0.0,
+      "expansion_variable": 355816125.0,
+      "bulkification_fixed": 0.0,
+      "bulkification_variable": 231530000.0,
+      "transport_od": 139473946817.05573,
+      "transport_dc": 213632910150.45636,
+      "transport_dd": 9050770324.450626,
+      "transport_oc": 0.0,
+      "storage": 11342939550.067446,
+      "unmet_demand": 5923929759955.963,
+      "emergency_static": 1077334836869.873,
+      "emergency_reception": 2580316756292.885,
+      "emergency_shipping": 1147916690249.005
+    },
+    "sparse_export_value_threshold": 0.0,
+    "cost_reconstruction_sparse_rounding_budgets": {
+      "opening": 0.0,
+      "candidate_capacity": 0.0,
+      "expansion_fixed": 0.0,
+      "expansion_variable": 0.0,
+      "bulkification_fixed": 0.0,
+      "bulkification_variable": 0.0,
+      "transport_od": 0.0,
+      "transport_dc": 0.0,
+      "transport_dd": 0.0,
+      "transport_oc": 0.0,
+      "storage": 0.0,
+      "unmet_demand": 0.0,
+      "emergency_static": 0.0,
+      "emergency_reception": 0.0,
+      "emergency_shipping": 0.0
+    },
+    "service_by_scenario": [
+      {
+        "scenario": null,
+        "probability": 1.0,
+        "input_demand_tons": 677712425.6517606,
+        "served_tons": 611890983.8744729,
+        "unmet_tons": 65821441.77728851,
+        "service_level": 0.9028770326676735
+      }
+    ],
+    "scope": "primal_feasibility_and_costs_not_global_optimality_or_historical_replication",
+    "export_vector_policy": "dense_full_precision_no_omission_budget",
+    "s1i_zero_penalties": {
+      "satisfactory": false,
+      "threshold": 1.0000000100000002e-05,
+      "scenario_totals": {
+        "None": {
+          "domestic": {
+            "declared": 65821441.77728857,
+            "negative_residue": 0.0,
+            "physical": 65821441.77728858,
+            "max_local": 979951.416095269
+          },
+          "static": {
+            "declared": 23940774.152663846,
+            "negative_residue": 0.0,
+            "physical": 23940774.152663846,
+            "max_local": 547910.7799665101
+          },
+          "reception": {
+            "declared": 57340372.3620641,
+            "negative_residue": 0.0,
+            "physical": 57340372.3620641,
+            "max_local": 5590142.563937865
+          },
+          "shipping": {
+            "declared": 25509259.78331122,
+            "negative_residue": 0.0,
+            "physical": 25509259.78331122,
+            "max_local": 5522262.563937865
+          }
+        }
+      },
+      "units": {
+        "domestic": "t",
+        "static": "t-period",
+        "reception": "t",
+        "shipping": "t"
+      }
+    }
+  },
+  "cost_breakdown": {
+    "opening": 0.0,
+    "candidate_capacity": 9260555000.0,
+    "expansion_fixed": 0.0,
+    "expansion_variable": 355816125.0,
+    "bulkification_fixed": 0.0,
+    "bulkification_variable": 231530000.0,
+    "transport_od": 139473946817.05573,
+    "transport_dc": 213632910150.45636,
+    "transport_oc": 0.0,
+    "transport_dd": 9050770324.450626,
+    "storage": 11342939550.067446,
+    "unmet_demand": 5923929759955.963,
+    "emergency_static": 1077334836869.873,
+    "emergency_reception": 2580316756292.885,
+    "emergency_shipping": 1147916690249.005
+  },
+  "timings": {
+    "model_build_seconds": 26.557922642678022,
+    "optimization_seconds": 157.17945023812354,
+    "result_extraction_seconds": 6.55869978480041,
+    "solver_reported_runtime_seconds": 156.5034430027008
+  },
+  "effective_native_parameters": {
+    "gurobi_version": [
+      14,
+      0,
+      0
+    ],
+    "configured": {
+      "Method": -1,
+      "Threads": 0,
+      "TimeLimit": 28800
+    },
+    "effective": {
+      "MIPGap": 0.0001,
+      "Seed": 0,
+      "Heuristics": 0.05,
+      "Presolve": -1,
+      "FeasibilityTol": 1e-06,
+      "IntFeasTol": 1e-05,
+      "ConcurrentMIP": 1,
+      "SoftMemLimit": "inf",
+      "Method": -1,
+      "Threads": 0,
+      "TimeLimit": 28800.0
+    },
+    "defaults": {
+      "MIPGap": 0.0001,
+      "Seed": 0,
+      "Heuristics": 0.05,
+      "Presolve": -1,
+      "FeasibilityTol": 1e-06,
+      "IntFeasTol": 1e-05,
+      "ConcurrentMIP": 1,
+      "SoftMemLimit": "inf",
+      "Method": -1,
+      "Threads": 0,
+      "TimeLimit": "inf"
+    },
+    "scope": "Selected parameter readback; broader telemetry is a later gate"
+  },
+  "chronology": {
+    "det_periods": [
+      "2021-01",
+      "2021-02",
+      "2021-03",
+      "2021-04",
+      "2021-05",
+      "2021-06",
+      "2022-01",
+      "2022-02",
+      "2022-03",
+      "2022-04",
+      "2022-05",
+      "2022-06",
+      "2021-07",
+      "2021-08",
+      "2021-09",
+      "2021-10",
+      "2021-11",
+      "2021-12",
+      "2023-01",
+      "2023-02",
+      "2023-03",
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2022-07",
+      "2022-08",
+      "2022-09",
+      "2022-10",
+      "2022-11",
+      "2022-12",
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04",
+      "2024-05",
+      "2024-06",
+      "2023-07",
+      "2023-08",
+      "2023-09",
+      "2023-10",
+      "2023-11",
+      "2023-12",
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2024-07",
+      "2024-08",
+      "2024-09",
+      "2024-10",
+      "2024-11",
+      "2024-12",
+      "2025-07",
+      "2025-08",
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12"
+    ],
+    "sto_same_order": true,
+    "backward_edges_with_actual_stock": [
+      {
+        "from": "2022-06",
+        "to": "2021-07",
+        "carried_inventory_t": 4547583.211300702,
+        "positive_records": 161,
+        "max_stock_t": 300000.0
+      },
+      {
+        "from": "2023-06",
+        "to": "2022-07",
+        "carried_inventory_t": 4930921.135422229,
+        "positive_records": 161,
+        "max_stock_t": 300000.0
+      },
+      {
+        "from": "2024-06",
+        "to": "2023-07",
+        "carried_inventory_t": 3975958.4041594327,
+        "positive_records": 128,
+        "max_stock_t": 300000.0
+      },
+      {
+        "from": "2025-06",
+        "to": "2024-07",
+        "carried_inventory_t": 4734779.377992402,
+        "positive_records": 150,
+        "max_stock_t": 300000.0
+      }
+    ],
+    "builder": "src/logic/optimization_gurobipy_stochastic.py:759",
+    "validator": "src/logic/solution_validation.py:332",
+    "disposition": "Preserve v1 result as diagnostic of supplied sequence; withhold calendar-based scientific interpretation and K2 recommendation pending explicit corrected derivative, seals and targeted no-solver chronology tests. Do not mutate original bundle, ledger or running STO."
+  },
+  "sto_operator_report": {
+    "actual_job": 2304983,
+    "state": "RUNNING",
+    "elapsed_seconds": 11,
+    "node": "r1i3n3",
+    "test_only_prediction": 2304982,
+    "test_only_prediction_is_submission": false
+  },
+  "agent_actions": {
+    "optimizer_calls": 0,
+    "npad_actions": 0,
+    "merge": false
+  }
+}

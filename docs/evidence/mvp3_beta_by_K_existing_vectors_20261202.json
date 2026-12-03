@@ -1,0 +1,633 @@
+{
+  "schema": "agrologistic-beta-by-K-existing-vectors-v1",
+  "date": "2026-12-02",
+  "scope": "Original P0 incumbent witnesses, not maximized service or minimum feasible K proof",
+  "optimizer_calls": 0,
+  "originals_modified": false,
+  "rows": [
+    {
+      "mode": "det",
+      "K": 1,
+      "job": 2305143,
+      "archive": "mvp3-P0-det-K1-results-v2-terminal.tgz",
+      "sha256": "450b5875432e198222ccbbd8f26dadef3392bc43c66ec4cb535573d194ee295f",
+      "sha256_verified": true,
+      "unmet_records_count": 3240,
+      "product_scenario_rows": [
+        {
+          "scenario": "deterministic",
+          "product": "Milho",
+          "demand_t": 399952225.65176076,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "deterministic",
+          "product": "Soja",
+          "demand_t": 277760200.0,
+          "unmet_t": 62432738.87295338,
+          "service_fraction": 0.7752279164799227,
+          "beta_090_satisfied": false,
+          "beta_095_satisfied": false
+        }
+      ],
+      "minimum_product_scenario_service_fraction": 0.7752279164799227,
+      "all_beta_090_rows_satisfied": false,
+      "all_beta_095_rows_satisfied": false
+    },
+    {
+      "mode": "det",
+      "K": 2,
+      "job": 2305301,
+      "archive": "mvp3-P0-det-K2-results-v2-terminal.tgz",
+      "sha256": "e30136e0052b484e83703de3b522228c8f62c76da1c0d13aa86268cbe4dd6053",
+      "sha256_verified": true,
+      "unmet_records_count": 3240,
+      "product_scenario_rows": [
+        {
+          "scenario": "deterministic",
+          "product": "Milho",
+          "demand_t": 399952225.65176076,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "deterministic",
+          "product": "Soja",
+          "demand_t": 277760200.0,
+          "unmet_t": 29237756.067880534,
+          "service_fraction": 0.8947374171393867,
+          "beta_090_satisfied": false,
+          "beta_095_satisfied": false
+        }
+      ],
+      "minimum_product_scenario_service_fraction": 0.8947374171393867,
+      "all_beta_090_rows_satisfied": false,
+      "all_beta_095_rows_satisfied": false
+    },
+    {
+      "mode": "det",
+      "K": 3,
+      "job": 2305326,
+      "archive": "mvp3-P0-det-K3-results-v2-terminal.tgz",
+      "sha256": "ebf6e9ad4c4f6e952ed0024a1230ea56c4a3f492b9c1f38551f0c5a6a034858d",
+      "sha256_verified": true,
+      "unmet_records_count": 3240,
+      "product_scenario_rows": [
+        {
+          "scenario": "deterministic",
+          "product": "Milho",
+          "demand_t": 399952225.65176076,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "deterministic",
+          "product": "Soja",
+          "demand_t": 277760200.0,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        }
+      ],
+      "minimum_product_scenario_service_fraction": 1.0,
+      "all_beta_090_rows_satisfied": true,
+      "all_beta_095_rows_satisfied": true
+    },
+    {
+      "mode": "sto",
+      "K": 1,
+      "job": 2305292,
+      "archive": "mvp3-P0-sto-K1-results-v2-terminal.tgz",
+      "sha256": "2a47512ce95796b95650fb19f1ee8dfeeed5d15cae282120c88cb197685b138c",
+      "sha256_verified": true,
+      "unmet_records_count": 29160,
+      "product_scenario_rows": [
+        {
+          "scenario": "oferta_alto__demanda_alto",
+          "product": "Milho",
+          "demand_t": 419949836.9343488,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_alto__demanda_alto",
+          "product": "Soja",
+          "demand_t": 291648210.0,
+          "unmet_t": 54959924.176759936,
+          "service_fraction": 0.8115540493913542,
+          "beta_090_satisfied": false,
+          "beta_095_satisfied": false
+        },
+        {
+          "scenario": "oferta_alto__demanda_baixo",
+          "product": "Milho",
+          "demand_t": 379954614.3691727,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_alto__demanda_baixo",
+          "product": "Soja",
+          "demand_t": 263872190.0,
+          "unmet_t": 38106428.74505941,
+          "service_fraction": 0.8555875526516856,
+          "beta_090_satisfied": false,
+          "beta_095_satisfied": false
+        },
+        {
+          "scenario": "oferta_alto__demanda_base",
+          "product": "Milho",
+          "demand_t": 399952225.65176076,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_alto__demanda_base",
+          "product": "Soja",
+          "demand_t": 277760200.0,
+          "unmet_t": 46471074.1921389,
+          "service_fraction": 0.8326935457558754,
+          "beta_090_satisfied": false,
+          "beta_095_satisfied": false
+        },
+        {
+          "scenario": "oferta_baixo__demanda_alto",
+          "product": "Milho",
+          "demand_t": 419949836.9343488,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_baixo__demanda_alto",
+          "product": "Soja",
+          "demand_t": 291648210.0,
+          "unmet_t": 74369650.42361222,
+          "service_fraction": 0.7450022051442996,
+          "beta_090_satisfied": false,
+          "beta_095_satisfied": false
+        },
+        {
+          "scenario": "oferta_baixo__demanda_baixo",
+          "product": "Milho",
+          "demand_t": 379954614.3691727,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_baixo__demanda_baixo",
+          "product": "Soja",
+          "demand_t": 263872190.0,
+          "unmet_t": 61436903.5419988,
+          "service_fraction": 0.7671717374157587,
+          "beta_090_satisfied": false,
+          "beta_095_satisfied": false
+        },
+        {
+          "scenario": "oferta_baixo__demanda_base",
+          "product": "Milho",
+          "demand_t": 399952225.65176076,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_baixo__demanda_base",
+          "product": "Soja",
+          "demand_t": 277760200.0,
+          "unmet_t": 67585672.47741649,
+          "service_fraction": 0.7566761815500691,
+          "beta_090_satisfied": false,
+          "beta_095_satisfied": false
+        },
+        {
+          "scenario": "oferta_base__demanda_alto",
+          "product": "Milho",
+          "demand_t": 419949836.9343488,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_base__demanda_alto",
+          "product": "Soja",
+          "demand_t": 291648210.0,
+          "unmet_t": 69250796.00409395,
+          "service_fraction": 0.7625536738110138,
+          "beta_090_satisfied": false,
+          "beta_095_satisfied": false
+        },
+        {
+          "scenario": "oferta_base__demanda_baixo",
+          "product": "Milho",
+          "demand_t": 379954614.3691727,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_base__demanda_baixo",
+          "product": "Soja",
+          "demand_t": 263872190.0,
+          "unmet_t": 55367699.39972484,
+          "service_fraction": 0.7901722822714858,
+          "beta_090_satisfied": false,
+          "beta_095_satisfied": false
+        },
+        {
+          "scenario": "oferta_base__demanda_base",
+          "product": "Milho",
+          "demand_t": 399952225.65176076,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_base__demanda_base",
+          "product": "Soja",
+          "demand_t": 277760200.0,
+          "unmet_t": 62443107.04115065,
+          "service_fraction": 0.7751905887123114,
+          "beta_090_satisfied": false,
+          "beta_095_satisfied": false
+        }
+      ],
+      "minimum_product_scenario_service_fraction": 0.7450022051442996,
+      "all_beta_090_rows_satisfied": false,
+      "all_beta_095_rows_satisfied": false
+    },
+    {
+      "mode": "sto",
+      "K": 2,
+      "job": 2306130,
+      "archive": "mvp3-P0-sto-K2-m384-r1-terminal.tgz",
+      "sha256": "e1558afb1da4f12798ae7f6c6209c2ea55f571e56ec73b686db3c52dc67e00dd",
+      "sha256_verified": true,
+      "unmet_records_count": 29160,
+      "product_scenario_rows": [
+        {
+          "scenario": "oferta_alto__demanda_alto",
+          "product": "Milho",
+          "demand_t": 419949836.9343488,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_alto__demanda_alto",
+          "product": "Soja",
+          "demand_t": 291648210.0,
+          "unmet_t": 33289537.398327667,
+          "service_fraction": 0.8858572202506312,
+          "beta_090_satisfied": false,
+          "beta_095_satisfied": false
+        },
+        {
+          "scenario": "oferta_alto__demanda_baixo",
+          "product": "Milho",
+          "demand_t": 379954614.3691727,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_alto__demanda_baixo",
+          "product": "Soja",
+          "demand_t": 263872190.0,
+          "unmet_t": 19410168.39562431,
+          "service_fraction": 0.9264410228466126,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": false
+        },
+        {
+          "scenario": "oferta_alto__demanda_base",
+          "product": "Milho",
+          "demand_t": 399952225.65176076,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_alto__demanda_base",
+          "product": "Soja",
+          "demand_t": 277760200.0,
+          "unmet_t": 26349614.409453902,
+          "service_fraction": 0.9051353850931346,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": false
+        },
+        {
+          "scenario": "oferta_baixo__demanda_alto",
+          "product": "Milho",
+          "demand_t": 419949836.9343488,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_baixo__demanda_alto",
+          "product": "Soja",
+          "demand_t": 291648210.0,
+          "unmet_t": 39534682.847864114,
+          "service_fraction": 0.8644439379625745,
+          "beta_090_satisfied": false,
+          "beta_095_satisfied": false
+        },
+        {
+          "scenario": "oferta_baixo__demanda_baixo",
+          "product": "Milho",
+          "demand_t": 379954614.3691727,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_baixo__demanda_baixo",
+          "product": "Soja",
+          "demand_t": 263872190.0,
+          "unmet_t": 25652104.440281276,
+          "service_fraction": 0.9027858735690135,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": false
+        },
+        {
+          "scenario": "oferta_baixo__demanda_base",
+          "product": "Milho",
+          "demand_t": 399952225.65176076,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_baixo__demanda_base",
+          "product": "Soja",
+          "demand_t": 277760200.0,
+          "unmet_t": 32593393.644072693,
+          "service_fraction": 0.8826563573756331,
+          "beta_090_satisfied": false,
+          "beta_095_satisfied": false
+        },
+        {
+          "scenario": "oferta_base__demanda_alto",
+          "product": "Milho",
+          "demand_t": 419949836.9343488,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_base__demanda_alto",
+          "product": "Soja",
+          "demand_t": 291648210.0,
+          "unmet_t": 36417045.27167195,
+          "service_fraction": 0.8751336575264016,
+          "beta_090_satisfied": false,
+          "beta_095_satisfied": false
+        },
+        {
+          "scenario": "oferta_base__demanda_baixo",
+          "product": "Milho",
+          "demand_t": 379954614.3691727,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_base__demanda_baixo",
+          "product": "Soja",
+          "demand_t": 263872190.0,
+          "unmet_t": 22534466.864089116,
+          "service_fraction": 0.9146008267711383,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": false
+        },
+        {
+          "scenario": "oferta_base__demanda_base",
+          "product": "Milho",
+          "demand_t": 399952225.65176076,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_base__demanda_base",
+          "product": "Soja",
+          "demand_t": 277760200.0,
+          "unmet_t": 29475756.067880534,
+          "service_fraction": 0.8938805629176515,
+          "beta_090_satisfied": false,
+          "beta_095_satisfied": false
+        }
+      ],
+      "minimum_product_scenario_service_fraction": 0.8644439379625745,
+      "all_beta_090_rows_satisfied": false,
+      "all_beta_095_rows_satisfied": false
+    },
+    {
+      "mode": "sto",
+      "K": 3,
+      "job": 2306597,
+      "archive": "mvp3-P0-sto-K3-results-v2-m384-terminal.tgz",
+      "sha256": "87d8b771814839027f824b4e5c47b015dc278850c922ba250259519b970467d7",
+      "sha256_verified": true,
+      "unmet_records_count": 29160,
+      "product_scenario_rows": [
+        {
+          "scenario": "oferta_alto__demanda_alto",
+          "product": "Milho",
+          "demand_t": 419949836.9343488,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_alto__demanda_alto",
+          "product": "Soja",
+          "demand_t": 291648210.0,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_alto__demanda_baixo",
+          "product": "Milho",
+          "demand_t": 379954614.3691727,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_alto__demanda_baixo",
+          "product": "Soja",
+          "demand_t": 263872190.0,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_alto__demanda_base",
+          "product": "Milho",
+          "demand_t": 399952225.65176076,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_alto__demanda_base",
+          "product": "Soja",
+          "demand_t": 277760200.0,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_baixo__demanda_alto",
+          "product": "Milho",
+          "demand_t": 419949836.9343488,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_baixo__demanda_alto",
+          "product": "Soja",
+          "demand_t": 291648210.0,
+          "unmet_t": 1818671.976155481,
+          "service_fraction": 0.9937641586205673,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_baixo__demanda_baixo",
+          "product": "Milho",
+          "demand_t": 379954614.3691727,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_baixo__demanda_baixo",
+          "product": "Soja",
+          "demand_t": 263872190.0,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_baixo__demanda_base",
+          "product": "Milho",
+          "demand_t": 399952225.65176076,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_baixo__demanda_base",
+          "product": "Soja",
+          "demand_t": 277760200.0,
+          "unmet_t": 147178.9573290807,
+          "service_fraction": 0.9994701222229496,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_base__demanda_alto",
+          "product": "Milho",
+          "demand_t": 419949836.9343488,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_base__demanda_alto",
+          "product": "Soja",
+          "demand_t": 291648210.0,
+          "unmet_t": 828146.0862733027,
+          "service_fraction": 0.9971604623039747,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_base__demanda_baixo",
+          "product": "Milho",
+          "demand_t": 379954614.3691727,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_base__demanda_baixo",
+          "product": "Soja",
+          "demand_t": 263872190.0,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_base__demanda_base",
+          "product": "Milho",
+          "demand_t": 399952225.65176076,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        },
+        {
+          "scenario": "oferta_base__demanda_base",
+          "product": "Soja",
+          "demand_t": 277760200.0,
+          "unmet_t": 0.0,
+          "service_fraction": 1.0,
+          "beta_090_satisfied": true,
+          "beta_095_satisfied": true
+        }
+      ],
+      "minimum_product_scenario_service_fraction": 0.9937641586205673,
+      "all_beta_090_rows_satisfied": true,
+      "all_beta_095_rows_satisfied": true
+    }
+  ]
+}

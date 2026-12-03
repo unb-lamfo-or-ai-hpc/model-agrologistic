@@ -1,0 +1,56 @@
+{
+  "schema": "agrologistic-mvp3-human-execution-snapshot-v1",
+  "date": "2026-12-01",
+  "job": 2306130,
+  "mode": "sto",
+  "profile": "P0",
+  "K": 2,
+  "attempt": "m384-r1",
+  "basis": "operator pasted preflight, submission receipt and sacct; no agent NPAD access",
+  "preflight": "SAME_V2_SOURCE; STO_K2_FROM_ACCEPTED_K1; NO_SOLVER",
+  "test_only_prediction_id": 2306129,
+  "real_job_receipt": "/home/vrrcelestino/model-agrologistic-mvp30/mvp3-sto-K2-m384-r1-20261201/job-P0-sto-K2-m384-r1.txt",
+  "requested_resources": {
+    "partition": "intel-512",
+    "memory": "384G",
+    "nodes": 1,
+    "tasks": 1,
+    "cpus_per_task": 32
+  },
+  "node_predicted_in_test_only": "r1i3n11",
+  "actual_compute_node_confirmed": null,
+  "sacct": {
+    "root": {
+      "state": "RUNNING",
+      "elapsed_seconds": 47,
+      "exit_display": "0:0",
+      "AllocCPUs": 32
+    },
+    "batch": {
+      "state": "RUNNING",
+      "elapsed_seconds": 47,
+      "exit_display": "0:0",
+      "AllocCPUs": 32
+    },
+    "extern": {
+      "state": "RUNNING",
+      "elapsed_seconds": 47,
+      "exit_display": "0:0",
+      "AllocCPUs": 32
+    },
+    "step_0": {
+      "state": "RUNNING",
+      "elapsed_seconds": 45,
+      "exit_display": "0:0",
+      "AllocCPUs": 64
+    }
+  },
+  "MaxRSS": null,
+  "terminal_result_received": false,
+  "validated_vector_received": false,
+  "native_optimization_phase_confirmed": false,
+  "predecessor_oom_job_preserved": 2305552,
+  "scientific_ledger_predecessor": "accepted STO/K1",
+  "advance_K3": false,
+  "agent_submitted_jobs": 0
+}

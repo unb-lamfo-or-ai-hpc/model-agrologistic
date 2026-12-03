@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-03",
+  "mode": "sto",
+  "profile": "P2",
+  "K": 1,
+  "job": 2309974,
+  "filename": "mvp3-P2-sto-K1-beta-v2-terminal-2309974.tgz",
+  "bytes": 33554432,
+  "expected_sha256": "f56c8c422e58a176ace058325dace83d4c1415d76c881206dcb863b341fae19f",
+  "actual_sha256": "41bad35c7bb4fd3bd33783d9a2b6cdc03253162210aa37f3284d0b7fdab6b8bd",
+  "sha_matches": false,
+  "gzip_complete": false,
+  "gzip_error": "EOFError",
+  "bytes_decompressed_before_error": 2302672896,
+  "classification": "local_transfer_truncated_not_solver_failure",
+  "scientific_result": null,
+  "native_status": null,
+  "job_terminal_state_verified": false,
+  "original_modified_by_agent": false,
+  "new_solver_needed_for_transfer": false,
+  "repeat_submit_or_collect_authorized": false
+}

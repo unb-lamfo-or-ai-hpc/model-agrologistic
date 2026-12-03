@@ -1,4 +1,246 @@
-## Current MVP3 academic contract; PR167 merged, manual case entry — 1 December 2026
+## Current RESUMED: beta/K1 window CLOSED, all four accepted — 3 December 2026
+
+Read docs/checkpoints/20261203_beta_K1_all_four_accepted_closed.md.
+Corrected STO95/2309974 archive now51,192,819bytes,SHAf56c8c42 verified,
+complete extraction, original validation accepted/zero failures, native OPTIMAL
+under tolerances,gap0.0013425900%,95% minimum per product/scenario.
+All4 jobs2309971-2309974 accepted. K minimum on integer grid1..6 PROVEN1
+for beta90 AND beta95 in DET AND STO, WITH emergency capacities allowed.
+STOP these four searches: no K2/K3 for their minimum service, no repeats.
+P0 DET/STO Kref4 remains closed and unchanged; no K5/K6.
+Large positive emergency use is part of these witnesses: do not claim K1
+regular capacity suffices without emergencies or that economic components
+are separately optimal. Same-mode beta95 penalized bounds exceed beta90
+incumbents; costs/units and provenance are in the consolidated evidence.
+Failed-transfer evidence is historical/resolved for beta STO95 only.
+Previous alpha STO/P4/2309702 transfer remains a separate unclosed item;
+do not confuse these archives or repeat its job/collect.
+No new solver,NPAD job,merge or CFL action. Preserve originals/v1-v4/PR167,
+P0 ledgers and all consumed starts. No automatic monitoring or higher-K
+campaign inferred. Prior three-accepted/pause snapshots below are history.
+
+## Current RESUMED: beta/K1 three cases accepted; STO95 transfer pending — 3 December 2026
+
+Researcher explicitly resumed with autonomy and supplied the four collected TGZ.
+Read docs/checkpoints/20261203_beta_K1_three_accepted_STO95_transfer_pending.md.
+Verified source/case/calendar/config/receipts/certificates and arithmetic;
+native OPTIMAL under tolerance and original validation accepted/zero failures:
+DET90=2309971 gap0.0000834201%, STO90=2309972 gap0.0014171683%,
+DET95=2309973 gap0.0018830868%. All satisfy beta by product/scenario at K1.
+Minimum K on grid1..6 PROVEN1 for these3 targets, WITH emergency capacities.
+STOP their K search; no K2/K3 for minimum service. Original P0 Kref4 unchanged.
+These solutions use substantial positive static/reception/shipping emergencies;
+do not claim regular K1 capacity suffices without emergencies.
+
+STO95=2309974 local TGZ exactly32MiB, SHA41bad35c vs expected f56c8c42,
+gzip EOFError. Scientific result/terminal state UNCLASSIFIED. Re-download SAME
+existing remote TGZ to fresh local destination; preserve incomplete copy.
+NEVER repeat submit/collect/solver due to transfer. Four starts/collections
+consumed. Previous STO/P4/2309702 transfer remains a separate pending item.
+Pause is over for requested local analysis; no new scientific CLI/NPAD or merge
+executed/authorized by resumption. Preserve originals,ledgers,v1-v4 and PR167.
+No automatic monitoring or CFL intervention. Prior pause snapshots are history.
+
+## Current PAUSE: four beta/K1 jobs submitted; resume at manual item3 — 2 December 2026
+
+Read docs/checkpoints/20261202_pause_beta_K1_jobs_2309971_2309974_submitted.md first.
+Human submission receipts: DET90/P1=2309971 -> STO90/P1=2309972 ->
+DET95/P2=2309973 -> STO95/P2=2309974,afterany chain,ALL K1/alpha absent.
+ZIP SHA and manifest plus four preflight checks passed as human-reported.
+Four starts CONSUMED: NEVER repeat the launcher/submit or reuse their receipts.
+No subsequent scheduler state or numerical result supplied; do not infer
+RUNNING/PENDING/COMPLETED or native execution from submission/preflight.
+Resume with item3 (status) of docs/mvp3_beta_four_K1_manual_20261202.md,
+then collect each terminal case once at item4. No K2/K3 queued; decide later.
+Pause remains explicit: documentary save only,no monitoring/code/tests/analysis/
+presentation/PR/commit/push/CI/CLI scientific/HPC/merge or job intervention.
+Submitted human jobs may continue. No new CFL state or controller change.
+Preserve all originals/attempts/PR167/P0 ledgers,Kref4 closed,no K5/K6.
+STO/P4/2309702 truncated transfer remains a separate pending item.
+The preparation-only header below is historical,superseded by these receipts.
+
+## Historical PAUSE handoff: four K1 beta cases ready — 2 December 2026
+
+Read docs/checkpoints/20261202_pause_beta_four_K1_manual_ready.md first on return.
+LATEST researcher decision: four independent cases, DET90 -> STO90 -> DET95 ->
+STO95, ALL K1/alpha absent, sequential afterany. Decide higher K after returns.
+This supersedes two-case/automatic95-reuse plans for this initial window.
+Package output/mvp3-beta-frontier-20261202-v2.zip SHA6ea44558; complete guide
+docs/mvp3_beta_four_K1_manual_20261202.md.19 no-solver tests,Ruff,Bash syntax
+and four distributed isolated checks passed. Scientific source6426d1b7 unchanged.
+NO human beta submission/job IDs reported yet; never infer starts from readiness.
+Four jobs are manually authorized, no need to ask again; agent never runs NPAD.
+Human launcher submits exactly4 jobs once, no K2/K3 or retries/requeue.
+DET192G/STO384G,32CPUs,8h native/12h Slurm EACH. Chain may exceed12h pause.
+
+Pause AFTER this documentary handoff until explicit return: no code/tests/
+analysis/presentation/PR/commit/push/CI/CLI scientific/HPC/merge or monitoring.
+Human may launch/collect this authorized chain; receipts can be documented.
+Preserve consumed starts and originals; no cancel/alter/release/resubmit.
+P0 DET/STO Kref4 closed, no K5/K6. Existing DET P3/P4 and STO P3 accepted.
+STO P4/2309702 LOCAL ARCHIVE STILL TRUNCATED (c89601e0 vs e09d925f,EOF);
+re-download original only, never repeat collect or solve due to transfer.
+No new merge authorization. Older prospective/running/pause text below is history.
+
+## Current checkpoint: STO/P3 accepted; STO/P4 local archive incomplete — 2 December 2026
+
+Read docs/checkpoints/20261202_sto_P3_accepted_P4_transfer_incomplete.md first.
+STO/P3 job2309701 SHA b1a4a975 verified; COMPLETED0:0, native OPTIMAL under
+tolerances, gap0.0050897723%, validation accepted/zero failures,100% service
+in EACH of9 scenarios. Expected static excess175.458544 million tonne-period,
+reception13.3333t and shipping282.9013t: do NOT round these positive slacks to zero.
+STO/P5/P7 can reuse the P3 vector and transferred bound; no new native solve.
+DET/P3/P4 remain accepted; DET/P5-P8 reuse those vectors as documented.
+
+STO/P4 job2309702 terminal collection reported but LOCAL TGZ IS TRUNCATED:
+43,778,048bytes,SHA c89601e0... differs from expected e09d925f...,gzip EOFError.
+No scientific result/state/gap classified for P4. Preserve copy; ask researcher
+to re-download SAME existing remote archive into fresh local destination.
+NEVER repeat submit/collect/solver due to transfer failure. P6/P8 STO pending.
+All four policy starts and collections consumed; no automatic monitoring.
+P0 DET/STO Kref4 remains closed; NO K5/K6. Separate beta/K1-K3 question remains
+an unexecuted proposal; K3 is smallest existing P0 witness, not minimum feasible
+K proven with explicit beta. No new CLI authorization inferred.
+Preserve all originals/ledgers/attempts/PR167. No job/CFL change, solver/HPC,
+commit/push/CI/merge. Older pending/running/satisfied snapshots below are historical.
+
+## Current checkpoint: DET alpha policies accepted; STO returns pending — 2 December 2026
+
+Read docs/checkpoints/20261202_det_policy_P3_P4_accepted_beta_reuse.md first.
+DET/P3 job2309699 and DET/P4 job2309700 originals SHA verified, COMPLETED0:0,
+native OPTIMAL under tolerances, independent validation accepted/zero failures.
+Both domestic service100%, soybean export shares60%/50%; positive static
+emergency49.752374/773.267878 million tonne-period. Economic costs402.332055/
+423.354976 billion BRL; do not conflate with penalized objectives.
+Valid policy outcomes in FIXED K4, not failure of P0 reference selection.
+DET/STO reference Kref4 remains closed; NO K5/K6 or policy K search.
+DET P5/P7 reuse P3 and P6/P8 reuse P4: zero unmet in complete nonnegative
+vectors proves beta90/95. Carry original bounds with explicit provenance,
+no fabricated new native status/time, no further DET solve required now.
+STO/P3=2309701 RUNNING00:06:35 and STO/P4=2309702 RUNNING00:06:32 in last
+human squeue only; no scientific result yet. Six shared jobs (2 Agro+4 CFL).
+No repeats of consumed submits/collections, automatic monitoring, job changes,
+new solver/HPC/CI/merge. Preserve all originals, attempts and P0 ledgers.
+Older four-running/preparation/pause snapshots below are historical.
+
+## Current checkpoint: four policy jobs running — 2 December 2026
+
+Researcher supplied manual submission receipts and requested checkpoint only.
+Read docs/checkpoints/20261202_policy_window_four_jobs_running.md first.
+DET/P3=2309699 RUNNING00:02:28; DET/P4=2309700 RUNNING00:00:41;
+STO/P3=2309701 RUNNING00:00:41; STO/P4=2309702 RUNNING00:00:40.
+All K4. Last human snapshot, not live status or numerical result. DET192G,
+STO384G,32 root CPUs/64 step CPUs. Four starts consumed: NEVER repeat submit.
+No new result/validation/gap known. Originals and P0 ledgers remain intact.
+DET/STO references both satisfied/Kref4: NO K5/K6. No P5-P8 before return
+analysis; beta-only profiles can reuse the accepted P0 vectors as documented.
+Human queue snapshot:4 Agro+4 CFL=8 nonterminal jobs. No CFL controller change,
+new license gate, automatic monitoring, NPAD action or merge by agent.
+Checkpoint request does not authorize further experiments or job intervention.
+Older preparation-only/running/pause snapshots below are historical.
+
+## Current MVP3 resumption: both references K4 satisfied — 2 December 2026
+
+Researcher explicitly resumed after the K4 pause and supplied terminal archive
+for STO/P0/K4 job2307824. Read docs/checkpoints/20261202_sto_reference_K4_satisfied_stageA_closed.md
+first. SHA d3c3daf5 verified; native OPTIMAL under tolerances, gap0.0037231178%,
+independent validation accepted/zero failures, 100% service and four components
+zero in EACH of nine scenarios. STO satisfied/K_ref4/next_K=null. DET remains
+satisfied/K_ref4/next_K=null. STOP both K searches: NO K5/K6, no repeat2307824.
+The old DET snapshot in the STO ledger cannot reopen DET. Preserve all original
+ledgers/archives, K2 OOM2305552 and accepted retry2306130, v1–v4 and PR167.
+
+Stage B preparation: original P0 vectors satisfy beta90/95 by product/scenario;
+P1/P2 can reuse those vectors and transferred P0 bounds without new solves.
+Alpha60/50 are violated by soybean P0 exports: max DET63.2041%,STO69.6034%.
+Four policy cases at fixed K4 are prepared: DET/P3,P4 and STO/P3,P4.
+See docs/mvp3_stageB_policy_continuation_20261202.md and manual guide.
+No new policy optimization, NPAD job or merge performed/authorized. Request own
+scientific CLI approval; researcher executes NPAD manually. No automatic chain.
+Up to5 Agro/10 global shared jobs; no presumed two-session launch gate.
+Reuse accepted scientific checks; no new infrastructure sprint/public cohort.
+The pause and running snapshots below are historical, superseded by this return.
+
+## Current MVP3 resumption; STO/K3 reviewed and K4 prepared — 2 December 2026
+
+## Current explicit pause with STO/K4 running — 2 December 2026
+
+Researcher requests checkpoint and PAUSE while job2307824 runs. Read
+docs/checkpoints/20261202_pause_sto_K4_2307824_running.md first on resumption.
+Latest human sacct: root/batch/extern RUNNING00:03:59,step00:03:58;
+intel-512,384G,r1i3n12,32 root CPUs/64 step CPUs. No terminal result or
+validated K4 vector. Never repeat its consumed submission.2307823 was test-only.
+Stop after this documentary save until explicit resumption: no code/tests,
+analysis/presentation/PR/commit/push/CI/CLI/HPC/merge or automatic monitoring.
+Do not cancel,alter,release or resubmit jobs; submitted jobs may continue.
+DET remains stopped at Kref4; STO last accepted K3,next_K4,Kref=null.
+No K5 before K4 return/validation and own execution authorization.
+This pause supersedes the active-resumption prose below,retained as history.
+
+## Historical resumption and prepared K4
+
+Researcher explicitly resumed after the long pause. Read
+docs/checkpoints/20261202_resume_sto_K3_accepted_next_K4.md first.
+The pause checkpoint exists and was read; retain it as historical evidence.
+Job2306597 is confirmed STO/P0/K3, archive87d8b771 verified, OPTIMAL under
+tolerances, gap0.00305845%, independent validation accepted with zero failures.
+Expected service99.95419235%, expected shortage310444.1133t and static excess
+6133585.7708t-period; reception/shipping zero within tolerance. K3 is NOT
+satisfactory: STO active/next_K=4/K_ref=null. Never repeat job2306597.
+Preserve K2 OOM2305552 and accepted retry2306130. DET remains satisfied at
+K_ref=4, next_K=null; no DET K5/K6. The old DET snapshot in STO ledgers cannot
+reopen DET. Same chronological baseline and native scientific source remain.
+
+One STO/P0/K4 is prepared with384GiB,intel-512,32CPUs,8h native/12h Slurm,
+using P0-sto-K3/ledger.json, hashf6c6e8f8. No K4 is submitted or automatically
+admitted by preparation. Keep human NPAD control and own execution/merge
+approval. Commands: docs/mvp3_sto_K4_mem384_manual_20261202.md.
+No new solver qualification/tuning or infrastructure sprint is required.
+Older job/queue snapshots below are historical, including CFL states from
+the pause; no fresh CFL query or controller modification is claimed.
+
+## Historical MVP3 snapshots — 1 December 2026
+
+Latest STO: K1 v2 archive 2a47512c now verified/analyzed, source/calendar/case
+match real-data preparation; OPTIMAL under tolerance, validation accepted,
+four positive penalties in all nine scenarios. STO active/next_K=2/K_ref=null.
+New job2305552 RUNNING 00:00:29 after LEDGER_OK_STO_NEXT_K=2; expected STO/K2,
+request/receipt mapping pending; 2305551 was test-only. Preserve starts, K3
+awaits K2. Read docs/checkpoints/20261201_sto_v2_K1_accepted_K2_running.md.
+
+CURRENT SCIENTIFIC STOP: DET/P0 v2 K_ref=4, satisfied, next_K=null. Job2305484
+return 8ff3295d is verified/analyzed, validation accepted and all four penalties
+zero within frozen tolerance, 100% domestic service. DO NOT run DET/K5/K6 or
+retry this valid result. STO/K1 2305292 now COMPLETED/0:0 in 01:11:58,
+scientific return analyzed and not satisfactory. STO/K2 collection and K3/K4
+recipes ready; new job2305552 reported for K2, no result yet. Reuse preceding
+active STO ledger before each manual submission. Read
+docs/checkpoints/20261201_sto_K1_terminal_K2_K3_K4_recipes.md.
+Preserve per-mode histories; STO ledger's old DET snapshot cannot reopen DET.
+Read docs/checkpoints/20261201_det_reference_K4_satisfied.md and
+docs/evidence/mvp3_reference_status_20261201.json before current continuation.
+
+LATEST AUTHORITY: researcher unlocks prior session gating and permits up to
+FIVE parallel Agro jobs, within TEN total across Agro/CFL (planning five each).
+Do not block launches on presumed Gurobi session availability or STO completion.
+In actual Gurobi error, new manual attempt is authorized without another routine
+approval: preserve old attempt and use fresh output/receipt/job, never overwrite
+or reuse consumed starts; no automatic retry/requeue. License capacity itself
+is not certified. Sequential K/first-success stop remains, no speculative K5
+before a prior result; DET is now stopped after K4. Read
+docs/checkpoints/20261201_parallel_five_and_gurobi_retry.md.
+This overrides older one-session-each/serial-STO gating below.
+
+Latest job report: STO/K1 2305292 RUNNING 00:57:37; 2305484 is confirmed
+DET/K4, collected and satisfied. No Gurobi error. Preserve starts; DET stopped.
+Read docs/checkpoints/20261201_v2_jobs_2305292_2305484_running.md.
+
+Latest: DET v2/K3 2305326 collected/analyzed, ebf6e9ad verified, validation
+accepted, 100% domestic service but positive static slack. DET active/next_K=4/
+K_ref=null. Named receipts confirm STO v2/K1=2305292, RUNNING 00:35:12.
+K4 may launch alongside STO under the latest five-job mandate above.
+Read docs/checkpoints/20261201_det_v2_k3_accepted_wait_sto.md for current results;
+older K1/K2 ledgers below are historical. No K4 has been submitted by agent.
 
 Read docs/mvp3_academic_working_contract_20261130.md and
 docs/checkpoints/20261130_pause_academic_contract_revised.md first for MVP3.
@@ -14,6 +256,22 @@ Affinity/memory measurements gate only claims that depend on those measures.
 Existing repository merge requirements and explicit execution/merge permissions
 remain. K1..6 first-success stopping per mode and all consumed claims remain.
 
+Shared NPAD budget now applies across Agrologistic and CFL for vrrcelestino:
+working ceiling 10 nonterminal jobs including pending/held. QOS report has
+MaxJobsPU=10 running and MaxSubmitPU=100 running+pending; do not confuse them.
+Current planning split is Agrologistic 5/CFL 5; communicate
+to CFL before assuming capacity is reserved. No CFL controller change is
+claimed or authorized by a queue snapshot. Consult global queue before future
+manual submissions, never repeat current starts or prequeue future K. Read
+docs/npad_shared_job_budget_20261201.md and its checkpoint. Do not cancel jobs,
+change QOS/resources or create retries to enforce this planning agreement.
+
+Historical researcher report: TWO concurrent Gurobi sessions. Its one-each
+launch gate was subsequently revoked; try authorized cases and handle actual
+errors with fresh preserved attempts. No Env probes or controller changes;
+collection/analysis need no solver session. Historical record:
+docs/checkpoints/20261201_gurobi_two_sessions_shared.md.
+
 The researcher explicitly resumed under the academic contract. Reuse accepted
 scientific evidence and proportional checks; do not repeat the NPAD cohort.
 Ordinary code preparation, checks and versioning remain in scope. NPAD and
@@ -24,7 +282,34 @@ for their own manual CLI execution; do not ask again for permission to provide
 those commands and do not execute models/NPAD on their behalf. Prepare the
 single-case P0 entry and reuse accepted scientific checks. Other merges still
 need separate approval. Read docs/checkpoints/20261201_pr167_merged_single_case_ready.md
-and docs/mvp3_single_case_manual_20261201.md for the current handoff.
+and docs/mvp3_single_case_manual_20261201.md for the historical v1 handoff.
+The current handoff is docs/checkpoints/20261201_chronology_v2_manual_ready.md
+and docs/mvp3_single_case_v2_manual_20261201.md. The researcher authorized
+explicit calendar correction and local no-solver checks, not a new merge.
+Preserve original v1 data/results. STO 2304983 is COMPLETED/0:0 in 49m36s,
+terminal archive 6aa44a50 inspected locally; 357fcfa1 is the historical
+partial snapshot report. Read docs/checkpoints/20261201_sto_v1_terminal_v2_unsubmitted.md.
+DET v2 job 2305143 is now collected/analyzed, archive 450b5875 verified;
+calendar/source/case confirmed, native OPTIMAL under tolerance, validation
+accepted, not satisfactory (four positive penalties). DET v2/K2 2305301 is
+now collected/analyzed, archive e30136e0 verified, validation accepted,
+OPTIMAL under tolerance. Reception/shipping zero within tolerance; unmet/static
+positive. DET active/next_K=3/K_ref=null. Manual K3 recipe uses own v2 K2 ledger;
+no K3 submitted by agent. Read docs/checkpoints/20261201_det_v2_k2_accepted_continue_k3.md.
+Command and own v2 K1 ledger confirmed; 2305300 was test-only.
+Latest snapshot: job 2305326 COMPLETED/0:0 in 00:05:06, collection pending;
+DET v2/K3 expected by recipe context, not confirmed. Preserve this ID and
+never resubmit or release by inference. Read
+docs/checkpoints/20261201_v2_jobs_2305292_2305326.md.
+Job 2305292 is RUNNING 00:29:40,
+mode/K still unconfirmed; do not infer by exclusion. Both starts are consumed.
+Read docs/checkpoints/20261201_det_v2_k2_2305301_running.md and
+docs/checkpoints/20261201_det_v2_k1_accepted_continue.md. Preserve this start; never
+repeat submission or interfere with context job 2305140/s2-E3-in.
+Manual recipes are preserved with unchanged v2 package; do not repeat DET/K2
+or start K4 before analyzing K3. No K_ref is known. The corrected v2 derives
+months in memory, reseals and recomputes cumulative bounds, starting fresh K1
+per mode in new directories. Never reuse v1 ledgers or repeat consumed starts.
 This current MVP3 mandate supersedes conflicting operational requirements in
 older MVP3 planning/checkpoints; historical evidence remains unchanged.
 

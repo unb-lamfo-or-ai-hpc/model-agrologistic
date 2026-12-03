@@ -1,0 +1,42 @@
+{
+  "schema": "mvp3-chronology-package-v2-ready-v1",
+  "date": "2026-12-01",
+  "package": "C:\\Users\\cvict\\.codex\\worktrees\\agro-mvp3-s1-native\\agro-gurobi-20261112\\tmp\\mvp3-single-case-20261201-v2.zip",
+  "sha256": "7b0451e945492b03f69970fd38908c081388a0b582db166eea71e45e78126e28",
+  "bytes": 6872904,
+  "source_sha256": "6426d1b705872d148955839005d95f4aff06b6d6992d1e435fe2e252474afe7b",
+  "predecessor_package_sha256": "0ca5de5f554f5aa906ad910fd9d7d373d1e8c8ec6992748e98159d97b2612010",
+  "original_input_files_byte_identical": 8,
+  "original_src_modules_byte_identical": 56,
+  "changed_original_src_modules": [],
+  "added_src_modules": [
+    "src/logic/mvp3_chronology.py"
+  ],
+  "packaged_code_matches_checked_workspace": true,
+  "tests": {
+    "tests": 34,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "native_imports_blocked_during_final_tests": true,
+  "real_data_modes_checked": [
+    "det",
+    "sto"
+  ],
+  "bash_syntax": "passed",
+  "ruff": "passed",
+  "python_help": "passed",
+  "sto_v1_latest_operator_report": {
+    "job": 2304983,
+    "state": "RUNNING",
+    "elapsed_seconds": 675,
+    "partial_archive_sha256": "357fcfa1a0b236383c2367851d39194c2a6a5767ad9290087f04deb49c710d98",
+    "partial_archive_not_terminal": true,
+    "archive_not_locally_inspected_in_this_step": true
+  },
+  "optimizer_calls": 0,
+  "npad_actions": 0,
+  "merge": false,
+  "manual_recipe_bash_syntax_blocks_checked": 5
+}

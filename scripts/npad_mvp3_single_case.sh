@@ -11,12 +11,12 @@
 #SBATCH --qos=preempt
 #SBATCH --no-requeue
 #SBATCH --chdir=/home/vrrcelestino/model-agrologistic-mvp30
-#SBATCH --output=/home/vrrcelestino/model-agrologistic-mvp30/mvp3-results-20261201-v1/slurm-%j.out
-#SBATCH --error=/home/vrrcelestino/model-agrologistic-mvp30/mvp3-results-20261201-v1/slurm-%j.err
+#SBATCH --output=/home/vrrcelestino/model-agrologistic-mvp30/mvp3-results-20261201-v2/slurm-%j.out
+#SBATCH --error=/home/vrrcelestino/model-agrologistic-mvp30/mvp3-results-20261201-v2/slurm-%j.err
 set -euo pipefail
 umask 077
 BASE=/home/vrrcelestino/model-agrologistic-mvp30
-STAGE="$BASE/mvp3-single-case-20261201-v1"
+STAGE="$BASE/mvp3-single-case-20261201-v2"
 PY=/home/vrrcelestino/venv313_g14/bin/python
 MODE=${1:?Choose det or sto}
 K=${2:-1}
@@ -24,7 +24,7 @@ PREVIOUS=${3:-}
 [[ "$MODE" = det || "$MODE" = sto ]]
 [[ "$K" =~ ^[1-6]$ ]]
 test "$(id -un)" = vrrcelestino
-OUTPUT="$BASE/mvp3-results-20261201-v1/P0-$MODE-K$K"
+OUTPUT="$BASE/mvp3-results-20261201-v2/P0-$MODE-K$K"
 test ! -e "$OUTPUT"
 ARGS=()
 if [[ -n "$PREVIOUS" ]]; then

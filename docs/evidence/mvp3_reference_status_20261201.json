@@ -1,0 +1,955 @@
+{
+  "schema": "agrologistic-mvp3-reference-status-v1",
+  "date": "2026-12-02",
+  "source_sha256": "6426d1b705872d148955839005d95f4aff06b6d6992d1e435fe2e252474afe7b",
+  "input_scope": "v2 chronological P0 population 215",
+  "det": {
+    "status": "satisfied",
+    "K_ref": 4,
+    "next_K": null,
+    "stop_K5_K6": true,
+    "history": [
+      {
+        "K": 1,
+        "job": 2305143,
+        "review": "mvp3_det_k1_v2_2305143_review_20261201.json",
+        "archive_sha256": "450b5875432e198222ccbbd8f26dadef3392bc43c66ec4cb535573d194ee295f",
+        "status": "optimal",
+        "validation": "accepted",
+        "objective_BRL": 10954343102787.371,
+        "gap_relative": 1.4880692762976768e-05,
+        "domestic_service_fraction": 0.9078772403901104,
+        "penalty_declared_totals": {
+          "domestic": 62432738.87295338,
+          "static": 27184975.94023021,
+          "reception": 57340372.3620641,
+          "shipping": 25509259.78331122
+        },
+        "penalty_units": {
+          "domestic": "t",
+          "static": "t-period",
+          "reception": "t",
+          "shipping": "t"
+        },
+        "satisfactory": false
+      },
+      {
+        "K": 2,
+        "job": 2305301,
+        "review": "mvp3_det_k2_v2_2305301_review_20261201.json",
+        "archive_sha256": "e30136e0052b484e83703de3b522228c8f62c76da1c0d13aa86268cbe4dd6053",
+        "status": "optimal",
+        "validation": "accepted",
+        "objective_BRL": 3651165679728.5127,
+        "gap_relative": 6.700792499357068e-05,
+        "domestic_service_fraction": 0.9568581673270008,
+        "penalty_declared_totals": {
+          "domestic": 29237756.067880534,
+          "static": 14227846.32524532,
+          "reception": 0,
+          "shipping": 0
+        },
+        "penalty_units": {
+          "domestic": "t",
+          "static": "t-period",
+          "reception": "t",
+          "shipping": "t"
+        },
+        "satisfactory": false
+      },
+      {
+        "K": 3,
+        "job": 2305326,
+        "review": "mvp3_det_k3_v2_2305326_review_20261201.json",
+        "archive_sha256": "ebf6e9ad4c4f6e952ed0024a1230ea56c4a3f492b9c1f38551f0c5a6a034858d",
+        "status": "optimal",
+        "validation": "accepted",
+        "objective_BRL": 588868250277.4949,
+        "gap_relative": 9.909792277060677e-05,
+        "domestic_service_fraction": 1,
+        "penalty_declared_totals": {
+          "domestic": 0,
+          "static": 4239442.574274168,
+          "reception": 0,
+          "shipping": 0
+        },
+        "penalty_units": {
+          "domestic": "t",
+          "static": "t-period",
+          "reception": "t",
+          "shipping": "t"
+        },
+        "satisfactory": false
+      },
+      {
+        "K": 4,
+        "job": 2305484,
+        "review": "mvp3_det_k4_v2_2305484_review_20261201.json",
+        "archive_sha256": "8ff3295d2a7e9279a3df067c45c76c833b5d7958746d1fb8e6eb4ab0110de576",
+        "status": "optimal",
+        "validation": "accepted",
+        "objective_BRL": 383452651898.3524,
+        "gap_relative": 4.215732071551342e-05,
+        "domestic_service_fraction": 1,
+        "penalty_declared_totals": {
+          "domestic": 0,
+          "static": 0,
+          "reception": 0,
+          "shipping": 0
+        },
+        "penalty_units": {
+          "domestic": "t",
+          "static": "t-period",
+          "reception": "t",
+          "shipping": "t"
+        },
+        "satisfactory": true
+      }
+    ]
+  },
+  "sto": {
+    "status": "satisfied",
+    "K_ref": 4,
+    "next_K": null,
+    "last_reported_job": 2307824,
+    "last_reported_K": 4,
+    "last_reported_state": "COMPLETED",
+    "last_reported_elapsed_seconds": 3041,
+    "execution_identity_basis": "Original request and accounting verified in terminal archive",
+    "history": [
+      {
+        "K": 1,
+        "job": 2305292,
+        "review": "mvp3_sto_k1_v2_2305292_review_20261201.json",
+        "archive_sha256": "2a47512ce95796b95650fb19f1ee8dfeeed5d15cae282120c88cb197685b138c",
+        "status": "optimal",
+        "validation": "accepted",
+        "objective_BRL": 11649879174315.785,
+        "gap_relative": 3.0281916138448436e-05,
+        "aggregate_domestic_service_ratio": 0.913107809294013,
+        "expected_penalty_physical_totals": {
+          "domestic": 58887917.33355057,
+          "static": 34306568.00955073,
+          "reception": 67427113.1918322,
+          "shipping": 30802468.17629718
+        },
+        "penalty_units": {
+          "domestic": "t",
+          "static": "t-period",
+          "reception": "t",
+          "shipping": "t"
+        },
+        "satisfactory": false
+      },
+      {
+        "K": 2,
+        "job": 2306130,
+        "attempt": "m384-r1",
+        "review": "mvp3_sto_k2_mem384_2306130_review_20261201.json",
+        "archive_sha256": "e1558afb1da4f12798ae7f6c6209c2ea55f571e56ec73b686db3c52dc67e00dd",
+        "status": "optimal",
+        "validation": "accepted",
+        "objective_BRL": 3690366442954.9795,
+        "gap_relative": 9.205171388402045e-05,
+        "aggregate_domestic_service_ratio": 0.9565110904633553,
+        "expected_penalty_physical_totals": {
+          "domestic": 29472974.371029504,
+          "static": 14233409.718947377,
+          "reception": 371336.1834469432,
+          "shipping": 0
+        },
+        "penalty_units": {
+          "domestic": "t",
+          "static": "t-period",
+          "reception": "t",
+          "shipping": "t"
+        },
+        "economic_cost_BRL": 380585183954.58014,
+        "satisfactory": false
+      },
+      {
+        "K": 3,
+        "job": 2306597,
+        "review": "mvp3_sto_k3_mem384_2306597_review_20261202.json",
+        "archive_sha256": "87d8b771814839027f824b4e5c47b015dc278850c922ba250259519b970467d7",
+        "status": "optimal",
+        "validation": "accepted",
+        "objective_BRL": 702831252712.4854,
+        "gap_relative": 3.058454682984061e-05,
+        "aggregate_domestic_service_ratio": 0.9995419235334102,
+        "expected_penalty_physical_totals": {
+          "domestic": 310444.11330642935,
+          "static": 6133585.770793539,
+          "reception": 0,
+          "shipping": 0
+        },
+        "penalty_units": {
+          "domestic": "t",
+          "static": "t-period",
+          "reception": "t",
+          "shipping": "t"
+        },
+        "economic_cost_BRL": 398879922829.2089,
+        "satisfactory": false
+      },
+      {
+        "K": 4,
+        "job": 2307824,
+        "review": "mvp3_sto_k4_mem384_2307824_review_20261202.json",
+        "archive_sha256": "d3c3daf569db1aaccec959e68910a3e8c26ed3888e12f212c59c7c2f010a8c69",
+        "status": "optimal",
+        "validation": "accepted",
+        "objective_BRL": 388746932328.7615,
+        "gap_relative": 3.7231178144001744e-05,
+        "aggregate_domestic_service_ratio": 1.0,
+        "expected_penalty_physical_totals": {
+          "domestic": 0,
+          "static": 0,
+          "reception": 0,
+          "shipping": 0
+        },
+        "penalty_units": {
+          "domestic": "t",
+          "static": "t-period",
+          "reception": "t",
+          "shipping": "t"
+        },
+        "economic_cost_BRL": 388746932328.7725,
+        "satisfactory": true
+      }
+    ],
+    "last_reported_elapsed_display": "00:50:41",
+    "scientific_ledger_status": "satisfied_after_K4",
+    "last_reported_step_state": "COMPLETED",
+    "retry_prepared": {
+      "K": 2,
+      "attempt": "m384-r1",
+      "memory": "384G",
+      "partition": "intel-512",
+      "submitted": true,
+      "job": 2306130,
+      "state": "COMPLETED",
+      "reported_elapsed_seconds": 5887
+    },
+    "execution_attempts": [
+      {
+        "K": 2,
+        "job": 2305552,
+        "classification": "operational_OOM_no_validated_vector",
+        "review": "mvp3_sto_k2_v2_2305552_oom_review_20261201.json",
+        "archive_sha256": "6bd3e23f0aeea7d5cb28b6adecd8068fda1bc04a93f0569bab607419d03eceae",
+        "satisfactory": null,
+        "advance_K": false
+      },
+      {
+        "K": 2,
+        "job": 2306130,
+        "attempt": "m384-r1",
+        "classification": "validated_accepted_not_satisfactory",
+        "review": "mvp3_sto_k2_mem384_2306130_review_20261201.json",
+        "satisfactory": false,
+        "advance_K": 3,
+        "reported_archive_sha256": "e1558afb1da4f12798ae7f6c6209c2ea55f571e56ec73b686db3c52dc67e00dd"
+      },
+      {
+        "K": 3,
+        "job": 2306597,
+        "classification": "validated_accepted_not_satisfactory",
+        "review": "mvp3_sto_k3_mem384_2306597_review_20261202.json",
+        "archive_sha256": "87d8b771814839027f824b4e5c47b015dc278850c922ba250259519b970467d7",
+        "satisfactory": false,
+        "advance_K": 4
+      },
+      {
+        "K": 4,
+        "job": 2307824,
+        "classification": "validated_accepted_satisfactory_stop",
+        "review": "mvp3_sto_k4_mem384_2307824_review_20261202.json",
+        "satisfactory": true,
+        "advance_K": false,
+        "archive_sha256": "d3c3daf569db1aaccec959e68910a3e8c26ed3888e12f212c59c7c2f010a8c69"
+      }
+    ],
+    "last_reported_MaxRSS_KiB": 41960596,
+    "last_reported_MaxRSS_GiB": 40.01674270629883,
+    "archive_review": {
+      "filename": "mvp3-P0-sto-K4-results-v2-m384-terminal.tgz",
+      "reported_sha256": "d3c3daf569db1aaccec959e68910a3e8c26ed3888e12f212c59c7c2f010a8c69",
+      "sha256_verified": true
+    },
+    "last_reported_step_elapsed_seconds": 3040,
+    "stop_K5_K6": true
+  },
+  "scope": "Per-mode scientific summary; not a scheduler, execution claim, merged ledger or new solver admission.",
+  "work_state": "resumed_beta_K1_window_closed_all_four_accepted",
+  "previous_case_authorization_consumed": {
+    "mode": "sto",
+    "profile": "P0",
+    "K": 4,
+    "partition": "intel-512",
+    "memory": "384G",
+    "cpus_per_task": 32,
+    "previous_ledger_sha256": "f6c6e8f86b8e56e6faa10caa3c46a59553a572d618c23ab129c89b2d8bd86755",
+    "execution_authorized": true,
+    "submitted": true,
+    "manual_guide": "docs/mvp3_sto_K4_mem384_manual_20261202.md",
+    "authorization_scope": "Researcher reported manual execution of one K4; no repeat or automatic K5",
+    "job": 2307824,
+    "state": "COMPLETED",
+    "new_actions_suspended_by_pause": false,
+    "result_reviewed": true,
+    "repeat_authorized": false,
+    "authorization_consumed": true
+  },
+  "pause_checkpoint": "docs/checkpoints/20261202_pause_sto_K4_2307824_running.md",
+  "stageA_complete": true,
+  "next_case_prepared": null,
+  "current_checkpoint": "docs/checkpoints/20261203_beta_K1_all_four_accepted_closed.md",
+  "current_policy_window": {
+    "K": 4,
+    "cases": [
+      {
+        "mode": "det",
+        "profile": "P3",
+        "K": 4,
+        "beta": null,
+        "alpha": 0.6,
+        "job": 2309699,
+        "last_human_reported_state": "COMPLETED",
+        "elapsed_seconds": 340,
+        "node": "r1i3n4",
+        "memory_requested": "192G",
+        "root_cpus": 32,
+        "step_cpus": 64,
+        "all_reported_records_state": "COMPLETED",
+        "exit_code_provisional": null,
+        "MaxRSS_KiB": 10157876,
+        "scientific_result": {
+          "native_status": "optimal",
+          "validation": "accepted",
+          "gap_relative": 1.65424595563586e-05,
+          "domestic_service_fraction": 1.0,
+          "four_penalties_zero": false,
+          "policy_test_accepted": true,
+          "K_search_reopened": false,
+          "review": "docs/evidence/mvp3_det_P3_K4_2309699_review_20261202.json",
+          "archive_sha256": "05986e61c560ea5e840506f1b2150b88007994891fd1e31b0dadd0c3ab435026"
+        },
+        "submission_consumed": true,
+        "repeat_authorized": false,
+        "receipt": "job-P3-det-K4.txt",
+        "previous_running_snapshot": {
+          "last_human_reported_state": "RUNNING",
+          "elapsed_seconds": 148,
+          "MaxRSS_KiB": null
+        },
+        "exit_code": "0:0",
+        "archive_collected": true,
+        "repeat_collection": false
+      },
+      {
+        "mode": "det",
+        "profile": "P4",
+        "K": 4,
+        "beta": null,
+        "alpha": 0.5,
+        "job": 2309700,
+        "last_human_reported_state": "COMPLETED",
+        "elapsed_seconds": 345,
+        "node": "r1i3n7",
+        "memory_requested": "192G",
+        "root_cpus": 32,
+        "step_cpus": 64,
+        "all_reported_records_state": "COMPLETED",
+        "exit_code_provisional": null,
+        "MaxRSS_KiB": 8785420,
+        "scientific_result": {
+          "native_status": "optimal",
+          "validation": "accepted",
+          "gap_relative": 5.8192328492695056e-05,
+          "domestic_service_fraction": 1.0,
+          "four_penalties_zero": false,
+          "policy_test_accepted": true,
+          "K_search_reopened": false,
+          "review": "docs/evidence/mvp3_det_P4_K4_2309700_review_20261202.json",
+          "archive_sha256": "30ba053b860034709f0ccd2569af9c43c98195bd0b929dae56a345f40c555378"
+        },
+        "submission_consumed": true,
+        "repeat_authorized": false,
+        "receipt": "job-P4-det-K4.txt",
+        "previous_running_snapshot": {
+          "last_human_reported_state": "RUNNING",
+          "elapsed_seconds": 41,
+          "MaxRSS_KiB": null
+        },
+        "exit_code": "0:0",
+        "archive_collected": true,
+        "repeat_collection": false
+      },
+      {
+        "mode": "sto",
+        "profile": "P3",
+        "K": 4,
+        "beta": null,
+        "alpha": 0.6,
+        "job": 2309701,
+        "last_human_reported_state": "COMPLETED",
+        "elapsed_seconds": 2887,
+        "node": "r1i3n14",
+        "memory_requested": "384G",
+        "root_cpus": 32,
+        "step_cpus": 64,
+        "all_reported_records_state": "COMPLETED",
+        "exit_code_provisional": null,
+        "MaxRSS_KiB": 49342992,
+        "scientific_result": {
+          "native_status": "optimal",
+          "validation": "accepted",
+          "policy_test_accepted": true,
+          "gap_relative": 5.089772341214876e-05,
+          "domestic_service_fraction": 1.0,
+          "four_penalties_zero": false,
+          "K_search_reopened": false,
+          "review": "docs/evidence/mvp3_sto_P3_K4_2309701_review_20261202.json",
+          "archive_sha256": "b1a4a975dd4fed2f1e2fd0712642223c899dcb6bfd86d3bb4952da15fd504850"
+        },
+        "submission_consumed": true,
+        "repeat_authorized": false,
+        "receipt": "job-P3-sto-K4.txt",
+        "latest_human_queue_snapshot": {
+          "state": "RUNNING",
+          "elapsed_seconds": 395,
+          "source": "squeue supplied by researcher"
+        },
+        "previous_running_snapshot": {
+          "last_human_reported_state": "RUNNING",
+          "elapsed_seconds": 41,
+          "MaxRSS_KiB": null
+        },
+        "exit_code": "0:0",
+        "archive_collected": true,
+        "repeat_collection": false
+      },
+      {
+        "mode": "sto",
+        "profile": "P4",
+        "K": 4,
+        "beta": null,
+        "alpha": 0.5,
+        "job": 2309702,
+        "last_human_reported_state": null,
+        "elapsed_seconds": null,
+        "node": "r1i3n16",
+        "memory_requested": "384G",
+        "root_cpus": 32,
+        "step_cpus": 64,
+        "all_reported_records_state": null,
+        "exit_code_provisional": null,
+        "MaxRSS_KiB": null,
+        "scientific_result": null,
+        "submission_consumed": true,
+        "repeat_authorized": false,
+        "receipt": "job-P4-sto-K4.txt",
+        "latest_human_queue_snapshot": {
+          "state": "RUNNING",
+          "elapsed_seconds": 392,
+          "source": "squeue supplied by researcher"
+        },
+        "previous_running_snapshot": {
+          "last_human_reported_state": "RUNNING",
+          "elapsed_seconds": 40,
+          "MaxRSS_KiB": null
+        },
+        "terminal_collection_reported": true,
+        "archive_collected": true,
+        "repeat_collection": false,
+        "artifact_status": "local_transfer_incomplete_SHA_mismatch_EOF",
+        "artifact_diagnostic": "docs/evidence/mvp3_sto_P4_2309702_transfer_incomplete_20261202.json"
+      }
+    ],
+    "manual_guide": "docs/mvp3_policy_manual_20261202.md",
+    "execution_authorized": true,
+    "submitted": true,
+    "P1_P2": "Reuse original P0 vector; all added beta rows satisfied; no new native solves",
+    "authorization_basis": "Researcher manually submitted four cases and supplied receipts",
+    "authorization_consumed": true,
+    "repeat_authorized": false,
+    "status": "three_alpha_returns_accepted_STO_P4_transfer_pending",
+    "evidence": "docs/evidence/mvp3_policy_window_running_20261202.json",
+    "derived_profiles_without_new_solves": {
+      "det/P5": {
+        "mode": "det",
+        "profile": "P5",
+        "K": 4,
+        "method": "reuse_validated_alpha_vector_and_transferred_bound",
+        "original_job": 2309699,
+        "original_profile": "P3",
+        "review": "docs/evidence/mvp3_det_P3_K4_2309699_review_20261202.json",
+        "new_native_job": null,
+        "new_native_status": null,
+        "new_optimizer_calls": 0,
+        "beta": 0.9,
+        "alpha": 0.6,
+        "certificate": {
+          "profiles": [
+            "P5",
+            "P7"
+          ],
+          "method": "original_validated_vector_plus_added_beta_row_proof",
+          "basis": "Every unmet record is nonnegative under accepted complete validation and total unmet is exactly zero; hence every product total is zero and meets both beta floors.",
+          "all_beta_090_rows_satisfied": true,
+          "all_beta_095_rows_satisfied": true,
+          "new_native_policy_status": null,
+          "new_native_optimizer_calls": 0,
+          "feasible_vector_objective_BRL": 2641188887551.675,
+          "transferred_lower_bound_BRL": 2641145195791.322,
+          "relative_gap_certificate": 1.65424595563586e-05,
+          "bound_basis": "Unchanged objective; combined feasible set is a subset of the original alpha-profile feasible set and the incumbent satisfies added beta rows.",
+          "exact_optimum_or_exact_zero_beta_effect_claimed": false
+        }
+      },
+      "det/P7": {
+        "mode": "det",
+        "profile": "P7",
+        "K": 4,
+        "method": "reuse_validated_alpha_vector_and_transferred_bound",
+        "original_job": 2309699,
+        "original_profile": "P3",
+        "review": "docs/evidence/mvp3_det_P3_K4_2309699_review_20261202.json",
+        "new_native_job": null,
+        "new_native_status": null,
+        "new_optimizer_calls": 0,
+        "beta": 0.95,
+        "alpha": 0.6,
+        "certificate": {
+          "profiles": [
+            "P5",
+            "P7"
+          ],
+          "method": "original_validated_vector_plus_added_beta_row_proof",
+          "basis": "Every unmet record is nonnegative under accepted complete validation and total unmet is exactly zero; hence every product total is zero and meets both beta floors.",
+          "all_beta_090_rows_satisfied": true,
+          "all_beta_095_rows_satisfied": true,
+          "new_native_policy_status": null,
+          "new_native_optimizer_calls": 0,
+          "feasible_vector_objective_BRL": 2641188887551.675,
+          "transferred_lower_bound_BRL": 2641145195791.322,
+          "relative_gap_certificate": 1.65424595563586e-05,
+          "bound_basis": "Unchanged objective; combined feasible set is a subset of the original alpha-profile feasible set and the incumbent satisfies added beta rows.",
+          "exact_optimum_or_exact_zero_beta_effect_claimed": false
+        }
+      },
+      "det/P6": {
+        "mode": "det",
+        "profile": "P6",
+        "K": 4,
+        "method": "reuse_validated_alpha_vector_and_transferred_bound",
+        "original_job": 2309700,
+        "original_profile": "P4",
+        "review": "docs/evidence/mvp3_det_P4_K4_2309700_review_20261202.json",
+        "new_native_job": null,
+        "new_native_status": null,
+        "new_optimizer_calls": 0,
+        "beta": 0.9,
+        "alpha": 0.5,
+        "certificate": {
+          "profiles": [
+            "P6",
+            "P8"
+          ],
+          "method": "original_validated_vector_plus_added_beta_row_proof",
+          "basis": "Every unmet record is nonnegative under accepted complete validation and total unmet is exactly zero; hence every product total is zero and meets both beta floors.",
+          "all_beta_090_rows_satisfied": true,
+          "all_beta_095_rows_satisfied": true,
+          "new_native_policy_status": null,
+          "new_native_optimizer_calls": 0,
+          "feasible_vector_objective_BRL": 35220409490908.59,
+          "transferred_lower_bound_BRL": 35218359933269.85,
+          "relative_gap_certificate": 5.8192328492695056e-05,
+          "bound_basis": "Unchanged objective; combined feasible set is a subset of the original alpha-profile feasible set and the incumbent satisfies added beta rows.",
+          "exact_optimum_or_exact_zero_beta_effect_claimed": false
+        }
+      },
+      "det/P8": {
+        "mode": "det",
+        "profile": "P8",
+        "K": 4,
+        "method": "reuse_validated_alpha_vector_and_transferred_bound",
+        "original_job": 2309700,
+        "original_profile": "P4",
+        "review": "docs/evidence/mvp3_det_P4_K4_2309700_review_20261202.json",
+        "new_native_job": null,
+        "new_native_status": null,
+        "new_optimizer_calls": 0,
+        "beta": 0.95,
+        "alpha": 0.5,
+        "certificate": {
+          "profiles": [
+            "P6",
+            "P8"
+          ],
+          "method": "original_validated_vector_plus_added_beta_row_proof",
+          "basis": "Every unmet record is nonnegative under accepted complete validation and total unmet is exactly zero; hence every product total is zero and meets both beta floors.",
+          "all_beta_090_rows_satisfied": true,
+          "all_beta_095_rows_satisfied": true,
+          "new_native_policy_status": null,
+          "new_native_optimizer_calls": 0,
+          "feasible_vector_objective_BRL": 35220409490908.59,
+          "transferred_lower_bound_BRL": 35218359933269.85,
+          "relative_gap_certificate": 5.8192328492695056e-05,
+          "bound_basis": "Unchanged objective; combined feasible set is a subset of the original alpha-profile feasible set and the incumbent satisfies added beta rows.",
+          "exact_optimum_or_exact_zero_beta_effect_claimed": false
+        }
+      },
+      "sto/P5": {
+        "mode": "sto",
+        "profile": "P5",
+        "K": 4,
+        "method": "reuse_validated_alpha_vector_and_transferred_bound",
+        "original_job": 2309701,
+        "original_profile": "P3",
+        "review": "docs/evidence/mvp3_sto_P3_K4_2309701_review_20261202.json",
+        "beta": 0.9,
+        "alpha": 0.6,
+        "new_native_job": null,
+        "new_native_status": null,
+        "new_optimizer_calls": 0,
+        "certificate": {
+          "profiles": [
+            "P5",
+            "P7"
+          ],
+          "method": "original_validated_STO_vector_plus_added_beta_row_proof",
+          "basis": "Nonnegative complete unmet vectors and zero unmet in EACH scenario imply zero unmet per product/scenario.",
+          "all_beta_090_rows_satisfied": true,
+          "all_beta_095_rows_satisfied": true,
+          "new_native_job": null,
+          "new_native_policy_status": null,
+          "new_native_optimizer_calls": 0,
+          "feasible_vector_objective_BRL": 8300540151255.523,
+          "transferred_lower_bound_BRL": 8300117672658.733,
+          "relative_gap_certificate": 5.089772341214876e-05,
+          "bound_basis": "Same objective; combined policy feasible set is contained in P3 and this incumbent satisfies added rows.",
+          "exact_optimum_or_exact_zero_beta_effect_claimed": false
+        }
+      },
+      "sto/P7": {
+        "mode": "sto",
+        "profile": "P7",
+        "K": 4,
+        "method": "reuse_validated_alpha_vector_and_transferred_bound",
+        "original_job": 2309701,
+        "original_profile": "P3",
+        "review": "docs/evidence/mvp3_sto_P3_K4_2309701_review_20261202.json",
+        "beta": 0.95,
+        "alpha": 0.6,
+        "new_native_job": null,
+        "new_native_status": null,
+        "new_optimizer_calls": 0,
+        "certificate": {
+          "profiles": [
+            "P5",
+            "P7"
+          ],
+          "method": "original_validated_STO_vector_plus_added_beta_row_proof",
+          "basis": "Nonnegative complete unmet vectors and zero unmet in EACH scenario imply zero unmet per product/scenario.",
+          "all_beta_090_rows_satisfied": true,
+          "all_beta_095_rows_satisfied": true,
+          "new_native_job": null,
+          "new_native_policy_status": null,
+          "new_native_optimizer_calls": 0,
+          "feasible_vector_objective_BRL": 8300540151255.523,
+          "transferred_lower_bound_BRL": 8300117672658.733,
+          "relative_gap_certificate": 5.089772341214876e-05,
+          "bound_basis": "Same objective; combined policy feasible set is contained in P3 and this incumbent satisfies added rows.",
+          "exact_optimum_or_exact_zero_beta_effect_claimed": false
+        }
+      }
+    },
+    "next_action": "Re-download existing STO/P4 archive preserving current copy; no new solver or collect"
+  },
+  "latest_shared_queue_human_snapshot": {
+    "nonterminal_total": 6,
+    "agro": 2,
+    "cfl": 4,
+    "agro_jobs": [
+      2309701,
+      2309702
+    ],
+    "CFL_controller_modified": false,
+    "live_query_by_agent": false,
+    "historical_only": true,
+    "superseded_for_agro_by_terminal_collections": true
+  },
+  "beta_lower_K_analysis": {
+    "note": "docs/mvp3_beta_service_frontier_20261202.md",
+    "evidence": "docs/evidence/mvp3_beta_by_K_existing_vectors_20261202.json",
+    "minimum_observed_P0_witness_K": {
+      "det": {
+        "beta_090": 3,
+        "beta_095": 3
+      },
+      "sto": {
+        "beta_090": 3,
+        "beta_095": 3
+      }
+    },
+    "new_execution_authorized": true,
+    "Kref_4_unchanged": true,
+    "current_scope": "Four independent K1 cases beta90/beta95 DET/STO, then review before higher K",
+    "proven_minimum_K_by_mode_and_target": {
+      "det": {
+        "beta_090": 1,
+        "beta_095": 1
+      },
+      "sto": {
+        "beta_090": 1,
+        "beta_095": 1
+      }
+    },
+    "all_four_minima_proven": true,
+    "current_evidence": "docs/evidence/mvp3_beta_K1_all_four_summary_20261203.json",
+    "stop_K_search_for_verified_targets": true
+  },
+  "last_alpha_checkpoint": "docs/checkpoints/20261202_sto_P3_accepted_P4_transfer_incomplete.md",
+  "beta_frontier_window": {
+    "authorization": "Latest explicit researcher instruction: four independent K1 cases; decide continuation after returns",
+    "ordered_cases": [
+      {
+        "mode": "det",
+        "profile": "P1",
+        "K": 1,
+        "beta": 0.9,
+        "alpha": null,
+        "job": 2309971,
+        "afterany": null,
+        "human_submission_reported": true,
+        "submission_consumed": true,
+        "scheduler_state": "COMPLETED",
+        "scientific_result": {
+          "mode": "det",
+          "profile": "P1",
+          "beta": 0.9,
+          "K": 1,
+          "job": 2309971,
+          "validation": "accepted",
+          "native_status": "optimal",
+          "gap_percent": 8.342010302720627e-05,
+          "minimum_product_scenario_service_percent": 90.0,
+          "aggregate_service_percent": 95.90150350669938,
+          "minimum_K_proven_on_integer_grid_1_to_6": 1,
+          "economic_cost_BRL": 390483607919.06476,
+          "penalized_objective_BRL": 11173236224465.047,
+          "penalty_quantities": {
+            "domestic": 27776019.999999993,
+            "static": 101215052.66675758,
+            "reception": 57340372.3620641,
+            "shipping": 25509259.78331122
+          },
+          "penalty_units": {
+            "domestic": "t",
+            "static": "t-period",
+            "reception": "t",
+            "shipping": "t"
+          },
+          "step_MaxRSS_GiB": 6.504566192626953,
+          "scheduler_elapsed": "00:05:04"
+        },
+        "archive_collected": true,
+        "repeat_collection": false,
+        "review": "docs/evidence/mvp3_beta_P1_det_K1_2309971_review_20261203.json",
+        "archive_sha256": "12f87eb81721a7fabd84921c79b9e2dfbe8d4c3da7a6ba54915560078c6ca261",
+        "decision": "target_met",
+        "stop_K_search": true,
+        "minimum_K_proven": 1,
+        "original_P0_Kref_unchanged": 4,
+        "archive_bytes": 5631293
+      },
+      {
+        "mode": "sto",
+        "profile": "P1",
+        "K": 1,
+        "beta": 0.9,
+        "alpha": null,
+        "job": 2309972,
+        "afterany": 2309971,
+        "human_submission_reported": true,
+        "submission_consumed": true,
+        "scheduler_state": "COMPLETED",
+        "scientific_result": {
+          "mode": "sto",
+          "profile": "P1",
+          "beta": 0.9,
+          "K": 1,
+          "job": 2309972,
+          "validation": "accepted",
+          "native_status": "optimal",
+          "gap_percent": 0.0014171682712260207,
+          "minimum_product_scenario_service_percent": 90.0,
+          "aggregate_service_percent": 95.90150350669938,
+          "minimum_K_proven_on_integer_grid_1_to_6": 1,
+          "economic_cost_BRL": 392205291817.0988,
+          "penalized_objective_BRL": 11875223835376.906,
+          "penalty_quantities": {
+            "domestic": 27776019.999999993,
+            "static": 101563366.64282031,
+            "reception": 67429492.70895989,
+            "shipping": 30633290.50510431
+          },
+          "penalty_units": {
+            "domestic": "t",
+            "static": "t-period",
+            "reception": "t",
+            "shipping": "t"
+          },
+          "step_MaxRSS_GiB": 50.46851348876953,
+          "scheduler_elapsed": "00:59:32"
+        },
+        "archive_collected": true,
+        "repeat_collection": false,
+        "review": "docs/evidence/mvp3_beta_P1_sto_K1_2309972_review_20261203.json",
+        "archive_sha256": "2b74a6d751f777ee8b9218eab16a0e4e002f286affdd866d8421776ee5299898",
+        "decision": "target_met",
+        "stop_K_search": true,
+        "minimum_K_proven": 1,
+        "original_P0_Kref_unchanged": 4,
+        "archive_bytes": 51139421
+      },
+      {
+        "mode": "det",
+        "profile": "P2",
+        "K": 1,
+        "beta": 0.95,
+        "alpha": null,
+        "job": 2309973,
+        "afterany": 2309972,
+        "human_submission_reported": true,
+        "submission_consumed": true,
+        "scheduler_state": "COMPLETED",
+        "scientific_result": {
+          "mode": "det",
+          "profile": "P2",
+          "beta": 0.95,
+          "K": 1,
+          "job": 2309973,
+          "validation": "accepted",
+          "native_status": "optimal",
+          "gap_percent": 0.0018830868384690379,
+          "minimum_product_scenario_service_percent": 94.99999999999964,
+          "aggregate_service_percent": 97.95075175334955,
+          "minimum_K_proven_on_integer_grid_1_to_6": 1,
+          "economic_cost_BRL": 395399733985.60474,
+          "penalized_objective_BRL": 11989686866330.242,
+          "penalty_quantities": {
+            "domestic": 13888010.000000963,
+            "static": 147369326.20451698,
+            "reception": 57340372.362013884,
+            "shipping": 25165106.596683662
+          },
+          "penalty_units": {
+            "domestic": "t",
+            "static": "t-period",
+            "reception": "t",
+            "shipping": "t"
+          },
+          "step_MaxRSS_GiB": 6.506645202636719,
+          "scheduler_elapsed": "00:05:11"
+        },
+        "archive_collected": true,
+        "repeat_collection": false,
+        "review": "docs/evidence/mvp3_beta_P2_det_K1_2309973_review_20261203.json",
+        "archive_sha256": "6045daaec1cf5691d8e1edd471626124529c7a282b23082939535e40afd1bff1",
+        "decision": "target_met",
+        "stop_K_search": true,
+        "minimum_K_proven": 1,
+        "original_P0_Kref_unchanged": 4,
+        "archive_bytes": 5625841
+      },
+      {
+        "mode": "sto",
+        "profile": "P2",
+        "K": 1,
+        "beta": 0.95,
+        "alpha": null,
+        "job": 2309974,
+        "afterany": 2309973,
+        "human_submission_reported": true,
+        "submission_consumed": true,
+        "scheduler_state": "COMPLETED",
+        "scientific_result": {
+          "mode": "sto",
+          "profile": "P2",
+          "beta": 0.95,
+          "K": 1,
+          "job": 2309974,
+          "validation": "accepted",
+          "native_status": "optimal",
+          "gap_percent": 0.0013425899700761548,
+          "minimum_product_scenario_service_percent": 95.0,
+          "aggregate_service_percent": 97.95075175334969,
+          "minimum_K_proven_on_integer_grid_1_to_6": 1,
+          "economic_cost_BRL": 397506695854.85596,
+          "penalized_objective_BRL": 12683039383092.1,
+          "penalty_quantities": {
+            "domestic": 13888010.000000004,
+            "static": 147530196.1519649,
+            "reception": 67429947.55218665,
+            "shipping": 30275673.790009353
+          },
+          "penalty_units": {
+            "domestic": "t",
+            "static": "t-period",
+            "reception": "t",
+            "shipping": "t"
+          },
+          "step_MaxRSS_GiB": 49.95782470703125,
+          "scheduler_elapsed": "01:00:04"
+        },
+        "terminal_collection_reported": true,
+        "archive_collected": true,
+        "repeat_collection": false,
+        "artifact_status": "corrected_transfer_verified_and_scientifically_accepted",
+        "artifact_diagnostic": "docs/evidence/mvp3_beta_STO95_2309974_transfer_incomplete_20261203.json",
+        "review": "docs/evidence/mvp3_beta_P2_sto_K1_2309974_review_20261203.json",
+        "archive_sha256": "f56c8c422e58a176ace058325dace83d4c1415d76c881206dcb863b341fae19f",
+        "archive_bytes": 51192819,
+        "decision": "target_met",
+        "minimum_K_proven": 1,
+        "stop_K_search": true,
+        "original_P0_Kref_unchanged": 4,
+        "artifact_diagnostic_resolved": true,
+        "artifact_resolution": "docs/evidence/mvp3_beta_STO95_2309974_transfer_resolved_20261203.json"
+      }
+    ],
+    "execution_authorized": true,
+    "execution_control": "Human-only NPAD",
+    "package": "output/mvp3-beta-frontier-20261202-v2.zip",
+    "sha256": "6ea4455832eec81bf0f181d20d370f6328eedd59e02196c1711692a428cfaa47",
+    "manual": "docs/mvp3_beta_four_K1_manual_20261202.md",
+    "afterany_serial_chain": true,
+    "higher_K_queued": false,
+    "new_jobs_submitted_by_agent": 0,
+    "merge_authorized": false,
+    "pause_after_handoff": false,
+    "automatic_monitoring": false,
+    "human_submissions_reported": 4,
+    "authorization_consumed_for_all_four_starts": true,
+    "repeat_submission_authorized": false,
+    "resume_at": "Manual item 3: Consultar após a pausa",
+    "evidence": "docs/evidence/mvp3_beta_K1_four_submitted_20261202.json",
+    "status": "closed_all_four_accepted_minimum_K1_with_emergency_capacities",
+    "proven_minimum_K_by_mode_and_target": {
+      "det": {
+        "beta_090": 1,
+        "beta_095": 1
+      },
+      "sto": {
+        "beta_090": 1,
+        "beta_095": 1
+      }
+    },
+    "next_action": "Consolidate scientific results; no higher K for these beta minima. Prior alpha/P4 transfer is separate.",
+    "scientific_results_complete": true
+  },
+  "previous_beta_partial_checkpoint": "docs/checkpoints/20261203_beta_K1_three_accepted_STO95_transfer_pending.md"
+}

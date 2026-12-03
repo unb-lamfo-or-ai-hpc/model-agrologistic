@@ -1,0 +1,139 @@
+{
+  "schema": "agrologistic-mvp3-policy-window-human-reported-v1",
+  "date": "2026-12-02",
+  "scope": "Human receipts/scheduler snapshot, not a live query or scientific result",
+  "attachment": {
+    "path": "C:\\Users\\cvict\\.codex\\attachments\\43de130d-f98d-4c66-9919-da1f153747fd\\Texto colado.txt",
+    "sha256": "eed0b2026a79d58f663188a952b288a8e4ae9179b714f811715aea77111189fc"
+  },
+  "cases": [
+    {
+      "mode": "det",
+      "profile": "P3",
+      "K": 4,
+      "beta": null,
+      "alpha": 0.6,
+      "job": 2309699,
+      "last_human_reported_state": "RUNNING",
+      "elapsed_seconds": 148,
+      "node": "r1i3n4",
+      "memory_requested": "192G",
+      "root_cpus": 32,
+      "step_cpus": 64,
+      "all_reported_records_state": "RUNNING",
+      "exit_code_provisional": "0:0",
+      "MaxRSS_KiB": null,
+      "scientific_result": null,
+      "submission_consumed": true,
+      "repeat_authorized": false,
+      "receipt": "job-P3-det-K4.txt"
+    },
+    {
+      "mode": "det",
+      "profile": "P4",
+      "K": 4,
+      "beta": null,
+      "alpha": 0.5,
+      "job": 2309700,
+      "last_human_reported_state": "RUNNING",
+      "elapsed_seconds": 41,
+      "node": "r1i3n7",
+      "memory_requested": "192G",
+      "root_cpus": 32,
+      "step_cpus": 64,
+      "all_reported_records_state": "RUNNING",
+      "exit_code_provisional": "0:0",
+      "MaxRSS_KiB": null,
+      "scientific_result": null,
+      "submission_consumed": true,
+      "repeat_authorized": false,
+      "receipt": "job-P4-det-K4.txt"
+    },
+    {
+      "mode": "sto",
+      "profile": "P3",
+      "K": 4,
+      "beta": null,
+      "alpha": 0.6,
+      "job": 2309701,
+      "last_human_reported_state": "RUNNING",
+      "elapsed_seconds": 41,
+      "node": "r1i3n14",
+      "memory_requested": "384G",
+      "root_cpus": 32,
+      "step_cpus": 64,
+      "all_reported_records_state": "RUNNING",
+      "exit_code_provisional": "0:0",
+      "MaxRSS_KiB": null,
+      "scientific_result": null,
+      "submission_consumed": true,
+      "repeat_authorized": false,
+      "receipt": "job-P3-sto-K4.txt"
+    },
+    {
+      "mode": "sto",
+      "profile": "P4",
+      "K": 4,
+      "beta": null,
+      "alpha": 0.5,
+      "job": 2309702,
+      "last_human_reported_state": "RUNNING",
+      "elapsed_seconds": 40,
+      "node": "r1i3n16",
+      "memory_requested": "384G",
+      "root_cpus": 32,
+      "step_cpus": 64,
+      "all_reported_records_state": "RUNNING",
+      "exit_code_provisional": "0:0",
+      "MaxRSS_KiB": null,
+      "scientific_result": null,
+      "submission_consumed": true,
+      "repeat_authorized": false,
+      "receipt": "job-P4-sto-K4.txt"
+    }
+  ],
+  "package_sha256_human_check_passed": true,
+  "files_manifest_human_check_passed": true,
+  "scientific_source_sha256": "6426d1b705872d148955839005d95f4aff06b6d6992d1e435fe2e252474afe7b",
+  "reference_K": {
+    "det": 4,
+    "sto": 4
+  },
+  "native_seconds_limit": 28800,
+  "allocation_seconds_limit": 43200,
+  "shared_queue_snapshot": {
+    "nonterminal_total": 8,
+    "agro": 4,
+    "cfl": 4,
+    "cfl_jobs": [
+      {
+        "job": 2307871,
+        "state": "RUNNING"
+      },
+      {
+        "job": 2307872,
+        "state": "PENDING",
+        "reason": "Dependency"
+      },
+      {
+        "job": 2307873,
+        "state": "PENDING",
+        "reason": "Dependency"
+      },
+      {
+        "job": 2307874,
+        "state": "PENDING",
+        "reason": "Dependency"
+      }
+    ],
+    "live_query_by_agent": false,
+    "CFL_controller_modified": false
+  },
+  "agent_actions": {
+    "optimizer_calls": 0,
+    "NPAD_actions": 0,
+    "tests": 0,
+    "merge": false
+  },
+  "checkpoint": "docs/checkpoints/20261202_policy_window_four_jobs_running.md"
+}

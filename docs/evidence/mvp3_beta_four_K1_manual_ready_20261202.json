@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-02",
+  "package": "C:\\Users\\cvict\\.codex\\worktrees\\agro-mvp3-s1-native\\agro-gurobi-20261112\\output\\mvp3-beta-frontier-20261202-v2.zip",
+  "sha256": "6ea4455832eec81bf0f181d20d370f6328eedd59e02196c1711692a428cfaa47",
+  "bytes": 13347,
+  "manifest": {
+    "schema": "agrologistic-beta-four-K1-serial-manual-v2",
+    "date": "2026-12-02",
+    "authorization": "Latest researcher instruction: execute DET90, STO90, DET95, STO95 at K1; decide continuation after returns",
+    "execution_authorized": true,
+    "execution_control": "Human-only submission of four fixed jobs",
+    "ordered_cases": [
+      {
+        "mode": "det",
+        "profile": "P1",
+        "K": 1,
+        "beta": 0.9,
+        "alpha": null
+      },
+      {
+        "mode": "sto",
+        "profile": "P1",
+        "K": 1,
+        "beta": 0.9,
+        "alpha": null
+      },
+      {
+        "mode": "det",
+        "profile": "P2",
+        "K": 1,
+        "beta": 0.95,
+        "alpha": null
+      },
+      {
+        "mode": "sto",
+        "profile": "P2",
+        "K": 1,
+        "beta": 0.95,
+        "alpha": null
+      }
+    ],
+    "dependency_type": "afterany; serial ordering only, not scientific acceptance",
+    "P2_runs_even_if_P1_already_meets_095": true,
+    "no_K2_or_K3_job_queued": true,
+    "scientific_source_sha256": "6426d1b705872d148955839005d95f4aff06b6d6992d1e435fe2e252474afe7b",
+    "existing_stage": "mvp3-single-case-20261201-v2",
+    "original_P0_ledgers_modified": false,
+    "native_limit_seconds_per_case": 28800,
+    "allocation_limit_seconds_per_case": 43200,
+    "cpus_per_task": 32,
+    "memory_by_mode": {
+      "det": "192G",
+      "sto": "384G"
+    },
+    "license_selected_in_owned_child_only": true,
+    "automatic_retry_or_requeue": false,
+    "files": {
+      "scripts/run_mvp3_beta_frontier.py": "93b0f4342c453e2c97af329ab59ff6efd0466dde41046c6c43e4c52045781645",
+      "scripts/run_mvp3_policy_case.py": "8be319b4c4f84286c2909dc9d0eaaa7f35e331b64a8e6ab798a38688bb4bf2b7",
+      "scripts/npad_mvp3_beta_job.sh": "d9d069632e3d596cee92d09789f7d98c29311e1e29421758003a7bee2c27e519",
+      "scripts/npad_mvp3_beta_manual.sh": "7f287568816a2165943684b55a73bd69504a0ae392e04607feeee0a5008f840f",
+      "scripts/npad_mvp3_beta_four_K1.sh": "8f4d4dd1afa80999b924efbae91f54fa412f8c6628157895aced23450f19e8e4"
+    }
+  },
+  "checks": {
+    "targeted_pytest": "19 passed; native solver mocked or absent",
+    "ruff": "All checks passed",
+    "bash_syntax": "All three scripts passed bash -n",
+    "distributed_isolated_checks": "All four mode/profile checks passed at K1 with initial_four=true; no solver"
+  },
+  "optimizer_calls": 0,
+  "native_imports": 0,
+  "NPAD_actions": 0,
+  "new_jobs_submitted": 0,
+  "merge": false
+}

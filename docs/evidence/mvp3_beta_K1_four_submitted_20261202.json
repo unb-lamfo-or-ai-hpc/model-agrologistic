@@ -1,0 +1,30 @@
+{
+  "schema": "agrologistic-beta-K1-human-submission-report-v1",
+  "date": "2026-12-02",
+  "evidence_source": "Researcher pasted terminal output in this chat",
+  "package_sha256_verified_reported": true,
+  "package_manifest_verified_reported": true,
+  "package_sha256": "6ea4455832eec81bf0f181d20d370f6328eedd59e02196c1711692a428cfaa47",
+  "scientific_source_sha256": "6426d1b705872d148955839005d95f4aff06b6d6992d1e435fe2e252474afe7b",
+  "all_four_preflight_checks_passed_reported": true,
+  "preflight_optimizer_calls_reported": 0,
+  "initial_four": true,
+  "alpha": null,
+  "cases": [
+    {"mode": "det", "profile": "P1", "beta": 0.9, "K": 1, "job": 2309971, "afterany": null, "submission_consumed": true, "scheduler_state": null, "scientific_result": null},
+    {"mode": "sto", "profile": "P1", "beta": 0.9, "K": 1, "job": 2309972, "afterany": 2309971, "submission_consumed": true, "scheduler_state": null, "scientific_result": null},
+    {"mode": "det", "profile": "P2", "beta": 0.95, "K": 1, "job": 2309973, "afterany": 2309972, "submission_consumed": true, "scheduler_state": null, "scientific_result": null},
+    {"mode": "sto", "profile": "P2", "beta": 0.95, "K": 1, "job": 2309974, "afterany": 2309973, "submission_consumed": true, "scheduler_state": null, "scientific_result": null}
+  ],
+  "higher_K_queued_reported": false,
+  "repeat_submission_authorized": false,
+  "receipt_directory": "/home/vrrcelestino/model-agrologistic-mvp30/mvp3-beta-results-20261202-v2",
+  "scheduler_query_by_agent": false,
+  "agent_optimizer_calls": 0,
+  "NPAD_actions_by_agent": 0,
+  "merge": false,
+  "pause_requested": true,
+  "resume_at": "Item 3: Consultar após a pausa",
+  "manual": "docs/mvp3_beta_four_K1_manual_20261202.md",
+  "checkpoint": "docs/checkpoints/20261202_pause_beta_K1_jobs_2309971_2309974_submitted.md"
+}

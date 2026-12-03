@@ -1,3 +1,63 @@
+## Encerramento em03/12/2026 — quatro casos β/K1 aceitos
+
+STO95/2309974 retransmitido,SHAf56c8c42 correto,validado accepted. Todos os
+quatro casos2309971-2309974 aceitos. Mínimo K=1 para90/95 em DET/STO na
+grade1..6 com emergências permitidas. Não executar K2/K3 para essa busca.
+Todos os submits/coletas consumidos; não repetir comandos históricos abaixo.
+P0 Kref4 preservado; pendência do antigo STO/P4 é distinta. Ver
+`docs/checkpoints/20261203_beta_K1_all_four_accepted_closed.md` e
+`docs/evidence/mvp3_beta_K1_all_four_summary_20261203.json`.
+
+## Retomada em03/12/2026 — mínimos β comprovados em K1
+
+DET90/2309971,STO90/2309972 e DET95/2309973 aceitos:K mínimo1 na grade1..6,
+com emergências permitidas;sem K2/K3 para esses alvos. STO95/2309974 coletado,
+mas o TGZ local32MiB está truncado(SHA41bad35c vs f56c8c42,gzip EOF).
+Baixar novamente o mesmo arquivo remoto para novo destino local,sem repetir submit,
+collect ou solver. A pausa foi encerrada; a pendência é de transferência.
+Ver `docs/checkpoints/20261203_beta_K1_three_accepted_STO95_transfer_pending.md`.
+Os planos e instruções de pausa abaixo são históricos onde superados.
+
+## Última decisão em02/12/2026 — quatro casos K1 antes da pausa
+
+Autor explicitamente escolheu quatro solves independentes,DET90,STO90,
+DET95,STO95,todos K1/α ausente,sequenciais; avanço decidido após retornos.
+v2 pronto,nenhum ID β informado. Não executar v1 ou pré-enfileirar K2.
+Após entrega,pausa >12h,sem monitoramento/merge. Ver
+`docs/checkpoints/20261202_pause_beta_four_K1_manual_ready.md` e
+`docs/mvp3_beta_four_K1_manual_20261202.md`.
+
+## Retorno STO em02/12/2026 — P3 aceito; P4 aguarda arquivo íntegro
+
+STO/P3=2309701 validado,serviço100% nos9cenários,α60% satisfeito;P5/P7
+reutilizam o vetor. Recepção/expedição positivas são preservadas nas contas.
+STO/P4=2309702 foi coletado,mas o TGZ local está truncado(SHA divergente,
+EOF gzip). Regularizar transferência do arquivo existente,sem repetir job
+ou collect. P6/P8 STO aguardam esse retorno. Não encerrar toda a janela ainda.
+Ver `docs/checkpoints/20261202_sto_P3_accepted_P4_transfer_incomplete.md`.
+
+## Atualização em02/12/2026 — DET P3/P4 aceitos
+
+P3/2309699 e P4/2309700 validados,serviço100%;tetos soja60%/50% ativos,
+com excesso estático penalizado. K4 fixo permanece. DET P5/P7 reutilizam P3;
+P6/P8 reutilizam P4, pois falta doméstica zero prova β90/95. Sem novos solves
+DET nesta janela. STO2309701/2309702 aguardam retorno científico.
+Ver `docs/checkpoints/20261202_det_policy_P3_P4_accepted_beta_reuse.md`.
+O plano de preparação abaixo é histórico onde esses retornos o superam.
+
+# Planejamento vigente — 02/12/2026: etapa A encerrada; etapa B preparada
+
+PR167 já integrada em develop no merge d0692bbc; não reabrir sua integração.
+DET/STO encerraram em Kref4, com oito casos P0 válidos e uma tentativa OOM
+preservada. Sem K5/K6. A próxima janela é de quatro casos α (DET/STO P3/P4)
+em K4 fixo. P1/P2 reutilizam vetores P0 comprovadamente factíveis para β90/95;
+perfis combinados aguardam a contabilidade dos resultados α.
+Código/manual preparados, sem execução nova ou merge. Autorização própria
+de CLI permanece. Uma PR enxuta posterior pode reunir entrada de políticas
+e resultados; sem nova sprint operacional obrigatória.
+Calendário e critérios: docs/mvp3_stageB_policy_continuation_20261202.md.
+As propostas abaixo permanecem como histórico, sem reabrir pausas ou PR167.
+
 # MVP3.0 — planejamento de sprints e PRs após S1-M
 
 ## Retomada da PR167 — 01/12/2026

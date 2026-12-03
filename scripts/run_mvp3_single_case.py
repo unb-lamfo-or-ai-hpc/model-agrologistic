@@ -1,4 +1,4 @@
-"""One human-invoked S1-I/P0 scientific case; no scheduler or automatic K sweep."""
+"""One human-invoked S1-I/P0 case with explicit calendar-order correction; no K sweep."""
 from __future__ import annotations
 
 import argparse
@@ -58,6 +58,7 @@ def solve(output):
     require_compute()
     request = read(output / "request.json")
     from src.logic.effective_baseline import load_bundle
+    from src.logic.mvp3_chronology import chronological_baseline, require_calendar_order
     from src.logic.mvp3_s1i import KEY, prepare_case, record_result
     from src.logic.native_effective import reference_solver_config
     from src.logic.optimization_gurobipy import solve_model_gurobipy
@@ -68,8 +69,11 @@ def solve(output):
     state = case_state(request)
     event(output, "load_inputs")
     baseline, cfg = load_bundle(request["bundle"], request["population"], request["mode"])
+    baseline, chronology = chronological_baseline(baseline, cfg)
+    write(output / "chronology.json", chronology)
     event(output, "derive_case")
     data = prepare_case(baseline, cfg, K=request["K"], profile="P0")
+    require_calendar_order(data)
     extension = data.metadata[KEY]
     previous_input = state["modes"][cfg.mode]["baseline_input_sha256"]
     if previous_input is not None and previous_input != extension["source_input_sha256"]:
@@ -80,6 +84,7 @@ def solve(output):
     started = time.monotonic()
     result = solve_model_gurobipy(
         data, cfg, solver, native_phase_hook=lambda phase, *_: event(output, phase))
+    result.metadata["mvp3_chronology"] = chronology
     # The native entry has already validated these exact, unmodified vectors.
     ledger = record_result(state, data, cfg, result, revalidate=False)
     # Avoid deepcopying millions of flow records merely to serialize the result.
@@ -89,6 +94,8 @@ def solve(output):
     validation = result.metadata["effective_validation"]
     write(output / "summary.json", {
         "mode": cfg.mode, "profile": "P0", "K": request["K"],
+        "chronology_sha256": chronology["sha256"],
+        "corrected_baseline_input_sha256": chronology["corrected_input_sha256"],
         "status": result.status, "has_solution": result.has_solution,
         "objective": result.objective_value, "common_relative_gap": result.mip_gap,
         "objective_bound": result.metadata.get("objective_bound"),
@@ -111,9 +118,11 @@ def run(args):
         raise ValueError("Existing normalized bundle and license path required.")
     if output == bundle or output.is_relative_to(bundle):
         raise ValueError("Keep results outside the original input bundle.")
+    from src.logic.mvp3_chronology import SCHEMA as chronology_schema
     from src.logic.parametric_scenarios import source_identity
 
     request = {"bundle": str(bundle), "population": args.population, "mode": args.mode,
+               "input_derivation": chronology_schema,
                "K": args.K, "profile": "P0", "source_sha256": source_identity(),
                "previous_ledger": (
                    str(args.previous_ledger.resolve()) if args.previous_ledger else None),

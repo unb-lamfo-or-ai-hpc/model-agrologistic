@@ -1,5 +1,17 @@
 # MVP3 — execução científica manual de caso único — 01/12/2026
 
+**Atualização após a coleta DET 2304980:** a sequência de períodos do bundle
+v1 contém quatro retornos no calendário que afetam o balanço de estoque.
+Preservar este pacote e seus resultados como diagnóstico. Não avançar para K2
+com esta versão nem repetir seus starts. O STO 2304983 já iniciado deve ter
+seu retorno preservado. A próxima instância precisa de derivação cronológica
+explícita e identificação própria; ver o
+[checkpoint da análise](checkpoints/20261201_det_k1_collected_sto_running_chronology.md).
+Os comandos abaixo permanecem como registro da receita v1 utilizada.
+
+O [pacote corrigido e os comandos v2](mvp3_single_case_v2_manual_20261201.md)
+estão prontos para novos casos K1, sem sobrescrever o v1 ou reutilizar seu ledger.
+
 A PR167 foi integrada em develop no commit
 `d0692bbc656b77c9bb39d6dc98be00f2d3e58201`, após autorização para o head8c75081.
 O incremento abaixo prepara a execução científica; nenhum modelo foi executado
