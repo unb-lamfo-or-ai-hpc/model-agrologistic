@@ -1,5 +1,4 @@
 """Policy entry checks without importing a native engine or executing a model."""
-
 import argparse
 import builtins
 import json
@@ -21,52 +20,46 @@ REVIEWS = {
 
 
 @pytest.fixture(autouse=True)
-def forbid_native_imports(monkeypatch):
-    """Observe this test's imports, independently of prior native CI tests."""
+def reject_native_imports(monkeypatch):
+    """Check this test's behavior even if another suite already loaded Gurobi."""
     original = builtins.__import__
-    attempts = []
 
     def guarded(name, *args, **kwargs):
-        if name == "gurobipy" or name.startswith("gurobipy."):
-            attempts.append(name)
-            raise AssertionError("No native import is allowed in policy preparation tests")
+        if name.split(".")[0] in {"gurobipy", "highspy", "pyscipopt"}:
+            raise AssertionError("Policy test attempted a native solver import.")
         return original(name, *args, **kwargs)
 
     monkeypatch.setattr(builtins, "__import__", guarded)
-    yield
-    assert not attempts
 
 
 def args_for(tmp_path, mode="det", profile="P3"):
     report = json.loads((ROOT / "docs/evidence" / REVIEWS[mode]).read_bytes())
     ref = tmp_path / ("reference-" + mode)
     ref.mkdir()
-    for name, value in (
-        ("summary", report["summary"]),
-        ("ledger", report["original_ledger"]),
-        ("request", report["request"]),
-    ):
+    for name, value in (("summary", report["summary"]), ("ledger", report["original_ledger"]),
+                        ("request", report["request"])):
         runner.write(ref / (name + ".json"), value)
     license_file = tmp_path / "synthetic.lic"
     license_file.write_text("SYNTHETIC_TEST_ONLY")
-    return argparse.Namespace(
-        stage=ROOT,
-        reference=ref,
-        mode=mode,
-        profile=profile,
-        output=tmp_path / "new-policy",
-        license_file=license_file,
-        ack=runner.ACK,
-    )
+    return argparse.Namespace(stage=ROOT, reference=ref, mode=mode, profile=profile,
+                              output=tmp_path / "new-policy", license_file=license_file,
+                              ack=runner.ACK)
 
 
 @pytest.mark.parametrize("mode", ["det", "sto"])
-@pytest.mark.parametrize("profile,alpha", [("P3", 0.6), ("P4", 0.5)])
+@pytest.mark.parametrize("profile,alpha", [("P3", .6), ("P4", .5)])
 def test_reviewed_reference_profile_and_source_without_native(tmp_path, mode, profile, alpha):
     result = runner.check(args_for(tmp_path, mode, profile))
     assert result["K"] == 4 and result["alpha"] == alpha and result["beta"] is None
     assert result["reference_ledger_sha256"] == runner.REFERENCE_LEDGER[mode]
     assert not result["optimizer_called"]
+
+
+def test_preflight_with_preexisting_native_module_still_blocks_new_imports(tmp_path, monkeypatch):
+    monkeypatch.setitem(sys.modules, "gurobipy", SimpleNamespace())
+    assert not runner.check(args_for(tmp_path))["optimizer_called"]
+    with pytest.raises(AssertionError, match="native solver import"):
+        __import__("gurobipy")
 
 
 @pytest.mark.parametrize("change", ["unsatisfied", "other_mode", "resealed_different_ledger", "P0"])
@@ -129,10 +122,8 @@ def test_actual_worker_failure_has_no_automatic_retry(tmp_path, monkeypatch):
 
     def child(*argv, **kwargs):
         calls.append(argv)
-        runner.write(
-            args.output / "worker-failure.json",
-            {"error_class": "GurobiError", "native_error_code": 10009},
-        )
+        runner.write(args.output / "worker-failure.json",
+                     {"error_class": "GurobiError", "native_error_code": 10009})
         return SimpleNamespace(returncode=1)
 
     monkeypatch.setattr(runner.subprocess, "run", child)
@@ -146,10 +137,3 @@ def test_login_execution_refused_without_native(monkeypatch):
     monkeypatch.delenv("SLURM_STEP_ID", raising=False)
     with pytest.raises(ValueError, match="compute step"):
         runner.require_compute()
-
-
-def test_no_solver_check_preserves_previously_loaded_native_module(tmp_path, monkeypatch):
-    marker = SimpleNamespace(test_only=True)
-    monkeypatch.setitem(sys.modules, "gurobipy", marker)
-    assert runner.check(args_for(tmp_path))["optimizer_called"] is False
-    assert sys.modules["gurobipy"] is marker

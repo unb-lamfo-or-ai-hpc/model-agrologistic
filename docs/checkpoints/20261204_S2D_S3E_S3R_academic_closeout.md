@@ -77,6 +77,13 @@ de publicação **ainda não aprovado**. Pipeline Pages permanece idêntico em
 blobs; autorização/publicação continua false e manifesto anterior foi arquivado.
 Não houve mudança nos dois motores científicos ou no calendário executado.
 
+Após publicar89030d8, o GitHub sinalizou conflito nos dois testes beta/policy:
+o reparo já estava integrado pela PR168 em develop3f751902. Os dois arquivos
+foram recuperados byte a byte desse commit, reutilizando o guard existente
+para gurobipy/highspy/pyscipopt e sua regressão, sem duplicar o reparo ou
+normalizar o arquivo inteiro. Não foi realizado merge ou rebase; o commit
+anterior permanece preservado. É necessária a CI do novo head de reconciliação.
+
 PR168 merged em develop3f751902. PR169 continua Draft/open contra develop,
 sem autorização de merge. Este checkpoint é preparado antes do novo commit;
 a conclusão do CI do head publicado deve ser informada separadamente na
