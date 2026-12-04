@@ -44,5 +44,7 @@ not a reserve recommendation or a stochastic-value estimate.
 
 The working manuscript is ready for coauthor review. Title, abstract, Introduction,
 question, objectives and Related Work remain protected. Any later request to
-revise those sections requires the researcher's express scope change. PR169 stays
-Draft; merge, publication and additional scientific runs remain unauthorized.
+revise those sections requires the researcher's express scope change. The author's
+4 December mandate permits preparing PR169 as Ready for review after its checks.
+Coauthor scientific approval is pending; merge, publication and additional
+scientific runs remain unauthorized.

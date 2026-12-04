@@ -13,9 +13,12 @@ terminal pendente nem nova otimização necessária para fechar esta coorte.
 | S3-E | Preparação editorial concluída | Artigo EN a partir da metodologia; apresentação ES revisada para 14/12 |
 | S3-R | Revisão técnica concluída | Conciliação de cifras, admissibilidade, instalações físicas, estoque e materiais; revisão científica dos coautores pendente |
 
-PR169 permanece **Draft/open contra develop**. A revisão EN/ES e os ajustes
+Nova diretriz de 04/12: preparar todas as PRs abertas para develop. Há somente
+PR169; ela poderá passar a Ready for review após CI do head final, permanecendo
+aberta e sem merge. A revisão EN/ES e os ajustes
 de integração pertencem a essa PR; não criar outra PR administrativa. O merge
-precisa de autorização própria após o corte editorial. PR167 e PR168 não serão
+precisa de autorização própria. A avaliação científica dos coautores continua
+pendente e não é substituída pelo estado Ready. PR167 e PR168 não serão
 reabertas. O relatório de CI da nova revisão deve ser associado ao seu head;
 não tratar os resultados anteriores como aprovação do novo head.
 

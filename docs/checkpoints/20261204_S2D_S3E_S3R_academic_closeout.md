@@ -1,5 +1,14 @@
 # S2-D e revisão técnica S3-E/S3-R — 04/12/2026
 
+ATUALIZAÇÃO DE ESCOPO AO FINAL DA SESSÃO: o pesquisador solicitou preparar
+todas as PRs abertas para merge em develop. A consulta encontrou somente169.
+O estado Ready for review pode ser aplicado após CI do head final; isso
+substitui o processo keep-Draft histórico abaixo, **sem autorizar merge** nem
+simular revisão científica dos coautores. Resultado final de CI/readiness na
+PR169 e em output/mvp3-pr169-premerge-status-20261204.json. Os testes beta/policy
+reutilizam exatamente o reparo já integrado pela PR168; conflitos resolvidos
+sem merge/rebase/force-push, no commit3238398 preservado.
+
 O pesquisador retomou com autonomia para concluir S2-D, executar S3-E/S3-R,
 revisar a apresentação ES de 14/12 e esclarecer o encerramento do MVP3.0.
 Posteriormente autorizou usar o saldo informado de 1.923 créditos para terminar

@@ -1,3 +1,14 @@
+## Latest integration mandate — 4 December 2026
+
+Researcher now requests preparing ALL open PRs for develop. Live inventory
+contains only PR169. This permits marking it Ready for review after exact-head
+checks; the earlier keep-Draft process instruction below is superseded.
+No merge is authorized. Coauthor scientific review remains pending and must
+not be fabricated. Preserve PR157 protected prefix and all scientific originals.
+The two beta/policy test files now exactly reuse already merged PR168 at
+3f751902; no duplicated test repair or engine change. Final CI/readiness is
+reported in PR169 and output/mvp3-pr169-premerge-status-20261204.json.
+
 ## Current: S2-D and technical S3-E/S3-R closed — 4 December 2026
 
 Read docs/checkpoints/20261204_S2D_S3E_S3R_academic_closeout.md first.
