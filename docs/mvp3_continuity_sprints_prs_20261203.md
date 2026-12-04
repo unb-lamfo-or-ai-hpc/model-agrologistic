@@ -1,72 +1,79 @@
-# MVP3.0 — continuidade acadêmica, Sprints e PRs — 03/12/2026
+# MVP3.0 — continuidade acadêmica e encerramento — atualizado em 04/12/2026
 
-## Situação científica consolidada
+Esta revisão substitui o planejamento prospectivo de 03/12, preservado no Git.
+A campanha corrente está executada, coletada e analisada. Não há arquivo
+terminal pendente nem nova otimização necessária para fechar esta coorte.
 
-As quatro execuções β/K1 estão aceitas: DET90/2309971, STO90/2309972,
-DET95/2309973 e STO95/2309974. Na grade inteira K=1..6, o menor K para
-esses pisos é 1, com emergências permitidas e penalizadas, α ausente.
-Não executar K2/K3 para procurar mínimos já demonstrados. Isso não prova
-suficiência da capacidade regular: os quatro vetores têm excessos positivos.
-P0 permanece encerrado em Kref=4 nos dois modos pelo critério distinto de
-demanda não atendida e três excessos nulos, por cenário, sob tolerância.
-
-As políticas α60/50 em K4 têm DET/P3 e DET/P4 aceitos; STO/P3 também aceito.
-STO/P4/2309702 continua pendente de retransmissão íntegra do arquivo original.
-Não repetir solver, submissão ou coleta para resolver transferência. Os
-perfis combinados reutilizam vetores e cotas documentadas quando os novos
-pisos já são satisfeitos; não atribuir novo estado ou tempo nativo à reutilização.
-
-## Inventário real de integração
-
-A consulta direta ao GitHub em 03/12 encontrou zero PRs abertas. PR167 já
-foi integrada em develop em d0692bbc; PR166, do plano EN Rev4, também foi
-integrada em 24/11. Não há PR167 a reabrir ou PR editorial aberta a encerrar.
-O trabalho posterior está no checkout codex/mvp3-single-case-20261201.
-Preservar o checkout, as alterações preexistentes e todos os originais.
-
-Preparar duas unidades de revisão, evitando uma PR por tarefa administrativa:
-
-| Unidade | Base e destino | Conteúdo | Critério de encerramento |
-|---|---|---|---|
-| Integração funcional MVP3 pós-PR167 | develop → develop | Calendário v2, entradas P0/α/β, testes sem solver, manuais e evidências pequenas | Revisão do diff explícito, checks proporcionais e CI aplicável; autorização própria do merge |
-| Revisão editorial EN e reunião ES | Dependente da integração; destino develop | Discussão EN dos resultados, limites científicos, apresentação ES e notas | Manter Draft aberta até corte editorial e revisão dos coautores; não incluir no merge funcional |
-
-Os números e heads das novas PRs serão registrados somente após sua criação.
-Nenhum pacote privado, vetor completo, licença, TGZ ou diretório tmp/output
-deve entrar na PR pública. Não incluir a normalização incidental LF/CRLF.
-
-## Sprints até a reunião de 14/12/2026
-
-| Sprint / janela alvo | Trabalho | Saída verificável / PR |
+| Sprint | Situação em 04/12 | Saída / integração |
 |---|---|---|
-| S2-C, 03–04/12 | Consolidar os quatro β/K1, fechar buscas e integrar calendário/entradas já executadas | PR funcional pronta para develop; matriz de resultados, gaps, unidades e proveniência |
-| S2-D, 04–07/12 | Recuperar STO/α50; sintetizar A1–A5 a partir dos vetores existentes | Tabelas de investimento, destino do grão, estoques e componentes de custo; nenhum solve redundante |
-| S3-E, 05–10/12 | Interpretar Kref4 versus β/K1, efeito de α e diferença β95−β90 | Revisão EN em Draft e apresentação ES atualizada; distinguir custo econômico e objetivo penalizado |
-| S3-R, 11–13/12 | Revisão cruzada das cifras e corte do material | Mesmo conjunto de dados para texto, tabelas e apresentação; pendências explícitas |
-| Reunião, 14/12 | Apresentar resultados e decidir escala/contrastes adicionais | Decisões dos coautores; não presumir nova campanha h300/h400/h500 |
+| S1-M / I / Q | Concluídas | Método, implementação e qualificação pública aceita; PR167 integrada |
+| S2-A / B | Concluídas | P0/K1–K4 e quatro políticas alfa/K4; originais e tentativa OOM preservados |
+| S2-C | Concluída e integrada | Quatro beta/K1 aceitos; PR168 merged em develop, 3f751902 |
+| S2-D | Concluída | 16 vetores, oito certificados P5–P8, síntese A1–A5 e intervalos numéricos |
+| S3-E | Preparação editorial concluída | Artigo EN a partir da metodologia; apresentação ES revisada para 14/12 |
+| S3-R | Revisão técnica concluída | Conciliação de cifras, admissibilidade, instalações físicas, estoque e materiais; revisão científica dos coautores pendente |
 
-As datas são metas, não garantia de disponibilidade ou aprovação. Se STO/P4
-continuar sem arquivo íntegro, manter a célula pendente; as demais conclusões
-não dependem de refazer esse job. Não criar nova sprint de infraestrutura.
+PR169 permanece **Draft/open contra develop**. A revisão EN/ES e os ajustes
+de integração pertencem a essa PR; não criar outra PR administrativa. O merge
+precisa de autorização própria após o corte editorial. PR167 e PR168 não serão
+reabertas. O relatório de CI da nova revisão deve ser associado ao seu head;
+não tratar os resultados anteriores como aprovação do novo head.
 
-## Contrato de robustez e escopo
+## Resultados fechados e limites
 
-Reutilizar S1-Q aceita e verificações físicas/econômicas existentes. Executar
-checks locais sem solver proporcionais às alterações materiais e os checks
-normais de integração. Nenhuma nova otimização, job NPAD, tuning, repetição
-de coorte ou intervenção em CFL é necessária para esta continuidade.
-Execução científica permanece manual pelo pesquisador; merge exige aprovação
-própria conforme AGENTS.md. Preparar primeiro uma PR concreta e revisável.
+P0 para em Kref4 em DET e STO. É a primeira referência satisfatória observada,
+não uma prova de inviabilidade de qualquer plano sem excessos em K3. Os pisos
+beta90 e beta95 têm mínimo inteiro K1 comprovado nos dois modos, **com
+emergências permitidas**. Não reabrir essas buscas; não executar K5/K6.
+P5/P7 reutilizam P3; P6/P8 reutilizam P4 em K4, com as cotas e proveniências
+originais, sem novo estado nativo, tempo ou observação independente.
 
-Custos econômicos dos incumbentes não são ótimos econômicos separados.
-Diferenças DET/STO não estimam VSS/EVPI. Emergência estática acumulada usa
-t·período; recepção/expedição usam t. Preservar folgas positivas, inclusive
-as pequenas de STO/P3. Timeout ou ausência de incumbente não provam inviabilidade.
+STO/alfa50 está íntegro e aceito: mínimo produto/cenário 99,8090050108%,
+agregado 99,9764281981%, falta esperada positiva de 159.749,030467 t de milho.
+Não reportar serviço integral nem arredondar excessos positivos para zero.
 
-## Fontes
+A revisão A4 corrige a interpretação de abertura: DET/P0/K4 tem 69 indicadores
+binários ativos, mas **65 candidatos com capacidade instalada positiva**; os
+quatro restantes têm capacidade e atividade nulas. Os outros 15 vetores têm
+69 candidatos instalados. A aceitação e as decisões originais permanecem.
 
-- docs/checkpoints/20261203_beta_K1_all_four_accepted_closed.md
-- docs/evidence/mvp3_beta_K1_all_four_summary_20261203.json
-- docs/evidence/mvp3_reference_status_20261201.json
-- docs/checkpoints/20261202_sto_P3_accepted_P4_transfer_incomplete.md
-- docs/mvp3_academic_working_contract_20261130.md
+Conservação de oferta obrigatória, ausência de descarte, entrega limitada pela
+demanda e teto alfa implicam I_final >= max(0,I_inicial+(1-alfa)oferta-demanda).
+Em alfa50, a soja exige 99,673822 milhões de toneladas finais em DET e a mesma
+cota esperada em STO. O inventário terminal livre permite essa acumulação.
+Não interpretá-la como reserva recomendada ou como efeito exclusivo de
+capacidade insuficiente. Foram verificadas 40 linhas produto/cenário.
+
+Os menus multivariados preservam os K de origem e comparam admissibilidade
+sob a mesma política-alvo K4, separando DET/STO. Dominância robusta usa
+pior(A) contra melhor(B), estrita em alguma dimensão. Relações com intervalos
+sobrepostos continuam sem decisão; não há certificado global de Pareto.
+Os intervalos são de reconstrução numérica, não estatísticos. O gap de Z
+não certifica otimalidade separada do custo econômico; DET–STO não é VSS/EVPI.
+
+## O que falta para concluir o MVP3.0 acadêmico
+
+1. Revisão dos coautores sobre a interpretação, hipóteses de estoque final,
+   emergências e seleção dos resultados. Fonte científica e coletas já fechadas.
+2. Corte editorial e ensaio da apresentação ES; incorporar ajustes justificados
+   apenas nas seções autorizadas do artigo EN.
+3. CI aplicável no head final, revisão do diff e autorização própria para merge
+   da PR169 em develop. Publicação em main/Pages é uma decisão separada.
+
+Não são requisitos automáticos desse encerramento: nova campanha h300–h500,
+sementes ou tuning adicionais, variante sem emergências, descarte/oferta
+endógena, estoque terminal prescrito, mapa ou estimação VSS/EVPI. São extensões
+com pergunta, desenho e execução manual próprios se os coautores as escolherem.
+
+| Janela proposta | Atividade restante |
+|---|---|
+| 05–10/12 | Revisão científica e editorial dos coautores |
+| 11–13/12 | Ajustes, ensaio e congelamento do material da reunião |
+| 14/12/2026 | Apresentação e decisões sobre interpretação/extensões |
+| Após corte aprovado | Solicitar autorização específica para merge PR169 |
+
+Título, resumo, introdução, pergunta, objetivos e referencial PR157 continuam
+protegidos; o prefixo de 32.417 bytes é idêntico. Artigo de revisão e slides
+nunca substituem silenciosamente a edição aprovada. Evidência atual:
+`docs/evidence/mvp3_s3r_20261204/`; guia de reunião:
+`docs/mvp3_meeting_20261214_review_20261204.md`.

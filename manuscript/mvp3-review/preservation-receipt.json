@@ -1,6 +1,6 @@
 {
   "schema": "pr157-protected-prefix-v1",
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "original_source_sha256": "c80c04f711ff83a4bb3f757b76cfff1188a772a2df0535674d4036084c52d768",
   "protected_prefix_bytes": 32417,
   "protected_prefix_sha256": "d3c2e166f0e98692dbcced72fe7e308ecc90926702b856e2312cc68261ca5ea1",
@@ -17,6 +17,9 @@
   "original_pdf_sha256": "f2bae48b4784a3603e76b068fa87e12023ca4054acc1614a4c63051f7b9c3793",
   "original_pdf_pages": 36,
   "originals_overwritten": false,
-  "new_pdf_compiled": false,
-  "publication_authorized": false
+  "new_pdf_compiled": true,
+  "publication_authorized": false,
+  "local_review_pdf_sha256": "3748ff480e14240a19b7d40280d210f36b8546863bac53c4693a29a7eaa771b3",
+  "local_review_pdf": "C:\\Users\\cvict\\.codex\\worktrees\\agro-mvp3-s1-native\\agro-gurobi-20261112\\output\\pdf\\Agrologistic_MVP3_EN_author_review_20261204.pdf",
+  "local_review_only": true
 }

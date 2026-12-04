@@ -1,4 +1,28 @@
-## Current: P5–P8 and A1–A5 numerical synthesis complete — 3 December 2026
+## Current: S2-D and technical S3-E/S3-R closed — 4 December 2026
+
+Read docs/checkpoints/20261204_S2D_S3E_S3R_academic_closeout.md first.
+Campaign closed:16 original vectors,8 P5–P8 reuse certificates,no collection pending.
+A4 correction:DET/P0/K4 has69 open binary flags but65 physically installed
+candidates; four zero-capacity flags have no activity. Other15 vectors install69.
+Do not change original vectors or validation. Forty alpha product/scenario
+stock bounds follow from mandatory conserved supply,no disposal,domestic demand
+bounds and alpha. Alpha50 implies99.673822Mt final soybean in DET and same STO
+expected lower bound; terminal stock is free,not a reserve target. Positive
+STO/alpha50 shortage159749.030467t is maize; service remains below100%.
+PR169 stays Draft/open against develop;no merge. PR157 prefix32417bytes intact.
+Local EN review PDF18pages and ES PPTX48slides(22 visible/26 support),6charts,
+14tables,48notes are in output. Spaces page stays unchanged state25 because
+editor runtime unavailable. New local snapshot and delivery hashes are versioned.
+40targeted no-solver tests plus23Pages tests on canonical Git-blob mirror and
+Ruff passed. Import-order assertions repaired only in tests; pending Pages
+manifest refreshed,still unapproved,pipeline unchanged. New-head CI must be
+reported separately; never inherit previous-head green status.
+Coauthor interpretation/cut and own PR169 merge approval remain. No new solver,
+NPAD/CFL/job action,no K5/K6 or repeated starts/collects. Preserve all originals.
+Latest user authority04/12:notify when five-hour allowance is exhausted;credits
+from the reported1923balance are authorized to finish ongoing work. No reset.
+
+## Historical: P5–P8 and A1–A5 numerical synthesis complete — 3 December 2026
 
 Read docs/checkpoints/20261203_P5_P8_A1_A5_robust_intervals_closed.md first.
 Current campaign fully collected:16accepted original vectors,no terminal collection
