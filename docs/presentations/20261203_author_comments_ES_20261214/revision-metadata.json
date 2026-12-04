@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-03",
+  "language": "es-ES",
+  "page_id": "page_6a6df9b6907481919b829b03d54a576b",
+  "artifactRef": "artifact_external_497c0bbc-9fff-49eb-8386-75bd874e6147",
+  "stateVersion": 21,
+  "slides": 48,
+  "native_tables": 14,
+  "native_charts": 1,
+  "snapshot_sha256": "c2c60c6cd6d853f215925b065f2e3477f9aa8ed15b434f87003292a55fbdaf45",
+  "research_question": "PR157 restored in Spanish",
+  "Greek_font": "Cambria Math explicit runs",
+  "K_exposed": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "accepted_unique_vectors": 16,
+  "alpha50_transfer": "resolved and accepted",
+  "validation": "48 slides rendered in bounded batches; changed panels visually reviewed; localized final footer rendered again",
+  "new_solver_calls": 0
+}

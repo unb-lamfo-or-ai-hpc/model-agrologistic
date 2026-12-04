@@ -1,0 +1,1722 @@
+[
+  {
+    "case": "det/P5/K4",
+    "status": "accepted_reused_vector",
+    "source_case": "det/P3/K4",
+    "source_archive_sha256": "05986e61c560ea5e840506f1b2150b88007994891fd1e31b0dadd0c3ab435026",
+    "source_review_sha256": "09af1a8f4c6c006651dc8a63c790dc11eaecb3296d383f4770cb45d1c5943b88",
+    "source_job": "2309699",
+    "beta": 0.9,
+    "alpha": 0.6,
+    "checks": [
+      {
+        "scenario": "deterministic",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 39995222.56517607,
+        "tolerance_t": 0.3999622256517607,
+        "accepted": true
+      },
+      {
+        "scenario": "deterministic",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 218158902.50311735,
+        "rhs_t": 371731384.8929269,
+        "tolerance_t": 3.717323848929269,
+        "accepted": true
+      },
+      {
+        "scenario": "deterministic",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 27776019.999999993,
+        "tolerance_t": 0.27777019999999997,
+        "accepted": true
+      },
+      {
+        "scenario": "deterministic",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 452920826.9579512,
+        "rhs_t": 452920826.95795125,
+        "tolerance_t": 4.529218269579512,
+        "accepted": true
+      }
+    ],
+    "minimum_product_scenario_service_ratio": 1.0,
+    "inherited_penalized_objective_bound_BRL": 2641145195791.322,
+    "original_incumbent_penalized_objective_BRL": 2641188887551.675,
+    "bound_transfer": "Alpha-only feasible superset; unchanged objective; incumbent passes added beta rows. Original bound remains a valid lower bound for combined policy.",
+    "new_native_status": null,
+    "new_native_seconds": null,
+    "new_optimizer_calls": 0,
+    "original_native_status": "optimal",
+    "original_gap_fraction": 1.65424595563586e-05,
+    "intervals": {
+      "service": [
+        0.999999989952192,
+        1.0000000100478081
+      ],
+      "economic": [
+        402332051089.4283,
+        402332059136.0699
+      ],
+      "capacity": [
+        2238856810050.355,
+        2238856854827.4937
+      ]
+    }
+  },
+  {
+    "case": "det/P6/K4",
+    "status": "accepted_reused_vector",
+    "source_case": "det/P4/K4",
+    "source_archive_sha256": "30ba053b860034709f0ccd2569af9c43c98195bd0b929dae56a345f40c555378",
+    "source_review_sha256": "3496faf3650fcdb5ecd1a8396daa15df34a678c2e1fc4dbdec217eb420ab25f7",
+    "source_job": "2309700",
+    "beta": 0.9,
+    "alpha": 0.5,
+    "checks": [
+      {
+        "scenario": "deterministic",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 39995222.56517607,
+        "tolerance_t": 0.3999622256517607,
+        "accepted": true
+      },
+      {
+        "scenario": "deterministic",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 219600082.50311732,
+        "rhs_t": 309776154.07743907,
+        "tolerance_t": 3.097771540774391,
+        "accepted": true
+      },
+      {
+        "scenario": "deterministic",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 27776019.999999993,
+        "tolerance_t": 0.27777019999999997,
+        "accepted": true
+      },
+      {
+        "scenario": "deterministic",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 377434022.4649594,
+        "rhs_t": 377434022.4649594,
+        "tolerance_t": 3.774350224649594,
+        "accepted": true
+      }
+    ],
+    "minimum_product_scenario_service_ratio": 1.0,
+    "inherited_penalized_objective_bound_BRL": 35218359933269.85,
+    "original_incumbent_penalized_objective_BRL": 35220409490908.59,
+    "bound_transfer": "Alpha-only feasible superset; unchanged objective; incumbent passes added beta rows. Original bound remains a valid lower bound for combined policy.",
+    "new_native_status": null,
+    "new_native_seconds": null,
+    "new_optimizer_calls": 0,
+    "original_native_status": "optimal",
+    "original_gap_fraction": 5.8192328492695056e-05,
+    "intervals": {
+      "service": [
+        0.999999989952192,
+        1.0000000100478081
+      ],
+      "economic": [
+        423354971642.41315,
+        423354980109.5131
+      ],
+      "capacity": [
+        34797054167062.03,
+        34797054863003.14
+      ]
+    }
+  },
+  {
+    "case": "det/P7/K4",
+    "status": "accepted_reused_vector",
+    "source_case": "det/P3/K4",
+    "source_archive_sha256": "05986e61c560ea5e840506f1b2150b88007994891fd1e31b0dadd0c3ab435026",
+    "source_review_sha256": "09af1a8f4c6c006651dc8a63c790dc11eaecb3296d383f4770cb45d1c5943b88",
+    "source_job": "2309699",
+    "beta": 0.95,
+    "alpha": 0.6,
+    "checks": [
+      {
+        "scenario": "deterministic",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 19997611.282588057,
+        "tolerance_t": 0.19998611282588058,
+        "accepted": true
+      },
+      {
+        "scenario": "deterministic",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 218158902.50311735,
+        "rhs_t": 371731384.8929269,
+        "tolerance_t": 3.717323848929269,
+        "accepted": true
+      },
+      {
+        "scenario": "deterministic",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 13888010.000000013,
+        "tolerance_t": 0.13889010000000016,
+        "accepted": true
+      },
+      {
+        "scenario": "deterministic",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 452920826.9579512,
+        "rhs_t": 452920826.95795125,
+        "tolerance_t": 4.529218269579512,
+        "accepted": true
+      }
+    ],
+    "minimum_product_scenario_service_ratio": 1.0,
+    "inherited_penalized_objective_bound_BRL": 2641145195791.322,
+    "original_incumbent_penalized_objective_BRL": 2641188887551.675,
+    "bound_transfer": "Alpha-only feasible superset; unchanged objective; incumbent passes added beta rows. Original bound remains a valid lower bound for combined policy.",
+    "new_native_status": null,
+    "new_native_seconds": null,
+    "new_optimizer_calls": 0,
+    "original_native_status": "optimal",
+    "original_gap_fraction": 1.65424595563586e-05,
+    "intervals": {
+      "service": [
+        0.999999989952192,
+        1.0000000100478081
+      ],
+      "economic": [
+        402332051089.4283,
+        402332059136.0699
+      ],
+      "capacity": [
+        2238856810050.355,
+        2238856854827.4937
+      ]
+    }
+  },
+  {
+    "case": "det/P8/K4",
+    "status": "accepted_reused_vector",
+    "source_case": "det/P4/K4",
+    "source_archive_sha256": "30ba053b860034709f0ccd2569af9c43c98195bd0b929dae56a345f40c555378",
+    "source_review_sha256": "3496faf3650fcdb5ecd1a8396daa15df34a678c2e1fc4dbdec217eb420ab25f7",
+    "source_job": "2309700",
+    "beta": 0.95,
+    "alpha": 0.5,
+    "checks": [
+      {
+        "scenario": "deterministic",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 19997611.282588057,
+        "tolerance_t": 0.19998611282588058,
+        "accepted": true
+      },
+      {
+        "scenario": "deterministic",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 219600082.50311732,
+        "rhs_t": 309776154.07743907,
+        "tolerance_t": 3.097771540774391,
+        "accepted": true
+      },
+      {
+        "scenario": "deterministic",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 13888010.000000013,
+        "tolerance_t": 0.13889010000000016,
+        "accepted": true
+      },
+      {
+        "scenario": "deterministic",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 377434022.4649594,
+        "rhs_t": 377434022.4649594,
+        "tolerance_t": 3.774350224649594,
+        "accepted": true
+      }
+    ],
+    "minimum_product_scenario_service_ratio": 1.0,
+    "inherited_penalized_objective_bound_BRL": 35218359933269.85,
+    "original_incumbent_penalized_objective_BRL": 35220409490908.59,
+    "bound_transfer": "Alpha-only feasible superset; unchanged objective; incumbent passes added beta rows. Original bound remains a valid lower bound for combined policy.",
+    "new_native_status": null,
+    "new_native_seconds": null,
+    "new_optimizer_calls": 0,
+    "original_native_status": "optimal",
+    "original_gap_fraction": 5.8192328492695056e-05,
+    "intervals": {
+      "service": [
+        0.999999989952192,
+        1.0000000100478081
+      ],
+      "economic": [
+        423354971642.41315,
+        423354980109.5131
+      ],
+      "capacity": [
+        34797054167062.03,
+        34797054863003.14
+      ]
+    }
+  },
+  {
+    "case": "sto/P5/K4",
+    "status": "accepted_reused_vector",
+    "source_case": "sto/P3/K4",
+    "source_archive_sha256": "b1a4a975dd4fed2f1e2fd0712642223c899dcb6bfd86d3bb4952da15fd504850",
+    "source_review_sha256": "06316806de4c1e2f7c021f38e75b058d1a2deb2416281abef3c42c71a0dd2841",
+    "source_job": "2309701",
+    "beta": 0.9,
+    "alpha": 0.6,
+    "checks": [
+      {
+        "scenario": "oferta_alto__demanda_alto",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 41994983.69343487,
+        "tolerance_t": 0.41995983693434874,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_alto",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 292535317.44376093,
+        "rhs_t": 427491092.62686586,
+        "tolerance_t": 4.274920926268658,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_alto",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 29164820.999999993,
+        "tolerance_t": 0.2916582099999999,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_alto",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 520858951.0016439,
+        "rhs_t": 520858951.0016439,
+        "tolerance_t": 5.208599510016438,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_baixo",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 37995461.43691726,
+        "tolerance_t": 0.3799646143691726,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_baixo",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 332530540.00893706,
+        "rhs_t": 427491092.62686586,
+        "tolerance_t": 4.274920926268658,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_baixo",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 26387218.999999993,
+        "tolerance_t": 0.26388218999999996,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_baixo",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 520858951.0016437,
+        "rhs_t": 520858951.0016439,
+        "tolerance_t": 5.208599510016438,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_base",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 39995222.56517607,
+        "tolerance_t": 0.3999622256517607,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_base",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 312532928.726349,
+        "rhs_t": 427491092.62686586,
+        "tolerance_t": 4.274920926268658,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_base",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 27776019.999999993,
+        "tolerance_t": 0.27777019999999997,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_base",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 520858951.0016441,
+        "rhs_t": 520858951.0016439,
+        "tolerance_t": 5.20859951001644,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_alto",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 41994983.69343487,
+        "tolerance_t": 0.41995983693434874,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_alto",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 103978777.82006116,
+        "rhs_t": 315971677.1589878,
+        "tolerance_t": 3.1597267715898782,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_alto",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 29164820.999999993,
+        "tolerance_t": 0.2916582099999999,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_alto",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 349989628.1904309,
+        "rhs_t": 384982702.91425854,
+        "tolerance_t": 3.8498370291425856,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_baixo",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 37995461.43691726,
+        "tolerance_t": 0.3799646143691726,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_baixo",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 143556772.62346148,
+        "rhs_t": 315971677.1589878,
+        "tolerance_t": 3.1597267715898782,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_baixo",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 26387218.999999993,
+        "tolerance_t": 0.26388218999999996,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_baixo",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 377765648.19043094,
+        "rhs_t": 384982702.91425854,
+        "tolerance_t": 3.8498370291425856,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_base",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 39995222.56517607,
+        "tolerance_t": 0.3999622256517607,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_base",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 123705501.08569452,
+        "rhs_t": 315971677.1589878,
+        "tolerance_t": 3.1597267715898782,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_base",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 27776019.999999993,
+        "tolerance_t": 0.27777019999999997,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_base",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 363877638.1904309,
+        "rhs_t": 384982702.91425854,
+        "tolerance_t": 3.8498370291425856,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_alto",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 41994983.69343487,
+        "tolerance_t": 0.41995983693434874,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_alto",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 195411994.50321552,
+        "rhs_t": 371731384.8929269,
+        "tolerance_t": 3.717323848929269,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_alto",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 29164820.999999993,
+        "tolerance_t": 0.2916582099999999,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_alto",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 452920826.95795125,
+        "rhs_t": 452920826.95795125,
+        "tolerance_t": 4.529218269579512,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_baixo",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 37995461.43691726,
+        "tolerance_t": 0.3799646143691726,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_baixo",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 239597693.7857054,
+        "rhs_t": 371731384.8929269,
+        "tolerance_t": 3.717323848929269,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_baixo",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 26387218.999999993,
+        "tolerance_t": 0.26388218999999996,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_baixo",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 452920826.9579514,
+        "rhs_t": 452920826.95795125,
+        "tolerance_t": 4.529218269579514,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_base",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 39995222.56517607,
+        "tolerance_t": 0.3999622256517607,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_base",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 218165963.72150037,
+        "rhs_t": 371731384.8929269,
+        "tolerance_t": 3.717323848929269,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_base",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 27776019.999999993,
+        "tolerance_t": 0.27777019999999997,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_base",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 452920826.9579512,
+        "rhs_t": 452920826.95795125,
+        "tolerance_t": 4.529218269579512,
+        "accepted": true
+      }
+    ],
+    "minimum_product_scenario_service_ratio": 1.0,
+    "inherited_penalized_objective_bound_BRL": 8300117672658.733,
+    "original_incumbent_penalized_objective_BRL": 8300540151255.523,
+    "bound_transfer": "Alpha-only feasible superset; unchanged objective; incumbent passes added beta rows. Original bound remains a valid lower bound for combined policy.",
+    "new_native_status": null,
+    "new_native_seconds": null,
+    "new_optimizer_calls": 0,
+    "original_native_status": "optimal",
+    "original_gap_fraction": 5.089772341214876e-05,
+    "intervals": {
+      "service": [
+        0.999999989952192,
+        1.0000000100478081
+      ],
+      "economic": [
+        404892319171.9222,
+        404892327269.76953
+      ],
+      "capacity": [
+        7895647749078.219,
+        7895647906991.182
+      ]
+    }
+  },
+  {
+    "case": "sto/P6/K4",
+    "status": "accepted_reused_vector",
+    "source_case": "sto/P4/K4",
+    "source_archive_sha256": "e09d925f976d0b9944459380963861c6ada9a76390bd85a0473301a739e73182",
+    "source_review_sha256": "0294f9a7d1b5324ba22d12b24345ea699a482643391e55183ddc5241510d63f0",
+    "source_job": "2309702",
+    "beta": 0.9,
+    "alpha": 0.5,
+    "checks": [
+      {
+        "scenario": "oferta_alto__demanda_alto",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 41994983.69343487,
+        "tolerance_t": 0.41995983693434874,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_alto",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 292535317.44376093,
+        "rhs_t": 356242577.1890549,
+        "tolerance_t": 3.562435771890549,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_alto",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 29164820.999999993,
+        "tolerance_t": 0.2916582099999999,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_alto",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 434049125.8347033,
+        "rhs_t": 434049125.83470327,
+        "tolerance_t": 4.340501258347033,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_baixo",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 37995461.43691726,
+        "tolerance_t": 0.3799646143691726,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_baixo",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 332530540.00893706,
+        "rhs_t": 356242577.1890549,
+        "tolerance_t": 3.562435771890549,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_baixo",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 26387218.999999993,
+        "tolerance_t": 0.26388218999999996,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_baixo",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 434049125.834703,
+        "rhs_t": 434049125.83470327,
+        "tolerance_t": 4.340501258347032,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_base",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 39995222.56517607,
+        "tolerance_t": 0.3999622256517607,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_base",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 312532928.726349,
+        "rhs_t": 356242577.1890549,
+        "tolerance_t": 3.562435771890549,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_base",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 27776019.999999993,
+        "tolerance_t": 0.27777019999999997,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_base",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 434049125.83470327,
+        "rhs_t": 434049125.83470327,
+        "tolerance_t": 4.340501258347032,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_alto",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 802083.1455649063,
+        "rhs_t": 41994983.69343487,
+        "tolerance_t": 0.41995983693434874,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_alto",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 107109544.53528239,
+        "rhs_t": 263309730.9658232,
+        "tolerance_t": 2.6331073096582323,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_alto",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 29164820.999999993,
+        "tolerance_t": 0.2916582099999999,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_alto",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 320818919.09521544,
+        "rhs_t": 320818919.09521544,
+        "tolerance_t": 3.2081991909521546,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_baixo",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 153115.5849315897,
+        "rhs_t": 37995461.43691726,
+        "tolerance_t": 0.3799646143691726,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_baixo",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 146817963.14740515,
+        "rhs_t": 263309730.9658232,
+        "tolerance_t": 2.6331073096582323,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_baixo",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 26387218.999999993,
+        "tolerance_t": 0.26388218999999996,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_baixo",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 320818919.09521556,
+        "rhs_t": 320818919.09521544,
+        "tolerance_t": 3.208199190952156,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_base",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 467885.85070292745,
+        "rhs_t": 39995222.56517607,
+        "tolerance_t": 0.3999622256517607,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_base",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 127135122.13058853,
+        "rhs_t": 263309730.9658232,
+        "tolerance_t": 2.6331073096582323,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_base",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 27776019.999999993,
+        "tolerance_t": 0.27777019999999997,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_base",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 320818919.0952154,
+        "rhs_t": 320818919.09521544,
+        "tolerance_t": 3.2081991909521546,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_alto",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 14656.693007296632,
+        "rhs_t": 41994983.69343487,
+        "tolerance_t": 0.41995983693434874,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_alto",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 199617127.91353658,
+        "rhs_t": 309776154.07743907,
+        "tolerance_t": 3.097771540774391,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_alto",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 29164820.999999993,
+        "tolerance_t": 0.2916582099999999,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_alto",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 377434022.4649594,
+        "rhs_t": 377434022.4649594,
+        "tolerance_t": 3.774350224649594,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_baixo",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 37995461.43691726,
+        "tolerance_t": 0.3799646143691726,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_baixo",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 239597693.7857054,
+        "rhs_t": 309776154.07743907,
+        "tolerance_t": 3.097771540774391,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_baixo",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 26387218.999999993,
+        "tolerance_t": 0.26388218999999996,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_baixo",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 377434022.46495944,
+        "rhs_t": 377434022.4649594,
+        "tolerance_t": 3.7743502246495946,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_base",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 39995222.56517607,
+        "tolerance_t": 0.3999622256517607,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_base",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 219600082.50311732,
+        "rhs_t": 309776154.07743907,
+        "tolerance_t": 3.097771540774391,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_base",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 27776019.999999993,
+        "tolerance_t": 0.27777019999999997,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_base",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 377434022.4649594,
+        "rhs_t": 377434022.4649594,
+        "tolerance_t": 3.774350224649594,
+        "accepted": true
+      }
+    ],
+    "minimum_product_scenario_service_ratio": 0.9980900501083173,
+    "inherited_penalized_objective_bound_BRL": 36419112540380.734,
+    "original_incumbent_penalized_objective_BRL": 36420983859470.51,
+    "bound_transfer": "Alpha-only feasible superset; unchanged objective; incumbent passes added beta rows. Original bound remains a valid lower bound for combined policy.",
+    "new_native_status": null,
+    "new_native_seconds": null,
+    "new_optimizer_calls": 0,
+    "original_native_status": "optimal",
+    "original_gap_fraction": 5.138024543746202e-05,
+    "intervals": {
+      "service": [
+        0.9997642719331313,
+        0.9997642920287474
+      ],
+      "economic": [
+        429156407637.64856,
+        429156416220.77856
+      ],
+      "capacity": [
+        35977449675024.58,
+        35977450394573.78
+      ]
+    }
+  },
+  {
+    "case": "sto/P7/K4",
+    "status": "accepted_reused_vector",
+    "source_case": "sto/P3/K4",
+    "source_archive_sha256": "b1a4a975dd4fed2f1e2fd0712642223c899dcb6bfd86d3bb4952da15fd504850",
+    "source_review_sha256": "06316806de4c1e2f7c021f38e75b058d1a2deb2416281abef3c42c71a0dd2841",
+    "source_job": "2309701",
+    "beta": 0.95,
+    "alpha": 0.6,
+    "checks": [
+      {
+        "scenario": "oferta_alto__demanda_alto",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 20997491.84671746,
+        "tolerance_t": 0.2099849184671746,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_alto",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 292535317.44376093,
+        "rhs_t": 427491092.62686586,
+        "tolerance_t": 4.274920926268658,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_alto",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 14582410.500000013,
+        "tolerance_t": 0.14583410500000013,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_alto",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 520858951.0016439,
+        "rhs_t": 520858951.0016439,
+        "tolerance_t": 5.208599510016438,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_baixo",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 18997730.718458652,
+        "tolerance_t": 0.18998730718458653,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_baixo",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 332530540.00893706,
+        "rhs_t": 427491092.62686586,
+        "tolerance_t": 4.274920926268658,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_baixo",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 13193609.500000011,
+        "tolerance_t": 0.13194609500000012,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_baixo",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 520858951.0016437,
+        "rhs_t": 520858951.0016439,
+        "tolerance_t": 5.208599510016438,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_base",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 19997611.282588057,
+        "tolerance_t": 0.19998611282588058,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_base",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 312532928.726349,
+        "rhs_t": 427491092.62686586,
+        "tolerance_t": 4.274920926268658,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_base",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 13888010.000000013,
+        "tolerance_t": 0.13889010000000016,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_base",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 520858951.0016441,
+        "rhs_t": 520858951.0016439,
+        "tolerance_t": 5.20859951001644,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_alto",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 20997491.84671746,
+        "tolerance_t": 0.2099849184671746,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_alto",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 103978777.82006116,
+        "rhs_t": 315971677.1589878,
+        "tolerance_t": 3.1597267715898782,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_alto",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 14582410.500000013,
+        "tolerance_t": 0.14583410500000013,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_alto",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 349989628.1904309,
+        "rhs_t": 384982702.91425854,
+        "tolerance_t": 3.8498370291425856,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_baixo",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 18997730.718458652,
+        "tolerance_t": 0.18998730718458653,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_baixo",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 143556772.62346148,
+        "rhs_t": 315971677.1589878,
+        "tolerance_t": 3.1597267715898782,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_baixo",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 13193609.500000011,
+        "tolerance_t": 0.13194609500000012,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_baixo",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 377765648.19043094,
+        "rhs_t": 384982702.91425854,
+        "tolerance_t": 3.8498370291425856,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_base",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 19997611.282588057,
+        "tolerance_t": 0.19998611282588058,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_base",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 123705501.08569452,
+        "rhs_t": 315971677.1589878,
+        "tolerance_t": 3.1597267715898782,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_base",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 13888010.000000013,
+        "tolerance_t": 0.13889010000000016,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_base",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 363877638.1904309,
+        "rhs_t": 384982702.91425854,
+        "tolerance_t": 3.8498370291425856,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_alto",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 20997491.84671746,
+        "tolerance_t": 0.2099849184671746,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_alto",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 195411994.50321552,
+        "rhs_t": 371731384.8929269,
+        "tolerance_t": 3.717323848929269,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_alto",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 14582410.500000013,
+        "tolerance_t": 0.14583410500000013,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_alto",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 452920826.95795125,
+        "rhs_t": 452920826.95795125,
+        "tolerance_t": 4.529218269579512,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_baixo",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 18997730.718458652,
+        "tolerance_t": 0.18998730718458653,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_baixo",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 239597693.7857054,
+        "rhs_t": 371731384.8929269,
+        "tolerance_t": 3.717323848929269,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_baixo",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 13193609.500000011,
+        "tolerance_t": 0.13194609500000012,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_baixo",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 452920826.9579514,
+        "rhs_t": 452920826.95795125,
+        "tolerance_t": 4.529218269579514,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_base",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 19997611.282588057,
+        "tolerance_t": 0.19998611282588058,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_base",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 218165963.72150037,
+        "rhs_t": 371731384.8929269,
+        "tolerance_t": 3.717323848929269,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_base",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 13888010.000000013,
+        "tolerance_t": 0.13889010000000016,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_base",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 452920826.9579512,
+        "rhs_t": 452920826.95795125,
+        "tolerance_t": 4.529218269579512,
+        "accepted": true
+      }
+    ],
+    "minimum_product_scenario_service_ratio": 1.0,
+    "inherited_penalized_objective_bound_BRL": 8300117672658.733,
+    "original_incumbent_penalized_objective_BRL": 8300540151255.523,
+    "bound_transfer": "Alpha-only feasible superset; unchanged objective; incumbent passes added beta rows. Original bound remains a valid lower bound for combined policy.",
+    "new_native_status": null,
+    "new_native_seconds": null,
+    "new_optimizer_calls": 0,
+    "original_native_status": "optimal",
+    "original_gap_fraction": 5.089772341214876e-05,
+    "intervals": {
+      "service": [
+        0.999999989952192,
+        1.0000000100478081
+      ],
+      "economic": [
+        404892319171.9222,
+        404892327269.76953
+      ],
+      "capacity": [
+        7895647749078.219,
+        7895647906991.182
+      ]
+    }
+  },
+  {
+    "case": "sto/P8/K4",
+    "status": "accepted_reused_vector",
+    "source_case": "sto/P4/K4",
+    "source_archive_sha256": "e09d925f976d0b9944459380963861c6ada9a76390bd85a0473301a739e73182",
+    "source_review_sha256": "0294f9a7d1b5324ba22d12b24345ea699a482643391e55183ddc5241510d63f0",
+    "source_job": "2309702",
+    "beta": 0.95,
+    "alpha": 0.5,
+    "checks": [
+      {
+        "scenario": "oferta_alto__demanda_alto",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 20997491.84671746,
+        "tolerance_t": 0.2099849184671746,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_alto",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 292535317.44376093,
+        "rhs_t": 356242577.1890549,
+        "tolerance_t": 3.562435771890549,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_alto",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 14582410.500000013,
+        "tolerance_t": 0.14583410500000013,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_alto",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 434049125.8347033,
+        "rhs_t": 434049125.83470327,
+        "tolerance_t": 4.340501258347033,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_baixo",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 18997730.718458652,
+        "tolerance_t": 0.18998730718458653,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_baixo",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 332530540.00893706,
+        "rhs_t": 356242577.1890549,
+        "tolerance_t": 3.562435771890549,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_baixo",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 13193609.500000011,
+        "tolerance_t": 0.13194609500000012,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_baixo",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 434049125.834703,
+        "rhs_t": 434049125.83470327,
+        "tolerance_t": 4.340501258347032,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_base",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 19997611.282588057,
+        "tolerance_t": 0.19998611282588058,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_base",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 312532928.726349,
+        "rhs_t": 356242577.1890549,
+        "tolerance_t": 3.562435771890549,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_base",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 13888010.000000013,
+        "tolerance_t": 0.13889010000000016,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_alto__demanda_base",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 434049125.83470327,
+        "rhs_t": 434049125.83470327,
+        "tolerance_t": 4.340501258347032,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_alto",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 802083.1455649063,
+        "rhs_t": 20997491.84671746,
+        "tolerance_t": 0.2099849184671746,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_alto",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 107109544.53528239,
+        "rhs_t": 263309730.9658232,
+        "tolerance_t": 2.6331073096582323,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_alto",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 14582410.500000013,
+        "tolerance_t": 0.14583410500000013,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_alto",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 320818919.09521544,
+        "rhs_t": 320818919.09521544,
+        "tolerance_t": 3.2081991909521546,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_baixo",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 153115.5849315897,
+        "rhs_t": 18997730.718458652,
+        "tolerance_t": 0.18998730718458653,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_baixo",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 146817963.14740515,
+        "rhs_t": 263309730.9658232,
+        "tolerance_t": 2.6331073096582323,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_baixo",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 13193609.500000011,
+        "tolerance_t": 0.13194609500000012,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_baixo",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 320818919.09521556,
+        "rhs_t": 320818919.09521544,
+        "tolerance_t": 3.208199190952156,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_base",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 467885.85070292745,
+        "rhs_t": 19997611.282588057,
+        "tolerance_t": 0.19998611282588058,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_base",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 127135122.13058853,
+        "rhs_t": 263309730.9658232,
+        "tolerance_t": 2.6331073096582323,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_base",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 13888010.000000013,
+        "tolerance_t": 0.13889010000000016,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_baixo__demanda_base",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 320818919.0952154,
+        "rhs_t": 320818919.09521544,
+        "tolerance_t": 3.2081991909521546,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_alto",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 14656.693007296632,
+        "rhs_t": 20997491.84671746,
+        "tolerance_t": 0.2099849184671746,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_alto",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 199617127.91353658,
+        "rhs_t": 309776154.07743907,
+        "tolerance_t": 3.097771540774391,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_alto",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 14582410.500000013,
+        "tolerance_t": 0.14583410500000013,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_alto",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 377434022.4649594,
+        "rhs_t": 377434022.4649594,
+        "tolerance_t": 3.774350224649594,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_baixo",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 18997730.718458652,
+        "tolerance_t": 0.18998730718458653,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_baixo",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 239597693.7857054,
+        "rhs_t": 309776154.07743907,
+        "tolerance_t": 3.097771540774391,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_baixo",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 13193609.500000011,
+        "tolerance_t": 0.13194609500000012,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_baixo",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 377434022.46495944,
+        "rhs_t": 377434022.4649594,
+        "tolerance_t": 3.7743502246495946,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_base",
+        "product": "Milho",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 19997611.282588057,
+        "tolerance_t": 0.19998611282588058,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_base",
+        "product": "Milho",
+        "kind": "alpha",
+        "lhs_t": 219600082.50311732,
+        "rhs_t": 309776154.07743907,
+        "tolerance_t": 3.097771540774391,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_base",
+        "product": "Soja",
+        "kind": "beta",
+        "lhs_t": 0.0,
+        "rhs_t": 13888010.000000013,
+        "tolerance_t": 0.13889010000000016,
+        "accepted": true
+      },
+      {
+        "scenario": "oferta_base__demanda_base",
+        "product": "Soja",
+        "kind": "alpha",
+        "lhs_t": 377434022.4649594,
+        "rhs_t": 377434022.4649594,
+        "tolerance_t": 3.774350224649594,
+        "accepted": true
+      }
+    ],
+    "minimum_product_scenario_service_ratio": 0.9980900501083173,
+    "inherited_penalized_objective_bound_BRL": 36419112540380.734,
+    "original_incumbent_penalized_objective_BRL": 36420983859470.51,
+    "bound_transfer": "Alpha-only feasible superset; unchanged objective; incumbent passes added beta rows. Original bound remains a valid lower bound for combined policy.",
+    "new_native_status": null,
+    "new_native_seconds": null,
+    "new_optimizer_calls": 0,
+    "original_native_status": "optimal",
+    "original_gap_fraction": 5.138024543746202e-05,
+    "intervals": {
+      "service": [
+        0.9997642719331313,
+        0.9997642920287474
+      ],
+      "economic": [
+        429156407637.64856,
+        429156416220.77856
+      ],
+      "capacity": [
+        35977449675024.58,
+        35977450394573.78
+      ]
+    }
+  }
+]

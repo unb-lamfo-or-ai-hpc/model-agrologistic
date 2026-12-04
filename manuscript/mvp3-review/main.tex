@@ -1,0 +1,870 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  english,
+  11pt,
+  a4paper,
+  authoryear,
+  preprint]{elsarticle}
+\usepackage{xcolor}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+
+\usepackage[]{natbib}
+\bibliographystyle{elsarticle-harv}
+
+
+\usepackage{orcidlink}
+\usepackage{float}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\journal{Computers and Electronics in Agriculture}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Computational Scalability of Deterministic and Two-Stage Stochastic MILP Models for Grain-Storage Network Design and Hub Location},
+  pdfauthor={Victor Rafael Rezende Celestino; Artur Guerra Rosa; Andréia Elizabeth Silva Barros; Gabriela Corsano; Luis Javier Zeballos; Rodolfo Dondo; Silvia Araujo dos Reis},
+  pdflang={en},
+  pdfkeywords={grain storage, network design, hub
+location, mixed-integer linear programming, two-stage stochastic
+programming, computational scalability, high-performance computing},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\setlength{\parindent}{6pt}
+\begin{document}
+
+\begin{frontmatter}
+\title{Computational Scalability of Deterministic and Two-Stage
+Stochastic MILP Models for Grain-Storage Network Design and Hub
+Location}
+\author[1]{Victor Rafael Rezende
+Celestino\,\orcidlink{0000-0001-5913-2997}%
+\corref{cor1}%
+}
+ \ead{vrcelestino@unb.br}
+\author[1]{Artur Guerra Rosa\,\orcidlink{0000-0002-5013-4408}%
+%
+}
+ \ead{artur.guerra@unb.br}
+\author[1]{Andréia Elizabeth Silva
+Barros\,\orcidlink{0000-0002-7409-0550}%
+%
+}
+ \ead{andreiabarros@tc.df.gov.br}
+\author[2]{Gabriela Corsano\,\orcidlink{0000-0002-0235-4262}%
+%
+}
+ \ead{gcorsano@santafe-conicet.gov.ar}
+\author[2]{Luis Javier Zeballos\,\orcidlink{0000-0002-8548-2912}%
+%
+}
+ \ead{zeballos@intec.unl.edu.ar}
+\author[2]{Rodolfo Dondo\,\orcidlink{0000-0003-4580-0493}%
+%
+}
+ \ead{rdondo@santafe-conicet.gov.ar}
+\author[1]{Silvia Araujo dos Reis\,\orcidlink{0000-0002-1646-4454}%
+%
+}
+ \ead{silviareis@unb.br}
+
+\affiliation[1]{organization={University of
+Brasilia},city={Brasilia},country={Brazil},countrysep={,},postcodesep={}}
+\affiliation[2]{organization={National University of the
+Litoral},city={Santa
+Fe},country={Argentina},countrysep={,},postcodesep={}}
+
+\cortext[cor1]{Corresponding author}
+
+
+
+
+
+
+
+
+\begin{abstract}
+Brazilian grain production reached 352 million metric tons in the 2024/25 crop year, while national static storage capacity remains below 65\% of that volume and logistics depend on a non-optimized network. Brazilian government has investment plans for high performance computing (HPC) infrastructure with the intent to prioritize agricultural research.
+Designing grain-storage networks requires decisions about facility location, storage capacity and grain handling before uncertain supply and demand are known. The resulting mixed-integer linear programming (MILP) can contain millions of strategic decisions, making computational requirements central to their use in agricultural planning. This study evaluates deterministic and two-stage stochastic models through computing upscale, speedup, efficiency and scaling assessment of MILP solution in HPC. Warehouse-only instances contain 215, 300, 400 and 500 facilities, with nine supply--demand scenarios in the stochastic model. The stochastic formulation grows from 14.1 to 63.4 million variables across this range. All nine warehouse-only observations satisfy the prescribed 1\% relative-gap criterion; the larger 500-facility instance reaches a 0.21\% gap in approximately 128 minutes of native optimization. In the common Pyomo h300 experiment, a commercial solver (Gurobi) reached the 1\% target in all 15 runs and a open-source solver (HiGHS) reached it in three one-thread runs. The returned stochastic plans allocate capacity investment across the admitted candidate sites, indicating distributed capacity sizing within the available network. However, substantial handling and storage exceedances and unmet demand are necessary to maintain solutions feasibility. The first partial h300 root-method experiment additionally suggests that the initial LP relaxation can dominate solver effort even when the branch-and-bound tree contains few explored nodes. These preliminary results motivate a controlled comparison of root algorithms, incumbent heuristics and physical-core allocation, without establishing a general speedup. Evaluating solution quality together with computation metrics provide decision support about optimized plans for grain-storage planning.
+\end{abstract}
+
+
+\begin{keyword}
+    grain storage \sep network design \sep hub
+location \sep mixed-integer linear programming \sep two-stage stochastic
+programming \sep computational scalability \sep
+    high-performance computing
+\end{keyword}
+\end{frontmatter}
+
+
+\section{Introduction}\label{introduction}
+Brazilian agribusiness generates nearly a quarter of the national gross domestic product and accounts for over 40 percent of national exports \citep{basso_agriculture_2024}. Supported by technological intensification and total factor productivity growth over several decades, national grain production reached 352 million metric tons in the 2024/25 crop year, mainly due to soybean and maize yields destined for both domestic and international markets \citep{conab_portal_2026b,mascarenhas2014}. However, national static storage capacity remains below 65\% of that volume \citep{conab_portal_2026a} and logistics depend on a non-optimized network.
+
+Brazil's Artificial Intelligence Plan identifies
+high-performance computing infrastructure and technical capacity as priorities for research and innovation \citep{mcti2025pbia}. The National Laboratory for Scientific Computing is developing a separate AI-oriented supercomputing installation in Macaíba, Rio Grande do Norte \citep{lncc2026supercomputador}. Research in agricultural operational and logistic efficiencies are included as priority topics to be addressed from infrastructure investments \citep{pera2026}.
+Embrapa's AgroDigital initiative has acquired high-performance computing and GPU servers to support research that requires substantial data
+processing and storage \citep{embrapa2024datacenter}. These initiatives illustrate the importance of high performance computing (HPC) infrastructure across this research domain.
+
+Grain-storage networks connect seasonal harvests with demand distributed
+across places and periods. Choosing where to open or expand warehouses
+affects how much grain can be held, how quickly it can be received and
+dispatched, and which markets the network can serve.
+Grain-storage planning raises a specific computational problem. The
+selection of warehouse sites and the sizing of storage and handling
+capacity combine discrete investment choices with flows that vary across
+products, periods and scenarios. A larger network increases the number
+of decisions and can place substantial demands on model construction,
+memory and solution time. This study uses experiments at an HPC infrastruture to
+examine the conditions under which deterministic and two-stage
+stochastic mixed-integer linear programs yield optimization plans for soybean and corn storage networks. The analysis relates measured computation metrics and attainable solution quality to the investment and strategic decisions that the models
+return.
+
+Grain-storage location and integrated network design are established research topics \citep{essien2018, gholamian2017}. Agricultural network
+uncertainty has also been addressed through wheat-network design and tactical soybean planning \citep{hosseini2020, reis2023}. Decomposition
+and distributed computing already provide computational precedents in agricultural MILP \citep{shastri2011}. The study connects the effort
+needed to construct and solve these models with the certified quality and agricultural implications of the plans they return.
+
+Therefore, the research question is: How computational scalability affects
+the optimal resolution of grain-storage network design and hub location models? Optimality is evaluated in terms of MILP solution quality attainable.
+
+A complementary diagnostic question concerns whether the initial LP relaxation, rather than extensive branch-and-bound exploration, accounts for a substantial share of solution effort, and how its observed time and incumbent attainment vary with the root method, heuristic profile and physical-core allocation.
+
+The general objective is to investigate the effects of computational scalability in the resolution of grain-storage network design and hub
+location models in an HPC infrastruture.
+The specific objectives seek three distinct contributions. C1 characterizes observed
+matrix dimensions, construction and solution effort, memory and certified gaps across the evaluated populations. C2 interprets the returned investment and operating decisions by separating financial
+costs, artificial penalties, domestic service and capacity exceedances.
+C3 documents human-supervised AI assistance and verification as a complementary account of research practice, detailed in Appendix B.
+Table~\ref{tbl-objectives} links the four specific
+objectives to the contributions they support.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Research objectives.}\label{tbl-objectives}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Specific Objective
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Scope
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Contribution
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Objective
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Scope
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Contribution
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+SO1 Mathematical modeling & Implement deterministic and two-stage
+stochastic MILPs for warehouse location, capacity investment and
+grain-network operation & C1, C2 \\
+SO2 Computational scalability & Measure model construction, memory,
+optimization time, allocated resources and attainable solution quality
+as warehouse populations increase; additionally characterize root-relaxation effort in an exploratory h300 experiment & C1 \\
+SO3 Agricultural interpretation & Interpret validated location,
+capacity-investment and grain-distribution decisions across h215, h300,
+h400 and h500  & C2 \\
+SO4 Complementary methodology & Document human-supervised AI assistance,
+scientific decision provenance, verification and reproducibility & C3 \\
+\end{longtable}
+
+The next section situates these objectives in agricultural planning and computational optimization. The methods and results then connect the
+model, resource measurements and independently checked solutions to storage-network decisions.
+
+
+\section{Related work and research
+positioning}\label{related-work-and-research-positioning}
+
+\subsection{Grain-storage planning as an integrated decision
+problem}\label{grain-storage-planning-as-an-integrated-decision-problem}
+
+The systematic review by \citet{rosa2025} places grain-warehouse
+location within a broader family of mathematical planning models.
+Complementarily, \citet{garima2024} organize grain supply-chain decision
+research around operational complexity, risk, infrastructure,
+stakeholders and solution methods. Together, these perspectives show why
+adding sites to a location model is insufficient: a strategic design
+must connect storage, seasonal handling and access to markets. The
+following synthesis compares published approaches along these
+substantive dimensions.
+\href{https://unb-lamfo-or-ai-hpc.github.io/model-agrologistic/supplementary-review.html}{Appendix
+A} provides the search strategy, selection record and the complete systematic literature review.
+
+Integrated wheat-network design in \citet{gholamian2017} links
+infrastructure choices to the organization of the supply chain.
+Scenario-based wheat planning in \citet{pourmohammadi2020} and
+sustainable resilient network design in \citet{hosseini2020} extend
+this perspective to uncertain conditions and competing performance
+concerns. These contributions motivate an integrated treatment, but
+their commodity systems, constraints and objectives cannot be
+transferred unchanged to a Brazilian grain-storage network. In
+particular, resilience to disruption, seasonal variation and a numerical
+relaxation of capacity are different concepts. A slack preserves a
+mathematical solution; it does not by itself provide the transport,
+temporary equipment or institutional arrangements that would make the
+physical network resilient.
+
+\citet{essien2018} address stakeholder objectives in grain-storage
+planning, and \citet{filippi2022} examine the governance of rural
+warehouse condominiums. In the goal-programming model of
+\citet{essien2018}, the number of sites is prescribed and stakeholder
+transport targets enter the objective. Here the model sizes capacity and
+links investment to scenario-dependent operation. Land access, financing
+and operating agreements remain part of the appraisal of any candidate
+location.
+
+\subsection{Closest precedents and the scope of the empirical
+question}\label{closest-precedents-and-the-scope-of-the-empirical-question}
+
+The closest agricultural studies establish why location and uncertainty alone cannot define this article's gap.
+Table~\ref{tbl-closest-precedents} distinguishes their decision or computational emphasis from the assessment undertaken here. The studies differ in decision horizon, infrastructure choices and solution method.
+These distinctions determine which aspects can inform the present
+assessment.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Closest agricultural and computational precedents}\label{tbl-closest-precedents}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Precedent
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Established decision or computational emphasis
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Research question examined
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Precedent
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Established decision or computational emphasis
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Question examined here
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\citet{essien2018} & Multi-stakeholder grain-storage location and
+decision support & How do returned investment and service outcomes
+relate to a certified scalar objective? \\
+\citet{gholamian2017} & Integrated wheat-network planning, including
+silo location and distribution & What construction, solution and memory
+requirements accompany explicitly defined extensive-form instances? \\
+\citet{pourmohammadi2020} & Scenario-based location and discrete storage
+sizing with hard demand fulfillment & How do continuous capacity sizing
+and penalized shortages change the interpretation of returned plans? \\
+\citet{hosseini2020} & Wheat-network design/redesign with sustainability
+and resilience concerns & What do the present cost and slack variables
+support, without adding unmodeled resilience or sustainability
+outcomes? \\
+\citet{reis2023} & Two-stage tactical soybean LP with purchasing and
+transport contracts; 243 scenarios & How does shared infrastructure
+investment differ from tactical contracting under uncertainty? \\
+\citet{shastri2011} & Decomposition and distributed solution of an
+agricultural MILP & What attainable quality and resource use are
+observed for the present direct extensive-form solution? \\
+\end{longtable}
+
+These studies motivate distinct comparisons. Discrete sizing and hard
+demand fulfillment in \citet{pourmohammadi2020} clarify how continuous
+capacity choices and penalized shortage affect the interpretation of a
+returned plan. \citet{hosseini2020} treat sustainability and resilience
+as modeled concerns. \citet{shastri2011} evaluate
+decomposition and distributed solution.
+This study asks a different planning question and adds explicit attention to construction, attained integer-solution quality, computation resorces use and the physical interpretation of the returned capacity plan for grain-storage strategic decisions.
+
+\subsection{Network representation and decision
+horizons}\label{network-representation-and-decision-horizons}
+
+Dynamic-network models connect storage investment to grain flows over
+time \citep{foulds2005}. In a Brazilian soybean setting,
+\citet{mascarenhas2014} study warehousing location with road and
+intermodal export connections. The distinction is consequential: a
+throughput facility that transfers arrivals onward is not
+interchangeable with a warehouse that carries inventory between months.
+Static stock capacity, annual throughput and vehicle capacity must
+therefore remain separate dimensions in a benchmark.
+The logistics-integration-center formulation of \citet{guimaraes2017}
+preserves origin-destination demand relationships. By contrast, the
+present model conserves each product but does not retain an origin label
+after it enters a warehouse. Product from different origins can satisfy
+the same customer's demand. This assumption is appropriate for a
+fungible-commodity planning abstraction, but not for tracing contracts,
+quality lots or individual consignments.
+
+Terminal siting in \citet{morais2023} connects location, capacity
+choices and access to railways or waterways. \citet{milanez2026}
+integrate soybean export network design with hub functions and economies
+of scale. One variant permits seaport-capacity overflow at a penalty, reporting CPU time and optimality gaps. Penalized capacity relief
+and computational quality reporting therefore have direct precedents.
+These studies motivate reporting storage and transport decisions
+together. Multimodal models also represent modal
+transfers and transport beyond those outlets.
+The present network represents road movements to domestic destinations and export ports.
+Table~\ref{tbl-literature} summarizes the selected agricultural network-design studies, their
+modeling distinctions and implications for comparbility.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Selected agricultural network-design studies}\label{tbl-literature}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Study
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Network and decision emphasis
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Comparison implication
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Study
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Network and decision emphasis
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Comparison implication
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\citet{foulds2005} & Dynamic grain-silo location and flow & Separate
+network size, capacity decisions and temporal flow \\
+\citet{mascarenhas2014} & Mato Grosso soybean warehouses and export
+connections & Distinguish throughput facilities from stock-carrying
+warehouses \\
+\citet{guimaraes2017} & Logistics integration centers and peer-to-peer
+demand & Commodity mixing differs from origin-destination
+preservation \\
+\citet{morais2023} & Capacitated terminals with intermodal location
+preferences & Modal access is not equivalent to a road-distance proxy \\
+\citet{milanez2026} & Hub location and soybean-export network design &
+Report hub function, capacity and route use together \\
+\citet{granillo2019} & Contract-farming network with simulation and MILP
+& Simulation-based uncertainty is not automatically two-stage
+recourse \\
+\citet{mendoza2021} & Scenario-based agro-food facility location & State
+which decisions precede the uncertain outcome \\
+\citet{vazquez2021} & Guayule/guar supply-chain design with
+sustainability criteria & Processing yields and sustainability
+constraints change comparability \\
+\citet{mogale2020} & Multi-echelon grain network with risk and losses &
+Losses and discrete transport resources require additional balances \\
+\end{longtable}
+
+\subsection{Parameters, decisions and objective
+functions}\label{parameters-decisions-and-objective-functions}
+
+Economic formulations typically connect fixed facility choices to
+continuous material flows. The opening variable controls whether
+infrastructure can be used, while installed capacity determines how much
+can be stored or handled. A benchmark must distinguish a fixed-size site
+choice from scalable capacity: both may contain a binary opening
+variable, but their investment feasible sets differ. Counting producing
+regions or candidate sites is not an integer decision variable unless
+the optimizer actually selects that count.
+Agricultural models also differ in the economic boundary. While some consider freight and
+construction alone, others include freight, inventory, processing, emissions, losses and employment in the objective.
+\citet{mogale2020} include risk and post-harvest losses in a green food
+supply-chain design. \citet{vazquez2021} connect supply-chain design to
+environmental and social impacts; \citet{mogale2023} examine social
+sustainability. Those dimensions are relevant to public planning but are
+outside the scope of the present formulation.
+
+Logistics costs depend on more than distance.
+\citet{kussano2012} analyze soybean export logistics using a broader
+cost accounting boundary, including factors that can alter the ranking
+of modal alternatives. Accordingly, road-network distances associate freight approximation based on modeled loads and unit transport costs.
+Congestion, taxes, service contracts and seasonally changing tariffs
+remain possible sources of divergence between the least-cost modeled
+route and actual grain movements.
+Spatial suitability and network optimization are complementary rather
+than substitutable. \citet{souza2024} use spatial multicriteria analysis
+for agricultural warehouse location; such screening can constrain the
+candidate set before a flow model allocates capacity. The present
+candidate population preserves geographic and facility-type diversity
+but does not replace environmental, land-use or engineering suitability
+assessment. Similarly, the wider agricultural and carbon implications of
+Brazilian transport infrastructure examined by \citet{wang2024} lie
+outside a freight-and-storage objective. A shorter modeled route cannot
+be interpreted automatically as a net environmental gain.
+
+\subsection{Uncertainty and strategic
+interpretation}\label{uncertainty-and-strategic-interpretation}
+
+Uncertainty can enter a model through simulation, scenarios, robust
+constraints or probabilistic objectives. These approaches answer
+different questions. \citet{granillo2019} combine a deterministic
+optimization model with simulation in a barley contract-farming network.
+\citet{mendoza2021} study scenario-based facility location, while the
+adoption scenarios in \citet{vazquez2021} concern a different source of
+uncertainty.
+\citet{pourmohammadi2020} provide a closer stochastic infrastructure
+precedent: six equiprobable supply-demand scenarios, shared choices
+among four facility-capacity levels, and scenario-dependent operation.
+Their assumptions prohibit shortage and include imports, quality
+blending and road/rail transport. The present research instead sizes
+capacity continuously, represents road movements and permits penalized
+shortages. These differences change the feasible set and the meaning of
+optimal cost outcomes.
+\citet{maiyar2019} model emergency hubs as physical options for
+disruptions. The slacks used in the present study quantify excess demand
+on nominal capacity within the modeled network.
+Integrated decision support links planning horizons and optimization \citep{mardaneh2021}. The joint
+crop-establishment, harvesting and network-design perspective of \citet{anselmino2025} provides another example, in bioenergy rather than
+grain storage. Such work motivates clear interfaces between data preparation, strategic investment and network evaluation.
+
+\subsection{Computational approaches in agricultural
+systems}\label{computational-approaches-in-agricultural-systems}
+
+\citet{shastri2011} address a large agricultural optimization model
+through a decomposition and distributed-computing approach to BioFeed, a
+biomass supply planning problem. This is direct precedent for treating
+computational solution strategy, rather than the use of a commercial
+optimizer alone, as a research contribution.
+\citet{knapen2025} use standard big-data and distributed-computing
+technologies for scalable crop-growth simulations. Their application
+illustrates a different parallelization opportunity: distributing
+simulation work is not equivalent to solving a MILP whose scenarios
+share first-stage integer decisions. \citet{zhao2012} study
+parallelization and optimization of spatial analysis for environmental
+model-data assembly. This distinction supports measuring data
+preparation separately from the numerical solver rather than attributing
+all elapsed time to optimization.
+Table~\ref{tbl-computational-literature} relates the agricultural
+planning problem to computational approaches at the optimization,
+simulation and data-processing levels.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Computational approaches for agricultural planning}\label{tbl-computational-literature}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Computational layer
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Published precedent
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Present implementation and evidence boundary
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Computational layer
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Published precedent
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Present implementation and evidence boundary
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Agricultural MILP solution strategy & \citet{shastri2011} & Direct
+extensive-form solution; decomposition is not implemented in the
+evaluated scalar pipeline \\
+Distributed agricultural simulation & \citet{knapen2025} & Slurm
+experiment scheduling, not a distributed scenario solver \\
+Spatial data preparation & \citet{zhao2012} & Versioned OSRM
+materialization and pair-cache reuse; no matched speedup benchmark \\
+
+\end{longtable}
+
+\noindent The large stochastic extensive form also invites a distinction between the cost of solving the initial linear-programming (LP) relaxation and the work performed after branching. A single explored branch-and-bound node does not imply a computationally inexpensive solve, nor prove that the model structurally prevents branching. This distinction is examined below using recorded solver logs and an explicitly exploratory experiment.
+
+\section{Materials and methods}\label{materials-and-methods}
+
+\subsection{Scope and relationship to the preserved research objectives}\label{scope-and-relationship-to-the-preserved-research-objectives}
+
+The title, abstract, Introduction (including the research question and objectives), and Related Work preceding this section are reproduced verbatim from the author-approved PR157 source. This methodological extension addresses the implementation and agricultural interpretation objectives within the same computational-scalability study. The observations reported here concern the 215-warehouse W network; they do not replace the preserved historical evidence for larger populations or establish new scalability results.
+
+The academic MVP is not intended for operational deployment. It represents 146 existing warehouses and 69 candidate sites, 37 production origins, 27 domestic destinations, 10 export destinations, soybean and maize, and 60 monthly periods from January 2021 through December 2025. The W network routes grain through warehouses and permits warehouse-to-warehouse transfers. Existing OSRM distances, original workbooks and normalized inputs remain preserved. The v2 input derivation explicitly orders the monthly calendar and recomputes cumulative availability bounds, preventing future harvests from serving earlier demand. Historical v1 outcomes are diagnostic evidence and are excluded from the present comparisons.
+
+\subsection{Deterministic and two-stage stochastic formulations}\label{deterministic-and-two-stage-stochastic-formulations}
+
+DET uses one realization of supply and demand. STO combines nine equally weighted supply-demand scenarios. Investment decisions are common to all scenarios; flows, inventories, unmet demand and capacity excesses are recourse decisions. The economic component \(C_{econ}\) contains investment once and expected freight and storage charges. Scenario probabilities weight operating costs; they do not relax scenario-specific physical constraints.
+
+Monthly inventory balances conserve grain by warehouse and product. Supply balances, domestic delivery plus unmet demand, export bounds, directed network incidence, investment bounds, and expansion/bulkification exclusions remain explicit. Let \(C_w(X)=C^0_w+k_w+e_w\) denote physical static capacity. Candidate activity requires an opened site and positive installed capacity. A binary opening without installed capacity does not establish a functioning facility. Bulkification and emergency storage do not count as physical static investment in the daily-factor regime.
+
+Four nonnegative quantities remain visible: unmet domestic demand \(q^D\), static storage excess \(q^K\), reception excess \(q^R\), and shipping excess \(q^H\). Summing products within each warehouse-period-scenario gives the constraints
+
+\[I^s_{wt}\leq C_w(X)+q^{K,s}_{wt},\qquad
+ F^{in,s}_{wt}\leq d_tR_w(X)+q^{R,s}_{wt},\qquad
+ F^{out,s}_{wt}\leq d_tH_w(X)+q^{H,s}_{wt}.\]
+
+Here \(d_t=30\) is the frozen conversion from daily handling rates to a model period; it is not the actual calendar-day count. Candidate activation and availability-linked strengthening follow the implemented S1-M/I formulation. The strengthening is justified under the frozen cost, probability and investment assumptions, and the independent validator still checks actual physical capacity and activity. It must not be extrapolated silently to different coefficients or additional investment restrictions.
+
+The scalar objective is
+
+\[Z=C_{econ}+90{,}000\,E[Q_D]+45{,}000\,E[Q_K]+45{,}000\,E[Q_R]+45{,}000\,E[Q_H].\]
+
+\(Q_D,Q_R,Q_H\) are accumulated flow tonnes; \(Q_K\) is accumulated tonne-period storage exposure. Their monetary charges can be added, but their physical quantities cannot be combined as if they had the same unit. Emergency variables diagnose penalized exceedances; they do not establish that emergency equipment is available. Avoiding one tonne of shortage saves BRL 90,000, whereas simultaneously adding one tonne of reception and shipping excess costs BRL 90,000 before freight or storage. The preferred adjustment therefore depends on the entire feasible investment and operating plan.
+
+\subsection{Investment and policy controls}\label{investment-and-policy-controls}
+
+The reported investment sequence is \(K\in\{1,2,3,4\}\). The factor multiplies candidate-capacity and existing-expansion ceilings once, without changing initial capacity, unit prices, penalty coefficients or bulkification ceilings. The installed capacity chosen by the optimizer is distinct from this opportunity to invest. Each mode stops at its first independently validated P0 reference satisfying all four zero-component criteria. Both observed sequences closed at \(K_{ref}=4\).
+
+Domestic policy beta applies separately to each product and scenario over the whole horizon:
+
+\[\sum_{c,t}q^{D,s}_{cpt}\leq(1-\beta)\sum_{c,t}D^s_{cpt}.\]
+
+Export policy alpha also applies separately by product and scenario:
+
+\[\sum_{e,t}x^{export,s}_{ept}\leq\alpha\sum_{o,t}A^s_{opt}.\]
+
+Beta is not a monthly or destination-specific service guarantee. Alpha uses exogenous supply as its denominator, without adding internal transfers. Original destination-period export bounds remain active. At fixed \(K_{ref}=4\), P3/P4 set alpha to 0.60/0.50 with beta absent. The independent beta experiment tests the four combinations DET/STO and beta0.90/0.95 at K1, with alpha absent and emergencies allowed. This experiment asks for minimum K meeting a service floor, which is different from a P0 reference with no material excesses.
+
+\subsection{Validation, computation and reuse}\label{validation-computation-and-reuse}
+
+Original complete vectors and native receipts accompany each accepted return. Independent validation checks finiteness, coverage, balances, candidate activation, capacity, investment, policies, scenario probabilities and cost reconstruction. The frozen absolute and relative checks use \(a=10^{-5}\) and \(r=10^{-8}\); the accumulated nonnegative zero threshold is \(a/(1-r)\). Four separate component sums must satisfy the reference criterion in every scenario; expected values cannot hide a material exceedance. Positive quantities are retained without cancellation or retrospective rounding. Installation counts require positive physical capacity above that resolution, separately from binary opening flags. Use counts require positive inbound flow, outbound flow or inventory exposure. The threshold expresses numerical resolution, not a minimum industrial plant size.
+
+Gurobi14 native CPU computation uses the previously accepted configuration, including Method=-1, Threads=0 and an eight-hour native limit. Slurm allocation and solver threads are reported separately. The 192 GiB STO/K2 memory failure and its accepted 384 GiB retry remain separate attempts. Native status, incumbent, lower bound and relative gap qualify \(Z\), not the economic component separately. Timeout or absence of a usable incumbent does not prove infeasibility. An incomplete archive transfer is not a solver failure.
+
+For STO alpha50, the complete local reconstruction gives a minimum product/scenario service of 99.8090050108\%, establishing both beta floors despite positive shortage. This supersedes the sufficient, conservative 99.724983\% bound used before full product accounting. Neither value is the aggregate expected service, which remains 99.9764281981\%.
+
+A validated vector that satisfies an added policy can be reused with an explicitly transferred lower bound from the broader feasible set. Such reuse is not a new native solve, runtime or native status. P0/K4 vectors witness beta90/95; accepted alpha vectors with zero shortage also witness the corresponding combined policies. These records are counted once as unique vectors.
+
+\subsection{Multivariate empirical efficiency and data collection}\label{multivariate-empirical-efficiency-and-data-collection}
+
+The primary coordinates are minimizing \(C_{econ}\), maximizing aggregate domestic service \(S_{dom}\), and minimizing the capacity penalty \(C_{cap}=C_K+C_R+C_H\). STO service is expected deliveries divided by expected demand. Product/scenario service, especially its minimum, accompanies this aggregate. Static tonne-period exposure, reception and shipping tonnes remain separate physical descriptors.
+
+Data collection uses accepted review reports and their source hashes, not a new optimization. A 16-vector observation table binds each coordinate to mode, profile, K, original gap and source review. Failed, incomplete and reused records do not create additional points. DET and STO are analyzed separately. Fixed-K panels and cross-K investment menus are labelled separately; pooling policies also changes admissible sets. A point outside a particular alpha policy cannot be claimed as a feasible dominating alternative within that policy.
+
+Coordinate dominance requires no worse values in all three directions and a strict improvement in at least one. Local reconstruction now provides conservative intervals for every coordinate. For costs, the hull of original and reconstructed component values is expanded by the frozen absolute, relative and sparse-rounding budgets; component intervals are summed with outward rounding. Service uses exact sums of exported binary64 deliveries and demand, the hull with demand-minus-unmet service, and the sum of local domestic-balance tolerances divided by horizon demand. Equal STO probabilities cancel in this ratio. Robust dominance requires the worst coordinate of A to be no worse than the best of B, with a strict separation somewhere. Overlapping intervals remain unresolved. These are numerical reconstruction envelopes, not confidence intervals, bounds on separately optimal coordinates or intervals derived from native Z gaps. No arbitrary percentage of indifference is introduced.
+
+The exhibits comprise a cost-service projection, companion capacity-penalty and physical-excess information, a parallel-coordinate view and a provenance table. Parallel coordinates use affine ranges of the observed values separately within each mode, with unmet share replacing service so that lower values consistently indicate the preferred direction. This display transformation imposes no utility weights. Only observed points are plotted; absent cases are not interpolated. The resulting empirical envelope is not a globally certified Pareto frontier from a multiobjective optimization.
+
+\section{Results}\label{results}
+
+\subsection{Preserved computational-scalability evidence}\label{preserved-computational-scalability-evidence}
+
+The approved MVP2 observations remain a separate historical cohort. Its nine warehouse-only observations met the prescribed 1\% relative-gap target; the stochastic formulations grew from approximately 14.1 to 63.4 million variables between 215 and 500 facilities. The 500-facility observation reached a 0.21\% gap in approximately 128 minutes of native optimization. In the common Pyomo h300 comparison, Gurobi met the target in all 15 runs and HiGHS did so in three one-thread runs. The final root-method experiment and all its censored outcomes remain documented in the original PR157 article and appendices. These values are not re-estimated or relabelled as chronological MVP3 results. They support the preserved computational research question; the following new cohort extends implementation and agricultural interpretation at 215 warehouses.
+
+\subsection{Reference closure and policy observations}\label{reference-closure-and-policy-observations}
+
+Eight accepted P0 vectors cover K1 through K4 in the two modes. Both first satisfactory observed references occur at K4, with 100\% domestic service and four components zero within the frozen threshold in every scenario. Economic costs are BRL 383.453 billion for DET and BRL 388.747 billion for STO. Their penalized-objective gaps are 0.004216\% and 0.003723\%, respectively. STO/K3 provides 99.954192\% aggregate service but retains shortage and static excess, so service close to 100\% alone would not have closed the reference search.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1304}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Case
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+K
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Minimum product/scenario service
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Aggregate service
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Economic cost, billion BRL
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Gap of Z, percent
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+DET beta90 & 1 & 90\% & 95.901504\% & 390.483608 & 0.0000834201 \\
+STO beta90 & 1 & 90\% & 95.901504\% & 392.205292 & 0.0014171683 \\
+DET beta95 & 1 & 95\% under tolerance & 97.950752\% & 395.399734 & 0.0018830868 \\
+STO beta95 & 1 & 95\% & 97.950752\% & 397.506696 & 0.0013425900 \\
+\end{longtable}
+}
+
+All four independent beta/K1 returns have accepted validation and complete vectors. Maize service is 100\%; soybean service binds at the requested floor. K1 is therefore the smallest admissible integer meeting each requested service floor with emergencies permitted. No higher K is required to establish these minima.
+
+This result uses substantial emergency capacity. Static excess for DET90/STO90 is 101.215053/101.563367 million tonne-period, and for DET95/STO95 it is 147.369326/147.530196 million tonne-period. Reception excess is 57.340372/67.429493 million tonnes at beta90 and 57.340372/67.429948 million tonnes at beta95. Shipping excess is 25.509260/30.633291 million tonnes at beta90 and 25.165107/30.275674 million tonnes at beta95. STO values are expectations. These witnesses do not establish adequacy of regular K1 capacity.
+
+At K4, DET alpha60/50 retains 100\% domestic service with economic costs BRL 402.332055/423.354976 billion and static excess 49.752374/773.267878 million tonne-period. STO alpha60 retains 100\% service in all nine scenarios, costs BRL 404.892323 billion economically and has expected static excess 175.458544 million tonne-period. Its reception 13.3333 tonnes and shipping 282.9013 tonnes are positive and are not rounded to zero. The retransmitted STO alpha50 return is accepted: economic cost BRL 429.156412 billion, aggregate service 99.976428\%, native gap 0.005138\%, expected shortage 159,749.0305 tonnes and static excess 799.496175 million tonne-period. Reception excess is 13.3333 tonnes and shipping excess is 2,701.7228 tonnes. Shortage is positive in four scenarios; static excess is positive in all nine. This is a valid penalized policy outcome, not a P0 no-excess reference.
+
+\subsection{Collected multivariate menu}\label{collected-multivariate-menu}
+
+The completed local synthesis contains 16 accepted unique vectors: eight P0, four beta/K1 and four alpha/K4. Eight combined-policy certificates cover P5-P8 in both modes without additional optimization. P5/P7 reuse P3 and P6/P8 reuse P4 at K4. All added policy rows pass separately by product/scenario. The original alpha-problem lower bound transfers because its feasible set contains the combined-policy set and the objective is unchanged. No new native time or status is assigned to these certificates.
+
+A1 contains 160 product/scenario horizon accounts; A2 contains 9,600 chronological monthly accounts. Warehouse-to-warehouse flows cancel in global conservation and are not counted as final disposition. The largest absolute horizon mass residual is 0.0000793048621 tonnes and the largest aggregated monthly domestic-balance residual is 0.00000427410714 tonnes. These are retained numerical residuals; physical acceptance still refers to the original local-row validation. A3 exports monetary components and separate static tonne-period, reception, shipping and shortage quantities. A4 records all 3,440 warehouse decision rows, including unchanged sites, and expected use. No geographic location is inferred from warehouse codes.
+
+The disposition accounts support a specific interpretation of the export restrictions. DET final stocks rise from 4.811400 million tonnes in P0/K4 to 25.628198 and 99.673822 million tonnes under alpha60 and alpha50; STO expected final stocks rise from 5.329417 to 32.820401 and 99.714063 million tonnes. All 69 candidate opening flags equal one, but DET/P0/K4 installs positive capacity at only 65 candidates. Four open flags have zero installed capacity and no activity. The other 15 vectors install positive capacity at all 69 candidates. At K4, the number of expanded existing sites with positive added capacity changes from 102 to 143/144 in DET and to 144/145 in STO under alpha60/50. These are changes in complete penalized plans, not separate investment optima. Large retained stocks and accumulated storage excess are distinct quantities.
+
+Conservation provides a sharper explanation than visual association alone. For each product and scenario, the export ceiling and domestic-demand bound imply \(I_T\geq\max\{0,I_0+(1-\alpha)A-D\}\), where \(A\) and \(D\) are horizon supply and domestic demand. Under alpha50, soybean alone has a final-stock lower bound of 99.673822 million tonnes in DET and the same expected bound in STO. The observed soybean stocks attain these bounds within numerical precision. STO's additional 0.040240 million tonnes of final maize inventory explains the difference between its total final stock and the soybean bound. Under alpha60, the expected soybean bound is 31.222040 million tonnes in STO, compared with 24.187018 million tonnes when computed at mean inputs. Taking a positive part scenario by scenario explains this difference; it is not a VSS estimate. All 40 alpha product/scenario rows support the bound. Free terminal inventory permits the accumulation but does not prescribe a terminal target.
+
+A5 provides 12 conditional observed contrasts and 18 mode/policy menus in a common target set K4. Original K labels are preserved; lower-K plans remain feasible after increasing only candidate/expansion ceilings, but are not relabelled as new K4 solves. Every menu screens alpha and beta before comparing coordinates. Under the broad P0 target set, interval dominance certifies three dominated DET vectors and five dominated STO vectors. The remaining candidates include unresolved comparisons, especially equal-service vectors with overlapping service envelopes. Under alpha60, STO/P3 robustly dominates the observed STO/P4 vector, whereas under alpha50 P3 is inadmissible and therefore cannot dominate P4 within that policy. No scalar or finite observed menu establishes a global Pareto frontier.
+
+For illustration, DET/P0/K4 has economic envelope {[}383.452648064, 383.452655733{]} billion BRL and service envelope {[}99.9999989952, 100.0000010048{]}\%; STO/P4/K4 has {[}429.156407638, 429.156416221{]} billion BRL and {[}99.9764271933, 99.9764292029{]}\%. Slight envelope extension above 100\% is a numerical consistency allowance, not physical delivery beyond demand. The full coordinate intervals, policy screens, provenance and pairwise results accompany the account tables.
+
+\section{Discussion}\label{discussion}
+
+The reference and service-floor experiments answer different questions. The former locates the first observed no-material-excess reference; the latter demonstrates a minimum investment-opportunity factor under penalized capacity emergencies. Their K4 and K1 findings are compatible. The results should not be described as national operational capacity recommendations.
+
+Raising beta90 to beta95 increases the economic component of the accepted incumbents by BRL 4.916126 billion in DET and BRL 5.301404 billion in STO. The penalized objective increases much more because static exposure also grows. These are component-wise observations from solutions minimizing Z, not separately optimized economic costs. Differences between DET and STO are not VSS or EVPI estimates.
+
+The export-ceiling results show that full domestic service can coexist with large static excess. Restricting exports can retain grain in inventories rather than increase domestic demand that is already fully served. The completed A1-A5 accounts distinguish stock exposure, repeated handling, investment and exports before attributing a mechanism to policy. A vector that looks dominated in a pooled menu may still be relevant under a stricter export constraint that excludes its comparator. Stakeholder choice and feasible-set differences must accompany the geometry of the frontier.
+
+This mechanism depends on the modeled boundary: all exogenous supply must enter the network, disposal is absent, and remaining grain may be held at the horizon end with the stated storage and excess charges. The large stocks therefore cannot be attributed solely to insufficient warehouse capacity or interpreted as a recommended strategic reserve. Testing disposal, procurement choice, an export incentive or a different terminal condition would change the scientific instance. Such alternatives are limitations and possible follow-up questions, not missing executions in this cohort.
+
+Relative to the agricultural planning literature discussed above, the interpretation combines facility investment with storage and handling diagnostics rather than treating static tonnage as a complete service measure. Soybean and maize can exhibit different binding constraints under the same policy. In STO/alpha50 the observed positive domestic shortage belongs to maize, while soybean service remains complete and its terminal inventory reaches the conservation floor. The coefficients of the four penalties express the frozen experimental objective; they are not calibrated welfare prices or estimates of the social value of grain. Accordingly, the economic comparisons concern this model and input coverage, not a national benefit-cost appraisal.
+
+The preserved research objectives remain distinct. The chronological MVP3 cohort supports SO1 through the native formulation and SO3 through the physical interpretation. SO2 continues to rely on the separately identified historical scalability evidence; this cohort supplies no new h300-h500 scalability result. For SO4, the retained human-supervised development and validation records document the role of AI assistance, without estimating productivity gains or treating generated prose as scientific evidence. This separation prevents agricultural sensitivity results from being presented as new computational speedup measurements.
+
+Computational claims remain conditional on the recorded runs. The accepted STO/K2 retry demonstrates a memory requirement in that attempt, not an intrinsic universal memory threshold. Small native gaps certify the penalized scalar objective under stated tolerances, not individual efficiency coordinates or global multiobjective optimality. Further populations or experiments without emergencies would require a separate scientific design.
+
+\section{Final considerations}\label{final-considerations}
+
+The revised methodology provides native DET/STO models with chronological data, explicit activation and four separately interpretable penalty quantities. Both P0 reference sequences close at K4, while the four beta90/95 service-floor targets are already witnessed at K1 with emergency capacity allowed. The accepted original vectors support a reproducible 16-point multivariate menu and policy-vector reuse without redundant optimization.
+
+Product/scenario and temporal/warehouse accounts and coordinate reconstruction intervals are complete for this cohort. The remaining work is coauthor interpretation, editorial review and selection of exhibits; additional geographic maps would require verified location joins. The current results do not establish a global Pareto frontier, VSS/EVPI, or readiness for operational implementation. They extend the implementation and interpretation components of the preserved research objectives without replacing the historical computational-scalability evidence.
+
+\section{Appendix: MVP3 additions and evidence boundaries}\label{appendix-mvp3-additions-and-evidence-boundaries}
+
+\subsection{Core flow and investment rows}\label{core-flow-and-investment-rows}
+
+Let \(O,W,C_D,C_E,P,T,S\) denote origins, warehouses, domestic destinations, export destinations, products, ordered months and scenarios. The retained directed arc sets admit origin-warehouse flows \(f^{OW}\), warehouse-warehouse flows \(f^{WW}\) and warehouse-customer flows \(f^{WC}\). Missing arcs are excluded rather than assigned a zero distance. Flows, inventories and all four penalty quantities are nonnegative. For each applicable product, period and scenario,
+
+\[\sum_w f^{OW,s}_{owpt}=A^s_{opt},\]
+
+\[I^s_{wpt}=I^s_{wp,t-1}+\sum_o f^{OW,s}_{owpt}+\sum_v f^{WW,s}_{vwpt}
+-\sum_c f^{WC,s}_{wcpt}-\sum_v f^{WW,s}_{wvpt},\]
+
+\[\sum_w f^{WC,s}_{wcpt}+q^{D,s}_{cpt}=D^s_{cpt}\quad(c\in C_D),\qquad
+\sum_w f^{WC,s}_{wept}\leq D^{E,s}_{ept}\quad(e\in C_E).\]
+
+Initial stocks enter the first chronological month; final stocks are free and nonnegative. There is no domestic backlog, procurement choice, disposal variable or direct origin-customer flow in this cohort. Warehouse transfers cancel in the global mass account and contribute to both handling and transportation where applicable.
+
+For a candidate \(w\), the opening flag \(y_w\) is binary and \(0\leq k_w\leq K\bar{k}_w y_w\). Existing expansion and bulkification use binary flags \(z_w,b_w\) and continuous amounts \(0\leq e_w\leq K\bar e_w z_w\), \(0\leq g_w\leq\bar g_w b_w\) on their eligible sets. On existing sites eligible for both, \(z_w+b_w\leq1\). Undefined investment types have value zero. The candidate, expansion and bulkification decisions are common to all scenarios. In the frozen daily-factor regime,
+
+\[C_w=C^0_w+k_w+e_w,\qquad
+R_w=R^0_w+0.2(k_w+e_w)+g_w,\qquad
+H_w=H^0_w+0.2(k_w+e_w)+g_w.\]
+
+\(C_w\) is in tonnes, whereas \(R_w,H_w\) are daily handling rates converted with 30 days for each period. Summed product stocks, inbound handling and outbound handling obey the capacity inequalities in Methods. Bulkification changes handling but not physical static capacity in this regime. The original destination-period export limits remain alongside the horizon alpha policy.
+
+\subsection{Availability links and their scope}\label{availability-links-and-their-scope}
+
+The cumulative quantity \(B_t^s=\sum_{w,p}I^0_{wp}+\sum_{\tau\leq t,o,p}A^s_{op\tau}\) does not depend on K. Each capacity excess \(q^{j,s}_{wt}\), \(j\in\{K,R,H\}\), is bounded by \(B_t^s\) and by the opening/closure rules. At candidates,
+
+\[q^{j,s}_{wt}\leq \frac{B_t^s}{\bar k_w}k_w.\]
+
+Here \(\bar k_w\) is the K1 reference ceiling, not the current scaled ceiling. Thus increasing K only relaxes the investment ceilings. When candidate capacity is zero these links close the excesses; the physical capacity rows then prevent activity. No industrial minimum capacity or emergency binary is introduced.
+
+The links preserve an optimum of the frozen scalar objective under the stated assumptions, rather than every feasible circulation of the unrestricted historical formulation. Nonnegative cycle costs permit removal of contemporaneous warehouse-transfer cycles. Increasing candidate capacity within its ceiling costs BRL 1,250 per tonne, while one positive static excess in a scenario saves at least BRL 45,000/9 per tonne of capacity, or BRL \(45,000\times6/9\) for reception or shipping. The argument requires the positive frozen penalties, equiprobable scenarios, 30-day factors, no adverse capacity side effect, and no investment budget preventing that increase. Changed coefficients or added restrictions require a new justification. Independent primal validation still checks the exported incumbent; native optimal status under tolerance does not prove exact saturation of every candidate.
+
+\subsection{Terminal-stock lower bound}\label{terminal-stock-lower-bound}
+
+Summing the original balances gives \(I_T=I_0+A-L-E\), with domestic deliveries \(L\leq D\) and exports \(E\leq\alpha A\). Therefore \(I_T\geq\max\{0,I_0+(1-\alpha)A-D\}\). This derivation introduces no new constraint. Scenario probabilities weight the resulting STO account after the product/scenario bound is evaluated. In general the expectation of the positive part differs from its value at mean inputs, as the alpha60 soybean accounts demonstrate. This is an accounting explanation of the existing solutions, not an alternative stochastic-value experiment.
+
+\subsection{Provenance and preserved material}\label{provenance-and-preserved-material}
+
+The original PR157 source, approved PDF and Appendix A remain unchanged. The editorial derivative preserves every byte preceding Materials and methods. A source-preservation receipt records the original source hash, protected-prefix hash and approved PDF hash. Historical MVP2 results remain in their original sources rather than being silently reclassified as chronological MVP3 outcomes.
+
+The machine-readable 16-case table records economic cost in BRL, aggregate service as a ratio, capacity penalty in BRL, native gap as a fraction and the exact review hash. Physical static excess is tonne-period; reception and shipping are tonnes. Reuse certificates retain original bounds and do not create new native observations. STO alpha50 transfer is resolved. Coordinate reconstruction intervals and the fully reconstructed minimum product service for that case are recorded separately from its earlier sufficient beta-feasibility bound.
+
+Complementary material includes observed-only interactive cost-service/capacity and parallel-coordinate exhibits, product/scenario diagnostics, physical-excess accounts and full warehouse decision tables. Numerical envelopes remain machine-readable even where their visual widths are smaller than plotted markers. A descriptive dominated-point screen is distinct from robust interval dominance and from optimality within each policy's feasible set. No unseen point, continuous surface, interpolated heatmap or unperformed experiment is presented as a result.
+
+\section{Acknowledgements}\label{acknowledgements}
+
+The authors gratefully acknowledge the Núcleo de Processamento de Alto
+Desempenho (NPAD) at the Universidade Federal do Rio Grande do Norte
+(UFRN), Brazil, for providing access to the high-performance computing
+infrastructure used in this research.
+
+\section{Declaration of generative AI and AI-assisted technologies in
+the manuscript preparation
+process}\label{declaration-of-generative-ai-and-ai-assisted-technologies-in-the-manuscript-preparation-process}
+
+During preparation, the authors used Gurobot, Gemini and GPT/ChatGPT
+systems, including ChatGPT Codex, for technical discussion, software
+development, language refinement and visualization. Historical records
+name Gemini 3.1 Pro and ChatGPT Codex with models 6.1 Sol and 6.0 Astra
+where documented; this does not attribute all work to a verified
+model/version chronology. The methodological section and Appendix B
+distinguish retained evidence from retrospective accounts. The human
+authors reviewed and edited the content and retain full responsibility
+for scientific claims and the article.
+
+\section{References}\label{references}
+
+\renewcommand{\bibsection}{}
+\bibliography{references.bib}
+
+
+
+
+
+\end{document}

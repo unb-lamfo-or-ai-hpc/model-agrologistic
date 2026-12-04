@@ -1,0 +1,22 @@
+{
+  "schema": "mvp3-editorial-ci-diagnostic-v1",
+  "head": "5e42bb778c518882e524b3d54a86001cd0038db2",
+  "quality": {
+    "run_id": 47202181367,
+    "job_id": 144596616875,
+    "failed": 1,
+    "passed": 2753,
+    "skipped": 78,
+    "failure": "tests/test_pages_publication.py::test_committed_candidate_is_pending_and_matches_current_sources: Reviewed manuscript source drift"
+  },
+  "scalar_r1": {
+    "run_id": 47202181391,
+    "job_id": 144596610857,
+    "failed": 14,
+    "passed": 2834,
+    "skipped": 0,
+    "failures": "13 beta/policy assertions against global sys.modules after earlier tests imported gurobipy, plus the same stale pending Pages manifest"
+  },
+  "repair_scope": "Test-only per-call native import guard; refresh unapproved Pages source hashes with unchanged pipeline blobs; archive earlier pending snapshot. No solver implementation or publication policy changed.",
+  "new_head_acceptance": "Requires its own CI result; these diagnostics are historical failures, not new-head approval."
+}

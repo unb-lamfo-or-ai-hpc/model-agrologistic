@@ -1,0 +1,393 @@
+[
+  {
+    "mode": "det",
+    "target_profile": "P0",
+    "target_K": 4,
+    "admissible_observed_vectors": [
+      "det/P0/K1",
+      "det/P0/K2",
+      "det/P0/K3",
+      "det/P0/K4",
+      "det/P3/K4",
+      "det/P4/K4",
+      "det/P1/K1",
+      "det/P2/K1"
+    ],
+    "robustly_dominated_by": {
+      "det/P0/K1": [
+        "det/P0/K2",
+        "det/P0/K4"
+      ],
+      "det/P0/K2": [],
+      "det/P0/K3": [],
+      "det/P0/K4": [],
+      "det/P3/K4": [],
+      "det/P4/K4": [],
+      "det/P1/K1": [
+        "det/P0/K4"
+      ],
+      "det/P2/K1": [
+        "det/P0/K4"
+      ]
+    },
+    "not_certified_dominated": [
+      "det/P0/K2",
+      "det/P0/K3",
+      "det/P0/K4",
+      "det/P3/K4",
+      "det/P4/K4"
+    ]
+  },
+  {
+    "mode": "det",
+    "target_profile": "P1",
+    "target_K": 4,
+    "admissible_observed_vectors": [
+      "det/P0/K3",
+      "det/P0/K4",
+      "det/P3/K4",
+      "det/P4/K4",
+      "det/P1/K1",
+      "det/P2/K1"
+    ],
+    "robustly_dominated_by": {
+      "det/P0/K3": [],
+      "det/P0/K4": [],
+      "det/P3/K4": [],
+      "det/P4/K4": [],
+      "det/P1/K1": [
+        "det/P0/K4"
+      ],
+      "det/P2/K1": [
+        "det/P0/K4"
+      ]
+    },
+    "not_certified_dominated": [
+      "det/P0/K3",
+      "det/P0/K4",
+      "det/P3/K4",
+      "det/P4/K4"
+    ]
+  },
+  {
+    "mode": "det",
+    "target_profile": "P2",
+    "target_K": 4,
+    "admissible_observed_vectors": [
+      "det/P0/K3",
+      "det/P0/K4",
+      "det/P3/K4",
+      "det/P4/K4",
+      "det/P2/K1"
+    ],
+    "robustly_dominated_by": {
+      "det/P0/K3": [],
+      "det/P0/K4": [],
+      "det/P3/K4": [],
+      "det/P4/K4": [],
+      "det/P2/K1": [
+        "det/P0/K4"
+      ]
+    },
+    "not_certified_dominated": [
+      "det/P0/K3",
+      "det/P0/K4",
+      "det/P3/K4",
+      "det/P4/K4"
+    ]
+  },
+  {
+    "mode": "det",
+    "target_profile": "P3",
+    "target_K": 4,
+    "admissible_observed_vectors": [
+      "det/P3/K4",
+      "det/P4/K4"
+    ],
+    "robustly_dominated_by": {
+      "det/P3/K4": [],
+      "det/P4/K4": []
+    },
+    "not_certified_dominated": [
+      "det/P3/K4",
+      "det/P4/K4"
+    ]
+  },
+  {
+    "mode": "det",
+    "target_profile": "P4",
+    "target_K": 4,
+    "admissible_observed_vectors": [
+      "det/P4/K4"
+    ],
+    "robustly_dominated_by": {
+      "det/P4/K4": []
+    },
+    "not_certified_dominated": [
+      "det/P4/K4"
+    ]
+  },
+  {
+    "mode": "det",
+    "target_profile": "P5",
+    "target_K": 4,
+    "admissible_observed_vectors": [
+      "det/P3/K4",
+      "det/P4/K4"
+    ],
+    "robustly_dominated_by": {
+      "det/P3/K4": [],
+      "det/P4/K4": []
+    },
+    "not_certified_dominated": [
+      "det/P3/K4",
+      "det/P4/K4"
+    ]
+  },
+  {
+    "mode": "det",
+    "target_profile": "P6",
+    "target_K": 4,
+    "admissible_observed_vectors": [
+      "det/P4/K4"
+    ],
+    "robustly_dominated_by": {
+      "det/P4/K4": []
+    },
+    "not_certified_dominated": [
+      "det/P4/K4"
+    ]
+  },
+  {
+    "mode": "det",
+    "target_profile": "P7",
+    "target_K": 4,
+    "admissible_observed_vectors": [
+      "det/P3/K4",
+      "det/P4/K4"
+    ],
+    "robustly_dominated_by": {
+      "det/P3/K4": [],
+      "det/P4/K4": []
+    },
+    "not_certified_dominated": [
+      "det/P3/K4",
+      "det/P4/K4"
+    ]
+  },
+  {
+    "mode": "det",
+    "target_profile": "P8",
+    "target_K": 4,
+    "admissible_observed_vectors": [
+      "det/P4/K4"
+    ],
+    "robustly_dominated_by": {
+      "det/P4/K4": []
+    },
+    "not_certified_dominated": [
+      "det/P4/K4"
+    ]
+  },
+  {
+    "mode": "sto",
+    "target_profile": "P0",
+    "target_K": 4,
+    "admissible_observed_vectors": [
+      "sto/P0/K1",
+      "sto/P0/K2",
+      "sto/P0/K3",
+      "sto/P0/K4",
+      "sto/P3/K4",
+      "sto/P4/K4",
+      "sto/P1/K1",
+      "sto/P2/K1"
+    ],
+    "robustly_dominated_by": {
+      "sto/P0/K1": [
+        "sto/P0/K2"
+      ],
+      "sto/P0/K2": [],
+      "sto/P0/K3": [
+        "sto/P0/K4"
+      ],
+      "sto/P0/K4": [],
+      "sto/P3/K4": [],
+      "sto/P4/K4": [
+        "sto/P0/K4",
+        "sto/P3/K4"
+      ],
+      "sto/P1/K1": [
+        "sto/P0/K4"
+      ],
+      "sto/P2/K1": [
+        "sto/P0/K4"
+      ]
+    },
+    "not_certified_dominated": [
+      "sto/P0/K2",
+      "sto/P0/K4",
+      "sto/P3/K4"
+    ]
+  },
+  {
+    "mode": "sto",
+    "target_profile": "P1",
+    "target_K": 4,
+    "admissible_observed_vectors": [
+      "sto/P0/K3",
+      "sto/P0/K4",
+      "sto/P3/K4",
+      "sto/P4/K4",
+      "sto/P1/K1",
+      "sto/P2/K1"
+    ],
+    "robustly_dominated_by": {
+      "sto/P0/K3": [
+        "sto/P0/K4"
+      ],
+      "sto/P0/K4": [],
+      "sto/P3/K4": [],
+      "sto/P4/K4": [
+        "sto/P0/K4",
+        "sto/P3/K4"
+      ],
+      "sto/P1/K1": [
+        "sto/P0/K4"
+      ],
+      "sto/P2/K1": [
+        "sto/P0/K4"
+      ]
+    },
+    "not_certified_dominated": [
+      "sto/P0/K4",
+      "sto/P3/K4"
+    ]
+  },
+  {
+    "mode": "sto",
+    "target_profile": "P2",
+    "target_K": 4,
+    "admissible_observed_vectors": [
+      "sto/P0/K3",
+      "sto/P0/K4",
+      "sto/P3/K4",
+      "sto/P4/K4",
+      "sto/P2/K1"
+    ],
+    "robustly_dominated_by": {
+      "sto/P0/K3": [
+        "sto/P0/K4"
+      ],
+      "sto/P0/K4": [],
+      "sto/P3/K4": [],
+      "sto/P4/K4": [
+        "sto/P0/K4",
+        "sto/P3/K4"
+      ],
+      "sto/P2/K1": [
+        "sto/P0/K4"
+      ]
+    },
+    "not_certified_dominated": [
+      "sto/P0/K4",
+      "sto/P3/K4"
+    ]
+  },
+  {
+    "mode": "sto",
+    "target_profile": "P3",
+    "target_K": 4,
+    "admissible_observed_vectors": [
+      "sto/P3/K4",
+      "sto/P4/K4"
+    ],
+    "robustly_dominated_by": {
+      "sto/P3/K4": [],
+      "sto/P4/K4": [
+        "sto/P3/K4"
+      ]
+    },
+    "not_certified_dominated": [
+      "sto/P3/K4"
+    ]
+  },
+  {
+    "mode": "sto",
+    "target_profile": "P4",
+    "target_K": 4,
+    "admissible_observed_vectors": [
+      "sto/P4/K4"
+    ],
+    "robustly_dominated_by": {
+      "sto/P4/K4": []
+    },
+    "not_certified_dominated": [
+      "sto/P4/K4"
+    ]
+  },
+  {
+    "mode": "sto",
+    "target_profile": "P5",
+    "target_K": 4,
+    "admissible_observed_vectors": [
+      "sto/P3/K4",
+      "sto/P4/K4"
+    ],
+    "robustly_dominated_by": {
+      "sto/P3/K4": [],
+      "sto/P4/K4": [
+        "sto/P3/K4"
+      ]
+    },
+    "not_certified_dominated": [
+      "sto/P3/K4"
+    ]
+  },
+  {
+    "mode": "sto",
+    "target_profile": "P6",
+    "target_K": 4,
+    "admissible_observed_vectors": [
+      "sto/P4/K4"
+    ],
+    "robustly_dominated_by": {
+      "sto/P4/K4": []
+    },
+    "not_certified_dominated": [
+      "sto/P4/K4"
+    ]
+  },
+  {
+    "mode": "sto",
+    "target_profile": "P7",
+    "target_K": 4,
+    "admissible_observed_vectors": [
+      "sto/P3/K4",
+      "sto/P4/K4"
+    ],
+    "robustly_dominated_by": {
+      "sto/P3/K4": [],
+      "sto/P4/K4": [
+        "sto/P3/K4"
+      ]
+    },
+    "not_certified_dominated": [
+      "sto/P3/K4"
+    ]
+  },
+  {
+    "mode": "sto",
+    "target_profile": "P8",
+    "target_K": 4,
+    "admissible_observed_vectors": [
+      "sto/P4/K4"
+    ],
+    "robustly_dominated_by": {
+      "sto/P4/K4": []
+    },
+    "not_certified_dominated": [
+      "sto/P4/K4"
+    ]
+  }
+]

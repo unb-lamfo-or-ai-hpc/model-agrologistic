@@ -1,0 +1,2 @@
+# Keep the approved PR157 prefix byte-identical in the editorial derivative.
+main.tex -text -eol
