@@ -646,196 +646,2333 @@ materialization and pair-cache reuse; no matched speedup benchmark \\
 
 \section{Materials and methods}\label{materials-and-methods}
 
-\subsection{Scope and relationship to the preserved research objectives}\label{scope-and-relationship-to-the-preserved-research-objectives}
+The study comprises the reference experiments reported in PR157 and a chronological policy extension. The reference formulation and its computational protocol follow first. Section~\ref{mvp3-methods} defines the chronological experiment and its distinct capacity and policy controls.
 
-The title, abstract, Introduction (including the research question and objectives), and Related Work preceding this section are reproduced verbatim from the author-approved PR157 source. This methodological extension addresses the implementation and agricultural interpretation objectives within the same computational-scalability study. The observations reported here concern the 215-warehouse W network; they do not replace the preserved historical evidence for larger populations or establish new scalability results.
+The investment formulation follows \citet{rosa2026thesis} in its
+treatment of facility opening, expansion and bulk-handling conversion.
+Bulk-handling conversion is usually implemented with additional equipment and process improvements rather than capacity expansion.
+The objective function accounts for investments once and weights recourse costs by scenario probability. Investment decisions are shared across
+scenarios, and each scenario has a separate operating trajectory
+\citep{birge2011}.
 
-The academic MVP is not intended for operational deployment. It represents 146 existing warehouses and 69 candidate sites, 37 production origins, 27 domestic destinations, 10 export destinations, soybean and maize, and 60 monthly periods from January 2021 through December 2025. The W network routes grain through warehouses and permits warehouse-to-warehouse transfers. Existing OSRM distances, original workbooks and normalized inputs remain preserved. The v2 input derivation explicitly orders the monthly calendar and recomputes cumulative availability bounds, preventing future harvests from serving earlier demand. Historical v1 outcomes are diagnostic evidence and are excluded from the present comparisons.
+\subsection{Planning problem and
+notation}\label{planning-problem-and-notation}
 
-\subsection{Deterministic and two-stage stochastic formulations}\label{deterministic-and-two-stage-stochastic-formulations}
+The problem selects a grain-storage network and allocates exogenous
+supply over a finite planning horizon. Existing facilities are
+available. Candidate opening, candidate capacity, expansion and
+bulk-handling investment precede the first period. Logistics and
+permitted shortages/capacity exceedances depend on the realized
+supply/demand trajectory. The model conserves each product; it omits
+production choices, quality loss, processing, transport lead times and
+fleet scheduling. Domestic demand has a shortage variable; exports are
+optional outlets with their declared upper bounds. All supply must leave
+its origin. Initial inventory is supplied, and terminal inventory is
+free within the constraints.
 
-DET uses one realization of supply and demand. STO combines nine equally weighted supply-demand scenarios. Investment decisions are common to all scenarios; flows, inventories, unmet demand and capacity excesses are recourse decisions. The economic component \(C_{econ}\) contains investment once and expected freight and storage charges. Scenario probabilities weight operating costs; they do not relax scenario-specific physical constraints.
+Table~\ref{tbl-sets} defines the sets, Table~\ref{tbl-parameters} gives
+the coefficients and their units, and Table~\ref{tbl-variables} gives
+the decisions and their domains. Flows are defined on admissible arcs.
+Ineligible investment quantities are zero. Each scenario satisfies the
+physical balances and capacity limits. Scenario probabilities weight the
+recourse costs.
 
-Monthly inventory balances conserve grain by warehouse and product. Supply balances, domestic delivery plus unmet demand, export bounds, directed network incidence, investment bounds, and expansion/bulkification exclusions remain explicit. Let \(C_w(X)=C^0_w+k_w+e_w\) denote physical static capacity. Candidate activity requires an opened site and positive installed capacity. A binary opening without installed capacity does not establish a functioning facility. Bulkification and emergency storage do not count as physical static investment in the daily-factor regime.
+The arc families connect origins to warehouses, warehouses to
+destinations, and warehouses to other warehouses. Configuration D also
+allows direct origin-to-destination movements. The warehouse-only
+sequence uses configuration W. Appendix C gives the exact crosswalk
+between these families and the symbols in the equations.
 
-Four nonnegative quantities remain visible: unmet domestic demand \(q^D\), static storage excess \(q^K\), reception excess \(q^R\), and shipping excess \(q^H\). Summing products within each warehouse-period-scenario gives the constraints
-
-\[I^s_{wt}\leq C_w(X)+q^{K,s}_{wt},\qquad
- F^{in,s}_{wt}\leq d_tR_w(X)+q^{R,s}_{wt},\qquad
- F^{out,s}_{wt}\leq d_tH_w(X)+q^{H,s}_{wt}.\]
-
-Here \(d_t=30\) is the frozen conversion from daily handling rates to a model period; it is not the actual calendar-day count. Candidate activation and availability-linked strengthening follow the implemented S1-M/I formulation. The strengthening is justified under the frozen cost, probability and investment assumptions, and the independent validator still checks actual physical capacity and activity. It must not be extrapolated silently to different coefficients or additional investment restrictions.
-
-The scalar objective is
-
-\[Z=C_{econ}+90{,}000\,E[Q_D]+45{,}000\,E[Q_K]+45{,}000\,E[Q_R]+45{,}000\,E[Q_H].\]
-
-\(Q_D,Q_R,Q_H\) are accumulated flow tonnes; \(Q_K\) is accumulated tonne-period storage exposure. Their monetary charges can be added, but their physical quantities cannot be combined as if they had the same unit. Emergency variables diagnose penalized exceedances; they do not establish that emergency equipment is available. Avoiding one tonne of shortage saves BRL 90,000, whereas simultaneously adding one tonne of reception and shipping excess costs BRL 90,000 before freight or storage. The preferred adjustment therefore depends on the entire feasible investment and operating plan.
-
-\subsection{Investment and policy controls}\label{investment-and-policy-controls}
-
-The reported investment sequence is \(K\in\{1,2,3,4\}\). The factor multiplies candidate-capacity and existing-expansion ceilings once, without changing initial capacity, unit prices, penalty coefficients or bulkification ceilings. The installed capacity chosen by the optimizer is distinct from this opportunity to invest. Each mode stops at its first independently validated P0 reference satisfying all four zero-component criteria. Both observed sequences closed at \(K_{ref}=4\).
-
-Domestic policy beta applies separately to each product and scenario over the whole horizon:
-
-\[\sum_{c,t}q^{D,s}_{cpt}\leq(1-\beta)\sum_{c,t}D^s_{cpt}.\]
-
-Export policy alpha also applies separately by product and scenario:
-
-\[\sum_{e,t}x^{export,s}_{ept}\leq\alpha\sum_{o,t}A^s_{opt}.\]
-
-Beta is not a monthly or destination-specific service guarantee. Alpha uses exogenous supply as its denominator, without adding internal transfers. Original destination-period export bounds remain active. At fixed \(K_{ref}=4\), P3/P4 set alpha to 0.60/0.50 with beta absent. The independent beta experiment tests the four combinations DET/STO and beta0.90/0.95 at K1, with alpha absent and emergencies allowed. This experiment asks for minimum K meeting a service floor, which is different from a P0 reference with no material excesses.
-
-\subsection{Validation, computation and reuse}\label{validation-computation-and-reuse}
-
-Original complete vectors and native receipts accompany each accepted return. Independent validation checks finiteness, coverage, balances, candidate activation, capacity, investment, policies, scenario probabilities and cost reconstruction. The frozen absolute and relative checks use \(a=10^{-5}\) and \(r=10^{-8}\); the accumulated nonnegative zero threshold is \(a/(1-r)\). Four separate component sums must satisfy the reference criterion in every scenario; expected values cannot hide a material exceedance. Positive quantities are retained without cancellation or retrospective rounding. Installation counts require positive physical capacity above that resolution, separately from binary opening flags. Use counts require positive inbound flow, outbound flow or inventory exposure. The threshold expresses numerical resolution, not a minimum industrial plant size.
-
-Gurobi14 native CPU computation uses the previously accepted configuration, including Method=-1, Threads=0 and an eight-hour native limit. Slurm allocation and solver threads are reported separately. The 192 GiB STO/K2 memory failure and its accepted 384 GiB retry remain separate attempts. Native status, incumbent, lower bound and relative gap qualify \(Z\), not the economic component separately. Timeout or absence of a usable incumbent does not prove infeasibility. An incomplete archive transfer is not a solver failure.
-
-For STO alpha50, the complete local reconstruction gives a minimum product/scenario service of 99.8090050108\%, establishing both beta floors despite positive shortage. This supersedes the sufficient, conservative 99.724983\% bound used before full product accounting. Neither value is the aggregate expected service, which remains 99.9764281981\%.
-
-A validated vector that satisfies an added policy can be reused with an explicitly transferred lower bound from the broader feasible set. Such reuse is not a new native solve, runtime or native status. P0/K4 vectors witness beta90/95; accepted alpha vectors with zero shortage also witness the corresponding combined policies. These records are counted once as unique vectors.
-
-\subsection{Multivariate empirical efficiency and data collection}\label{multivariate-empirical-efficiency-and-data-collection}
-
-The primary coordinates are minimizing \(C_{econ}\), maximizing aggregate domestic service \(S_{dom}\), and minimizing the capacity penalty \(C_{cap}=C_K+C_R+C_H\). STO service is expected deliveries divided by expected demand. Product/scenario service, especially its minimum, accompanies this aggregate. Static tonne-period exposure, reception and shipping tonnes remain separate physical descriptors.
-
-Data collection uses accepted review reports and their source hashes, not a new optimization. A 16-vector observation table binds each coordinate to mode, profile, K, original gap and source review. Failed, incomplete and reused records do not create additional points. DET and STO are analyzed separately. Fixed-K panels and cross-K investment menus are labelled separately; pooling policies also changes admissible sets. A point outside a particular alpha policy cannot be claimed as a feasible dominating alternative within that policy.
-
-Coordinate dominance requires no worse values in all three directions and a strict improvement in at least one. Local reconstruction now provides conservative intervals for every coordinate. For costs, the hull of original and reconstructed component values is expanded by the frozen absolute, relative and sparse-rounding budgets; component intervals are summed with outward rounding. Service uses exact sums of exported binary64 deliveries and demand, the hull with demand-minus-unmet service, and the sum of local domestic-balance tolerances divided by horizon demand. Equal STO probabilities cancel in this ratio. Robust dominance requires the worst coordinate of A to be no worse than the best of B, with a strict separation somewhere. Overlapping intervals remain unresolved. These are numerical reconstruction envelopes, not confidence intervals, bounds on separately optimal coordinates or intervals derived from native Z gaps. No arbitrary percentage of indifference is introduced.
-
-The exhibits comprise a cost-service projection, companion capacity-penalty and physical-excess information, a parallel-coordinate view and a provenance table. Parallel coordinates use affine ranges of the observed values separately within each mode, with unmet share replacing service so that lower values consistently indicate the preferred direction. This display transformation imposes no utility weights. Only observed points are plotted; absent cases are not interpolated. The resulting empirical envelope is not a globally certified Pareto frontier from a multiobjective optimization.
-
-\section{Results}\label{results}
-
-\subsection{Preserved computational-scalability evidence}\label{preserved-computational-scalability-evidence}
-
-The approved MVP2 observations remain a separate historical cohort. Its nine warehouse-only observations met the prescribed 1\% relative-gap target; the stochastic formulations grew from approximately 14.1 to 63.4 million variables between 215 and 500 facilities. The 500-facility observation reached a 0.21\% gap in approximately 128 minutes of native optimization. In the common Pyomo h300 comparison, Gurobi met the target in all 15 runs and HiGHS did so in three one-thread runs. The final root-method experiment and all its censored outcomes remain documented in the original PR157 article and appendices. These values are not re-estimated or relabelled as chronological MVP3 results. They support the preserved computational research question; the following new cohort extends implementation and agricultural interpretation at 215 warehouses.
-
-\subsection{Reference closure and policy observations}\label{reference-closure-and-policy-observations}
-
-Eight accepted P0 vectors cover K1 through K4 in the two modes. Both first satisfactory observed references occur at K4, with 100\% domestic service and four components zero within the frozen threshold in every scenario. Economic costs are BRL 383.453 billion for DET and BRL 388.747 billion for STO. Their penalized-objective gaps are 0.004216\% and 0.003723\%, respectively. STO/K3 provides 99.954192\% aggregate service but retains shortage and static excess, so service close to 100\% alone would not have closed the reference search.
-
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1304}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\caption{Model sets and index domains.}\label{tbl-sets}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Case
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-K
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Minimum product/scenario service
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Aggregate service
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Economic cost, billion BRL
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Gap of Z, percent
+Symbol
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Definition
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Symbol
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Definition
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-DET beta90 & 1 & 90\% & 95.901504\% & 390.483608 & 0.0000834201 \\
-STO beta90 & 1 & 90\% & 95.901504\% & 392.205292 & 0.0014171683 \\
-DET beta95 & 1 & 95\% under tolerance & 97.950752\% & 395.399734 & 0.0018830868 \\
-STO beta95 & 1 & 95\% & 97.950752\% & 397.506696 & 0.0013425900 \\
+\(O\); \(W=W^E\mathbin{\dot\cup}W^N\) & Supply origins; existing and
+candidate warehouses \\
+\(W^X,W^B\subseteq W\) & Sites eligible for expansion and bulk-handling
+conversion \\
+\(C^D,C^X\) & Domestic and export destinations, retaining distinct roles
+at the same municipality \\
+\(P\); \(T\); \(S\) & Products; ordered finite planning periods;
+scenarios \\
+\(A^{OD},A^{DC},A^{DD},A^{OC}\) & Product-specific directed
+origin--warehouse, warehouse--customer, interwarehouse and optional
+direct origin--customer arcs \\
 \end{longtable}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\caption{Model coefficients and
+dimensions.}\label{tbl-parameters}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Symbol
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Definition and units
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Symbol
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Definition and units
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(a_{opt}\); \(D_{cpt}\); \(E_{cpt}\) & Supply, domestic demand and
+export upper bound, t within a period \\
+\(I^0_{wp}\); \(K^0_w\) & Initial stock and initial static capacity,
+t \\
+\(R^0_w,H^0_w\); \(d_t\) & Initial reception/shipping rates, t/day;
+operating days per period \\
+\(\overline k_w,\overline e_w,\overline b_w\) & Candidate, expansion and
+conversion upper bounds, t on the respective investment basis \\
+\(\rho^N,\rho^X,\rho^B\); \(\eta^N,\eta^X,\eta^B\) & Daily
+reception/shipping gains per invested tonne, day\(^{-1}\) \\
+\(\ell^{OD}_{ow},\ell^{DC}_{wc},\ell^{DD}_{wv},\ell^{OC}_{oc}\) &
+Directed road distances, km \\
+\(f^O_o,f^W_w\); \(\alpha\); \(\tau_w\) & Freight rates, BRL/(t km);
+dimensionless interwarehouse multiplier; receiving charge, BRL/t \\
+\(h_{wp}\) & Effective charge for holding one tonne for one modeled
+period, BRL/t; the source tariff is quoted in BRL/(t period) \\
+\(F^N_w,F^X_w,F^B_w\) & Fixed opening, expansion and conversion charges,
+BRL \\
+\(c^N_w,c^X_w,c^B_w\) & Corresponding quantity-dependent investment
+charges, BRL per investment-tonne \\
+\(\lambda^D_{cp},\lambda^K_w,\lambda^R_w\) & Shortage, stock-exceedance
+and reception-overflow weights; BRL per corresponding slack tonne at its
+period \\
+\(\pi_s>0\), \(\sum_{s\in S}\pi_s=1\) & Scenario probabilities; the
+present STO experiments use nine weights of \(1/9\) \\
+\end{longtable}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\caption{Decisions and derived
+expressions.}\label{tbl-variables}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Symbol
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Meaning, domain and units
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Symbol
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Meaning, domain and units
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(X=(y,z,g,k,e,b)\) & Shared first-stage investment vector \\
+\(y_w,z_w,g_w\) & Binary candidate opening, expansion and conversion, on
+\(W^N,W^X,W^B\) \\
+\(k_w,e_w,b_w\ge0\) & Corresponding investment quantities, t on their
+declared basis \\
+\(x^{OD}_{owpt},x^{DC}_{wcpt},x^{DD}_{wvpt},x^{OC}_{ocpt}\ge0\) & Grain
+flow on instantiated arcs, t within the period \\
+\(I_{wpt},u_{cpt},q^K_{wt},q^R_{wt}\ge0\) & End stock, domestic
+shortage, stock exceedance and reception overflow, t at/within the
+period \\
+\(A_w\) & Activation expression: \(1\) for \(w\in W^E\), \(y_w\) for
+\(w\in W^N\) \\
+\(K_w(X),R_w(X),H_w(X)\) & Derived static t and daily reception/shipping
+t/day capacities \\
+\(B^{in}_{wpt},B^{out}_{wpt}\) & Derived incoming/outgoing flow sums, t
+within the period \\
+\(Y\); \(Y^s\) & DET operating vector; scenario-\(s\) flow, stock and
+slack vector \\
+\end{longtable}
+
+Candidates have zero initial static and handling capacity. Opening a
+candidate or expanding an existing warehouse can add static capacity,
+measured in tonnes of grain that can be held at a given time.
+Bulk-handling conversion raises the daily reception and shipping rates
+of an eligible warehouse. These rates are expressed in tonnes per day
+and converted to period limits. A warehouse can therefore handle more
+arrivals and departures while retaining the same limit on grain held in
+storage. The model makes these investments once, before the first
+planning period.
+
+\subsection{Deterministic model (DET)}\label{deterministic-model-det}
+
+Costs are undiscounted BRL totals over the horizon. Receiving handling
+is part of the OD/DD unit transport/handling cost and is charged once at
+receipt. Per-period holding and stock-exceedance coefficients charge one
+modeled period at each time index; that unit-period duration is implicit
+in D1. Daily handling rates instead require the explicit operating-day
+factor in the capacity rows. Appendix D provides the dimensional
+crosswalk and worked conversions.
+
+\[
+\begin{aligned}
+\min_{X,Y}\ Z_D={}&C^{INV}(X)+C^{TR}(Y)+C^{HOLD}(Y)+C^{PEN}(Y), &&\text{(D1)}\\
+C^{INV}(X)={}&\sum_{w\in W^N}(F^N_wy_w+c^N_wk_w)
+ +\sum_{w\in W^X}(F^X_wz_w+c^X_we_w)
+ +\sum_{w\in W^B}(F^B_wg_w+c^B_wb_w),\\
+C^{TR}(Y)={}&\sum_{t\in T}\sum_{(o,w,p)\in A^{OD}}
+ (f^O_o\ell^{OD}_{ow}+\tau_w)x^{OD}_{owpt}\\
+&+\sum_{t\in T}\sum_{(w,c,p)\in A^{DC}}f^W_w\ell^{DC}_{wc}x^{DC}_{wcpt}\\
+&+\sum_{t\in T}\sum_{(w,v,p)\in A^{DD}}
+ (\alpha f^W_w\ell^{DD}_{wv}+\tau_v)x^{DD}_{wvpt}\\
+&+\sum_{t\in T}\sum_{(o,c,p)\in A^{OC}}f^O_o\ell^{OC}_{oc}x^{OC}_{ocpt},\\
+C^{HOLD}(Y)={}&\sum_{w\in W,p\in P,t\in T}h_{wp}I_{wpt},\\
+C^{PEN}(Y)={}&\sum_{c\in C^D,p\in P,t\in T}\lambda^D_{cp}u_{cpt}
+ +\sum_{w\in W,t\in T}(\lambda^K_wq^K_{wt}+\lambda^R_wq^R_{wt}).
+\end{aligned}
+\]
+
+\[
+\begin{aligned}
+0\le k_w&\le\overline k_wy_w &&\forall w\in W^N, &&\text{(D2)}\\
+0\le e_w&\le\overline e_wz_w,\quad z_w\le A_w &&\forall w\in W^X,\\
+0\le b_w&\le\overline b_wg_w,\quad g_w\le A_w &&\forall w\in W^B,\\
+z_w+g_w&\le A_w &&\forall w\in W^X\cap W^B,\\
+K_w(X)&=K^0_w+k_w+e_w &&\forall w\in W, &&\text{(D3)}\\
+R_w(X)&=R^0_w+\rho^Nk_w+\rho^Xe_w+\rho^Bb_w &&\forall w\in W,\\
+H_w(X)&=H^0_w+\eta^Nk_w+\eta^Xe_w+\eta^Bb_w &&\forall w\in W,
+\end{aligned}
+\]
+
+\[
+\begin{aligned}
+\sum_{w:(o,w,p)\in A^{OD}}x^{OD}_{owpt}
+ +\sum_{c:(o,c,p)\in A^{OC}}x^{OC}_{ocpt}
+ &=a_{opt} &&\text{(D4)}\\
+ &\quad\forall(o,p,t)\in O\times P\times T,\\
+B^{in}_{wpt}&=\sum_{o:(o,w,p)\in A^{OD}}x^{OD}_{owpt}
+ +\sum_{v:(v,w,p)\in A^{DD}}x^{DD}_{vwpt}
+ &&\text{(D5)}\\
+ &\quad\forall(w,p,t)\in W\times P\times T,\\
+B^{out}_{wpt}&=\sum_{c:(w,c,p)\in A^{DC}}x^{DC}_{wcpt}
+ +\sum_{v:(w,v,p)\in A^{DD}}x^{DD}_{wvpt}\\
+ &\quad\forall(w,p,t)\in W\times P\times T,\\
+I_{wpt}&=I_{wp,t-1}+B^{in}_{wpt}-B^{out}_{wpt},\quad I_{wp,0}=I^0_{wp}
+ &&\text{(D6)}\\
+ &\quad\forall(w,p,t)\in W\times P\times T.
+\end{aligned}
+\]
+
+\[
+\begin{aligned}
+\sum_{w:(w,c,p)\in A^{DC}}x^{DC}_{wcpt}
+ +\sum_{o:(o,c,p)\in A^{OC}}x^{OC}_{ocpt}+u_{cpt}
+ &=D_{cpt} &&\text{(D7)}\\
+ &\quad\forall(c,p,t)\in C^D\times P\times T,\\
+\sum_{w:(w,c,p)\in A^{DC}}x^{DC}_{wcpt}
+ +\sum_{o:(o,c,p)\in A^{OC}}x^{OC}_{ocpt}
+ &\le E_{cpt} &&\text{(D8)}\\
+ &\quad\forall(c,p,t)\in C^X\times P\times T.
+\end{aligned}
+\]
+
+\[
+\begin{aligned}
+\sum_{p\in P}I_{wpt}&\le K_w(X)+q^K_{wt} &&\forall(w,t)\in W\times T, &&\text{(D9)}\\
+\sum_{p\in P}B^{in}_{wpt}&\le d_tR_w(X)+q^R_{wt} &&\forall(w,t)\in W\times T,\\
+\sum_{p\in P}B^{out}_{wpt}&\le d_tH_w(X) &&\forall(w,t)\in W\times T,\\
+y_w=0&\Longrightarrow q^K_{wt}=q^R_{wt}=0
+ &&\forall(w,t)\in W^N\times T, &&\text{(D10)}\\
+y_w,z_w,g_w&\in\{0,1\};\quad k_w,e_w,b_w,x,I,u,q^K,q^R\ge0 &&\text{(D11)}
+\end{aligned}
+\]
+
+The domains in D11 are specified as follows: \(y_w\in\{0,1\}\) for all
+\(w\in W^N\), \(z_w\in\{0,1\}\) for all \(w\in W^X\) and
+\(g_w\in\{0,1\}\) for all \(w\in W^B\). Nonnegative \(k_w,e_w,b_w\) use
+those same respective site sets. For every arc family
+\(F\in\{OD,DC,DD,OC\}\), \(x^F_{ijpt}\ge0\) for all
+\((i,j,p)\in A^F,t\in T\). Further, \(I_{wpt}\ge0\) for all
+\((w,p,t)\in W\times P\times T\), \(u_{cpt}\ge0\) for all
+\((c,p,t)\in C^D\times P\times T\), and \(q^K_{wt},q^R_{wt}\ge0\) for
+all \((w,t)\in W\times T\).
+
+D1 charges the shared investment once and explicitly includes every
+transport, handling, storage and penalty term. D2 couples investment
+quantities to eligible activations and makes expansion/conversion
+mutually exclusive at common eligible sites. D3 distinguishes stock and
+daily handling capacity. D4 allocates all exogenous supply. D5/D6
+conserve grain locally with its actual initial stock. D7 permits
+domestic shortage, and D8 bounds optional exports. An infinite export
+upper bound is interpreted as unrestricted, consistently with the
+selected input. D9 shares capacity across products: receiving overflow
+is added after conversion to period tonnes. Shipping has no slack. D10
+preserves the native activation indicators. D11 completes the domains.
+No zero terminal-stock constraint or new minimum positive investment is
+introduced.
+
+\subsection{Two-stage stochastic model
+(STO)}\label{two-stage-stochastic-model-sto}
+
+Choose \(X=(y,z,g,k,e,b)\) once before uncertainty, imposing D2/D3 and
+its domains once. For each \(s\in S\), instantiate
+\(Y^s=(x^s,I^s,u^s,q^{K,s},q^{R,s})\). All routes, investment costs,
+operating-day factors and penalty coefficients stay fixed. The
+first-stage vector is common to every scenario.
+
+\[
+\begin{aligned}
+\min_{X,\{Y^s\}_{s\in S}} Z_{STO}={}&C^{INV}(X)\\
+&+\sum_{s\in S}\pi_s
+ [C^{TR}(Y^s)+C^{HOLD}(Y^s)+C^{PEN}(Y^s)]. &&\text{(S1)}
+\end{aligned}
+\]
+
+\[
+\begin{aligned}
+\sum_{w:(o,w,p)\in A^{OD}}x^{OD,s}_{owpt}
+ +\sum_{c:(o,c,p)\in A^{OC}}x^{OC,s}_{ocpt}
+ &=a^s_{opt} &&\text{(S2)}\\
+ &\quad\forall(o,p,t,s)\in O\times P\times T\times S,\\
+B^{in,s}_{wpt}&=\sum_{o:(o,w,p)\in A^{OD}}x^{OD,s}_{owpt}
+ +\sum_{v:(v,w,p)\in A^{DD}}x^{DD,s}_{vwpt}
+ &&\text{(S3)}\\
+ &\quad\forall(w,p,t,s)\in W\times P\times T\times S,\\
+B^{out,s}_{wpt}&=\sum_{c:(w,c,p)\in A^{DC}}x^{DC,s}_{wcpt}
+ +\sum_{v:(w,v,p)\in A^{DD}}x^{DD,s}_{wvpt}\\
+ &\quad\forall(w,p,t,s)\in W\times P\times T\times S,\\
+I^s_{wpt}&=I^s_{wp,t-1}+B^{in,s}_{wpt}-B^{out,s}_{wpt},\quad I^s_{wp,0}=I^0_{wp}
+ &&\text{(S4)}\\
+ &\quad\forall(w,p,t,s)\in W\times P\times T\times S.
+\end{aligned}
+\]
+
+\[
+\begin{aligned}
+\sum_{w:(w,c,p)\in A^{DC}}x^{DC,s}_{wcpt}
+ +\sum_{o:(o,c,p)\in A^{OC}}x^{OC,s}_{ocpt}+u^s_{cpt}
+ &=D^s_{cpt} &&\text{(S5)}\\
+ &\quad\forall(c,p,t,s)\in C^D\times P\times T\times S,\\
+\sum_{w:(w,c,p)\in A^{DC}}x^{DC,s}_{wcpt}
+ +\sum_{o:(o,c,p)\in A^{OC}}x^{OC,s}_{ocpt}
+ &\le E^s_{cpt} &&\text{(S6)}\\
+ &\quad\forall(c,p,t,s)\in C^X\times P\times T\times S.
+\end{aligned}
+\]
+
+\[
+\begin{aligned}
+\sum_{p\in P}I^s_{wpt}&\le K_w(X)+q^{K,s}_{wt}
+ &&\forall(w,t,s)\in W\times T\times S, &&\text{(S7)}\\
+\sum_{p\in P}B^{in,s}_{wpt}&\le d_tR_w(X)+q^{R,s}_{wt}
+ &&\forall(w,t,s)\in W\times T\times S,\\
+\sum_{p\in P}B^{out,s}_{wpt}&\le d_tH_w(X)
+ &&\forall(w,t,s)\in W\times T\times S,\\
+y_w=0&\Longrightarrow q^{K,s}_{wt}=q^{R,s}_{wt}=0
+ &&\forall(w,t,s)\in W^N\times T\times S, &&\text{(S8)}\\
+Y^s&\ge0 &&\forall s\in S. &&\text{(S9)}
+\end{aligned}
+\]
+
+S1 applies probabilities only to recourse costs. S2--S9 are the full
+scenario system; D2/D3 and common X enforce nonanticipativity. The
+realised scenario gives its whole operating trajectory to recourse.
+Sixty periods therefore remain a two-stage formulation, without
+progressive information revelation or multistage nonanticipativity. DET
+uses its original deterministic arrays with \(|S|=1\), \(\pi=1\) in this
+same builder. It is not the average of the nine STO trajectories.
+
+\subsection{Operational slacks and
+penalties}\label{operational-slacks-and-penalties}
+
+The model records unmet domestic demand, stock above static storage
+capacity, and arrivals above reception capacity using separate slack
+variables. They measure where the returned plan departs from the modeled
+operating conditions. The objective adds these penalties to investment,
+transport and inventory-holding costs. The study reports the economic subtotal
+and each physical diagnostic separately.
+
+The accepted experiments use \(\lambda^D=90000\) BRL per tonne of unmet
+demand, \(\lambda^K=45000\) BRL per tonne of stock exceedance per period
+and \(\lambda^R=45000\) BRL per tonne of reception overflow. Stock
+exceedance accumulated over the horizon is reported in tonne-periods.
+Unmet demand and excess arrivals are period flows summed in tonnes.
+Appendix C describes how the implementations link these slacks to
+candidate activation. Appendix D provides the unit conversions.
+
+\subsection{Data lineage and network
+construction}\label{data-lineage-and-network-construction}
+
+The study examines one grain-storage network design problem at four
+instance sizes. The instances share supply and demand data, a 60-period
+planning horizon, scenario inputs, model parameters and the tables of
+freight, storage and investment costs. All four retain the same 146
+existing warehouses. Each larger instance adds candidate locations where
+a new warehouse may be opened and retains the candidates of the smaller
+instance. Table~\ref{tbl-warehouse-populations} shows how the sets
+expand.
+
+\begin{longtable}[]{@{}lrrr@{}}
+\caption{Warehouse populations in the four processed
+inputs.}\label{tbl-warehouse-populations}\tabularnewline
+\toprule\noalign{}
+Instance & Existing warehouses & Candidate locations & Total sites \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Instance & Existing warehouses & Candidate locations & Total sites \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+h215 & 146 & 69 & 215 \\
+h300 & 146 & 154 & 300 \\
+h400 & 146 & 254 & 400 \\
+h500 & 146 & 354 & 500 \\
+\end{longtable}
+
+Each processed input workbook combines the common data with the
+warehouse list and directed road distances for one instance. A facility
+identifier distinguishes warehouses, including those that share
+coordinates. The selection record lists the facilities in the instance
+and records the stratified ranking used to add candidates. The optimizer
+chooses which of the available sites to open, expand or convert to bulk
+handling. Appendix D identifies the four effective workbooks, their
+warehouse lists and the source data used to construct them.
+
+The inputs include 37 distinct supply-location identifiers for soybean
+and corn, 27 domestic-capital destinations and ten export-destination
+roles. A city may hold both a domestic and an export role. The processed
+workbooks store 63,289, 113,269, 190,569 and 287,869 directed road
+distances in kilometres for h215, h300, h400 and h500, respectively.
+OSRM computed the distances from a common Brazilian OpenStreetMap
+extract and driving profile. The model uses a subset of routes eligible
+for each product. As candidates are added, the set of admissible arcs
+and the dimensions of the MILP can change. Appendix D documents the
+distance calculation and arc selection.
+
+DET uses the original supply and demand arrays. STO crosses three supply
+levels (0.85, 1 and 1.15 times the base supply) with three
+domestic-demand levels (0.95, 1 and 1.05 times the base demand). Each of
+the nine resulting scenarios has probability 1/9. The objective measures
+an undiscounted BRL total over the 60 periods.
+
+\subsection{Experimental and validation
+protocol}\label{experimental-and-validation-protocol}
+
+For each instance, the model selects warehouse openings and expansions,
+assigns capacity and plans the movement and storage of grain. The study reports
+investment, transport and inventory-holding costs. Unmet demand and the two capacity exceedances are used to assess how closely the returned plan
+meets the modeled operating conditions.
+
+The h215 case provides the reference scale for comparison with the
+formulation of \citet{rosa2026thesis}. It crosses DET and STO with two
+network configurations. W routes grain through warehouses; D also
+permits direct origin-to-customer deliveries. Two solvers are implemented in this study: a commercial solver (Gurobi\footnote{url{https://www.gurobi.com/}}), with a native implementation and a Pyomo\footnote{url{https://www.pyomo.org/}} integration; and an open-source solver (HiGHS\footnote{url{https://highs.dev/}}) only with a Pyomo implementation. The native Gurobi
+comparisons use four solver threads. The h215 W STO runs through Pyomo provide a separate Gurobi-HiGHS comparison with the settings in Appendix C.
+
+The native implementation builds and solves the model directly with gurobipy\footnote{url{https://pypi.org/project/gurobipy/}}. The native scale comparison uses W STO at h215, h300,
+h400 and h500. The h300 experiment includes one observation at each of
+1, 2, 4, 8 and 16 threads, and the larger native cases have one thread
+each. The common-Pyomo campaign applies one experimental design to h300,
+h400 and h500 W STO: two solvers, five thread ceilings and three
+repetitions per combination, with seed 42, an eight-hour native time
+limit and a 1\% gap target. Pyomo builds the model once per run and
+passes the same algebra for a given instance through the automatic persistent Pyomo solver interface (APPSI\footnote{url{https://pyomo.readthedocs.io/en/stable/reference/topical/appsi/appsi.html}}) to Gurobi or
+HiGHS. Appendix C records the settings and outcome coverage for each
+experiment.
+
+An independent check reconstructs costs and tests the exported decisions
+in their original units. It uses an absolute tolerance of \(10^{-5}\)
+and a relative tolerance of \(10^{-8}\) scaled to the quantities
+compared. For minimization, the common relative gap is \((z-b)/|z|\) for
+finite nonzero incumbent objective \(z\) and finite lower bound
+\(b\le z\). The gap is zero if both values are zero. It is unavailable
+for other zero incumbents, missing or nonfinite values, or inconsistent
+bounds. The gap measures the quality of the objective that includes the
+penalties.
+
+\subsection{Solver parallelism and
+reproducibility}\label{solver-parallelism-and-reproducibility}
+
+The common-Pyomo campaign sets the solver thread ceiling to 1, 2, 4, 8
+or 16. Gurobi uses one MIP search (\texttt{ConcurrentMIP=1}) with
+parallel algorithms that can use the specified threads. HiGHS 1.15.1
+uses \texttt{parallel="on"} to enable parallel tree search within its
+thread ceiling. In that version, the simplex solver used for the LP
+relaxations inside the MIP runs serially. The computational effect of
+extra threads therefore depends on where each solver spends its time.
+
+In branch-and-bound, the solver chooses a subproblem to explore, solves
+its relaxation and uses the resulting bound and candidate solutions to
+guide the next steps. The seed fixes the initialization of a solver's
+pseudo-random choices. Branching, node selection, cuts and heuristics
+also depend on the evolving search state. Thread settings can change
+that state and the resulting trajectory. A time limit can stop repeated
+runs at different points in their search. Appendix C explains the two
+parallel modes, the settings used and how to interpret the repetitions.
+
+\paragraph{Exploratory root-method experiment.} A separate CPU-only h300 W STO experiment fixes the input instance and compares four Gurobi 13.0.3 root LP methods (dual simplex, barrier, deterministic concurrent LP and PDHG), three heuristic profiles (standard, \texttt{Heuristics=0}, and standard with a fixed NoRel budget), and physical-core allocations of 1, 2, 4, 8 and 16. The first block comprises 60 planned tasks; temporal repetitions are intended but are not assumed complete. All runs retain seed 42, an eight-hour native limit, the 1\% relative-gap target and independent incumbent validation. Slurm and solver receipts distinguish terminal success, time limits, memory-guard interruption, errors and unexecuted tasks. Root-phase time, incumbent and target-attainment events, processed nodes and job-cgroup memory are interpreted only where recorded. This exploratory block is not pooled with the historical solver-thread campaign.
+
+\subsection{HPC experimental
+environment}\label{hpc-experimental-environment}
+
+The high-performane computing (HPC) experiments use NPAD/UFRN's Intel shared-memory infrastructure under
+Slurm \citep{npad2026}. Retained runtime receipts identify Intel Xeon E5-2698 v3 CPUs, Python 3.13 and Gurobi 13.0.3. The scalar allocations request 24 logical CPUs and 192 GiB. Gurobi's SoftMemLimit is 160 GB, but this is not a process-RSS ceiling. The historical native h300 worker affinity pool contains 16 logical CPU IDs across 12 physical cores, including SMT siblings. Solver threads, affinity and allocated logical CPUs are distinct registered resource scopes.
+
+For the common-Pyomo campaign the profile requests an exclusive node and 192 GiB for a 12-hour allocation. The h300 worker affinity is 16 logical CPU IDs. Scheduler accounting records 64 allocated logical CPUs at the job level for the scientific jobs. Solver thread ceilings are settings within this envelope. The runtime and hardware receipts identify the conditions for each numerical observation.
+
+Historical native reservations are 14 hours for the h215 pair, 30 hours for the five-arm h300 block, and eight hours each for h400 and h500.
+Reservation time is not measured optimizer time. Current models solve within one allocated node, and the reported scalar blocks run serially.
+Distributing independent experiments through scheduler arrays could not make an individual model a distributed MILP solve; no multi-node speedup has been claimed. Network preparation, construction and post-processing are CPU workloads outside the primary optimization call. No GPU acceleration or use of the InfiniBand fabric by a distributed MILP algorithm was
+asserted.
+
+\subsection{Model size, memory and performance
+measurement}\label{model-size-memory-and-performance-measurement}
+
+With retained product-eligible arcs \(\mathcal A_p\), flow variables
+grow as \(|S||T|\sum_p|\mathcal A_p|\). Inventory contributes terms
+proportional to \(|S||T||W||P|\), with separate slack and first-stage
+blocks. Before screening, the directed interwarehouse graph can contain
+\(|W|(|W|-1)\) arcs. A fixed retained fraction therefore does not
+eliminate quadratic network growth. These are structural matrix counts,
+not an asymptotic algorithmic-complexity proof.
+
+Native runtime, model-construction wall time, application optimization
+wall time, extraction, validation, export and application end-to-end
+time are separate clocks. Allocation elapsed includes additional staging
+and control. The microsecond data-read fields at an already-loaded model
+layer are not large-workbook ETL timings. The study does not reconstruct missing
+phases by subtracting overlapping clocks. Memory labels distinguish
+sampled application RSS, solver-managed memory and Slurm step MaxRSS.
+Sampling may miss an instantaneous peak; requested memory and allocated
+CPU-hour products are not measured consumption or billing.
+
+For a fixed instance and solver, strong scaling varies resources while
+holding the problem fixed. With comparable work, timing and quality
+criteria, speedup is \(S(p)=T(1)/T(p)\) and parallel efficiency is
+\(E(p)=S(p)/p\) for a \(p\)-fold resource setting relative to the
+baseline. In this study a ratio normalized by the configured thread
+ceiling measures performance relative to that setting. Effective CPU
+utilization requires a separate measurement. A time-to-target comparison
+uses the recorded time when a common quality threshold is first
+attained. Terminal runtime also includes work up to the observed
+stopping condition.
+
+Across populations the experiment evaluates problem-size and resource
+scaling. The selected graph and the number of nonzeros change
+nonproportionally, while classical weak scaling keeps the workload per
+resource approximately constant. Nonzeros per thread describe structural
+load. Solver parallelism concerns work within one solve. Concurrent
+Slurm jobs concern independent executions. Throughput would count
+specified completed work per unit elapsed time over a stated allocation
+and observation window.
+
+The initial LP-relaxation clock and branch-and-bound node count are additional phase diagnostics. A recorded one-node tree denotes the observed processed-node count under a particular algorithm and stopping rule; it is not a complexity bound on the formulation. A root-time ratio requires comparable algorithm, heuristic and resource settings and is not automatically total MILP speedup.
+
+\subsection{Geographic figures}\label{geographic-figures}
+
+The maps display facility positions and the investments returned by the
+model on national and federative-unit boundaries from IBGE. Map lines
+delineate study areas and do not necessarily depict accepted national
+boundaries. Appendix E explains the symbols and links the exported flows
+to their stored OSRM road distances.
+
+\subsection{Human-supervised AI-assisted
+research}\label{human-supervised-ai-assisted-research}
+
+AI assistants supported mathematical discussion, implementation and
+scientific writing under human supervision. Gurobot supported
+formulation discussions; Gemini and GPT systems supported technical
+criticism; ChatGPT Classic supported coordination; and Codex supported
+Python development, tests and documentation. Researchers selected
+assumptions and experimental configurations, reviewed changes, executed
+the HPC commands and interpreted the resulting plans.
+
+The workflow in Figure~\ref{fig-human-ai} connects human scientific
+intent to implementation, verification, scientific assessment and
+reporting. Appendix B explains its six phases and four complementary
+verification levels.
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{human_ai_workflow.pdf}}
+
 }
 
-All four independent beta/K1 returns have accepted validation and complete vectors. Maize service is 100\%; soybean service binds at the requested floor. K1 is therefore the smallest admissible integer meeting each requested service floor with emergencies permitted. No higher K is required to establish these minima.
+\caption{\label{fig-human-ai}Human-supervised research workflow.}
 
-This result uses substantial emergency capacity. Static excess for DET90/STO90 is 101.215053/101.563367 million tonne-period, and for DET95/STO95 it is 147.369326/147.530196 million tonne-period. Reception excess is 57.340372/67.429493 million tonnes at beta90 and 57.340372/67.429948 million tonnes at beta95. Shipping excess is 25.509260/30.633291 million tonnes at beta90 and 25.165107/30.275674 million tonnes at beta95. STO values are expectations. These witnesses do not establish adequacy of regular K1 capacity.
+\end{figure}%
 
-At K4, DET alpha60/50 retains 100\% domestic service with economic costs BRL 402.332055/423.354976 billion and static excess 49.752374/773.267878 million tonne-period. STO alpha60 retains 100\% service in all nine scenarios, costs BRL 404.892323 billion economically and has expected static excess 175.458544 million tonne-period. Its reception 13.3333 tonnes and shipping 282.9013 tonnes are positive and are not rounded to zero. The retransmitted STO alpha50 return is accepted: economic cost BRL 429.156412 billion, aggregate service 99.976428\%, native gap 0.005138\%, expected shortage 159,749.0305 tonnes and static excess 799.496175 million tonne-period. Reception excess is 13.3333 tonnes and shipping excess is 2,701.7228 tonnes. Shortage is positive in four scenarios; static excess is positive in all nine. This is a valid penalized policy outcome, not a P0 no-excess reference.
+The return arrows represent revision when a discrepancy is found. For
+example, shared investment and probability-weighted recourse were
+checked in analytical examples before large experiments. Original-unit
+residuals and objective reconstruction then supported assessment of the
+returned decisions. Each result was associated with its source, inputs,
+solver configuration and validation record. Human scientific judgment
+connected this evidence to conclusions about computational requirements
+and agricultural planning.
 
-\subsection{Collected multivariate menu}\label{collected-multivariate-menu}
+\subsection{Chronological policy experiments in MVP3}
+\label{mvp3-methods}
 
-The completed local synthesis contains 16 accepted unique vectors: eight P0, four beta/K1 and four alpha/K4. Eight combined-policy certificates cover P5-P8 in both modes without additional optimization. P5/P7 reuse P3 and P6/P8 reuse P4 at K4. All added policy rows pass separately by product/scenario. The original alpha-problem lower bound transfers because its feasible set contains the combined-policy set and the objective is unchanged. No new native time or status is assigned to these certificates.
+The scalability experiments in this study establish how the warehouse
+network grows and where computational limits arise. The chronological
+experiments extend that design by asking how investment opportunities,
+domestic service requirements and export limits change the movement of grain.
+The formulations and computational protocols described above identify the
+PR157 reference experiments. The following specifications govern the new
+MVP3 experiments. This distinction also applies to the corresponding results
+and geographic exhibits.
 
-A1 contains 160 product/scenario horizon accounts; A2 contains 9,600 chronological monthly accounts. Warehouse-to-warehouse flows cancel in global conservation and are not counted as final disposition. The largest absolute horizon mass residual is 0.0000793048621 tonnes and the largest aggregated monthly domestic-balance residual is 0.00000427410714 tonnes. These are retained numerical residuals; physical acceptance still refers to the original local-row validation. A3 exports monetary components and separate static tonne-period, reception, shipping and shortage quantities. A4 records all 3,440 warehouse decision rows, including unchanged sites, and expected use. No geographic location is inferred from warehouse codes.
+The initial population comprises 146 existing warehouses and 69 candidate
+sites, 37 production origins, 27 domestic destinations and ten export
+destinations. Soybean and maize move through the directed warehouse network
+from January 2021 to December 2025. We retain the selected OSRM arcs and
+effective v2 coefficients. We order the 60 months before constructing the
+matrix and recompute the cumulative availability bounds on that calendar.
+The balances carry inventories from one month to the next, so a later harvest
+can serve demand only from its own period onward. The deterministic model
+uses one realization. In the stochastic model, nine equally weighted
+scenarios share their investment decisions and have separate operational
+decisions.
 
-The disposition accounts support a specific interpretation of the export restrictions. DET final stocks rise from 4.811400 million tonnes in P0/K4 to 25.628198 and 99.673822 million tonnes under alpha60 and alpha50; STO expected final stocks rise from 5.329417 to 32.820401 and 99.714063 million tonnes. All 69 candidate opening flags equal one, but DET/P0/K4 installs positive capacity at only 65 candidates. Four open flags have zero installed capacity and no activity. The other 15 vectors install positive capacity at all 69 candidates. At K4, the number of expanded existing sites with positive added capacity changes from 102 to 143/144 in DET and to 144/145 in STO under alpha60/50. These are changes in complete penalized plans, not separate investment optima. Large retained stocks and accumulated storage excess are distinct quantities.
+The three physical capacity rows bound stock, receipts and shipments at each
+warehouse in every period and scenario. An opened candidate can operate
+through positive installed static capacity. Positive capacity is therefore
+reported separately from the opening indicator. An existing site can expand
+or convert eligible handling capacity to bulk operation under the original
+exclusion rule. For the daily factor regime, adding one tonne of static
+capacity adds 0.2 tonnes per day to each handling rate. Bulk conversion adds
+one tonne per day per unit of the conversion amount. The model uses 30 days
+per period to convert the handling rates. Appendix C gives the balance,
+activation and availability rows.
 
-Conservation provides a sharper explanation than visual association alone. For each product and scenario, the export ceiling and domestic-demand bound imply \(I_T\geq\max\{0,I_0+(1-\alpha)A-D\}\), where \(A\) and \(D\) are horizon supply and domestic demand. Under alpha50, soybean alone has a final-stock lower bound of 99.673822 million tonnes in DET and the same expected bound in STO. The observed soybean stocks attain these bounds within numerical precision. STO's additional 0.040240 million tonnes of final maize inventory explains the difference between its total final stock and the soybean bound. Under alpha60, the expected soybean bound is 31.222040 million tonnes in STO, compared with 24.187018 million tonnes when computed at mean inputs. Taking a positive part scenario by scenario explains this difference; it is not a VSS estimate. All 40 alpha product/scenario rows support the bound. Free terminal inventory permits the accumulation but does not prescribe a terminal target.
+The objective adds four explicit charges to the cost of investment, freight
+and storage. In both modes it takes the form
+\[
+Z=C_{\mathrm{econ}}+
+\lambda_D\mathbb{E}[Q_D]+\lambda_K\mathbb{E}[Q_K]
++\lambda_R\mathbb{E}[Q_R]+\lambda_H\mathbb{E}[Q_H].
+\]
+The expectation reduces to the one realization in the deterministic model.
+The shortage coefficient is BRL 90,000 per tonne. Each capacity coefficient
+is BRL 45,000 per unit, with tonnes for reception ($Q_R$) and shipping
+($Q_H$), and tonne-periods for static excess ($Q_K$). We sum monetary values and report
+their physical quantities separately. For example, an additional delivery
+that requires one tonne beyond both the receipt and shipping capacities
+incurs BRL 90,000 in handling penalties before freight and storage. Its
+economic comparison therefore depends on the full feasible adjustment and
+on the shortage it avoids.
 
-A5 provides 12 conditional observed contrasts and 18 mode/policy menus in a common target set K4. Original K labels are preserved; lower-K plans remain feasible after increasing only candidate/expansion ceilings, but are not relabelled as new K4 solves. Every menu screens alpha and beta before comparing coordinates. Under the broad P0 target set, interval dominance certifies three dominated DET vectors and five dominated STO vectors. The remaining candidates include unresolved comparisons, especially equal-service vectors with overlapping service envelopes. Under alpha60, STO/P3 robustly dominates the observed STO/P4 vector, whereas under alpha50 P3 is inadmissible and therefore cannot dominate P4 within that policy. No scalar or finite observed menu establishes a global Pareto frontier.
+For each product and scenario, the service floor $\beta$ requires cumulative
+domestic deliveries to reach at least $\beta$ times cumulative domestic
+demand. The export ceiling $\alpha$ limits exports to $\alpha$ times the
+exogenous supply of that product over the horizon, alongside the original
+destination-period limits. Investment factor $K$ multiplies the candidate
+installation and existing expansion ceilings once. Installed tonnes,
+initial capacities, unit prices and the bulk conversion ceilings retain
+their own definitions.
 
-For illustration, DET/P0/K4 has economic envelope {[}383.452648064, 383.452655733{]} billion BRL and service envelope {[}99.9999989952, 100.0000010048{]}\%; STO/P4/K4 has {[}429.156407638, 429.156416221{]} billion BRL and {[}99.9764271933, 99.9764292029{]}\%. Slight envelope extension above 100\% is a numerical consistency allowance, not physical delivery beyond demand. The full coordinate intervals, policy screens, provenance and pairwise results accompany the account tables.
+We first evaluate the neutral policy P0 at successive integer levels of $K$
+in each mode. A reference qualifies when its full vector passes independent
+validation and each of the four accumulated penalty quantities is within
+the zero threshold in every scenario. For an accumulated quantity this
+threshold is $10^{-5}/(1-10^{-8})$ in its original unit. P1 and P2 ask a
+different question: whether $K=1$ can meet service floors of 90\% and 95\%,
+respectively, with penalized emergency capacity available and the export
+ceiling disabled. P3 and P4 apply export ceilings of 60\% and 50\% at the
+selected reference $K$, with the service floor disabled. The combined
+profiles P5--P8 pair those ceilings with both floors. When a validated
+ceiling-only vector also meets the additional floor, its objective and the
+lower bound of the broader problem provide a feasible witness and bound for
+the combined profile. We count the reused vector once.
+
+Each experiment uses native Gurobi 14 on CPUs with automatic algorithm and
+thread selection and an eight-hour native time limit. We retain build,
+optimization and validation times, allocation records, available memory
+measurements and native status, bounds and gaps. A time limit with a
+validated incumbent contributes that plan at its observed quality. A return
+without a usable incumbent leaves the physical and economic results
+unobserved. The checks reconstruct costs, flows and all policy rows in
+original units. The gap refers to the scalar objective $Z$.
+The four time-to-quality thresholds are 10\%, 5\%, 1\% and 0.01\%.
+For the completed campaign we recover the first certifying progress row
+at each threshold, taking account of rounding in the displayed gap. When
+only the terminal certificate resolves a threshold, we report its
+native runtime as an upper observation. We report elapsed seconds from
+the start of the optimizer, and record application and Slurm clocks
+separately. The allocation count, optimizer thread declaration and barrier
+thread declaration describe different quantities. The solver memory
+attribute and Slurm step MaxRSS also have distinct coverage.
+
+We compare validated plans along three coordinates: economic cost, domestic
+service and the monetary sum of the three capacity penalties. Aggregate
+stochastic service is expected delivery divided by expected demand. The
+minimum product/scenario service accompanies this ratio. Before comparing
+plans, we check that each satisfies the target policy at a common investment
+ceiling, keeping its original $K$ visible. We compare the worst coordinate
+of one plan with the best of the other using reconstruction intervals.
+Dominance requires an improvement in at least one dimension and no
+deterioration in the others. The resulting evidence concerns the observed
+menu for each mode and policy. Appendix G gives the interval construction
+and the full interpretation of these comparisons.
+
+The larger populations follow the order h300, h400 and h500. We will retain
+a neutral reference and select policy contrasts for their physical or
+economic interpretation within each mode. For each population we will
+qualify the input membership, network, calendar, model and resource budget
+before execution. The change in attainable service, investment and cost
+will be evaluated alongside matrix size, time, memory and solution quality.
+An unavailable larger deterministic instance requires its own input and
+construction qualification. The comparison will retain unsuccessful and
+censored attempts with their original outcomes.
+
+\section{Results}\label{results}
+
+We first report the original computational and geographic observations with their recorded inputs and settings. Sections~\ref{mvp3-h215} and \ref{mvp3-scale-results} then present the chronological h215 results and the planned assessment of larger populations.
+
+The h215 comparison examines the effect of direct deliveries and
+scenario-dependent operation. The historical native W STO series then
+traces how investment choices and computational effort change as
+candidate sites are added. The repeated common-Pyomo experiments provide
+a fixed-instance comparison of thread ceilings at h300, followed by a
+complete single-repetition thread grid at h400.
+
+\subsection{h215 comparison of warehouse-only and direct-enabled
+networks}\label{h215-comparison-of-warehouse-only-and-direct-enabled-networks}
+
+The h215 comparison uses one set of sites, input data and costs in all
+four cases. D adds direct origin-to-customer routes to the warehouse
+routes shared with W. The native gurobipy runs used four solver threads.
+Appendix C gives their settings.
+
+The h215 results show how planning under uncertainty and allowing direct
+deliveries change warehouse investments and economic costs. The W STO
+series then shows how the plans change as the same network design
+problem is evaluated with more candidate locations. The solver
+comparisons use the Pyomo runs and are reported separately.
+Table~\ref{tbl-wd-h215} compares the h215 warehouse-only and
+direct-enabled plans under deterministic and stochastic planning.
+Optimal native status means the configured gap criterion, not exact
+zero-gap optimality.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\caption{Original validated h215 W/D
+observations.}\label{tbl-wd-h215}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Mode/\allowbreak topology
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Objective, BRL trillion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Economic subtotal, BRL billion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Gap, \%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Native Runtime, min
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Domestic service, \%
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Mode/\allowbreak topology
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Objective, BRL trillion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Economic subtotal, BRL billion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Gap, \%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Native Runtime, min
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Domestic service, \%
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+DET W & 11.437342 & 389.810 & 0.000812 & 2.04 & 91.861 \\
+DET D & 7.340492 & 338.715 & 0.552427 & 1.73 & 89.896 \\
+STO W & 13.071397 & 393.902 & 0.740159 & 40.76 & 92.267 \\
+STO D & 7.355002 & 340.109 & 0.623718 & 43.04 & 89.857 \\
+\end{longtable}
+
+Note that the economic subtotal is only in the order of 3\% for W and
+5\% for D of the objective function value, due to the significant
+penalties included. The direct-enabled plans reduce economic costs by
+13.11\% in DET and 13.66\% in STO. All 69 candidates receive positive
+capacity in W and D. With direct deliveries, 142 existing sites are
+expanded in each plan, compared with 80 in DET W and 75 in STO W. Four
+existing sites are converted for bulk handling in each D plan, compared
+with 66 and 71 in the corresponding W plans.
+
+Direct routes carry 82.17\% of destination arrivals in DET D and 81.81\%
+in STO D. Domestic service declines from 91.861\% to 89.896\% in DET and
+from 92.267\% to 89.857\% in STO. The D plans therefore combine lower
+economic costs and more static expansion with greater unmet domestic
+demand. Appendix C gives the associated bounds and effort measurements.
+
+\subsection{Investment and operational interpretation across
+populations}\label{investment-and-operational-interpretation-across-populations}
+
+Table~\ref{tbl-scalar-financial-components} separates investment and
+operating costs. Investment is charged once; STO operation is
+scenario-weighted over the horizon. No annualization, currency
+conversion or price-year adjustment is applied.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{Reconstructed financial components, excluding
+penalties.}\label{tbl-scalar-financial-components}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Instance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+One-time investment, BRL billion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Transport, BRL billion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Inventory holding, BRL billion
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Instance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+One-time investment, BRL billion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Transport, BRL billion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Inventory holding, BRL billion
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+h215 DET & 9.848 & 364.960 & 15.002 \\
+h215 STO & 9.819 & 367.138 & 16.946 \\
+h300 STO & 11.260 & 360.578 & 13.664 \\
+h400 STO & 12.539 & 356.123 & 12.911 \\
+h500 STO & 14.318 & 346.074 & 12.781 \\
+\end{longtable}
+
+Table~\ref{tbl-scalar-investments} and Table~\ref{tbl-scalar-quantities}
+report the locations and quantities of investments. Counts are obtained
+from the accepted original decision vectors, using a display threshold
+of 1e-8 t for h215--h400 and 1e-7 t for the original h500 aggregate.
+Existing availability is not counted as candidate opening.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\caption{Counts from the accepted original decision
+vectors.}\label{tbl-scalar-investments}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Instance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Available candidates
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Candidates with positive capacity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Expanded existing sites
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Bulkified existing sites
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Instance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Available candidates
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Candidates with positive capacity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Expanded existing sites
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Bulkified existing sites
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+h215 DET & 69 & 69 & 80 & 66 \\
+h215 STO & 69 & 69 & 75 & 71 \\
+h300 STO & 154 & 154 & 70 & 76 \\
+h400 STO & 254 & 254 & 69 & 77 \\
+h500 STO & 354 & 354 & 72 & 74 \\
+\end{longtable}
+
+The bulkification basis determines handling-rate gains; it is not
+additional static storage.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{Investment
+quantities.}\label{tbl-scalar-quantities}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Instance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Candidate capacity, million t
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Static expansion, million t
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Bulkification investment basis, million t
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Instance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Candidate capacity, million t
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Static expansion, million t
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Bulkification investment basis, million t
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+h215 DET & 7.408444 & 0.395351 & 0.445250 \\
+h215 STO & 7.381322 & 0.391226 & 0.461750 \\
+h300 STO & 8.522815 & 0.379411 & 0.509010 \\
+h400 STO & 9.552150 & 0.385596 & 0.484270 \\
+h500 STO & 10.992729 & 0.389176 & 0.437018 \\
+\end{longtable}
+
+Table~\ref{tbl-scalar-physical} gives the corresponding service, stock
+and reception diagnostics. STO quantities are probability-weighted, not
+unweighted sums over nine scenarios.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\caption{Physical diagnostics over the declared
+horizon.}\label{tbl-scalar-physical}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Instance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Domestic service, \%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Unmet demand, million t
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Stock exceedance, million t period
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Reception overflow, million t
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Instance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Domestic service, \%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Unmet demand, million t
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Stock exceedance, million t period
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Reception overflow, million t
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+h215 DET & 91.8612 & 55.1578 & 77.8448 & 57.3404 \\
+h215 STO & 92.2674 & 52.4049 & 109.0691 & 67.8432 \\
+h300 STO & 91.3256 & 58.7873 & 46.4440 & 33.8392 \\
+h400 STO & 91.3304 & 58.7551 & 26.2548 & 16.4977 \\
+h500 STO & 91.6360 & 56.6840 & 14.2025 & 4.0754 \\
+\end{longtable}
+
+All included candidates are activated and receive positive capacity
+through h500. The h500 aggregate records 354 candidate investments, 72
+positive expansions and 74 positive bulk conversions. The original
+h215--h400 vector audits additionally establish positive transport at
+every included warehouse and nine used export roles; those two
+geographic-use findings are not extrapolated to the h500 aggregate.
+These are returned plan characteristics, not uniqueness or
+infrastructure feasibility.
+
+Across the returned STO plans, additional candidate sites accompany more
+installed candidate capacity and greater one-time investment, while the
+transport and holding components are lower. For example, from h300 to
+h500, investment increases from BRL 11.26 to 14.32 billion and transport
+costs fall from BRL 360.58 to 346.07 billion in the returned plans. The
+physical diagnostics show how those plans balance unmet demand and
+capacity exceedances.
+
+Besides, across the W STO plans, positive candidate capacity rises from
+7.38 million tonnes at h215 to 10.99 million tonnes at h500. Static
+expansion stays near 0.38--0.39 million tonnes. The added storage is
+concentrated in new candidate warehouses, while handling capacity and
+domestic service describe separate aspects of the plans.
+
+\subsubsection{Geographic
+interpretation}\label{geographic-interpretation}
+
+Figure~\ref{fig-map-h215}, Figure~\ref{fig-map-h300},
+Figure~\ref{fig-map-h400} and Figure~\ref{fig-map-h500} locate the
+investments in the W STO plans. The maps share the Albers equal-area
+conic projection and retain original facility coordinates. The inputs
+share the model and economic parameters while expanding the set of
+candidates. The maps show investment locations; route lines are omitted
+for legibility. Appendix D identifies the stored OSRM distances, and
+Appendix E links them to the positive flows in the returned plans.
+
+\begin{figure}[h]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{scalar_h215_sto.pdf}}
+
+}
+
+\caption{\label{fig-map-h215}Stochastic plan at 215 warehouse sites.}
+
+\end{figure}%
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{scalar_h300_t1.pdf}}
+
+}
+
+\caption{\label{fig-map-h300}Stochastic plan at 300 warehouse sites.}
+
+\end{figure}%
+
+\begin{figure}[h]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{scalar_h400_t1.pdf}}
+
+}
+
+\caption{\label{fig-map-h400}Stochastic plan at 400 warehouse sites.}
+
+\end{figure}%
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{scalar_h500_t1.pdf}}
+
+}
+
+\caption{\label{fig-map-h500}Stochastic investments at 500 warehouse
+sites.}
+
+\end{figure}%
+
+The original h500 decision vector assigns positive capacity to 354
+candidates, expands 72 existing sites and converts 74 for bulk handling.
+Appendix E provides the capacity maps and distinguishes these investment
+decisions from the operating flows.
+
+\subsection{Native Gurobi computation across warehouse
+populations}\label{native-gurobi-computation-across-warehouse-populations}
+
+Table~\ref{tbl-scalar-size}, Table~\ref{tbl-scalar-resources} and
+Table~\ref{tbl-scalar-quality} describe the computational size, effort
+and solution quality of the native runs.
+
+The original h500 result extends the W STO series to 500 sites. The
+representative native results use the validated h215 DET/STO
+observations and the one-thread W STO observations at h300, h400 and
+h500.
+
+\begin{longtable}[]{@{}lrrrr@{}}
+\caption{Original model
+dimensions.}\label{tbl-scalar-size}\tabularnewline
+\toprule\noalign{}
+Instance & Variables & Binary & Linear constraints & Matrix nonzeros \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Instance & Variables & Binary & Linear constraints & Matrix nonzeros \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+h215 DET & 1,562,174 & 307 & 74,017 & 5,786,346 \\
+h215 STO & 14,054,654 & 307 & 661,057 & 52,068,826 \\
+h300 STO & 25,107,544 & 392 & 890,642 & 94,635,126 \\
+h400 STO & 42,106,944 & 492 & 1,160,742 & 160,697,126 \\
+h500 STO & 63,426,344 & 592 & 1,430,842 & 244,039,126 \\
+\end{longtable}
+
+General indicator constraints are additional and remain separately
+recorded; binary counts are included in integer counts.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\caption{Measured phases and memory
+scopes.}\label{tbl-scalar-resources}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Instance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Native Runtime, min
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Build, min
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Application end-to-end, min
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Sampled application RSS, GiB
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Instance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Native Runtime, min
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Build, min
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Application end-to-end, min
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Sampled application RSS, GiB
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+h215 DET & 2.04 & 0.41 & 2.91 & 5.54 \\
+h215 STO & 40.76 & 3.98 & 46.22 & 43.13 \\
+h300 STO & 47.14 & 7.19 & 57.09 & 46.35 \\
+h400 STO & 70.46 & 11.87 & 87.02 & 72.34 \\
+h500 STO & 127.58 & 18.16 & 152.72 & 111.78 \\
+\end{longtable}
+
+Allocation elapsed, Slurm MaxRSS and solver-managed memory are different
+measurements.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\caption{Scalar solution quality and cost
+composition.}\label{tbl-scalar-quality}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Instance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Penalized objective, BRL trillion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Economic subtotal, BRL billion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Artificial penalties, \%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Global gap, \%
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Instance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Penalized objective, BRL trillion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Economic subtotal, BRL billion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Artificial penalties, \%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Global gap, \%
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+h215 DET & 11.437342 & 389.810 & 96.592 & 0.000812 \\
+h215 STO & 13.071397 & 393.902 & 96.987 & 0.740159 \\
+h300 STO & 9.289109 & 385.502 & 95.850 & 0.004119 \\
+h400 STO & 7.593395 & 381.573 & 94.975 & 0.836784 \\
+h500 STO & 6.297240 & 373.173 & 94.074 & 0.207432 \\
+\end{longtable}
+
+Native optimal status denotes the configured gap criterion, not exact
+zero-gap proof.
+
+\subsection{Descriptive thread observations at
+h300}\label{descriptive-thread-observations-at-h300}
+
+Table~\ref{tbl-scalar-threads} and Figure~\ref{fig-scalar-threads}
+summarize the five native h300 settings by solver thread count.
+
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{Native gurobipy results for h300 W STO, one observation per
+thread setting.}\label{tbl-scalar-threads}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+Solver threads
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Native Runtime, min
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Sampled application RSS, GiB
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Global gap, \%
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+Solver threads
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Native Runtime, min
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Sampled application RSS, GiB
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Global gap, \%
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 47.143 & 46.352 & 0.004119 \\
+2 & 53.008 & 57.244 & 0.004119 \\
+4 & 58.888 & 77.958 & 0.004119 \\
+8 & 67.454 & 78.211 & 0.004119 \\
+16 & 67.613 & 78.368 & 0.004119 \\
+\end{longtable}
+
+All five h300 objectives and best bounds coincide; their original
+warehouse, flow, inventory and shortage CSVs are byte-identical across
+arms. Native Runtime ranges from 47.14 to 67.61 minutes and sampled
+application RSS from 46.35 to 78.37 GiB. The single-thread run had the
+lowest recorded time and sampled memory. Figure~\ref{fig-scalar-threads}
+compares the observed runtime and sampled memory for these five
+configurations.
+
+\begin{figure}[h]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{scalar_threads.pdf}}
+
+}
+
+\caption{\label{fig-scalar-threads}Thread-count observations at 300
+sites.}
+
+\end{figure}%
+
+\subsection{h215 W STO with the common Pyomo
+implementation}\label{h215-w-sto-with-the-common-pyomo-implementation}
+
+For the h215 Pyomo runs, Table~\ref{tbl-pyomo-settings} gives the
+settings, Table~\ref{tbl-highs-h215} gives solution quality and native
+time, and Table~\ref{tbl-pyomo-outcomes} gives application time and
+sampled memory.
+
+The completed h215 W STO calculations use the same frozen workbook,
+ordered warehouses, selected directed network, nine equiprobable
+scenarios and scalar coefficients. Both Pyomo pipelines use the bounded
+candidate-slack representation of Appendix C. This gives a more specific
+comparison basis than the h215 label alone. The earlier HiGHS record has
+no ordered-algebra fingerprint; its retained input bindings, model
+dimensions and bound policy agree with the common formulation, but an
+unrecorded fingerprint is not inferred retrospectively.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Effective configurations of the completed Pyomo h215 W STO
+observations.}\label{tbl-pyomo-settings}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Setting
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Gurobi / APPSI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+HiGHS / APPSI
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Setting
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Gurobi / APPSI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+HiGHS / APPSI
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Native version & 13.0.3 & 1.15.1 \\
+Pyomo version & 6.10.1 & 6.10.1 \\
+Native time allowance, s & 28,800 & 28,800 \\
+Relative MIP gap target & 0.01 & 0.01 \\
+Thread ceiling & 4 & 4 \\
+Seed setting & Seed = 42 & random\_seed = 42 \\
+Feasibility controls & FeasibilityTol and IntFeasTol = 1e-9 &
+mip\_feasibility\_tolerance = 1e-9 \\
+\end{longtable}
+
+The historical HiGHS log records parallel tree search off; this differs
+from the h300--h500 parallel-search profile. The Gurobi calculation
+supplied an ordered pre-solve algebra fingerprint for 14,054,654
+variables, 307 binaries, 735,577 linear constraints and 52,217,866
+nonzeros. The earlier HiGHS model has the same dimensions. Matching
+dimensions alone do not prove identical coefficients or identical native
+presolved models. Original input and mathematical-contract checks
+therefore accompany the dimensional comparison. Both returned incumbents
+passed their original independent primal validation and the prescribed
+1\% scalar-gap criterion.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{Attained scalar quality and native computation time for the two
+completed Pyomo observations.}\label{tbl-highs-h215}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Implementation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Objective, BRL trillion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Common gap, \%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Native runtime, min
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Implementation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Objective, BRL trillion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Common gap, \%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Native runtime, min
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Pyomo/APPSI Gurobi & 13.071397 & 0.740159 & 31.54 \\
+Pyomo/APPSI HiGHS & 12.974673 & 0.000196 & 426.70 \\
+\end{longtable}
+
+These are separate single runs, not matched repeated measurements at
+equal attained gaps.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Observed application time and sampled process-tree
+memory.}\label{tbl-pyomo-outcomes}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Implementation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Application end-to-end, min
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Sampled worker-tree peak, GiB
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Implementation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Application end-to-end, min
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Sampled worker-tree peak, GiB
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Pyomo/APPSI Gurobi & 55.621 & 55.390 \\
+Pyomo/APPSI HiGHS & 441.202 & 55.218 \\
+\end{longtable}
+
+Sampling can miss an instantaneous peak; these values are distinct from
+requested memory and native solver-managed memory.
+
+Gurobi's lower bound was 12.974647770397 trillion BRL; the HiGHS lower
+bound was 12.974647770397 trillion BRL at the shown precision. HiGHS's
+smaller incumbent is compatible with the Gurobi interval. Its much
+tighter attained gap does not imply that Gurobi would need its reported
+runtime to attain that same quality, or that HiGHS would need its full
+observed time to attain only the 1\% threshold. The comparison reports
+the outcomes actually retained, rather than interpolating unobserved
+stopping times.
+
+The HiGHS economic subtotal is 393.331 billion BRL, domestic service is
+92.3284\%, and artificial penalties account for 96.9685\% of its
+objective. Thus, a near-zero scalar gap coexists with substantial
+modeled shortages and capacity exceedances. Objective precision,
+financial interpretation and physical service answer different
+questions.
+
+The HiGHS log records one processed node and 2,901,682 LP iterations.
+Its four-thread ceiling coexisted with one maximum search worker and
+parallel search off. These observations illustrate why a thread setting
+is not itself a measure of parallel work. The native Gurobi cohort in
+the preceding section uses a different implementation and original time
+profile; it is not pooled with the repeated common-Pyomo campaign.
+
+The
+\href{https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/ad2ded8132bf5171be65c0113b3d0026c22b2e7b/docs/evidence/scalar_highs_h215_2226536_inspection.json}{retained
+HiGHS input and validation record} and the original source-bound
+experiment records retain the certificate scope. Appendix E presents the
+corresponding accepted investment and flow summaries. The new
+common-Pyomo scaling cohort is reported separately below.
+
+\subsection{Computational growth across warehouse
+populations}\label{computational-growth-across-warehouse-populations}
+
+The native Gurobi records separate two changes in the workload. At h215
+W, the move from DET to STO expands the matrix from 1.56 to 14.05
+million variables and from 5.79 to 52.07 million nonzeros, about
+ninefold in both cases. The 307 binary variables are shared investment
+decisions in STO. With four threads in both observations, native time
+rises from 2.04 to 40.76 min and sampled application RSS from 5.54 to
+43.13 GiB. The attained gaps are 0.000812\% and 0.740159\%,
+respectively. These are observed effort ratios for different
+formulations and attained gaps.
+
+Across the W STO series, h215 to h500 increases the number of variables
+by 4.51 times and matrix nonzeros by 4.69 times. Model build time grows
+by 4.56 times, native time by 3.13 times and sampled application RSS by
+2.59 times. The h215 observation used four threads. The h300, h400 and
+h500 observations used one. Over this one-thread subset, h300 to h500
+increases variables by 2.53 times, matrix nonzeros by 2.58 times, native
+time by 2.71 times and RSS by 2.41 times. The h500 incumbent satisfies
+the target with an attained gap of 0.207432\% after 127.58 min of native
+time and 152.72 min end-to-end. The scale-up comparisons use the
+historical native cohort in Table~\ref{tbl-scalar-size},
+Table~\ref{tbl-scalar-resources} and Table~\ref{tbl-scalar-quality}.
+
+\subsection{Fixed-instance scaling and attainment in common
+Pyomo}\label{fixed-instance-scaling-and-attainment-in-common-pyomo}
+
+All 30 h300 W STO cells returned terminal observations. The two solvers
+received the same ordered Pyomo matrix, with 25.11 million variables and
+94.97 million nonzeros. The comparison uses three temporal repetitions
+per solver and thread ceiling, the common 1\% relative-gap target and an
+eight-hour native time limit. Table~\ref{tbl-h300-repeated} summarizes
+the median terminal clocks and the count of independently validated
+incumbents meeting the target. Appendix C reports the full ranges, gaps
+and sampled worker-tree memory.
+
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\caption{Common-Pyomo h300 W STO attainment and median times to
+termination. HiGHS medians at 2--16 threads describe time-limit returns
+without a usable incumbent.}\label{tbl-h300-repeated}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+Threads
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Gurobi at target
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Gurobi native / end-to-end, min
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+HiGHS at target
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+HiGHS native / end-to-end, min
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+Threads
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Gurobi at target
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Gurobi native / end-to-end, min
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+HiGHS at target
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+HiGHS native / end-to-end, min
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 3/3 & 48.23 / 91.97 & 3/3 & 401.43 / 443.35 \\
+2 & 3/3 & 66.18 / 108.94 & 0/3 & 480.79 / 513.14 \\
+4 & 3/3 & 65.14 / 113.14 & 0/3 & 480.61 / 513.04 \\
+8 & 3/3 & 93.29 / 136.00 & 0/3 & 480.62 / 513.16 \\
+16 & 3/3 & 96.39 / 141.15 & 0/3 & 480.60 / 512.78 \\
+\end{longtable}
+
+At one thread, the HiGHS-to-Gurobi ratio of median terminal time is 8.32
+for the native clock and 4.82 end-to-end. The respective attained gaps
+are 0.006879\% and 0.004105\%. At the other four settings, all 12 HiGHS
+repetitions reached the limit without a usable incumbent. For these
+cells the time to a validated target is unobserved and the
+incumbent-based gaps are unavailable. Native times slightly above 480
+min are observed terminal readings under the configured budget.
+
+All Gurobi runs reached the target, with attained gaps between
+0.004105\% and 0.004122\%. Table~\ref{tbl-h300-scaling} gives the
+strong-scaling indicators for the fixed problem under this stopping
+policy. They use the median of three runs per ceiling and the
+corresponding one-thread median. Efficiency is normalized by the solver
+thread ceiling. The observed clocks measure termination; the time of
+first reaching the target was not recorded.
+
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\caption{Descriptive Gurobi h300 strong-scaling indicators based on
+median terminal times under the shared stopping
+policy.}\label{tbl-h300-scaling}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+Threads
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Native speedup
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Native efficiency, \%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+End-to-end speedup
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+End-to-end efficiency, \%
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+Threads
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Native speedup
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Native efficiency, \%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+End-to-end speedup
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+End-to-end efficiency, \%
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 1.000 & 100.0 & 1.000 & 100.0 \\
+2 & 0.729 & 36.4 & 0.844 & 42.2 \\
+4 & 0.740 & 18.5 & 0.813 & 20.3 \\
+8 & 0.517 & 6.5 & 0.676 & 8.5 \\
+16 & 0.500 & 3.1 & 0.652 & 4.1 \\
+\end{longtable}
+
+Each multithreaded Gurobi setting takes longer than the one-thread
+setting on both median clocks. At 16 threads the median native time is
+approximately double and the end-to-end time is 1.53 times the
+one-thread value. The sampled worker-tree peak rises from 74.42 GiB at
+one thread to 100.88 GiB at 16. At two and four threads the native-time
+ranges overlap the one-thread range. At eight and sixteen threads they
+lie entirely above it in the three observed repetitions. The per-setting
+ranges characterize this run block.
+
+\subsection{Evidence at h400 and coverage of
+h500}\label{evidence-at-h400-and-coverage-of-h500}
+
+The h400 common-Pyomo matrix contains 42.11 million variables and 161.25
+million nonzeros, compared with 25.11 million and 94.97 million at h300.
+The E1 and E2 follow-up runs complete one observation per solver and
+thread ceiling at h400 W STO. The ten receipts bind the same inputs,
+ordered matrix, bounds and hardware class to the 192 GiB profile and
+eight-hour native budget. E1 supplies one and sixteen threads, and E2
+supplies two, four and eight. Appendix C distinguishes these
+observations from the original h400 pilots.
+
+Gurobi reached the 1\% target in all five configurations. Each returned
+the same reported penalized objective, BRL 7.593395 trillion, and
+economic subtotal, BRL 381.573 billion. The attained gaps agree to six
+decimal places at 0.836784\%. HiGHS reached the time limit without a
+usable incumbent at every thread ceiling. Its native terminal times
+range from 481.13 to 481.39 min. Its incumbent objectives and gaps are
+unavailable. Table~\ref{tbl-h400-followup} reports both terminal clocks
+and Gurobi's descriptive speedup relative to the E1 one-thread
+observation.
+
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{h400 W STO terminal clocks and Gurobi speedup in the E1--E2
+follow-up. All Gurobi runs reached the target. All HiGHS times describe
+censoring without a usable incumbent. Each setting has one
+observation.}\label{tbl-h400-followup}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+Threads
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Gurobi native / end-to-end, min
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Gurobi native / end-to-end speedup
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+HiGHS native / end-to-end, min
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+Threads
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Gurobi native / end-to-end, min
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Gurobi native / end-to-end speedup
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+HiGHS native / end-to-end, min
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 87.36 / 162.60 & 1.000 / 1.000 & 481.13 / 534.88 \\
+2 & 80.03 / 154.83 & 1.092 / 1.050 & 481.39 / 535.59 \\
+4 & 139.63 / 214.98 & 0.626 / 0.756 & 481.35 / 536.08 \\
+8 & 150.36 / 226.35 & 0.581 / 0.718 & 481.37 / 536.96 \\
+16 & 134.60 / 207.78 & 0.649 / 0.783 & 481.28 / 534.81 \\
+\end{longtable}
+
+The two-thread Gurobi run had the lowest observed time on both clocks,
+with nominal efficiencies of 54.6\% native and 52.5\% end-to-end. Its
+sampled worker-tree peak was 133.13 GiB compared with 113.31 GiB at one
+thread. Across both solvers the largest sampled worker-tree and
+job-cgroup peaks were 162.99 and 163.45 GiB, respectively, both from
+Gurobi at sixteen threads. Both were within the follow-up gate limits.
+Appendix C reports the two memory measurements for each cell.
+
+The original 90-cell campaign remains a separate record. It retained 20
+validated target attainments and 14 observations without usable
+incumbents. The remaining 56 cells, including 26 at h400 and all 30 at
+h500, were cancelled before execution. The native h500 solution remains
+the largest validated instance in the reported series.
+
+\subsection{Planning diagnostics from the first h300
+pair}\label{planning-diagnostics-from-the-first-h300-pair}
+
+The two returned h300 W STO pilots use Gurobi 13.0.3 and HiGHS 1.15.1
+through Pyomo/APPSI. Both original incumbents passed independent primal
+and cost validation and the prescribed 1\% relative-gap criterion. They
+share the same frozen workbook, ordered warehouse selection, selected
+directed graph, scenario probabilities, mathematical contract,
+bounded-slack policy and ordered Pyomo algebra. The hardware-class
+fingerprints and requested resource profiles also agree. This
+establishes a matched input and formulation basis; it does not require
+identical native presolve or search trajectories.
+
+For the first common-Pyomo h300 pair,
+Table~\ref{tbl-scaling-h300-settings} identifies the settings,
+Table~\ref{tbl-scaling-h300-pilot} and
+Table~\ref{tbl-scaling-h300-resources} summarize computational outcomes,
+and Table~\ref{tbl-scaling-h300-physical} presents operating
+diagnostics.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Settings of the first matched h300
+pair.}\label{tbl-scaling-h300-settings}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Experimental control
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Gurobi
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+HiGHS
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Experimental control
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Gurobi
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+HiGHS
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Interface & Pyomo/APPSI & Pyomo/APPSI \\
+Native time allowance, s & 28,800 & 28,800 \\
+Relative-gap target & 0.01 & 0.01 \\
+Solver threads & 1 & 1 \\
+Seed & Seed=42 & random\_seed=42 \\
+Numerical controls & FeasibilityTol=IntFeasTol=1e-9 &
+mip\_feasibility\_tolerance=1e-9 \\
+Search control & Automatic methods/presolve/cuts; Heuristics=0.05 &
+parallel=on \\
+\end{longtable}
+
+With one permitted thread, enabling HiGHS parallel search does not
+establish multiworker parallel execution.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{Computational outcomes for the first h300 observations under
+common-Pyomo protocol.}\label{tbl-scaling-h300-pilot}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Solver / threads / repetition
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Objective, BRL trillion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Common gap, \%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Native runtime, min
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Solver / threads / repetition
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Objective, BRL trillion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Common gap, \%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Native runtime, min
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Gurobi / 1 / 1 & 9.289109 & 0.004105 & 48.229 \\
+HiGHS / 1 / 1 & 9.289359 & 0.006879 & 401.435 \\
+\end{longtable}
+
+Attained quality and native time for the first h300 observations under
+the new common-Pyomo protocol. Both original validations were accepted.
+
+\begin{longtable}[]{@{}lrr@{}}
+\caption{Application effort and observed memory scope for the same pair.
+}\label{tbl-scaling-h300-resources}\tabularnewline
+\toprule\noalign{}
+Solver & Application end-to-end, min & Sampled worker-tree peak, GiB \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Solver & Application end-to-end, min & Sampled worker-tree peak, GiB \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Gurobi & 91.794 & 74.535 \\
+HiGHS & 443.350 & 84.820 \\
+\end{longtable}
+
+The lower bounds are 9.288727295144 and 9.288719505216 trillion BRL for
+Gurobi and HiGHS, respectively. Their objective-bound intervals overlap.
+Gurobi returned a smaller incumbent and a tighter attained gap in this
+pair. Both gaps are substantially below the common 1\% stopping target,
+but neither is an exact-zero certificate. The observed native-time
+ratio, HiGHS/Gurobi, is 8.32. This is a descriptive ratio for two
+retained outcomes, not a causal speedup or an estimate of runtime
+variability from repetitions.
+
+The shared ordered algebra has 25,107,544 variables, including 392
+binaries, 1,056,962 linear constraints and 94,967,766 nonzeros. Each
+solver processed one node; Gurobi and HiGHS report 3,355,126 and
+3,998,477 LP iterations. Construction, solver transfer, matrix
+identification and extraction add effort outside native optimization.
+Some clocks enclose others and must not be added as disjoint components.
+Sampled process-tree memory, Slurm MaxRSS and the 192 GiB requested
+allowance retain their separate meanings; the observations do not
+certify production isolation or an unobserved instantaneous peak.
+
+\begin{longtable}[]{@{}lrr@{}}
+\caption{Physical and monetary diagnostics from the original accepted
+exports. }\label{tbl-scaling-h300-physical}\tabularnewline
+\toprule\noalign{}
+Planning diagnostic & Gurobi & HiGHS \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Planning diagnostic & Gurobi & HiGHS \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Financial subtotal, BRL billion & 385.502 & 385.486 \\
+Artificial penalties, \% of objective & 95.850 & 95.850 \\
+Expected domestic service, \% & 91.3256 & 91.3252 \\
+Unmet demand, million t & 58.787 & 58.790 \\
+Static exceedance, million tonne-periods & 46.444 & 46.444 \\
+Reception overflow, million t & 33.839 & 33.840 \\
+\end{longtable}
+
+HiGHS has a slightly lower financial subtotal while Gurobi has the lower
+penalized total. The financial subtotal alone therefore does not order
+these solutions under the modeled objective. Likewise, near agreement in
+aggregate service and costs does not imply identical investments or
+flows. Appendix E retains their separate first-stage lists and directed
+flow-distance companions. Stock exposure and reception overflow have
+different dimensions and are not added as installed emergency capacity.
+
+The
+\href{https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/083ef96cc99a346204df22551ce0739c10e8a2f7/docs/evidence/paired_h300_first_pair_20261101.json}{source-bound
+paired audit} retains original archive identities, matching
+input/algebra records, effective parameters, bounds and measurement
+scopes. Appendix C identifies this pair within the h300 repetition grid
+and gives the full timing, gap and memory ranges for each setting.
+
+
+\subsection{Controlled h300 root-relaxation results}\label{exploratory-h300-root-relaxation-results}
+
+The controlled h300 STO/W assessment varied four root-relaxation methods, three heuristic profiles and five thread ceilings on distinct physical cores, with an eight-hour native time budget and 192 GiB per job. The first 60-configuration block was closed with 33 independently validated incumbents, nine time-limited returns without a usable incumbent, seven native memory-limit returns and seven job-memory-guard stops. One execution was cancelled during optimization and three configurations were cancelled before starting. The two additional temporal blocks were not executed. Table~\ref{tbl-root-partial} summarizes the resulting coverage; Appendix C11 gives individual configurations, original validation outcomes and resource measurements.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Outcomes of the closed first h300 block. Native memory denotes Gurobi's soft memory limit; guard denotes the external job-memory monitor. Cancellation includes one interrupted and three unstarted configurations. Counts describe this block, without estimating success probabilities.}
+\label{tbl-root-partial}
+\begin{tabular}{lrrrrr}
+\toprule
+Root LP method & Accepted & Time & Native memory & Guard & Cancelled\\
+\midrule
+Dual simplex (1) & 10 & 0 & 2 & 1 & 2\\
+Barrier (2) & 10 & 0 & 2 & 2 & 1\\
+Deterministic concurrent (4) & 11 & 0 & 2 & 2 & 0\\
+PDHG (6) & 2 & 9 & 1 & 2 & 1\\
+\midrule
+Total & 33 & 9 & 7 & 7 & 4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig-root-final} separates the completed root-relaxation clock from the native terminal clock for accepted observations under the standard heuristic profile. Barrier root time decreased from 122.3 minutes at one core to 61.3 minutes at sixteen cores; native terminal time decreased from 137.8 to 78.1 minutes. These observations correspond to a root-phase time ratio of 1.99 and an observed terminal speedup of 1.77, with nominal terminal efficiency of 11.0\% at sixteen cores. The four-core barrier configuration was cancelled before execution. Each available configuration has one observation, so these values describe the observed fixed-instance response under the stated protocol.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{h300_root_final.pdf}
+\caption{Completed root-relaxation and native terminal times for accepted h300 STO/W observations with standard heuristics. Methods 1, 2, 4 and 6 denote dual simplex, barrier, deterministic concurrent optimization and PDHG. Each point represents one configuration; line segments connect adjacent available core settings. Unshown settings have no accepted result in this block; Appendix C11 retains their outcomes.}
+\label{fig-root-final}
+\end{figure}
+
+Dual simplex returned accepted solutions in 41.1 minutes at one core and 50.1 minutes at sixteen cores. Deterministic concurrent optimization took 41.7 and 66.5 minutes at these settings. Thus, the method with the clearest observed response to additional cores was slower in absolute time than the accepted one-core dual-simplex solution. PDHG returned accepted standard-profile solutions at eight and sixteen cores in 360.4 and 312.9 minutes; its standard-profile runs at one, two and four cores reached the time limit without a usable incumbent.
+
+Complete logs resolve the seven returns labelled as errors by the application: Gurobi reported \emph{Memory limit reached} with no incumbent. All occurred with the general heuristics disabled at eight or sixteen cores. The seven external memory-guard stops occurred with the NoRel profile at eight or sixteen cores. Their retained cgroup counters show zero OOM-kill and failure-count increments. Native memory accounting, job-cgroup memory and the Slurm allocation have distinct scopes. Slurm reported 49 completed tasks, including the nine time-limited and seven native memory-limited returns, whereas 33 had accepted solutions.
+
+Across those 33 solutions, relative gaps ranged from 0.001350\% to 0.006175\%, and the total penalized objective ranged from BRL 9.288940 to 9.289372 trillion. Economic cost ranged from BRL 385.343 to 385.502 billion, while domestic service remained between 91.3237\% and 91.3258\%. Artificial penalties accounted for approximately 95.85\% of the objective. The different solution methods therefore changed computational effort and attainment more substantially than these aggregate agricultural outcomes. Accepted runs explored between one and 47 nodes, showing that the earlier one-node behavior depends on the solver configuration and trajectory.
+
+\subsection{Chronological h215 experiments}
+\label{mvp3-h215}
+
+The chronological campaign yielded sixteen independently validated plans.
+Eight trace the neutral reference from $K=1$ through $K=4$ in the two
+modes. Four test the service floors at $K=1$, and four test export ceilings
+at $K=4$. We verified eight combined-policy reuses by product and scenario.
+Together these results show how investment opportunity and agricultural
+policy affect service, grain disposition and reliance on emergency capacity.
+
+Both modes first meet the P0 reference criterion at $K=4$. At $K=3$ the
+deterministic plan already serves domestic demand, but still incurs static
+excess. Its stochastic counterpart provides 99.954192\% aggregate service
+with positive shortage and static excess. At $K=4$ all four accumulated
+quantities are within the zero threshold in each scenario. The two
+reference plans cost BRL 383.453 and 388.747 billion, with respective
+relative gaps in $Z$ of 0.004216\% and 0.003723\%. DET installs capacity at
+65 candidates. Four additional opening indicators carry zero capacity and
+zero activity. STO installs capacity at all 69 candidates. Each plan
+expands 102 existing sites.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Selected chronological h215 plans. Cost is the economic component
+in billion BRL and service is the aggregate horizon percentage. Static
+exposure is in million tonne-periods. STO totals are expectations, and
+its aggregate service is a ratio of expected totals.}
+\label{tab:mvp3-policy}
+\begin{tabular}{llrrrr}
+\toprule
+Mode & Policy & $K$ & Service (\%) & Cost & Static exposure\\
+\midrule
+DET & P0 & 4 & 100.0000 & 383.453 & 0\\
+    & $\beta=0.90$ & 1 & 95.9015 & 390.484 & 101.215\\
+    & $\beta=0.95$ & 1 & 97.9508 & 395.400 & 147.369\\
+    & $\alpha=0.60$ & 4 & 100.0000 & 402.332 & 49.752\\
+    & $\alpha=0.50$ & 4 & 100.0000 & 423.355 & 773.268\\
+\addlinespace
+STO & P0 & 4 & 100.0000 & 388.747 & 0\\
+    & $\beta=0.90$ & 1 & 95.9015 & 392.205 & 101.563\\
+    & $\beta=0.95$ & 1 & 97.9508 & 397.507 & 147.530\\
+    & $\alpha=0.60$ & 4 & 100.0000 & 404.892 & 175.459\\
+    & $\alpha=0.50$ & 4 & 99.9764 & 429.156 & 799.496\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each service-floor plan meets its target at $K=1$, the smallest admissible
+integer. Soybean service reaches the specified floor while maize service
+reaches 100\%. Raising the floor from 90\% to 95\% increases economic
+cost by BRL 4.916 billion in DET and 5.301 billion in STO. It also
+increases static exposure in both modes (Table~\ref{tab:mvp3-policy}).
+The plans rely on substantial reception and shipping excess,
+which Appendix G reports alongside the static exposure.
+
+The export restrictions change where grain ends up. Under the 50\% ceiling,
+soybean reaches about 99.674 million tonnes of final inventory in both
+modes on the reported aggregate basis (Fig.~\ref{fig:mvp3-grain}).
+The balance explains the accumulation directly. When all supply enters the
+network, domestic deliveries are bounded by demand and exports by the
+ceiling, the remaining quantity must stay in stock. Soybean reaches that
+lower bound in both modes. The additional 0.040240 million tonnes of
+expected final inventory in STO belongs to maize. The same case leaves
+159,749.03 tonnes of expected maize demand unmet across four scenarios.
+Its minimum product/scenario service is 99.809005\%, alongside
+99.976428\% aggregate service. Appendix G traces the allocation by product
+and reports the positive handling excesses in tonnes.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{mvp3_grain_disposition.pdf}
+\caption{Chronological h215 grain disposition under the three fixed-$K=4$
+policies. Panels separate product and mode. The stock column uses its own
+scale so that the retained grain is visible alongside the larger destination
+flows. Stochastic quantities are means across the nine scenarios.}
+\label{fig:mvp3-grain}
+\end{figure}
+
+Figure~\ref{fig:mvp3-menu} presents the cost and service coordinates and
+the capacity penalty for every accepted vector. The capacity panel retains
+the original monetary dimension without adding incompatible physical units.
+In the broad P0 menu at target $K=4$, the interval rule certifies three
+observed DET plans and five STO plans as dominated. The 60\% export ceiling
+admits both STO ceiling plans, and the 60\% plan dominates the 50\% plan
+there. The stricter policy excludes the former. Identical displayed service
+can leave the interval ordering unresolved. Appendix G provides both the
+admissibility and numerical records for these conclusions.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{mvp3_observed_policy_menu.pdf}
+\caption{Observed h215 cost, service and capacity penalty. Each symbol is
+one validated vector with its source policy and investment factor. Open
+symbols identify plans certified dominated in the broad P0 menu at target
+$K=4$. Filled symbols remain in the observed menu after screening. The
+logarithmic portion of the penalty scale retains wide differences, while its
+linear segment includes actual zero.}
+\label{fig:mvp3-menu}
+\end{figure}
+
+\subsection{Computational resources and time to quality at h215}
+\label{mvp3-resources}
+
+The sixteen accepted runs report 32 threads in the final native Gurobi
+log. The logs record the thread ceiling and, where available, the
+barrier-specific thread count separately. Slurm records the job CPU
+allocation and logical CPUs exposed to its step. These quantities
+describe the observed automatic settings rather than a controlled
+thread comparison.
+
+The neutral $K=4$ deterministic reference takes 26.0 seconds to build,
+159.3 seconds on the native optimization clock and 6.6 seconds to
+extract. The stochastic reference takes 267.2, 2,452.9 and 67.3 seconds,
+respectively. Their Slurm step MaxRSS values are 5.30 and 40.02 GiB.
+The stochastic $K=2$ retry shows the largest step MaxRSS among the
+accepted runs, 265.37 GiB, while its original attempt stopped during
+search after running out of memory. The retry and the original
+attempt each retain their own resource record.
+
+Appendix G reports each phase duration available in the returns and
+each threshold from the original native search logs. Where the
+application events exist, the pre-native window includes model
+construction, and the post-native window includes extraction and
+collection work. Validation and writing were not timed separately in
+these returns. The sampled Slurm peak covers the entire step and the
+Gurobi memory attribute covers solver allocations. The archived
+measurements therefore leave phase-specific memory peaks unobserved.
+
+\subsection{Prospective assessment at h300, h400 and h500}
+\label{mvp3-scale-results}
+
+This section reserves the comparison for the chronological scale campaign.
+The historical larger-population observations above retain their original
+formulations and run settings. The new comparison will report matrix
+dimensions, validated attainment of the quality target, elapsed times
+and memory alongside investment, service, exports and the four penalty
+quantities. Table~\ref{tab:mvp3-scale-pending} records the current coverage.
+Appendix G reserves the detailed case, quality and resource tables.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Coverage of the chronological MVP3 scale campaign.}
+\label{tab:mvp3-scale-pending}
+\begin{tabular}{lll}
+\toprule
+Population & Candidate sites & Chronological MVP3 results\\
+\midrule
+h215 & 69 & Sixteen validated original vectors\\
+h300 & 154 & Awaiting input qualification and case selection\\
+h400 & 254 & Pending assessment of h300 evidence\\
+h500 & 354 & Pending assessment of h400 evidence\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Discussion}\label{discussion}
 
-The reference and service-floor experiments answer different questions. The former locates the first observed no-material-excess reference; the latter demonstrates a minimum investment-opportunity factor under penalized capacity emergencies. Their K4 and K1 findings are compatible. The results should not be described as national operational capacity recommendations.
+The computational interpretation below follows the reference experiments. The chronological experiments then clarify how policy and capacity shape the resulting agricultural plans.
 
-Raising beta90 to beta95 increases the economic component of the accepted incumbents by BRL 4.916126 billion in DET and BRL 5.301404 billion in STO. The penalized objective increases much more because static exposure also grows. These are component-wise observations from solutions minimizing Z, not separately optimized economic costs. Differences between DET and STO are not VSS or EVPI estimates.
+\subsection{What scales with the planning
+problem}\label{what-scales-with-the-planning-problem}
 
-The export-ceiling results show that full domestic service can coexist with large static excess. Restricting exports can retain grain in inventories rather than increase domestic demand that is already fully served. The completed A1-A5 accounts distinguish stock exposure, repeated handling, investment and exports before attributing a mechanism to policy. A vector that looks dominated in a pooled menu may still be relevant under a stricter export constraint that excludes its comparator. Stakeholder choice and feasible-set differences must accompany the geometry of the frontier.
+The h215 results show the cost of introducing scenario-dependent
+operation while retaining the same shared investment binaries. The
+near-ninefold expansion in variables and nonzeros accompanies a
+twentyfold increase in the observed native time. Matrix size gives a
+direct measure of formulation size and helps explain storage and build
+requirements. Search and LP work also depend on the coefficients,
+bounds, incumbent path and attained stopping gap.
 
-This mechanism depends on the modeled boundary: all exogenous supply must enter the network, disposal is absent, and remaining grain may be held at the horizon end with the stated storage and excess charges. The large stocks therefore cannot be attributed solely to insufficient warehouse capacity or interpreted as a recommended strategic reserve. Testing disposal, procurement choice, an export incentive or a different terminal condition would change the scientific instance. Such alternatives are limitations and possible follow-up questions, not missing executions in this cohort.
+In the native one-thread STO series, the increasing build times and RSS
+from h300 to h500 are directly relevant to sizing a workstation or HPC
+allocation. The higher effort buys a different planning choice set, with
+additional candidate sites and different admissible routes. Population,
+arcs and available decisions change jointly. This is problem-size
+scale-up. Classical weak scaling would require a design that maintains
+approximately constant workload per resource.
 
-Relative to the agricultural planning literature discussed above, the interpretation combines facility investment with storage and handling diagnostics rather than treating static tonnage as a complete service measure. Soybean and maize can exhibit different binding constraints under the same policy. In STO/alpha50 the observed positive domestic shortage belongs to maize, while soybean service remains complete and its terminal inventory reaches the conservation floor. The coefficients of the four penalties express the frozen experimental objective; they are not calibrated welfare prices or estimates of the social value of grain. Accordingly, the economic comparisons concern this model and input coverage, not a national benefit-cost appraisal.
+\subsection{Thread ceilings, terminal effort and usable
+plans}\label{thread-ceilings-terminal-effort-and-usable-plans}
 
-The preserved research objectives remain distinct. The chronological MVP3 cohort supports SO1 through the native formulation and SO3 through the physical interpretation. SO2 continues to rely on the separately identified historical scalability evidence; this cohort supplies no new h300-h500 scalability result. For SO4, the retained human-supervised development and validation records document the role of AI assistance, without estimating productivity gains or treating generated prose as scientific evidence. This separation prevents agricultural sensitivity results from being presented as new computational speedup measurements.
+The common-Pyomo h300 block shows why a solver thread setting should be
+evaluated jointly with the quality of the returned solution. The Gurobi
+comparison has complete target attainment and closely aligned attained
+gaps across the five settings. One thread delivered the lowest median
+time on both clocks, with less sampled memory than the higher settings.
+The gap between native and end-to-end ratios matters for practitioners
+who need a validated investment report. Build, transfer and checking
+contribute to that elapsed time. The observations measure neither CPU
+utilization nor a causal allocation of time to parallel overhead.
 
-Computational claims remain conditional on the recorded runs. The accepted STO/K2 retry demonstrates a memory requirement in that attempt, not an intrinsic universal memory threshold. Small native gaps certify the penalized scalar objective under stated tolerances, not individual efficiency coordinates or global multiobjective optimality. Further populations or experiments without emergencies would require a separate scientific design.
+At one thread both solvers delivered usable h300 plans. At the higher
+ceilings, HiGHS returned only a bound within the observed budget.
+Treating those terminal times as times to solution would reverse the
+scientific meaning of the comparison. The useful result is the observed
+attainment contrast at a fixed size, together with the bound,
+termination state and resource use. These fixed-seed repetitions
+characterize variability on the same instance and protocol. They do not
+sample independent planning problems or establish a general solver
+ranking.
 
-\section{Final considerations}\label{final-considerations}
+At h400, the two-thread Gurobi observation took 8.4\% less native time
+and 4.8\% less end-to-end time than the one-thread observation, while
+the sampled worker peak increased by 19.82 GiB. The 4-, 8- and 16-thread
+observations were slower on both clocks. The repeated h300 grid and the
+single-repetition h400 grid therefore give different rankings of the
+one- and two-thread settings. Repeated h400 runs would be needed to
+estimate whether its observed two-thread advantage persists. HiGHS
+reached the budget without a usable incumbent at all five ceilings, so
+the h400 solver contrast concerns attainment as well as effort.
 
-The revised methodology provides native DET/STO models with chronological data, explicit activation and four separately interpretable penalty quantities. Both P0 reference sequences close at K4, while the four beta90/95 service-floor targets are already witnessed at K1 with emergency capacity allowed. The accepted original vectors support a reproducible 16-point multivariate menu and policy-vector reuse without redundant optimization.
+The original h400 gate rejected progression because the sampled
+worker-tree peak exceeded its ceiling, although the incumbent met the
+numerical target. The subsequent E1--E2 runs passed their own worker and
+cgroup criteria at the same 192 GiB allocation. The largest sampled
+worker peak was within 0.21 GiB of its follow-up ceiling. Appendix C
+gives the scope and limits for each observation. A completed single
+repetition provides evidence for those runs and leaves the memory
+requirements of repetitions and h500 open.
 
-Product/scenario and temporal/warehouse accounts and coordinate reconstruction intervals are complete for this cohort. The remaining work is coauthor interpretation, editorial review and selection of exhibits; additional geographic maps would require verified location joins. The current results do not establish a global Pareto frontier, VSS/EVPI, or readiness for operational implementation. They extend the implementation and interpretation components of the preserved research objectives without replacing the historical computational-scalability evidence.
+The closed root-method block locates an important part of the computational response in the initial LP relaxation. With standard heuristics, barrier reduced root time as physical cores increased, while dual simplex and deterministic concurrent optimization had higher terminal times at sixteen cores than at one. Barrier's greater parallel responsiveness coexisted with a longer absolute solution time than one-core dual simplex. Selecting a solver configuration therefore requires considering elapsed time, memory and accepted solution quality together. The nine time-limited PDHG returns and the two distinct memory protections explain why terminal runtime alone cannot rank all configurations. These observations characterize one fixed instance and one temporal block; the omitted repetitions leave temporal repeatability unmeasured.
 
-\section{Appendix: MVP3 additions and evidence boundaries}\label{appendix-mvp3-additions-and-evidence-boundaries}
+\subsection{Implications for grain-storage
+investment}\label{implications-for-grain-storage-investment}
 
-\subsection{Core flow and investment rows}\label{core-flow-and-investment-rows}
+The native W STO plans show a shift in expenditure as the candidate set
+grows. From h215 to h500, the returned one-time investment increases
+from BRL 9.82 billion to 14.32 billion while transport decreases from
+BRL 367.14 billion to 346.07 billion. The economic subtotal falls from
+BRL 393.90 billion to 373.17 billion. Installed candidate capacity
+increases from 7.38 to 10.99 million tonnes. The h500 incumbent
+allocates capacity across all 354 candidate locations. That distribution
+reflects the encoded costs, routing and service trade-offs and would
+require site-level validation before implementation.
 
-Let \(O,W,C_D,C_E,P,T,S\) denote origins, warehouses, domestic destinations, export destinations, products, ordered months and scenarios. The retained directed arc sets admit origin-warehouse flows \(f^{OW}\), warehouse-warehouse flows \(f^{WW}\) and warehouse-customer flows \(f^{WC}\). Missing arcs are excluded rather than assigned a zero distance. Flows, inventories and all four penalty quantities are nonnegative. For each applicable product, period and scenario,
+The h215 W/D results illustrate why economic expenditure and service
+should be read together. With direct deliveries, the returned D plans
+have economic subtotals 13.11\% lower in DET and 13.66\% lower in STO.
+Domestic service falls by 1.97 and 2.41 percentage points, respectively.
+Direct deliveries bypass some warehouse handling and stock, while the
+optimization trades off shortage and capacity penalties under the same
+weights. In the native W STO series, service also varies
+nonmonotonically as the candidate set expands. Lower expenditure alone
+is therefore an incomplete basis for selecting an investment program.
 
-\[\sum_w f^{OW,s}_{owpt}=A^s_{opt},\]
+Artificial penalties represent roughly 94--97\% of the native W/D
+penalized objectives. A certified gap applies to the penalized total.
+The economic subtotal, delivered grain and the three physical slack
+measures remain separate. A planner can use those diagnostics to
+identify where a returned investment plan depends on unmet demand or
+capacity exceedance. Stock summed over time is measured in
+tonne-periods, whereas reception overflow is measured in tonnes.
 
-\[I^s_{wpt}=I^s_{wp,t-1}+\sum_o f^{OW,s}_{owpt}+\sum_v f^{WW,s}_{vwpt}
--\sum_c f^{WC,s}_{wcpt}-\sum_v f^{WW,s}_{wvpt},\]
+The first common-Pyomo h300 pair further shows how similar aggregate
+outcomes can hide different investments. Both solutions open the same
+154 candidates and report domestic service close to 91.33\%. They share
+69 expansion sites and 76 bulk-handling sites. The Gurobi plan adds one
+expansion to the shared set. The HiGHS plan adds one bulk-handling
+conversion to the shared set. Appendix E retains the individual facility
+identifiers, capacities and directed flows, which are the evidence
+needed to identify decisions that are consistent between the two plans.
 
-\[\sum_w f^{WC,s}_{wcpt}+q^{D,s}_{cpt}=D^s_{cpt}\quad(c\in C_D),\qquad
-\sum_w f^{WC,s}_{wept}\leq D^{E,s}_{ept}\quad(e\in C_E).\]
+\subsection{Relationship to agricultural computing
+research}\label{relationship-to-agricultural-computing-research}
 
-Initial stocks enter the first chronological month; final stocks are free and nonnegative. There is no domestic backlog, procurement choice, disposal variable or direct origin-customer flow in this cohort. Warehouse transfers cancel in the global mass account and contribute to both handling and transportation where applicable.
+The evidence complements the tactical effort measurements of
+\citet{reis2023} by linking construction, solver effort and memory to
+long-lived warehouse investment. The discrete sizing and demand
+fulfillment in \citet{pourmohammadi2020} frame the different
+implications of continuous sizing and penalized domestic shortage here.
+The capacity-relief mechanism in \citet{milanez2026} motivates reporting
+operational quantities alongside the numerical certificate. The
+distributed decomposition in \citet{shastri2011} addresses a related
+computational burden using a different solution strategy. The present
+measurements characterize direct extensive-form solution under declared
+configurations and supply a reproducible comparison within the study.
 
-For a candidate \(w\), the opening flag \(y_w\) is binary and \(0\leq k_w\leq K\bar{k}_w y_w\). Existing expansion and bulkification use binary flags \(z_w,b_w\) and continuous amounts \(0\leq e_w\leq K\bar e_w z_w\), \(0\leq g_w\leq\bar g_w b_w\) on their eligible sets. On existing sites eligible for both, \(z_w+b_w\leq1\). Undefined investment types have value zero. The candidate, expansion and bulkification decisions are common to all scenarios. In the frozen daily-factor regime,
+The complementary human-supervised workflow links each computational
+claim to an input, execution and validation record. Appendix B describes
+the decisions and checks that make this evidence traceable. The primary
+contribution remains the joint characterization of computational
+requirements and grain-storage decisions.
 
-\[C_w=C^0_w+k_w+e_w,\qquad
-R_w=R^0_w+0.2(k_w+e_w)+g_w,\qquad
-H_w=H^0_w+0.2(k_w+e_w)+g_w.\]
+\subsection{What the chronological experiments explain}
 
-\(C_w\) is in tonnes, whereas \(R_w,H_w\) are daily handling rates converted with 30 days for each period. Summed product stocks, inbound handling and outbound handling obey the capacity inequalities in Methods. Bulkification changes handling but not physical static capacity in this regime. The original destination-period export limits remain alongside the horizon alpha policy.
+The chronological results connect the ability to invest with the ability to
+serve demand within regular capacity. The P0 sequence identifies the first
+observed reference whose four penalty quantities fall within tolerance in
+every scenario. The service-floor experiment identifies the lowest allowed
+$K$ that meets a specified level of service while paying for capacity
+excesses. The two results, $K=4$ for P0 and $K=1$ for the service floors,
+follow from these distinct decision criteria.
 
-\subsection{Availability links and their scope}\label{availability-links-and-their-scope}
+The grain balances also explain why a lower export ceiling can increase
+storage pressure even when national service is already close to complete.
+The modeled offer is exogenous, all of it enters the network and the
+model carries any remaining grain to the end of the horizon. The resulting
+stock requirement is an implication of those assumptions. Changes to the
+amount placed on the market, disposal options or terminal inventory
+conditions would modify the planning problem. The penalty prices express
+the experimental objective, and a practical appraisal would require
+locally supported costs and feasible handling alternatives.
 
-The cumulative quantity \(B_t^s=\sum_{w,p}I^0_{wp}+\sum_{\tau\leq t,o,p}A^s_{op\tau}\) does not depend on K. Each capacity excess \(q^{j,s}_{wt}\), \(j\in\{K,R,H\}\), is bounded by \(B_t^s\) and by the opening/closure rules. At candidates,
+The direction of the economic cost change is clear for the observed
+90\% and 95\% service-floor plans. Its magnitude depends on the joint
+investment and operating response to the scalar objective. A lower gap in
+$Z$ gives a tighter certificate for that objective. The three-coordinate
+comparison instead describes feasible plans and their trade-offs.
+Differences between modes describe distinct planning formulations. An
+estimate of stochastic value would require evaluating the corresponding
+first-stage policy under a common scenario distribution.
 
-\[q^{j,s}_{wt}\leq \frac{B_t^s}{\bar k_w}k_w.\]
+The preserved computational evidence addresses scalability under the
+original conditions. The new h215 evidence addresses agricultural
+interpretation with the chronological inputs and policy controls.
+Progression to larger populations will show which mechanisms recur and
+how the revised formulation changes resource requirements under its own
+recorded budgets.
 
-Here \(\bar k_w\) is the K1 reference ceiling, not the current scaled ceiling. Thus increasing K only relaxes the investment ceilings. When candidate capacity is zero these links close the excesses; the physical capacity rows then prevent activity. No industrial minimum capacity or emergency binary is introduced.
+\section{Final considerations, limitations and future
+work}\label{final-considerations-limitations-and-future-work}
 
-The links preserve an optimum of the frozen scalar objective under the stated assumptions, rather than every feasible circulation of the unrestricted historical formulation. Nonnegative cycle costs permit removal of contemporaneous warehouse-transfer cycles. Increasing candidate capacity within its ceiling costs BRL 1,250 per tonne, while one positive static excess in a scenario saves at least BRL 45,000/9 per tonne of capacity, or BRL \(45,000\times6/9\) for reception or shipping. The argument requires the positive frozen penalties, equiprobable scenarios, 30-day factors, no adverse capacity side effect, and no investment budget preventing that increase. Changed coefficients or added restrictions require a new justification. Independent primal validation still checks the exported incumbent; native optimal status under tolerance does not prove exact saturation of every candidate.
+Eleven validated native Gurobi observations met the 1\% gap target. The
+native W STO series reached 63.43 million variables and 244.04 million
+nonzeros at h500. Its returned plan assigns capacity to 354 candidate
+sites, expands 72 existing warehouses and converts 74 for bulk handling.
+The attained gap is 0.207432\% and modeled domestic service is 91.636\%.
+The reported investment, costs and physical diagnostics make the
+planning trade-offs inspectable.
 
-\subsection{Terminal-stock lower bound}\label{terminal-stock-lower-bound}
+Gurobi and HiGHS returned independently validated Pyomo plans for h215 W
+STO and for the first matched h300 W STO pair. Across the complete h300
+repetition grid, Gurobi met the target in 15 of 15 runs and HiGHS in
+three of 15. The Gurobi one-thread median was lowest on both timing
+clocks. At 16 threads the nominal native efficiency was 3.1\% relative
+to the one-thread baseline. These indicators describe a fixed-instance
+comparison with the declared options and gap policy. The complete h400
+E1--E2 grid contains one observation per setting. Gurobi attained the
+target in all five runs and HiGHS reached its time limit without a
+usable incumbent in all five. The fastest observed Gurobi setting was
+two threads. The h500 computational result comes from the historical
+native implementation.
 
-Summing the original balances gives \(I_T=I_0+A-L-E\), with domestic deliveries \(L\leq D\) and exports \(E\leq\alpha A\). Therefore \(I_T\geq\max\{0,I_0+(1-\alpha)A-D\}\). This derivation introduces no new constraint. Scenario probabilities weight the resulting STO account after the product/scenario bound is evaluated. In general the expectation of the positive part differs from its value at mean inputs, as the alpha60 soybean accounts demonstrate. This is an accounting explanation of the existing solutions, not an alternative stochastic-value experiment.
+The controlled h300 block closed with 33 accepted solutions, nine time-limited returns, fourteen memory-related stops and four cancellations. It provides conditional evidence of barrier's fixed-instance parallel response and of the different behavior of the other root methods. The study contains one temporal block; two planned repetitions were not executed. The observed one-node behavior is not a structural limit on branch-and-bound.
 
-\subsection{Provenance and preserved material}\label{provenance-and-preserved-material}
+The main limitations are the fixed sets of instances and scenarios,
+three temporal repetitions per repeated setting, finite compute budgets
+and incomplete coverage at the larger sizes. The investment conclusions
+also depend on the represented sites, costs, period structure and
+penalties. Decision support for implementation requires credible local
+costs, site suitability and explicit service requirements.
 
-The original PR157 source, approved PDF and Appendix A remain unchanged. The editorial derivative preserves every byte preceding Materials and methods. A source-preservation receipt records the original source hash, protected-prefix hash and approved PDF hash. Historical MVP2 results remain in their original sources rather than being silently reclassified as chronological MVP3 outcomes.
+The chronological extension establishes two complementary results at h215.
+Both neutral references first satisfy the four-component criterion at
+$K=4$. The 90\% and 95\% domestic-service floors are feasible at $K=1$
+with penalized excesses. The stock accounts explain how tighter export
+ceilings retain grain, and the interval comparison identifies observed
+dominated plans within explicitly admissible policy menus. These findings
+apply to the represented scenarios, calendar, sites and prices.
 
-The machine-readable 16-case table records economic cost in BRL, aggregate service as a ratio, capacity penalty in BRL, native gap as a fraction and the exact review hash. Physical static excess is tonne-period; reception and shipping are tonnes. Reuse certificates retain original bounds and do not create new native observations. STO alpha50 transfer is resolved. Coordinate reconstruction intervals and the fully reconstructed minimum product service for that case are recorded separately from its earlier sufficient beta-feasibility bound.
+\subsection{Future work}\label{future-work}
 
-Complementary material includes observed-only interactive cost-service/capacity and parallel-coordinate exhibits, product/scenario diagnostics, physical-excess accounts and full warehouse decision tables. Numerical envelopes remain machine-readable even where their visual widths are smaller than plotted markers. A descriptive dominated-point screen is distinct from robust interval dominance and from optimality within each policy's feasible set. No unseen point, continuous surface, interpolated heatmap or unperformed experiment is presented as a result.
+Future studies should assess the repeatability of the method-specific root-time response, examine formulations or decomposition strategies that reduce the extensive-form memory burden, and evaluate service, export and capacity scenarios against an explicitly frozen effective baseline. These investigations extend the closed MVP2 assessment and require separate experimental protocols. Agricultural improvement should be measured through admissible investment and operating plans, domestic service and physical exceedances alongside economic cost.
+
+
+Repeat the h400 thread grid under comparable conditions to quantify
+variability in time, attainment and memory headroom. Progression to h500
+depends on a separate resource qualification. Retain the matrix,
+stopping, timing and memory identities needed for each comparison, as
+specified in Appendix C.
+
+A separate planning study could test calibrated costs and service
+requirements. That comparison would evaluate how the resulting
+investments change relative to the present plans.
+
+The next chronological experiments extend the qualified inputs to h300,
+then h400 and h500. We will compare representative controls and a neutral
+reference with recorded quality and resource limits. The paired evidence
+will support judgments about scale, service and investment under the revised
+formulation. Section~\ref{mvp3-scale-results} and Appendix G provide the
+results locations for these experiments.
+
+\section{Reproducibility and
+availability}\label{reproducibility-and-availability}
+
+The accompanying separate supplement retains Appendices A--F from PR157
+and adds Appendix G with the chronological equations, agricultural accounts,
+policy screens and run records. The A1--A5 tables identify the original
+validated vectors and contain the numerical envelopes behind the figures.
+The retained workbook, registry, routing and solver records identify the
+scope of the executable experiments.
+
+The source code, experiment definitions and numerical records are
+available in
+\href{https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic}{GitHub
+repository}. Each experimental record identifies the source version,
+input, warehouse population, settings, decisions and original
+validation. A later integrity check does not change the identities of
+the executed software or its results.
+
+The article and supplementary material are written in Quarto\footnote{\url{https://quarto.org/}}
+and can be rendered without an optimizer or HPC credentials. Appendix A
+presents the literature review; Appendix B explains AI-assisted research
+and verification; Appendix C describes the Python implementations,
+independent validation and GAMS\footnote{\url{https://www.gams.com/products/solvers/}}
+translation; Appendix D specifies input data and effective parameters.
+GAMS compilation and numerical parity have not been verified. The Python
+results therefore do not constitute numerical validation of that
+translation.
+
+The supplementary material is accessible as
+\href{https://unb-lamfo-or-ai-hpc.github.io/model-agrologistic/supplementary-review.html}{HTML}
+and
+\href{https://unb-lamfo-or-ai-hpc.github.io/model-agrologistic/supplementary-review.pdf}{PDF}.
+Exact source snapshots and data identities are given in the linked
+repository.
+
+The editable
+\href{https://unb-lamfo-or-ai-hpc.github.io/model-agrologistic/index.tex}{article
+TeX} and
+\href{https://unb-lamfo-or-ai-hpc.github.io/model-agrologistic/supplementary-review.tex}{appendix
+TeX} are generated from the Quarto sources. Their figures, bibliography,
+class files and notices accompany the
+\href{https://unb-lamfo-or-ai-hpc.github.io/model-agrologistic/editable-sources.zip}{complete
+editable project}. The individual TeX downloads are intended for
+editing; compilation requires those accompanying dependencies.
+
+\subsection{Data availability}\label{data-availability}
+
+The research dataset is publicly available in Zenodo, version 0.2.0
+\citep{celestino2026dataset}, at
+\href{https://doi.org/10.5281/zenodo.22751909}{10.5281/zenodo.22751909}.
+The
+\href{https://zenodo.org/records/22751909/files/agrologistic-v020-inputs.zip?download=1}{processed
+input archive} contains the four effective workbooks. Appendix D lists
+the exact members and checksums for h215, h300, h400 and h500.
+Appendices D and E identify the decision vectors and flow-distance
+companions and explain how to access them. OpenStreetMap derivatives
+retain ODbL terms, and project-authored code is MIT. File-level access
+and redistribution conditions are recorded in the dataset inventories.
 
 \section{Acknowledgements}\label{acknowledgements}
 
@@ -861,7 +2998,7 @@ for scientific claims and the article.
 \section{References}\label{references}
 
 \renewcommand{\bibsection}{}
-\bibliography{references.bib}
+\bibliography{references}
 
 
 

@@ -1,25 +1,43 @@
 {
-  "schema": "pr157-protected-prefix-v1",
-  "date": "2026-12-04",
-  "original_source_sha256": "c80c04f711ff83a4bb3f757b76cfff1188a772a2df0535674d4036084c52d768",
+  "schema": "mvp3-pr157-restoration-v2",
+  "date": "2026-12-05",
+  "original_article_sha256": "f2bae48b4784a3603e76b068fa87e12023ca4054acc1614a4c63051f7b9c3793",
+  "original_supplement_sha256": "177dc7ccc8c7f57f8675385a237382858c2e0b8d15aff1e107ee86d3a48413a3",
   "protected_prefix_bytes": 32417,
   "protected_prefix_sha256": "d3c2e166f0e98692dbcced72fe7e308ecc90926702b856e2312cc68261ca5ea1",
-  "derivative_prefix_sha256": "d3c2e166f0e98692dbcced72fe7e308ecc90926702b856e2312cc68261ca5ea1",
-  "protected": [
-    "title",
-    "abstract",
-    "Introduction",
-    "research question",
-    "objectives",
-    "Related Work"
-  ],
-  "first_authorized_change": "Materials and methods",
-  "original_pdf_sha256": "f2bae48b4784a3603e76b068fa87e12023ca4054acc1614a4c63051f7b9c3793",
-  "original_pdf_pages": 36,
-  "originals_overwritten": false,
-  "new_pdf_compiled": true,
-  "publication_authorized": false,
-  "local_review_pdf_sha256": "3748ff480e14240a19b7d40280d210f36b8546863bac53c4693a29a7eaa771b3",
-  "local_review_pdf": "C:\\Users\\cvict\\.codex\\worktrees\\agro-mvp3-s1-native\\agro-gurobi-20261112\\output\\pdf\\Agrologistic_MVP3_EN_author_review_20261204.pdf",
-  "local_review_only": true
+  "restored_article_source_lines": 2673,
+  "original_supplement_pages_retained": 81,
+  "original_supplement_page_text_and_render_match": true,
+  "appendix_a_source_sha256": "859dc52b64b6bcf471f7616182d8cadf2b693dbfd19ad4b9248637b5c231b3ed",
+  "article_pages": 42,
+  "supplement_pages": 87,
+  "observed_attempts": 17,
+  "accepted_vectors": 16,
+  "future_population_results": {
+    "h300": "pending",
+    "h400": "pending",
+    "h500": "pending"
+  },
+  "review_deliverables": {
+    "article": {
+      "name": "Artigo-MVP3-EN-base-PR157-20261205.pdf",
+      "sha256": "6c25406a6a7ae19cd03e20aba3b8fa7f7c7691ce30aa50cf669326955727c437"
+    },
+    "supplement": {
+      "name": "Apendices-MVP3-EN-base-PR157-20261205.pdf",
+      "sha256": "7671c6212e803eb89830fcf475c4635ee10067c2d427ce6c6b61617cec78218e"
+    }
+  },
+  "sources": {
+    "main.tex": "30a14c5afc3dd3c14c6c9b2433ba0aa6e643d8fdbad5bd39111b7d446185c266",
+    "supplement.tex": "b5c79b20357c77a13640872582eaa21dff780dad14fba7808c8d448251e0d403",
+    "mvp3-methods.tex": "8cdc44447fff232fc78c8543579d55784eeaa440211fba2bac13f19be7544eeb",
+    "mvp3-results.tex": "1c67752763e3a5d9a0cc0bf2ef2a10565d534a619bf68355f93a893096fd26d4",
+    "mvp3-discussion.tex": "a416aece1b4dc628b3ad67d4205894db311ad2656dc842e836a5adce1df381c6",
+    "mvp3-supplement.tex": "ea0f216250cab77c1c459e63fa05bcb9d0979c9f51e905a8160e7cc164bfb6fe",
+    "mvp3-resource-tables.tex": "f32c4fa2535b3a54825e15b80f96a6cd8c787d6e600579fdbcebd36b10a7da01"
+  },
+  "resources_csv_sha256": "53de72eafac471ec38c6253b3386d0c85e13c4411be30f15255669e33c207ea1",
+  "slide_revision_requested": false,
+  "publication_authorized": false
 }

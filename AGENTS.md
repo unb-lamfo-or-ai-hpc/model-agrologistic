@@ -1,4 +1,17 @@
-## Latest integration mandate — 4 December 2026
+## Current: PR157 restoration and chronological scale plan — 5 December 2026
+
+Read docs/checkpoints/20261205_pr157_restored_resources_and_scale_plan.md
+and docs/mvp3_integral_plan_20261205.md. The author requested a full article
+and separate supplement based on PR157. Keep the 32,417-byte protected
+article prefix and all original text, tables, figures and maps. Preserve
+Appendices A–F and add the chronological evidence in Appendix G. Use the
+restoration assembler. The Spanish presentation is out of scope.
+The h215 resource review includes 16 accepted vectors and the retained
+STO/K2 memory failure, with archived gap milestones and phase coverage.
+h300, h400 and h500 have pending MVP3 results. Keep earlier PR157 results
+historical. The author controls scientific CLI execution and merge.
+
+## Historical integration mandate — 4 December 2026
 
 Researcher now requests preparing ALL open PRs for develop. Live inventory
 contains only PR169. This permits marking it Ready for review after exact-head

@@ -19,6 +19,8 @@ def sha(raw):
 
 
 def main():
+    if (TARGET / "mvp3-methods.tex").exists():
+        raise SystemExit("The full PR157 revision now uses scripts/assemble_mvp3_editorial.py.")
     parser = argparse.ArgumentParser()
     parser.add_argument("--review-pdf", type=Path)
     args = parser.parse_args()

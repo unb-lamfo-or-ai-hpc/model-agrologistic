@@ -1,0 +1,114 @@
+\subsection{Chronological policy experiments in MVP3}
+\label{mvp3-methods}
+
+The scalability experiments in this study establish how the warehouse
+network grows and where computational limits arise. The chronological
+experiments extend that design by asking how investment opportunities,
+domestic service requirements and export limits change the movement of grain.
+The formulations and computational protocols described above identify the
+PR157 reference experiments. The following specifications govern the new
+MVP3 experiments. This distinction also applies to the corresponding results
+and geographic exhibits.
+
+The initial population comprises 146 existing warehouses and 69 candidate
+sites, 37 production origins, 27 domestic destinations and ten export
+destinations. Soybean and maize move through the directed warehouse network
+from January 2021 to December 2025. We retain the selected OSRM arcs and
+effective v2 coefficients. We order the 60 months before constructing the
+matrix and recompute the cumulative availability bounds on that calendar.
+The balances carry inventories from one month to the next, so a later harvest
+can serve demand only from its own period onward. The deterministic model
+uses one realization. In the stochastic model, nine equally weighted
+scenarios share their investment decisions and have separate operational
+decisions.
+
+The three physical capacity rows bound stock, receipts and shipments at each
+warehouse in every period and scenario. An opened candidate can operate
+through positive installed static capacity. Positive capacity is therefore
+reported separately from the opening indicator. An existing site can expand
+or convert eligible handling capacity to bulk operation under the original
+exclusion rule. For the daily factor regime, adding one tonne of static
+capacity adds 0.2 tonnes per day to each handling rate. Bulk conversion adds
+one tonne per day per unit of the conversion amount. The model uses 30 days
+per period to convert the handling rates. Appendix C gives the balance,
+activation and availability rows.
+
+The objective adds four explicit charges to the cost of investment, freight
+and storage. In both modes it takes the form
+\[
+Z=C_{\mathrm{econ}}+
+\lambda_D\mathbb{E}[Q_D]+\lambda_K\mathbb{E}[Q_K]
++\lambda_R\mathbb{E}[Q_R]+\lambda_H\mathbb{E}[Q_H].
+\]
+The expectation reduces to the one realization in the deterministic model.
+The shortage coefficient is BRL 90,000 per tonne. Each capacity coefficient
+is BRL 45,000 per unit, with tonnes for reception ($Q_R$) and shipping
+($Q_H$), and tonne-periods for static excess ($Q_K$). We sum monetary values and report
+their physical quantities separately. For example, an additional delivery
+that requires one tonne beyond both the receipt and shipping capacities
+incurs BRL 90,000 in handling penalties before freight and storage. Its
+economic comparison therefore depends on the full feasible adjustment and
+on the shortage it avoids.
+
+For each product and scenario, the service floor $\beta$ requires cumulative
+domestic deliveries to reach at least $\beta$ times cumulative domestic
+demand. The export ceiling $\alpha$ limits exports to $\alpha$ times the
+exogenous supply of that product over the horizon, alongside the original
+destination-period limits. Investment factor $K$ multiplies the candidate
+installation and existing expansion ceilings once. Installed tonnes,
+initial capacities, unit prices and the bulk conversion ceilings retain
+their own definitions.
+
+We first evaluate the neutral policy P0 at successive integer levels of $K$
+in each mode. A reference qualifies when its full vector passes independent
+validation and each of the four accumulated penalty quantities is within
+the zero threshold in every scenario. For an accumulated quantity this
+threshold is $10^{-5}/(1-10^{-8})$ in its original unit. P1 and P2 ask a
+different question: whether $K=1$ can meet service floors of 90\% and 95\%,
+respectively, with penalized emergency capacity available and the export
+ceiling disabled. P3 and P4 apply export ceilings of 60\% and 50\% at the
+selected reference $K$, with the service floor disabled. The combined
+profiles P5--P8 pair those ceilings with both floors. When a validated
+ceiling-only vector also meets the additional floor, its objective and the
+lower bound of the broader problem provide a feasible witness and bound for
+the combined profile. We count the reused vector once.
+
+Each experiment uses native Gurobi 14 on CPUs with automatic algorithm and
+thread selection and an eight-hour native time limit. We retain build,
+optimization and validation times, allocation records, available memory
+measurements and native status, bounds and gaps. A time limit with a
+validated incumbent contributes that plan at its observed quality. A return
+without a usable incumbent leaves the physical and economic results
+unobserved. The checks reconstruct costs, flows and all policy rows in
+original units. The gap refers to the scalar objective $Z$.
+The four time-to-quality thresholds are 10\%, 5\%, 1\% and 0.01\%.
+For the completed campaign we recover the first certifying progress row
+at each threshold, taking account of rounding in the displayed gap. When
+only the terminal certificate resolves a threshold, we report its
+native runtime as an upper observation. We report elapsed seconds from
+the start of the optimizer, and record application and Slurm clocks
+separately. The allocation count, optimizer thread declaration and barrier
+thread declaration describe different quantities. The solver memory
+attribute and Slurm step MaxRSS also have distinct coverage.
+
+We compare validated plans along three coordinates: economic cost, domestic
+service and the monetary sum of the three capacity penalties. Aggregate
+stochastic service is expected delivery divided by expected demand. The
+minimum product/scenario service accompanies this ratio. Before comparing
+plans, we check that each satisfies the target policy at a common investment
+ceiling, keeping its original $K$ visible. We compare the worst coordinate
+of one plan with the best of the other using reconstruction intervals.
+Dominance requires an improvement in at least one dimension and no
+deterioration in the others. The resulting evidence concerns the observed
+menu for each mode and policy. Appendix G gives the interval construction
+and the full interpretation of these comparisons.
+
+The larger populations follow the order h300, h400 and h500. We will retain
+a neutral reference and select policy contrasts for their physical or
+economic interpretation within each mode. For each population we will
+qualify the input membership, network, calendar, model and resource budget
+before execution. The change in attainable service, investment and cost
+will be evaluated alongside matrix size, time, memory and solution quality.
+An unavailable larger deterministic instance requires its own input and
+construction qualification. The comparison will retain unsuccessful and
+censored attempts with their original outcomes.
