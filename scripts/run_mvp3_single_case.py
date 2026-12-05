@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib.metadata
 import json
 import os
@@ -16,6 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 ACK = "MVP3_ONE_SCIENTIFIC_CASE"
 WALL_SECONDS = 43140
+STO_K2_EFFECTIVE_SHA256 = "951ee1310f4b09dae80d643b3e27726953a55a1b398a4a07067799407a1dd4d1"
+STO_K1_LEDGER_SHA256 = "94627fd7ea218d55e507a9b7c03c08159d4bdd7adaad908d62a5d34e5215a0b0"
+STO_K1_SOURCE_SHA256 = "6426d1b705872d148955839005d95f4aff06b6d6992d1e435fe2e252474afe7b"
 
 
 def write(path, value):
@@ -47,9 +51,36 @@ def case_state(request):
     previous = request.get("previous_ledger")
     if request["K"] != 1 and previous is None:
         raise ValueError("K2..6 require this mode's preceding result ledger.")
+    if request.get("sto_k2_replication"):
+        if (
+            (request["population"], request["mode"], request["K"]) != (215, "sto", 2)
+            or request["expected_effective_input_sha256"] != STO_K2_EFFECTIVE_SHA256
+            or request["resource_telemetry"] is not True
+        ):
+            raise ValueError("The replication is scoped to the pinned h215 STO/P0/K2 case.")
+        return historical_sto_k1_state(previous)
     state = read(previous) if previous else initial_state()
     if next_K(state, request["mode"]) != request["K"]:
         raise ValueError("Not the next active K; satisfied/held/exhausted modes cannot run.")
+    return state
+
+
+def historical_sto_k1_state(path):
+    from src.logic.mathematical_contract import canonical_hash
+
+    raw = Path(path).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != STO_K1_LEDGER_SHA256:
+        raise ValueError("Replication requires the original STO/P0/K1 ledger bytes.")
+    state = json.loads(raw)
+    payload = {key: value for key, value in state.items() if key != "sha256"}
+    sto = state["modes"]["sto"]
+    if (
+        canonical_hash(payload) != state["sha256"]
+        or state["source_sha256"] != STO_K1_SOURCE_SHA256
+        or state["execution_authorized"] is not False
+        or (sto["status"], sto["next_K"], sto["K_ref"]) != ("active", 2, None)
+    ):
+        raise ValueError("Historical STO/P0/K1 ledger seal or decision differs.")
     return state
 
 
@@ -113,14 +144,27 @@ def solve_case(output, request):
     result = solve_model_gurobipy(
         data, cfg, solver, native_phase_hook=lambda phase, *_: event(output, phase))
     result.metadata["mvp3_chronology"] = chronology
-    phase("ledger")
-    # The native entry has already validated these exact, unmodified vectors.
-    ledger = record_result(state, data, cfg, result, revalidate=False)
+    ledger = None
+    if not request.get("sto_k2_replication"):
+        phase("ledger")
+        # The native entry has already validated these exact, unmodified vectors.
+        ledger = record_result(state, data, cfg, result, revalidate=False)
     phase("write_outputs")
     # Avoid deepcopying millions of flow records merely to serialize the result.
     write(output / "result.json", {field.name: getattr(result, field.name)
                                    for field in fields(result)})
-    write(output / "ledger.json", ledger)
+    if ledger is not None:
+        write(output / "ledger.json", ledger)
+    else:
+        write(output / "replication.json", {
+            "historical_sto_k1_job": 2305292,
+            "historical_ledger_file_sha256": STO_K1_LEDGER_SHA256,
+            "historical_ledger_source_sha256": state["source_sha256"],
+            "replicated_sto_k2_job": 2306130,
+            "replication_source_sha256": request["source_sha256"],
+            "effective_input_sha256": extension["effective_input_sha256"],
+            "reference_search_updated": False,
+        })
     validation = result.metadata["effective_validation"]
     write(output / "summary.json", {
         "mode": cfg.mode, "profile": "P0", "K": request["K"],
@@ -131,7 +175,7 @@ def solve_case(output, request):
         "objective_bound": result.metadata.get("objective_bound"),
         "independent_validation": validation["status"],
         "satisfactory": validation.get("s1i_zero_penalties", {}).get("satisfactory", False),
-        "continuation": ledger["modes"][cfg.mode],
+        "continuation": ledger["modes"][cfg.mode] if ledger is not None else None,
         "wall_seconds": time.monotonic()-started,
         "new_case_automatically_launched": False,
     })
@@ -163,6 +207,7 @@ def run(args):
                "affinity_cpus": len(os.sched_getaffinity(0)),
                "native_time_limit_seconds": 28800, "wall_limit_seconds": WALL_SECONDS,
                "resource_telemetry": getattr(args, "resource_telemetry", False),
+               "sto_k2_replication": getattr(args, "sto_k2_replication", False),
                "expected_effective_input_sha256": getattr(
                    args, "expected_effective_input_sha256", None
                )}
@@ -205,11 +250,23 @@ def main():
     command.add_argument("--K", type=int, choices=range(1, 7), default=1)
     command.add_argument("--previous-ledger", type=Path)
     command.add_argument("--resource-telemetry", action="store_true")
+    command.add_argument("--sto-k2-replication", action="store_true")
     command.add_argument("--expected-effective-input-sha256")
     command.add_argument("--ack", required=True)
+    check = commands.add_parser("check-sto-k2-replication")
+    check.add_argument("--previous-ledger", required=True, type=Path)
     worker = commands.add_parser("_solve", help=argparse.SUPPRESS)
     worker.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if args.action == "check-sto-k2-replication":
+        case_state({
+            "population": 215, "mode": "sto", "K": 2,
+            "expected_effective_input_sha256": STO_K2_EFFECTIVE_SHA256,
+            "previous_ledger": args.previous_ledger,
+            "resource_telemetry": True, "sto_k2_replication": True,
+        })
+        print("STO_K2_REPLICATION_CHECKED; ORIGINAL_K1_LEDGER; NO_SOLVER")
+        return 0
     try:
         if args.action == "_solve":
             try:

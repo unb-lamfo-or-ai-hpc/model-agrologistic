@@ -10,14 +10,18 @@ de escala usa K=4 e as referências P0 já apuradas continuam encerradas.
 O pacote contém apenas código. No NPAD ele usa o bundle v2 e o ledger K1
 já existentes. O script confere os hashes desses artefatos e exige que
 o caso derivado tenha o mesmo hash de entrada matemática do job 2306130.
-O hash de código é novo por causa da instrumentação. Mantêm-se 384 GiB,
+O pacote v1 verificou os hashes no NPAD e parou no pré-check por comparar
+o código atual com o selo do ledger histórico. O v2 valida esse ledger
+contra os bytes e a versão originais. Ele registra a proveniência da
+réplica em `replication.json`, sem reemitir o ledger ou alterar a busca
+de referência. Mantêm-se 384 GiB,
 `intel-512`, 32 CPUs, seleção automática de método e threads, prazo de
 8 h nativas e alocação de 12 h. O comando reserva a saída da nova tentativa.
 
 ## 1. Transferência manual e verificação
 
-Pelo MobaXterm, envie `mvp3-sto-k2-telemetry-source-20261205-v1.zip` e
-`mvp3-sto-k2-telemetry-source-20261205-v1.zip.sha256` à pasta do projeto.
+Pelo MobaXterm, envie `mvp3-sto-k2-telemetry-source-20261205-v2.zip` e
+`mvp3-sto-k2-telemetry-source-20261205-v2.zip.sha256` à pasta do projeto.
 Execute o bloco abaixo uma vez no terminal do NPAD.
 
 ```bash
@@ -25,7 +29,7 @@ Execute o bloco abaixo uma vez no terminal do NPAD.
 set -euo pipefail
 umask 077
 cd /home/vrrcelestino/model-agrologistic-mvp30
-name=mvp3-sto-k2-telemetry-source-20261205-v1
+name=mvp3-sto-k2-telemetry-source-20261205-v2
 sha256sum -c "$name.zip.sha256"
 mkdir "$name"
 unzip -q "$name.zip" -d "$name"
@@ -36,7 +40,7 @@ bash "$name/scripts/npad_mvp3_sto_k2_telemetry.sh" check
 ## 2. Execução manual do único job
 
 ```bash
-bash /home/vrrcelestino/model-agrologistic-mvp30/mvp3-sto-k2-telemetry-source-20261205-v1/scripts/npad_mvp3_sto_k2_telemetry.sh submit
+bash /home/vrrcelestino/model-agrologistic-mvp30/mvp3-sto-k2-telemetry-source-20261205-v2/scripts/npad_mvp3_sto_k2_telemetry.sh submit
 ```
 
 O subcomando gera um recibo novo. A alocação efetiva é do usuário
@@ -45,19 +49,19 @@ O subcomando gera um recibo novo. A alocação efetiva é do usuário
 ## 3. Acompanhamento e coleta manual
 
 ```bash
-S=/home/vrrcelestino/model-agrologistic-mvp30/mvp3-sto-k2-telemetry-source-20261205-v1/scripts/npad_mvp3_sto_k2_telemetry.sh
+S=/home/vrrcelestino/model-agrologistic-mvp30/mvp3-sto-k2-telemetry-source-20261205-v2/scripts/npad_mvp3_sto_k2_telemetry.sh
 bash "$S" status
 bash "$S" collect
 ```
 
 Use `collect` em estado terminal. Baixe pelo MobaXterm o TGZ identificado
 no SHA-256. O pacote de retorno inclui os dados parciais se houver falha.
-O ledger da nova tentativa serve para rastreabilidade da réplica.
+O arquivo `replication.json` identifica o ledger histórico e o caso repetido.
 
 ## Leitura da telemetria
 
 - O relógio monotônico do processo registra carregamento, preparação,
-  construção, otimização, extração, validação independente, ledger e
+  construção, otimização, extração, validação independente e
   gravação. O arquivo de amostras informa intervalos de 5 s e amostras
   nas transições. Os máximos observados são acompanhados da contagem por
   fase. Uma fase interrompida tem duração final desconhecida.

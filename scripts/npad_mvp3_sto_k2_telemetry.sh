@@ -10,13 +10,13 @@
 #SBATCH --time=12:00:00
 #SBATCH --no-requeue
 #SBATCH --chdir=/home/vrrcelestino/model-agrologistic-mvp30
-#SBATCH --output=/home/vrrcelestino/model-agrologistic-mvp30/mvp3-sto-k2-telemetry-r2-20261205/slurm-%j.out
-#SBATCH --error=/home/vrrcelestino/model-agrologistic-mvp30/mvp3-sto-k2-telemetry-r2-20261205/slurm-%j.err
+#SBATCH --output=/home/vrrcelestino/model-agrologistic-mvp30/mvp3-sto-k2-telemetry-r2-20261205-v2/slurm-%j.out
+#SBATCH --error=/home/vrrcelestino/model-agrologistic-mvp30/mvp3-sto-k2-telemetry-r2-20261205-v2/slurm-%j.err
 set -euo pipefail
 umask 077
 BASE=/home/vrrcelestino/model-agrologistic-mvp30
-STAGE="$BASE/mvp3-sto-k2-telemetry-source-20261205-v1"
-RUN="$BASE/mvp3-sto-k2-telemetry-r2-20261205"
+STAGE="$BASE/mvp3-sto-k2-telemetry-source-20261205-v2"
+RUN="$BASE/mvp3-sto-k2-telemetry-r2-20261205-v2"
 BUNDLE="$BASE/mvp3-single-case-20261201-v2/inputs/normalized-v2"
 PREVIOUS="$BASE/mvp3-results-20261201-v2/P0-sto-K1/ledger.json"
 PY=/home/vrrcelestino/venv313_g14/bin/python
@@ -27,16 +27,10 @@ test "$(id -un)" = vrrcelestino
 check() {
     (cd "$STAGE" && sha256sum -c SOURCE.sha256)
     printf '%s  %s\n' \
-        4889bfee9928c86d91319edbbfca46c6be847f45898cae40f62f9b17c3861354 "$BUNDLE/manifest.json" \
-        94627fd7ea218d55e507a9b7c03c08159d4bdd7adaad908d62a5d34e5215a0b0 "$PREVIOUS" |
+        4889bfee9928c86d91319edbbfca46c6be847f45898cae40f62f9b17c3861354 "$BUNDLE/manifest.json" |
         sha256sum -c -
-    "$PY" -X utf8 -I -B -c '
-import sys
-sys.path.insert(0,sys.argv[1])
-from scripts.run_mvp3_single_case import case_state
-case_state({"mode":"sto","K":2,"previous_ledger":sys.argv[2]})
-print("STO_K2_REPLICATION_CHECKED; NO_SOLVER")
-' "$STAGE" "$PREVIOUS"
+    "$PY" -X utf8 -I -B "$STAGE/scripts/run_mvp3_single_case.py" \
+        check-sto-k2-replication --previous-ledger "$PREVIOUS"
 }
 
 case "${1:-}" in
@@ -64,7 +58,7 @@ case "${1:-}" in
             --bundle "$BUNDLE" --population 215 --mode sto --K 2 --previous-ledger "$PREVIOUS" \
             --expected-effective-input-sha256 "$EFFECTIVE" --output "$RUN/P0-sto-K2" \
             --license-file /home/vrrcelestino/model-agrologistic/secrets/gurobi.lic \
-            --resource-telemetry --ack MVP3_ONE_SCIENTIFIC_CASE
+            --resource-telemetry --sto-k2-replication --ack MVP3_ONE_SCIENTIFIC_CASE
         ;;
     status|collect)
         job=$(cut -d';' -f1 "$RECEIPT")
@@ -79,7 +73,7 @@ case "${1:-}" in
             COMPLETED|FAILED|TIMEOUT|OUT_OF_MEMORY|CANCELLED*|PREEMPTED|NODE_FAIL|BOOT_FAIL|DEADLINE) ;;
             *) printf 'Accounting has no terminal state: %s\n' "$state"; exit 1 ;;
         esac
-        archive="$BASE/mvp3-P0-sto-K2-telemetry-r2-terminal-$job.tgz"
+        archive="$BASE/mvp3-P0-sto-K2-telemetry-r2-v2-terminal-$job.tgz"
         if [[ -f "$archive" ]]; then sha256sum "$archive"; exit; fi
         evidence=$(mktemp -d "$RUN/collect-$job-XXXXXXXX")
         sacct -n -P -j "$job" --format="$fields" > "$evidence/accounting.txt"
