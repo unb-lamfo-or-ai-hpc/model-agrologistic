@@ -1,0 +1,76 @@
+# h215 | Repetição instrumentada de STO/P0/K2
+
+O job 2305552 atingiu o limite de memória de uma alocação de 192 GiB.
+Sua repetição 2306130, com 384 GiB, produziu um vetor aceito com gap de
+0,009205%. O MaxRSS do step foi 265,37 GiB e o pico declarado pelo Gurobi
+foi 358,10 GB decimais. A nova tentativa mede o mesmo caso e preserva
+os dois retornos e seus registros. Esta é a exceção h215/K2. A campanha
+de escala usa K=4 e as referências P0 já apuradas continuam encerradas.
+
+O pacote contém apenas código. No NPAD ele usa o bundle v2 e o ledger K1
+já existentes. O script confere os hashes desses artefatos e exige que
+o caso derivado tenha o mesmo hash de entrada matemática do job 2306130.
+O hash de código é novo por causa da instrumentação. Mantêm-se 384 GiB,
+`intel-512`, 32 CPUs, seleção automática de método e threads, prazo de
+8 h nativas e alocação de 12 h. O comando reserva a saída da nova tentativa.
+
+## 1. Transferência manual e verificação
+
+Pelo MobaXterm, envie `mvp3-sto-k2-telemetry-source-20261205-v1.zip` e
+`mvp3-sto-k2-telemetry-source-20261205-v1.zip.sha256` à pasta do projeto.
+Execute o bloco abaixo uma vez no terminal do NPAD.
+
+```bash
+(
+set -euo pipefail
+umask 077
+cd /home/vrrcelestino/model-agrologistic-mvp30
+name=mvp3-sto-k2-telemetry-source-20261205-v1
+sha256sum -c "$name.zip.sha256"
+mkdir "$name"
+unzip -q "$name.zip" -d "$name"
+bash "$name/scripts/npad_mvp3_sto_k2_telemetry.sh" check
+)
+```
+
+## 2. Execução manual do único job
+
+```bash
+bash /home/vrrcelestino/model-agrologistic-mvp30/mvp3-sto-k2-telemetry-source-20261205-v1/scripts/npad_mvp3_sto_k2_telemetry.sh submit
+```
+
+O subcomando gera um recibo novo. A alocação efetiva é do usuário
+`vrrcelestino`. O Slurm pode mostrar a associação de conta padrão.
+
+## 3. Acompanhamento e coleta manual
+
+```bash
+S=/home/vrrcelestino/model-agrologistic-mvp30/mvp3-sto-k2-telemetry-source-20261205-v1/scripts/npad_mvp3_sto_k2_telemetry.sh
+bash "$S" status
+bash "$S" collect
+```
+
+Use `collect` em estado terminal. Baixe pelo MobaXterm o TGZ identificado
+no SHA-256. O pacote de retorno inclui os dados parciais se houver falha.
+O ledger da nova tentativa serve para rastreabilidade da réplica.
+
+## Leitura da telemetria
+
+- O relógio monotônico do processo registra carregamento, preparação,
+  construção, otimização, extração, validação independente, ledger e
+  gravação. O arquivo de amostras informa intervalos de 5 s e amostras
+  nas transições. Os máximos observados são acompanhados da contagem por
+  fase. Uma fase interrompida tem duração final desconhecida.
+- Os eventos registram a primeira observação de 10%, 5%, 1% e 0,01% do
+  gap em atualizações de incumbente e bound e o tempo nativo correspondente.
+  `terminal_gap_threshold` fornece um limite superior de tempo observado.
+  Limiar ausente fica censurado. Validação do vetor terminal e progresso
+  do callback são evidências distintas.
+- O log fornece o teto de threads, a declaração de barreira e a contagem
+  final quando disponíveis. O monitor também registra afinidade e threads
+  do processo. Compare MaxRSS do Slurm, RSS amostrado, uso do cgroup e
+  atributos do solver nos respectivos escopos. A matriz original,
+  presolve, raiz, Work e contagens acompanham o retorno quando observados.
+- A réplica mede fases antes indisponíveis. Diferenças para 2306130 podem
+  refletir o nó, a busca ou o custo de observação. Use as métricas
+  comuns para comparação e identifique os campos inéditos como tal.

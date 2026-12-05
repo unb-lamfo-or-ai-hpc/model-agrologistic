@@ -51,9 +51,14 @@ PROGRESS_FIELDS = (
     "iterations",
     "nodes",
     "solver_memory_bytes",
+    "solver_peak_memory_bytes",
     "status",
     "python_index_entries",
+    "native_seconds",
+    "work",
+    "gap_threshold",
 )
+GAP_THRESHOLDS = (0.10, 0.05, 0.01, 0.0001)
 
 
 def _json(path, value):
@@ -182,7 +187,7 @@ def process_observation(pid=None, proc_root=Path("/proc")):
 class ResourceSession:
     """Bounded, streamed evidence; exclusive directory prevents historical overwrite."""
 
-    def __init__(self, directory, config, *, probe=process_observation):
+    def __init__(self, directory, config, *, probe=process_observation, native_quality=False):
         self.directory = Path(directory)
         self.directory.mkdir(parents=True, exist_ok=False)
         self.config, self.probe = config, probe
@@ -194,6 +199,8 @@ class ResourceSession:
         self.dropped = {"resource": 0, "progress": 0}
         self.overhead_seconds = 0.0
         self.last_solver_sample = -math.inf
+        self.pending_gaps = list(GAP_THRESHOLDS) if native_quality else []
+        self.native_quality = native_quality
         self.matrices, self.errors = [], []
         self.files, self.writers = {}, {}
         for kind, name, fields in (
@@ -269,11 +276,12 @@ class ResourceSession:
 
     def sample(self):
         started = perf_counter()
+        phase_name = self.phase_name
         try:
             row = self.probe()
             self._write(
                 "resource",
-                {"elapsed_seconds": perf_counter() - self.started, "phase": self.phase_name, **row},
+                {"elapsed_seconds": started - self.started, "phase": phase_name, **row},
             )
         except Exception as exc:
             with self.lock:
@@ -298,9 +306,25 @@ class ResourceSession:
         )
 
     def phase(self, name):
+        if self.native_quality:
+            self.sample()
         self.phase_name = name
         self.event("phase_boundary")
         self.sample()
+
+    def observe_gap(self, origin, *, incumbent, bound, native_seconds, work=None):
+        from src.logic.optimization import scalar_mip_gap
+
+        incumbent, bound = _number(incumbent), _number(bound)
+        gap = scalar_mip_gap(incumbent, bound)
+        if gap is None:
+            return
+        while self.pending_gaps and gap <= self.pending_gaps[0]:
+            self.event(
+                origin, incumbent=incumbent, bound=bound, mip_gap=gap,
+                native_seconds=native_seconds, work=work,
+                gap_threshold=self.pending_gaps.pop(0),
+            )
 
     def matrix(self, scope, **values):
         if len(self.matrices) < 100:
@@ -407,6 +431,22 @@ def gurobi_message(model, where, callback, session=None):
     if session is None:
         return
     if where != getattr(callback, "MESSAGE", None):
+        def query(name):
+            try:
+                return _number(model.cbGet(getattr(callback, name)))
+            except Exception:
+                return None
+
+        if session.pending_gaps and where in (callback.MIP, callback.MIPSOL):
+            prefix = "MIP" if where == callback.MIP else "MIPSOL"
+            incumbent = query(prefix + "_OBJBST")
+            if prefix == "MIPSOL":
+                offered = query("MIPSOL_OBJ")
+                incumbent = min((v for v in (incumbent, offered) if v is not None), default=None)
+            session.observe_gap(
+                prefix + "_gap_threshold", incumbent=incumbent,
+                bound=query(prefix + "_OBJBND"), native_seconds=query("RUNTIME"),
+            )
         now = perf_counter()
         if now - session.last_solver_sample < session.config.resource_sample_seconds:
             return
@@ -422,13 +462,9 @@ def gurobi_message(model, where, callback, session=None):
             return
         session.last_solver_sample = now
 
-        def query(name):
-            try:
-                return _number(model.cbGet(getattr(callback, name)))
-            except Exception:
-                return None
-
         values = {"solver_memory_bytes": query("MEMUSED")}
+        if session.native_quality:
+            values.update(native_seconds=query("RUNTIME"), work=query("WORK"))
         if values["solver_memory_bytes"] is not None:
             values["solver_memory_bytes"] *= 1e9  # Gurobi decimal GB, not process RSS.
         if kind == "MIP":

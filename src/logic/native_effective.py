@@ -212,6 +212,9 @@ def finish_effective_result(context, result):
     """Validate original-unit decisions against the original DET or STO seal."""
     from src.logic.effective_policy_validation import validate_effective_solution
     from src.logic.mvp3_s1i import verify_identity
+    from src.logic.resource_telemetry import phase
+
+    phase("independent_validation")
 
     data, config = context.data, context.config
     coverage = dense_vector_coverage(data, config, result)

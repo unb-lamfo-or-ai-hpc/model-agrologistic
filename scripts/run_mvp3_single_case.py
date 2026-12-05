@@ -57,24 +57,51 @@ def solve(output):
     """Only the owned child imports the native solver; license is child-local."""
     require_compute()
     request = read(output / "request.json")
+    if not request.get("resource_telemetry"):
+        return solve_case(output, request)
+    from src.logic.model_config import SolverConfig
+    from src.logic.resource_telemetry import CURRENT, ResourceSession
+
+    session = ResourceSession(
+        output / "resources", SolverConfig(resource_max_samples=20000), native_quality=True,
+    )
+    token = CURRENT.set(session)
+    try:
+        solve_case(output, request)
+    except Exception as exc:
+        session.finish("failed", exception=type(exc).__name__)
+        raise
+    else:
+        session.finish("completed")
+    finally:
+        CURRENT.reset(token)
+
+
+def solve_case(output, request):
     from src.logic.effective_baseline import load_bundle
     from src.logic.mvp3_chronology import chronological_baseline, require_calendar_order
     from src.logic.mvp3_s1i import KEY, prepare_case, record_result
     from src.logic.native_effective import reference_solver_config
     from src.logic.optimization_gurobipy import solve_model_gurobipy
     from src.logic.parametric_scenarios import source_identity
+    from src.logic.resource_telemetry import phase
 
     if source_identity() != request["source_sha256"]:
         raise ValueError("Source changed after the manual start.")
     state = case_state(request)
+    phase("load_inputs")
     event(output, "load_inputs")
     baseline, cfg = load_bundle(request["bundle"], request["population"], request["mode"])
+    phase("derive_case")
     baseline, chronology = chronological_baseline(baseline, cfg)
     write(output / "chronology.json", chronology)
     event(output, "derive_case")
     data = prepare_case(baseline, cfg, K=request["K"], profile="P0")
     require_calendar_order(data)
     extension = data.metadata[KEY]
+    expected = request.get("expected_effective_input_sha256")
+    if expected is not None and extension["effective_input_sha256"] != expected:
+        raise ValueError("Derived model input differs from the comparison case.")
     previous_input = state["modes"][cfg.mode]["baseline_input_sha256"]
     if previous_input is not None and previous_input != extension["source_input_sha256"]:
         raise ValueError("Baseline changed between K levels.")
@@ -82,11 +109,14 @@ def solve(output):
     write(output / "case.json", {"case": extension, "model_config": asdict(cfg),
                                  "solver_config": asdict(solver)})
     started = time.monotonic()
+    phase("native_setup")
     result = solve_model_gurobipy(
         data, cfg, solver, native_phase_hook=lambda phase, *_: event(output, phase))
     result.metadata["mvp3_chronology"] = chronology
+    phase("ledger")
     # The native entry has already validated these exact, unmodified vectors.
     ledger = record_result(state, data, cfg, result, revalidate=False)
+    phase("write_outputs")
     # Avoid deepcopying millions of flow records merely to serialize the result.
     write(output / "result.json", {field.name: getattr(result, field.name)
                                    for field in fields(result)})
@@ -106,6 +136,7 @@ def solve(output):
         "new_case_automatically_launched": False,
     })
     event(output, "collected")
+    phase("outputs_written")
 
 
 def run(args):
@@ -130,7 +161,9 @@ def run(args):
                "allocation": {k: os.environ.get(k) for k in (
                    "SLURM_JOB_ID", "SLURM_STEP_ID", "SLURM_CPUS_PER_TASK", "SLURM_JOB_NODELIST")},
                "affinity_cpus": len(os.sched_getaffinity(0)),
-               "native_time_limit_seconds": 28800, "wall_limit_seconds": WALL_SECONDS}
+               "native_time_limit_seconds": 28800, "wall_limit_seconds": WALL_SECONDS,
+               "resource_telemetry": getattr(args, "resource_telemetry", False),
+               "expected_effective_input_sha256": getattr(args, "expected_effective_input_sha256", None)}
     case_state(request)
     output.mkdir(parents=True, exist_ok=False)
     write(output / "request.json", request)  # Existing output forbids another start.
@@ -169,6 +202,8 @@ def main():
     command.add_argument("--population", type=int, choices=(215,), default=215)
     command.add_argument("--K", type=int, choices=range(1, 7), default=1)
     command.add_argument("--previous-ledger", type=Path)
+    command.add_argument("--resource-telemetry", action="store_true")
+    command.add_argument("--expected-effective-input-sha256")
     command.add_argument("--ack", required=True)
     worker = commands.add_parser("_solve", help=argparse.SUPPRESS)
     worker.add_argument("--output", type=Path, required=True)
