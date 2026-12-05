@@ -163,7 +163,9 @@ def run(args):
                "affinity_cpus": len(os.sched_getaffinity(0)),
                "native_time_limit_seconds": 28800, "wall_limit_seconds": WALL_SECONDS,
                "resource_telemetry": getattr(args, "resource_telemetry", False),
-               "expected_effective_input_sha256": getattr(args, "expected_effective_input_sha256", None)}
+               "expected_effective_input_sha256": getattr(
+                   args, "expected_effective_input_sha256", None
+               )}
     case_state(request)
     output.mkdir(parents=True, exist_ok=False)
     write(output / "request.json", request)  # Existing output forbids another start.
