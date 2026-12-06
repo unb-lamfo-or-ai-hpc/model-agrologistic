@@ -82,11 +82,11 @@ apply to the represented scenarios, calendar, sites and prices.
         reproducibility,
         rb"""
 The next chronological experiments extend the qualified inputs to h300,
-then h400 and h500. We will compare representative controls and a neutral
-reference with recorded quality and resource limits. The paired evidence
-will support judgments about scale, service and investment under the revised
-formulation. Section~\ref{mvp3-scale-results} and Appendix G provide the
-results locations for these experiments.
+then h400 and h500, with a common neutral STO policy at $K=4$.
+The validated plans will support comparisons of service and investment.
+We will report computational performance separately for the Intel and
+AMD configurations. Section~\ref{mvp3-scale-results} and Appendix G
+provide the results locations for these experiments.
 """,
     )
     main_tex = main_tex.replace(

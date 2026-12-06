@@ -49,6 +49,16 @@ documentos em conjunto à medida que os experimentos avançarem.
 
 ## Desenho da extensão h300–h500
 
+O desenho atualizado usa uma série manual STO/P0/K4 em h300, h400 e
+h500, com dependência após o término do predecessor. A referência
+cronológica h215 STO/P0/K4 foi executada em Intel Xeon E5-2698 v3,
+com 384 GiB solicitados. A nova série usa a partição AMD `amd-3tb`,
+com 32 CPUs e pedido padrão de 960 GiB por job. População, CPU e orçamento
+de memória variam juntos na passagem de h215 para h300. O artigo reporta
+tempo, marcos de gap e memória de forma descritiva por configuração.
+Inferências de speedup, eficiência paralela e efeito isolado da escala
+exigem hardware e alocações pareados.
+
 1. Fixar a seleção por modo a partir de h215. Usar P0 como referência e
    escolher contrastes que expliquem um mecanismo de serviço, retenção ou
    excesso, considerando as relações de dominância nos menus admissíveis.

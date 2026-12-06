@@ -1337,12 +1337,23 @@ deterioration in the others. The resulting evidence concerns the observed
 menu for each mode and policy. Appendix G gives the interval construction
 and the full interpretation of these comparisons.
 
-The larger populations follow the order h300, h400 and h500. We will retain
-a neutral reference and select policy contrasts for their physical or
-economic interpretation within each mode. For each population we will
-qualify the input membership, network, calendar, model and resource budget
-before execution. The change in attainable service, investment and cost
-will be evaluated alongside matrix size, time, memory and solution quality.
+The serial scale campaign evaluates h300, h400 and h500 using the neutral
+warehouse-only STO policy at the h215 reference value $K=4$. The input
+qualification covers facility membership, the directed network, the
+calendar and the mathematical case. The chronological h215 STO/P0/K4
+reference ran on Intel Xeon E5-2698 v3 hardware with 384~GiB requested.
+The larger populations are planned on AMD nodes in the
+\texttt{amd-3tb} partition, requesting 32 CPUs and 960~GiB per job.
+The return records identify the processor, affinity, solver threads
+and effective memory limit for each attempt.
+
+Hardware and memory allocation change together with population between
+h215 and the larger cases. We therefore report runtime, time to gap and
+memory use by computing configuration. Estimating a speedup, parallel
+efficiency or the effect of population size alone on these measures
+requires runs under matched computing conditions. Agricultural
+comparisons use validated plans under the common policy, with their
+attained objective bounds and gaps.
 An unavailable larger deterministic instance requires its own input and
 construction qualification. The comparison will retain unsuccessful and
 censored attempts with their original outcomes.
@@ -2671,19 +2682,21 @@ dimensions, validated attainment of the quality target, elapsed times
 and memory alongside investment, service, exports and the four penalty
 quantities. Table~\ref{tab:mvp3-scale-pending} records the current coverage.
 Appendix G reserves the detailed case, quality and resource tables.
+Elapsed time and memory use will be reported separately for the Intel
+h215 reference and the AMD scale series at their respective allocations.
 
 \begin{table}[htbp]
 \centering\small
 \caption{Coverage of the chronological MVP3 scale campaign.}
 \label{tab:mvp3-scale-pending}
-\begin{tabular}{lll}
+\begin{tabular}{llll}
 \toprule
-Population & Candidate sites & Chronological MVP3 results\\
+Population & Candidate sites & Platform & Chronological MVP3 results\\
 \midrule
-h215 & 69 & Sixteen validated original vectors\\
-h300 & 154 & Awaiting input qualification and case selection\\
-h400 & 254 & Pending assessment of h300 evidence\\
-h500 & 354 & Pending assessment of h400 evidence\\
+h215 & 69 & Intel & Sixteen validated original vectors\\
+h300 & 154 & AMD & Input qualified, result pending\\
+h400 & 254 & AMD & Input qualified, result pending\\
+h500 & 354 & AMD & Input qualified, result pending\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -2848,9 +2861,11 @@ first-stage policy under a common scenario distribution.
 The preserved computational evidence addresses scalability under the
 original conditions. The new h215 evidence addresses agricultural
 interpretation with the chronological inputs and policy controls.
-Progression to larger populations will show which mechanisms recur and
-how the revised formulation changes resource requirements under its own
-recorded budgets.
+Progression to larger populations will show which agricultural mechanisms
+recur. The resulting computational observations describe execution under
+the recorded AMD allocations. The change in hardware and memory budget
+between these runs and h215 limits comparisons of computational
+performance across the full population range to descriptive reporting.
 
 \section{Final considerations, limitations and future
 work}\label{final-considerations-limitations-and-future-work}
@@ -2909,11 +2924,11 @@ requirements. That comparison would evaluate how the resulting
 investments change relative to the present plans.
 
 The next chronological experiments extend the qualified inputs to h300,
-then h400 and h500. We will compare representative controls and a neutral
-reference with recorded quality and resource limits. The paired evidence
-will support judgments about scale, service and investment under the revised
-formulation. Section~\ref{mvp3-scale-results} and Appendix G provide the
-results locations for these experiments.
+then h400 and h500, with a common neutral STO policy at $K=4$.
+The validated plans will support comparisons of service and investment.
+We will report computational performance separately for the Intel and
+AMD configurations. Section~\ref{mvp3-scale-results} and Appendix G
+provide the results locations for these experiments.
 
 \section{Reproducibility and
 availability}\label{reproducibility-and-availability}
