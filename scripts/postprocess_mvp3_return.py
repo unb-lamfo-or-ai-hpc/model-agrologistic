@@ -12,7 +12,10 @@ from pathlib import Path, PurePosixPath
 from tempfile import TemporaryDirectory
 
 LOGTOOLS_VERSION = "4.0.1"
-CASE_FILES = {"gurobi.log", "request.json", "summary.json", "terminal.json", "replication.json"}
+CASE_FILES = {
+    "gurobi.log", "request.json", "summary.json", "terminal.json", "replication.json",
+    "cgroup_watermark.json",
+}
 FIELDS = {
     "summary": (
         "Version", "Status", "Runtime", "Work", "Threads", "NumConstrs", "NumVars", "NumNZs",
@@ -171,6 +174,7 @@ def postprocess(args):
     )
     resources = read("resource-summary.json")
     replication = read("replication.json")
+    cgroup = read("cgroup_watermark.json")
     args.output.mkdir()
     log = files.get("gurobi.log")
     analysis = analyze_log(log, args.output) if log else None
@@ -187,6 +191,7 @@ def postprocess(args):
         "independent_validation": worker.get("independent_validation")
         if solver_summary_supported else None,
         "resource_summary": resources,
+        "cgroup_watermark": cgroup,
         "replication": replication,
         "invalid_json_members": issues,
         "logtools": analysis,
