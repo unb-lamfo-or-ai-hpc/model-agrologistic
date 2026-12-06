@@ -17,6 +17,26 @@ from scripts.run_mvp3_single_case import read, require_compute, write  # noqa: E
 
 ACK = "MVP3_STO_P0_K4_ONE_SCALE_CASE"
 WALL_SECONDS = 43140
+CPUS = 32
+
+
+def physical_cpu_subset(allowed, requested, topology=Path("/sys/devices/system/cpu")):
+    """Choose one allowed logical CPU from each physical core."""
+    selected = {}
+    for cpu in sorted(allowed):
+        info = topology / f"cpu{cpu}/topology/thread_siblings_list"
+        try:
+            core = info.read_text(encoding="ascii").strip()
+        except OSError:
+            core = ""
+        if not core:
+            if len(allowed) == requested:
+                return sorted(allowed)
+            raise ValueError("Cannot identify physical cores in the step affinity.") from None
+        selected.setdefault(core, cpu)
+        if len(selected) == requested:
+            return list(selected.values())
+    raise ValueError(f"Step exposes {len(selected)} physical cores; {requested} required.")
 
 
 def cgroup_watermark(location):
@@ -119,6 +139,13 @@ def run(args):
     source = source_identity()
     if qualification["source_sha256"] != source:
         raise ValueError("Package source differs from the prepared qualification.")
+    inherited = sorted(os.sched_getaffinity(0))
+    selected = physical_cpu_subset(inherited, args.cpus)
+    if selected != inherited:
+        os.sched_setaffinity(0, selected)
+    if sorted(os.sched_getaffinity(0)) != selected:
+        raise ValueError("Cannot enforce the requested CPU affinity within the Slurm step.")
+    print(f"MVP3_STEP_AFFINITY inherited={inherited} selected={selected}", flush=True)
     output.mkdir()
     write(output / "request.json", {
         "bundle": str(bundle), "population": args.population,
@@ -128,7 +155,8 @@ def run(args):
             "SLURM_JOB_ID", "SLURM_STEP_ID", "SLURM_CPUS_PER_TASK", "SLURM_JOB_PARTITION",
             "SLURM_JOB_NODELIST", "SLURM_MEM_PER_NODE",
         )},
-        "cpu_affinity": sorted(os.sched_getaffinity(0)),
+        "cpu_affinity_inherited": inherited,
+        "cpu_affinity": selected,
     })
     outcome = {"status": "execution_failed"}
     try:
@@ -154,6 +182,7 @@ def main():
     actions = parser.add_subparsers(dest="action", required=True)
     command = actions.add_parser("run")
     command.add_argument("--population", type=int, choices=BASELINES, required=True)
+    command.add_argument("--cpus", type=int, choices=(CPUS,), required=True)
     for key in ("bundle", "output", "license-file", "qualification"):
         command.add_argument("--" + key, type=Path, required=True)
     command.add_argument("--ack", required=True)

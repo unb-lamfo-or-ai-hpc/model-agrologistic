@@ -18,25 +18,33 @@ Ele usa o mesmo motor instrumentado da réplica h215 e o perfil de
 referência Gurobi 14, com método e threads automáticos e 8 h nativas.
 A licença é definida no ambiente desse processo filho.
 
-Cada job solicita um nó, uma tarefa, 32 CPUs, 1.536 GiB e até 12 h em
+Cada job solicita um nó, uma tarefa, 32 CPUs, 983.040 MiB (960 GiB) e até 12 h em
 `amd-3tb`. Usar a mesma classe de partição para os três casos facilita
 a comparação entre eles. O h215 de referência rodou em Intel, e essa
 diferença deve acompanhar a comparação de tempos. A memória é uma
 alocação planejada. O h500 tem cerca de 4,5 vezes as colunas de h215, e
 o controle STO/K2 de h215 chegou a 265,87 GiB de uso amostrado no cgroup.
-A relação fornece uma ordem de grandeza para planejar capacidade.
+O pedido revisado cabe no envelope solicitado pelo pesquisador. O risco
+de OOM permanece, especialmente em h500.
+
+A série v1 (2316792, 2316793 e 2316794) terminou em falha no batch
+antes do step Python. No v2, o caminho compartilhado do pacote é
+passado ao batch como argumento, inclusive quando o Slurm executa a
+cópia no spool. O step seleciona 32 CPUs dentro da máscara permitida
+pelo Slurm e registra a máscara herdada e a usada. O valor de CPUs
+da alocação Slurm permanece no retorno como uma medida distinta.
 
 ## 1. Transferir e verificar
 
-Transfira pelo MobaXterm `mvp3-sto-scale-20261206-v1.zip` e
-`mvp3-sto-scale-20261206-v1.zip.sha256` à pasta do projeto. No NPAD:
+Transfira pelo MobaXterm `mvp3-sto-scale-20261206-v2.zip` e
+`mvp3-sto-scale-20261206-v2.zip.sha256` à pasta do projeto. No NPAD:
 
 ```bash
 (
   set -euo pipefail
   umask 077
   cd /home/vrrcelestino/model-agrologistic-mvp30
-  name=mvp3-sto-scale-20261206-v1
+  name=mvp3-sto-scale-20261206-v2
   sha256sum -c "$name.zip.sha256"
   mkdir "$name"
   unzip -q "$name.zip" -d "$name"
@@ -47,11 +55,13 @@ Transfira pelo MobaXterm `mvp3-sto-scale-20261206-v1.zip` e
 ## 2. Submeter a série uma vez
 
 ```bash
-S=/home/vrrcelestino/model-agrologistic-mvp30/mvp3-sto-scale-20261206-v1/scripts/npad_mvp3_sto_scale.sh
-bash "$S" submit
+S=/home/vrrcelestino/model-agrologistic-mvp30/mvp3-sto-scale-20261206-v2/scripts/npad_mvp3_sto_scale.sh
+bash "$S" submit 983040
 ```
 
 O script confere a capacidade planejada da fila e faz um `sbatch --test-only`.
+O argumento de `submit` é o pedido de memória por nó em MiB. A partição
+permanece `amd-3tb` para as três escalas.
 Em seguida, submete h300 retido, cria h400 com `afterany:h300` e h500 com
 `afterany:h400`, confere os três recibos e libera h300. A dependência
 `afterany` permite ao próximo caso entrar na fila após qualquer estado
@@ -63,17 +73,18 @@ consulte os recibos usando `status` antes de qualquer recuperação.
 ## 3. Acompanhar
 
 ```bash
-S=/home/vrrcelestino/model-agrologistic-mvp30/mvp3-sto-scale-20261206-v1/scripts/npad_mvp3_sto_scale.sh
+S=/home/vrrcelestino/model-agrologistic-mvp30/mvp3-sto-scale-20261206-v2/scripts/npad_mvp3_sto_scale.sh
 bash "$S" status
 ```
 
-Os recibos ficam em `mvp3-sto-scale-20261206-v1-results/h300/job.txt`,
+O status usa `sacct --units=M` para conferir o pedido de memória em MiB.
+Os recibos ficam em `mvp3-sto-scale-20261206-v2-results/h300/job.txt`,
 `h400/job.txt` e `h500/job.txt` dentro do diretório de resultados.
 
 ## 4. Coletar cada retorno terminal
 
 ```bash
-S=/home/vrrcelestino/model-agrologistic-mvp30/mvp3-sto-scale-20261206-v1/scripts/npad_mvp3_sto_scale.sh
+S=/home/vrrcelestino/model-agrologistic-mvp30/mvp3-sto-scale-20261206-v2/scripts/npad_mvp3_sto_scale.sh
 bash "$S" collect 300
 bash "$S" collect 400
 bash "$S" collect 500
