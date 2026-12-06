@@ -58,6 +58,28 @@ Use `collect` em estado terminal. Baixe pelo MobaXterm o TGZ identificado
 no SHA-256. O pacote de retorno inclui os dados parciais se houver falha.
 O arquivo `replication.json` identifica o ledger histórico e o caso repetido.
 
+### Retorno 2315696 do pacote v2
+
+O Slurm retornou duas linhas iguais de estado para o job principal.
+Use o coletor corrigido `scripts/npad_collect_mvp3_case.sh` como um
+arquivo separado na pasta do projeto do NPAD. A coleta admite registros
+repetidos quando estado e código de saída concordam. O TGZ mantém todas
+as linhas do Slurm, incluindo os steps e os tempos de CPU disponíveis.
+
+```bash
+B=/home/vrrcelestino/model-agrologistic-mvp30
+RUN="$B/mvp3-sto-k2-telemetry-r2-20261205-v2"
+SRC="$B/mvp3-sto-k2-telemetry-source-20261205-v2"
+bash "$B/mvp3-collect-terminal-20261206.sh" "$RUN" P0-sto-K2 \
+  "$B/mvp3-P0-sto-K2-telemetry-r2-v2-terminal-2315696.tgz" \
+  /home/vrrcelestino/venv313_g14/bin/python \
+  "$SRC/scripts/summarize_mvp3_resources.py" 2315696
+```
+
+A execução já terminou. Após transferir o TGZ e o SHA-256, use o
+pós-processamento offline documentado na PR #170, com `--case P0-sto-K2`
+e `--job 2315696`.
+
 ## Leitura da telemetria
 
 - O relógio monotônico do processo registra carregamento, preparação,

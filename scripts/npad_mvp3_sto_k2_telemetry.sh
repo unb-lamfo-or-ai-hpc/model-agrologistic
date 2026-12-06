@@ -68,25 +68,9 @@ case "${1:-}" in
             sacct -j "$job" --format="$fields"
             exit
         fi
-        state=$(sacct -n -P -j "$job" --format=JobIDRaw,State | awk -F'|' -v j="$job" '$1==j {print $2}')
-        case "$state" in
-            COMPLETED|FAILED|TIMEOUT|OUT_OF_MEMORY|CANCELLED*|PREEMPTED|NODE_FAIL|BOOT_FAIL|DEADLINE) ;;
-            *) printf 'Accounting has no terminal state: %s\n' "$state"; exit 1 ;;
-        esac
         archive="$BASE/mvp3-P0-sto-K2-telemetry-r2-v2-terminal-$job.tgz"
-        if [[ -f "$archive" ]]; then sha256sum "$archive"; exit; fi
-        evidence=$(mktemp -d "$RUN/collect-$job-XXXXXXXX")
-        sacct -n -P -j "$job" --format="$fields" > "$evidence/accounting.txt"
-        "$PY" -I -B "$STAGE/scripts/summarize_mvp3_resources.py" "$RUN/P0-sto-K2" \
-            > "$evidence/resource-summary.json"
-        items=(job.txt "${evidence##*/}")
-        for item in P0-sto-K2 "slurm-$job.out" "slurm-$job.err"; do
-            if [[ -e "$RUN/$item" ]]; then items+=("$item"); fi
-        done
-        # Prebuild the archive so an interruption cannot leave a terminal-looking file.
-        tar -czf "$evidence/../${evidence##*/}.tgz" -C "$RUN" "${items[@]}"
-        ln "$evidence/../${evidence##*/}.tgz" "$archive"
-        sha256sum "$archive"
+        exec bash "$STAGE/scripts/npad_collect_mvp3_case.sh" "$RUN" P0-sto-K2 \
+            "$archive" "$PY" "$STAGE/scripts/summarize_mvp3_resources.py" "$job"
         ;;
     *) printf 'Usage: bash %s {check|submit|status|collect}\n' "$0"; exit 2 ;;
 esac
