@@ -1,0 +1,288 @@
+{
+  "schema": "mvp3-observed-three-dimensional-menu-v1",
+  "date": "2026-12-03",
+  "dimensions": [
+    "min economic cost",
+    "max aggregate domestic service",
+    "min capacity penalty"
+  ],
+  "accepted_unique_vectors": 16,
+  "K_exposed": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "rows": [
+    {
+      "case": "det/P0/K1",
+      "mode": "det",
+      "profile": "P0",
+      "K": 1,
+      "economic_cost_BRL": 383839240369.3108,
+      "aggregate_service_ratio": 0.9078772403901104,
+      "capacity_penalty_BRL": 4951557363852.25,
+      "gap_fraction": 1.4880692762976768e-05,
+      "source_review": "mvp3_det_k1_v2_2305143_review_20261201.json",
+      "source_review_sha256": "f1785e72267dd587d41249574bdf44b1058d47dfeee82480206e826c1b80a64b",
+      "dominated_by_same_mode_K_point_estimates": [],
+      "conditional_cross_K_dominated_by_point_estimates": [
+        "det/P0/K2",
+        "det/P0/K4"
+      ]
+    },
+    {
+      "case": "det/P0/K2",
+      "mode": "det",
+      "profile": "P0",
+      "K": 2,
+      "economic_cost_BRL": 379514548983.2256,
+      "aggregate_service_ratio": 0.9568581673270008,
+      "capacity_penalty_BRL": 640253084636.0393,
+      "gap_fraction": 6.700792499357068e-05,
+      "source_review": "mvp3_det_k2_v2_2305301_review_20261201.json",
+      "source_review_sha256": "b5aa5e5bd02ab36b5d2245eb7a84ec7a76bdc3a386a3bd6986dc359cc1f21f32",
+      "dominated_by_same_mode_K_point_estimates": [],
+      "conditional_cross_K_dominated_by_point_estimates": []
+    },
+    {
+      "case": "det/P0/K3",
+      "mode": "det",
+      "profile": "P0",
+      "K": 3,
+      "economic_cost_BRL": 398093334435.15515,
+      "aggregate_service_ratio": 1.0,
+      "capacity_penalty_BRL": 190774915842.3376,
+      "gap_fraction": 9.909792277060677e-05,
+      "source_review": "mvp3_det_k3_v2_2305326_review_20261201.json",
+      "source_review_sha256": "b6bb59d161a5698ef1e5f0105eaabaf406b58f763627dc12550fe49e21bb43f4",
+      "dominated_by_same_mode_K_point_estimates": [],
+      "conditional_cross_K_dominated_by_point_estimates": [
+        "det/P0/K4"
+      ]
+    },
+    {
+      "case": "det/P0/K4",
+      "mode": "det",
+      "profile": "P0",
+      "K": 4,
+      "economic_cost_BRL": 383452651898.3504,
+      "aggregate_service_ratio": 1.0,
+      "capacity_penalty_BRL": 0.0,
+      "gap_fraction": 4.215732071551342e-05,
+      "source_review": "mvp3_det_k4_v2_2305484_review_20261201.json",
+      "source_review_sha256": "16f0b9164593eab97a01f55086bfb5f262c21f470ba4ff0204bd35d53a2729d5",
+      "dominated_by_same_mode_K_point_estimates": [],
+      "conditional_cross_K_dominated_by_point_estimates": []
+    },
+    {
+      "case": "sto/P0/K1",
+      "mode": "sto",
+      "profile": "P0",
+      "K": 1,
+      "economic_cost_BRL": 385839892300.62836,
+      "aggregate_service_ratio": 0.913107809294013,
+      "capacity_penalty_BRL": 5964126721995.602,
+      "gap_fraction": 3.0281916138448436e-05,
+      "source_review": "mvp3_sto_k1_v2_2305292_review_20261201.json",
+      "source_review_sha256": "f81d79dfe9835d85629e31eb733fb4f8191e217859d4e825729be1c1a005a81c",
+      "dominated_by_same_mode_K_point_estimates": [],
+      "conditional_cross_K_dominated_by_point_estimates": [
+        "sto/P0/K2"
+      ]
+    },
+    {
+      "case": "sto/P0/K2",
+      "mode": "sto",
+      "profile": "P0",
+      "K": 2,
+      "economic_cost_BRL": 380585183954.58,
+      "aggregate_service_ratio": 0.9565110904633553,
+      "capacity_penalty_BRL": 657213565607.7446,
+      "gap_fraction": 9.205171388402045e-05,
+      "source_review": "mvp3_sto_k2_mem384_2306130_review_20261201.json",
+      "source_review_sha256": "1f0757d1a63a25af9ed4a18514bebb2b417836517f2d4cb79e7b1f5d265f7d6a",
+      "dominated_by_same_mode_K_point_estimates": [],
+      "conditional_cross_K_dominated_by_point_estimates": []
+    },
+    {
+      "case": "sto/P0/K3",
+      "mode": "sto",
+      "profile": "P0",
+      "K": 3,
+      "economic_cost_BRL": 398879922829.20905,
+      "aggregate_service_ratio": 0.9995419235334102,
+      "capacity_penalty_BRL": 276011359685.7091,
+      "gap_fraction": 3.058454682984061e-05,
+      "source_review": "mvp3_sto_k3_mem384_2306597_review_20261202.json",
+      "source_review_sha256": "5fd861aa0535ee5b52175b4714e52a46aa56f81ade8c26ce3997211f0cdb0da0",
+      "dominated_by_same_mode_K_point_estimates": [],
+      "conditional_cross_K_dominated_by_point_estimates": [
+        "sto/P0/K4"
+      ]
+    },
+    {
+      "case": "sto/P0/K4",
+      "mode": "sto",
+      "profile": "P0",
+      "K": 4,
+      "economic_cost_BRL": 388746932328.7726,
+      "aggregate_service_ratio": 1.0,
+      "capacity_penalty_BRL": 0.0,
+      "gap_fraction": 3.7231178144001744e-05,
+      "source_review": "mvp3_sto_k4_mem384_2307824_review_20261202.json",
+      "source_review_sha256": "2e052aedcfa3a4e0c7e663f5d2e27d8d603b399c3449b31f40d67451cd0a3c66",
+      "dominated_by_same_mode_K_point_estimates": [],
+      "conditional_cross_K_dominated_by_point_estimates": []
+    },
+    {
+      "case": "det/P3/K4",
+      "mode": "det",
+      "profile": "P3",
+      "K": 4,
+      "economic_cost_BRL": 402332055112.7491,
+      "aggregate_service_ratio": 1.0,
+      "capacity_penalty_BRL": 2238856832438.9243,
+      "gap_fraction": 1.65424595563586e-05,
+      "source_review": "mvp3_det_P3_K4_2309699_review_20261202.json",
+      "source_review_sha256": "09af1a8f4c6c006651dc8a63c790dc11eaecb3296d383f4770cb45d1c5943b88",
+      "dominated_by_same_mode_K_point_estimates": [
+        "det/P0/K4"
+      ],
+      "conditional_cross_K_dominated_by_point_estimates": [
+        "det/P0/K3",
+        "det/P0/K4"
+      ]
+    },
+    {
+      "case": "det/P4/K4",
+      "mode": "det",
+      "profile": "P4",
+      "K": 4,
+      "economic_cost_BRL": 423354975875.96313,
+      "aggregate_service_ratio": 1.0,
+      "capacity_penalty_BRL": 34797054515032.586,
+      "gap_fraction": 5.8192328492695056e-05,
+      "source_review": "mvp3_det_P4_K4_2309700_review_20261202.json",
+      "source_review_sha256": "3496faf3650fcdb5ecd1a8396daa15df34a678c2e1fc4dbdec217eb420ab25f7",
+      "dominated_by_same_mode_K_point_estimates": [
+        "det/P0/K4",
+        "det/P3/K4"
+      ],
+      "conditional_cross_K_dominated_by_point_estimates": [
+        "det/P0/K3",
+        "det/P0/K4",
+        "det/P3/K4"
+      ]
+    },
+    {
+      "case": "sto/P3/K4",
+      "mode": "sto",
+      "profile": "P3",
+      "K": 4,
+      "economic_cost_BRL": 404892323220.84564,
+      "aggregate_service_ratio": 1.0,
+      "capacity_penalty_BRL": 7895647828034.699,
+      "gap_fraction": 5.089772341214876e-05,
+      "source_review": "mvp3_sto_P3_K4_2309701_review_20261202.json",
+      "source_review_sha256": "06316806de4c1e2f7c021f38e75b058d1a2deb2416281abef3c42c71a0dd2841",
+      "dominated_by_same_mode_K_point_estimates": [
+        "sto/P0/K4"
+      ],
+      "conditional_cross_K_dominated_by_point_estimates": [
+        "sto/P0/K4"
+      ]
+    },
+    {
+      "case": "sto/P4/K4",
+      "mode": "sto",
+      "profile": "P4",
+      "K": 4,
+      "economic_cost_BRL": 429156411929.2129,
+      "aggregate_service_ratio": 0.9997642819809394,
+      "capacity_penalty_BRL": 35977450034799.1,
+      "gap_fraction": 5.138024543746202e-05,
+      "source_review": "mvp3_sto_P4_K4_2309702_review_20261203.json",
+      "source_review_sha256": "0294f9a7d1b5324ba22d12b24345ea699a482643391e55183ddc5241510d63f0",
+      "dominated_by_same_mode_K_point_estimates": [
+        "sto/P0/K4",
+        "sto/P3/K4"
+      ],
+      "conditional_cross_K_dominated_by_point_estimates": [
+        "sto/P0/K4",
+        "sto/P3/K4"
+      ]
+    },
+    {
+      "case": "det/P1/K1",
+      "mode": "det",
+      "profile": "P1",
+      "K": 1,
+      "economic_cost_BRL": 390483607919.06476,
+      "aggregate_service_ratio": 0.9590150350669938,
+      "capacity_penalty_BRL": 8282910816545.98,
+      "gap_fraction": 8.342010302720627e-07,
+      "source_review": "mvp3_beta_K1_all_four_summary_20261203.json",
+      "source_review_sha256": "b04fcebc63dc8e3639dcd2f8db07ac6634a2b384f6c8ce7f81872c15985b6ef3",
+      "dominated_by_same_mode_K_point_estimates": [],
+      "conditional_cross_K_dominated_by_point_estimates": [
+        "det/P0/K4"
+      ]
+    },
+    {
+      "case": "sto/P1/K1",
+      "mode": "sto",
+      "profile": "P1",
+      "K": 1,
+      "economic_cost_BRL": 392205291817.0988,
+      "aggregate_service_ratio": 0.9590150350669938,
+      "capacity_penalty_BRL": 8983176743559.803,
+      "gap_fraction": 1.4171682712260208e-05,
+      "source_review": "mvp3_beta_K1_all_four_summary_20261203.json",
+      "source_review_sha256": "b04fcebc63dc8e3639dcd2f8db07ac6634a2b384f6c8ce7f81872c15985b6ef3",
+      "dominated_by_same_mode_K_point_estimates": [],
+      "conditional_cross_K_dominated_by_point_estimates": [
+        "sto/P0/K4"
+      ]
+    },
+    {
+      "case": "det/P2/K1",
+      "mode": "det",
+      "profile": "P2",
+      "K": 1,
+      "economic_cost_BRL": 395399733985.60474,
+      "aggregate_service_ratio": 0.9795075175334955,
+      "capacity_penalty_BRL": 10344366232344.654,
+      "gap_fraction": 1.883086838469038e-05,
+      "source_review": "mvp3_beta_K1_all_four_summary_20261203.json",
+      "source_review_sha256": "b04fcebc63dc8e3639dcd2f8db07ac6634a2b384f6c8ce7f81872c15985b6ef3",
+      "dominated_by_same_mode_K_point_estimates": [],
+      "conditional_cross_K_dominated_by_point_estimates": [
+        "det/P0/K4"
+      ]
+    },
+    {
+      "case": "sto/P2/K1",
+      "mode": "sto",
+      "profile": "P2",
+      "K": 1,
+      "economic_cost_BRL": 397506695854.85596,
+      "aggregate_service_ratio": 0.979507517533497,
+      "capacity_penalty_BRL": 11035611787237.242,
+      "gap_fraction": 1.3425899700761547e-05,
+      "source_review": "mvp3_beta_K1_all_four_summary_20261203.json",
+      "source_review_sha256": "b04fcebc63dc8e3639dcd2f8db07ac6634a2b384f6c8ce7f81872c15985b6ef3",
+      "dominated_by_same_mode_K_point_estimates": [],
+      "conditional_cross_K_dominated_by_point_estimates": [
+        "sto/P0/K4"
+      ]
+    }
+  ],
+  "robust_interval_dominance": "pending quantified per-coordinate reconstruction intervals; not inferred from native Z gaps",
+  "scope": "Observed point estimates by mode; fixed-K and labelled cross-K menus. Policy feasible sets differ: coordinate dominance does not certify admissibility under the comparator policy. No global Pareto certificate.",
+  "missing": [
+    "A1-A5 full monthly/geographic synthesis"
+  ],
+  "reused_vectors_counted_as_new_solves": false,
+  "optimizer_calls": 0
+}

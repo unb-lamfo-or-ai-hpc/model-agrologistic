@@ -1,0 +1,16 @@
+{
+  "schema": "mvp3-s3r-files-v1",
+  "files": {
+    ".gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
+    "A4_activation_installation_use.csv": "a8f95650ff5be5afa26196a2a6ddc6a5e52fd376918b2565201855e3bd4c7df0",
+    "A4_open_flags_without_installed_capacity.csv": "aa2327010b7e7973ea7d8a4173cd0323e928daa384753d5abb91652aeb17d255",
+    "canonical_claims_EN_ES.csv": "bcd30efcf57aaf37fee0cdb664f97fb64c5816e86cd01b46e2e4752501b83089",
+    "ci_previous_failures.json": "08fb160a3e0f59e014e69b9f35a424e53a72e374c6dc2a0d26925deeb4e1ac4f",
+    "cross_review.json": "79084a6458dabfd362eefd7de1965bc040a478c51199d198a8a76a94e24d1be1",
+    "delivery_review.json": "630729ec56333e8b21759e00a22f0430d5a4519ba44c2200bb0a9ee398b61a77",
+    "presentation_review_data.json": "dab2e879523bb4c9e52d2994e71556e392c9c85a4f27a27b66209a6cbae7c706",
+    "README.md": "f0a7b454532acfc901e3d06e2042e291d9401d60adccb2dda436cbfe5d3f9671",
+    "terminal_stock_conservation_bounds.csv": "e318e9ff8a8837ad1a4c1b5e8425659e307ea5bac3295b50118880b92fda7058",
+    "terminal_stock_expected_bounds.csv": "a40280a8d3087d9ec960941376def07701d45013e88294b6be917b1caafc75cc"
+  }
+}

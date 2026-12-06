@@ -1,0 +1,236 @@
+\clearpage
+\section{Appendix G. Chronological balances, policy comparisons and scale assessment}
+\label{appendix-mvp3}
+\captionsetup[table]{labelformat=default}
+\captionsetup[figure]{labelformat=default}
+
+The preceding appendices document the reference formulations, inputs,
+experiments and maps of the PR157 edition. This appendix follows the new
+chronological h215 study from grain balances through computational
+certification and describes the evidence to be collected at larger sizes.
+For background and reproduction, read Appendix D for the data, Appendix C
+for implementation and validation, and Appendix E for the provenance and
+interpretation of the retained maps. Appendix B links the research and
+verification decisions. Appendix F describes access to the underlying data.
+
+\subsection{G1. Flow and investment rows}
+
+Let $O,W,C_D,C_E,P,T,S$ denote origins, warehouses, domestic destinations,
+export destinations, products, ordered months and scenarios. Flow
+variables exist along the selected directed arcs. For each indexed
+product, month and scenario, exogenous supply enters the network and the
+warehouse balance carries stock to the next month:
+\begin{align*}
+\sum_w f^{OW,s}_{owpt} &= A^s_{opt},\\
+I^s_{wpt} &= I^s_{wp,t-1}+\sum_o f^{OW,s}_{owpt}
++\sum_v f^{WW,s}_{vwpt}-\sum_c f^{WC,s}_{wcpt}
+-\sum_v f^{WW,s}_{wvpt}.
+\end{align*}
+All terms are in tonnes. Domestic deliveries plus shortage equal demand,
+and export deliveries satisfy the original destination-period upper bounds:
+\[
+\sum_w f^{WC,s}_{wcpt}+q^{D,s}_{cpt}=D^s_{cpt}\quad(c\in C_D),
+\qquad
+\sum_w f^{WC,s}_{wept}\leq D^{E,s}_{ept}\quad(e\in C_E).
+\]
+The starting inventory enters the first monthly balance. Terminal stock
+is free and nonnegative. Warehouse transfers appear in the individual
+balances and handling accounts and cancel in the aggregate mass balance.
+
+The binary indicator $y_w$ permits candidate installation
+$0\leq k_w\leq K\bar k_w y_w$. Existing expansion and bulk conversion
+use indicators $z_w,b_w$ and amounts
+$0\leq e_w\leq K\bar e_w z_w$ and $0\leq g_w\leq\bar g_w b_w$.
+Where both changes are eligible, $z_w+b_w\leq1$. The planning decisions
+are common across scenarios. The daily-factor regime gives
+\[
+C_w=C_w^0+k_w+e_w,\qquad
+R_w=R_w^0+0.2(k_w+e_w)+g_w,\qquad
+H_w=H_w^0+0.2(k_w+e_w)+g_w.
+\]
+Static capacity is in tonnes and handling rates are in tonnes per day.
+With $d_t=30$ days per modeled period, the total product stock $I^s_{wt}$,
+inbound flow $F^{in,s}_{wt}$ and outbound flow $F^{out,s}_{wt}$ satisfy
+\[
+I^s_{wt}\leq C_w+q^{K,s}_{wt},\quad
+F^{in,s}_{wt}\leq d_tR_w+q^{R,s}_{wt},\quad
+F^{out,s}_{wt}\leq d_tH_w+q^{H,s}_{wt}.
+\]
+The constraints conserve the distinction between lasting static
+investment and temporary exceedances. On a candidate, each exceedance is
+bounded by cumulative availability
+$B^s_t=\sum_{w,p}I^0_{wp}+\sum_{\tau\leq t,o,p}A^s_{op\tau}$
+and by $(B^s_t/\bar k_w)k_w$, with $\bar k_w$ measured at $K=1$.
+Zero candidate capacity closes the exceedances and consequently the
+physical activity. The cumulative bound is independent of $K$.
+
+These bounds preserve an optimum under the stated formulation. Removing
+contemporaneous warehouse cycles cannot increase the objective with
+nonnegative freight and handling costs. When positive candidate excess
+would persist below the reference installation ceiling, increasing
+capacity costs BRL 1,250 per tonne. It removes at least BRL $45{,}000/9$
+of static penalty per added tonne in one of nine equiprobable scenarios,
+or BRL $45{,}000\times6/9$ for one receipt or shipping excess. This
+argument uses the recorded penalties, daily factors, probabilities and
+the absence of an investment budget that prevents the feasible increase.
+Any change to those assumptions requires a corresponding review.
+
+The additional policy rows are evaluated by product and scenario:
+\[
+\sum_{c\in C_D,t}q^{D,s}_{cpt}\leq(1-\beta)\sum_{c\in C_D,t}D^s_{cpt},
+\qquad
+\sum_{w,e\in C_E,t}f^{WC,s}_{wept}\leq\alpha\sum_{o,t}A^s_{opt}.
+\]
+The full set of domestic equations and export limits continues to govern
+monthly and local feasibility.
+
+\subsection{G2. Grain disposition and capacity use}
+
+The reconstructed accounts contain 160 horizon balances, 9,600 monthly
+product/scenario observations and 3,440 case-by-warehouse records.
+The largest absolute horizon mass residual is 0.000079305 tonnes, and
+the largest aggregated monthly domestic-balance residual is 0.000004275
+tonnes. These are reconstruction residuals. Acceptance is based on the
+original local equations and tolerances.
+
+The monthly stock comparison in Fig.~\ref{fig:mvp3-inventory} shows how the
+export policies change the path of stocks and where the accumulation
+persists through December 2025. Summing the balances gives
+$I_T=I_0+A-L-E$, where $A$ is supply, $L$ is domestic delivery and $E$ is
+exports. Since $L\leq D$ and $E\leq\alpha A$, terminal stock satisfies
+$I_T\geq\max(0,I_0+(1-\alpha)A-D)$. We verified forty product/scenario
+rows under export ceilings. At $\alpha=0.50$, the bound for soybean is
+99.673822 million tonnes for DET and the same expected quantity for STO.
+Under $\alpha=0.60$, the expected STO soybean bound is 31.222040 million
+tonnes. The bound evaluated at mean inputs is 24.187018 million tonnes.
+The difference arises because we apply the nonnegative part within each
+scenario before averaging.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{mvp3_monthly_stock.pdf}
+\caption{Monthly stocks for the K4 reference and export-ceiling plans.
+The panels use product-specific scales shared between modes. STO bands
+span the observed scenario minimum and maximum around the monthly mean.}
+\label{fig:mvp3-inventory}
+\end{figure}
+
+Table~\ref{tab:mvp3-handling} retains handling quantities in tonnes,
+including the small positive excesses in both STO export-ceiling plans.
+The 69 opening indicators in DET/P0/K4 correspond to 65 installations
+and four zero-capacity inactive candidates. The remaining original plans
+install capacity at all 69 candidates. Appendix E retains the geographic
+baseline. Matching the chronological solution to sites for a new map
+requires the verified warehouse registry and solution identity.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Handling excesses and domestic shortage in selected h215 plans,
+in tonnes. STO quantities are scenario means.}
+\label{tab:mvp3-handling}
+\begin{tabular}{llrrr}
+\toprule
+Mode & Policy & Reception & Shipping & Shortage\\
+\midrule
+DET & $\beta=0.90$ & 57,340,372 & 25,509,260 & 27,776,020\\
+DET & $\beta=0.95$ & 57,340,372 & 25,165,107 & 13,888,010\\
+STO & $\alpha=0.60$ & 13.333 & 282.901 & 0\\
+STO & $\alpha=0.50$ & 13.333 & 2,701.723 & 159,749.030\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{G3. Policy admissibility and numerical intervals}
+
+At a common target $K=4$ we first verify each candidate plan against the
+product/scenario policy and keep its source $K$ and mode in the record.
+For a plan's economic and capacity costs we form envelopes of original
+and reconstructed components and include the recorded rounding budget
+and frozen absolute and relative tolerances. We use outward rounding
+when combining those component intervals. For service we compare
+independently reconstructed deliveries with demand minus shortage and
+include the accumulated domestic-balance tolerance in the ratio.
+
+Each row of Fig.~\ref{fig:mvp3-admission} shows which observations enter
+the target policy. Within every admissible set the conservative test
+compares one plan's upper cost and penalty bounds and lower service
+bound with the other plan's lower cost and penalty bounds and upper
+service bound. It requires a strict improvement in at least one
+coordinate. As an example, the economic envelope for DET/P0/K4 spans
+383.452648064 to 383.452655733 billion BRL. For STO/P4/K4 the aggregate
+service envelope spans 99.9764271933\% to 99.9764292029\%. These widths
+express numerical consistency. They leave some equal-service relations
+unresolved, independently of the native gap of $Z$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{mvp3_policy_admissibility.pdf}
+\caption{Admissibility and interval dominance across the observed h215
+policy menus. Each row applies the target policy at $K=4$. Each column
+retains the original policy and source $K$ of a validated plan.}
+\label{fig:mvp3-admission}
+\end{figure}
+
+The reproducibility tables retain all sixteen vectors, twelve conditional
+contrasts and eighteen menus, together with bounds and the original
+review identifiers. The eight combined-policy certificates reuse the
+appropriate ceiling-only vector and transfer its lower bound. P5 and P7
+reuse P3, and P6 and P8 reuse P4. Positive shortage in STO/P4 remains
+visible even though the minimum service exceeds both policy floors.
+
+\subsection{G4. Time to quality and computational resources}
+
+Table~\ref{tab:mvp3-phase-times} gives application phase times. The
+pre-native window covers input loading through model readiness, including
+construction. The post-native window covers extraction and the remaining
+collection work. The validation and writing steps share that window where
+it was measured. The application clock covers model construction through
+result and ledger writing in P0, worker entry through result writing in
+the alpha runs, and construction through policy classification in the beta
+runs. Slurm elapsed time provides the common whole-job measure.
+Table~\ref{tab:mvp3-gap-times} gives the solver's
+reported presolve, root and optimization times and the earliest retained
+progress line certifying each threshold, allowing for the display's
+rounding. Where only the terminal certificate resolves a threshold, the
+asterisk identifies that upper observation. Presolve and root are nested
+optimization measurements. The OOM attempt retains its log progression
+and step memory, with no terminal certificate.
+
+Table~\ref{tab:mvp3-resource-use} reports Slurm and solver measures
+with separate units and scopes. All seventeen native headers declare up
+to 32 threads and 29 barrier threads. Sixteen completed logs also record
+32 threads in their final summary. The OOM attempt reached the last
+printed progress at 5,165 seconds and recorded a Slurm step MaxRSS of
+180.69 GiB under a 192 GiB request. The accepted $K=2$ attempt requested
+384 GiB, had a step MaxRSS of 265.37 GiB and a solver peak allocation of
+358.10 decimal GB. Peak allocation and resident step memory measure
+different quantities. Dashes indicate unavailable observations. The
+machine-readable companion retains job identity, matrix dimensions,
+clocks, gap basis and source hashes, including the uncensored information
+before the memory stop.
+
+\input{mvp3-resource-tables.tex}
+
+\subsection{G5. Reserved records for h300, h400 and h500}
+
+The chronological scale campaign will populate the following registers
+after the corresponding data, network and construction checks. The
+historical observations in Appendix C and the maps in Appendix E remain
+reference exhibits. Each new case will identify the executed policy,
+population, ordered inputs, clock limits, hardware and returned evidence.
+The scale comparison will record raw censored attempts alongside accepted
+plans and will report scenario and product detail where a plan is available.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Reserved chronology and performance records for the MVP3 scale campaign.}
+\begin{tabular}{lp{0.31\linewidth}p{0.43\linewidth}}
+\toprule
+Size & Case and physical evidence & Computational and geographic evidence\\
+\midrule
+h300 & Pending qualification and policy selection & Reserved for matrix, times, memory, objective, bound, gap and verified maps\\
+h400 & Pending h300 assessment & Reserved for matched contrasts and site provenance\\
+h500 & Pending h400 assessment & Reserved for the final scale comparison and site provenance\\
+\bottomrule
+\end{tabular}
+\end{table}

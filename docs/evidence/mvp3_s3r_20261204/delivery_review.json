@@ -1,0 +1,65 @@
+{
+  "schema": "mvp3-s3r-delivery-review-v1",
+  "date": "2026-12-04",
+  "files": {
+    "output/presentations/Agrologistic_MVP3_ES_20261214_revision_20261204_v4.pptx": {
+      "bytes": 253749,
+      "sha256": "ae0926811ea3f5443499ae5a10e383ee8ce8266751dd8f6fa146e4a405dfee3a"
+    },
+    "output/pdf/Agrologistic_MVP3_EN_author_review_20261204.pdf": {
+      "bytes": 150212,
+      "sha256": "3748ff480e14240a19b7d40280d210f36b8546863bac53c4693a29a7eaa771b3"
+    },
+    "docs/presentations/20261204_S3R_ES_20261214/saved-deck-snapshot.json": {
+      "bytes": 1471575,
+      "sha256": "8ec892fe8fdb047a75eefe3adc48ddf6ef48e3a9a68f339bd768489692100b61"
+    }
+  },
+  "presentation": {
+    "slides": 48,
+    "visible": 22,
+    "hidden_support": 26,
+    "native_charts": 6,
+    "native_tables": 14,
+    "native_notes": 48,
+    "chart_values_reconciled_with_original_coordinates": true,
+    "slide2_original_question_preserved": true,
+    "structural_findings": 0,
+    "layout_findings": 0,
+    "layout_warnings": 0,
+    "first_party_import": true,
+    "all_slides_visually_reviewed": true,
+    "final_edited_slides_rerendered": [
+      1,
+      19,
+      21,
+      31,
+      39,
+      40,
+      43,
+      45,
+      46
+    ],
+    "powerpoint_native_application_tested": false,
+    "spaces_page_updated": false,
+    "spaces_preserved_state": 25,
+    "fallback_reason": "Native Spaces editor unavailable due to incompatible runtime; local editable PPTX delivered."
+  },
+  "manuscript": {
+    "pages": 18,
+    "all_pages_poppler_rendered_and_visually_reviewed": true,
+    "protected_prefix_bytes": 32417,
+    "protected_prefix_sha256": "d3c2e166f0e98692dbcced72fe7e308ecc90926702b856e2312cc68261ca5ea1",
+    "local_review_pdf_only": true,
+    "inherited_warning": "BibTeX empty pages in pera2026; frozen bibliography unchanged."
+  },
+  "local_verification": {
+    "targeted_no_solver_tests": 40,
+    "pages_tests_canonical_blob_mirror": 23,
+    "ruff": "passed",
+    "new_scientific_solve": false
+  },
+  "coauthor_approval": "pending",
+  "merge_PR169": "not_authorized",
+  "publication_authorized": false
+}

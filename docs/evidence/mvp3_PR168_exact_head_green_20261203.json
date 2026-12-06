@@ -1,0 +1,94 @@
+{
+  "schema": "mvp3-integration-exact-head-review-v1",
+  "date": "2026-12-03",
+  "PR": 168,
+  "base": "develop",
+  "head": "e7902bd286e40c9cf5d98cd2fccecc39ceed4bd4",
+  "checks": [
+    {
+      "name": "scalar-native",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/actions/runs/47138471409/job/144367182233"
+    },
+    {
+      "name": "data-contract",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/actions/runs/47138471132/job/144367175047"
+    },
+    {
+      "name": "native-scip",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/actions/runs/47138471070/job/144367169994"
+    },
+    {
+      "name": "analytical",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/actions/runs/47138471148/job/144367160451"
+    },
+    {
+      "name": "test",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/actions/runs/47138471187/job/144367147143"
+    },
+    {
+      "name": "pyomo-multisolver",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/actions/runs/47138471125/job/144367140981"
+    },
+    {
+      "name": "scope / detect",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/actions/runs/47138471187/job/144367052702"
+    },
+    {
+      "name": "scope / detect",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/actions/runs/47138471409/job/144367052041"
+    },
+    {
+      "name": "scope / detect",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/actions/runs/47138471125/job/144367051914"
+    },
+    {
+      "name": "scope / detect",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/actions/runs/47138471132/job/144367051237"
+    },
+    {
+      "name": "scope / detect",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/actions/runs/47138471148/job/144367051004"
+    },
+    {
+      "name": "scope / detect",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/actions/runs/47138471070/job/144367050257"
+    }
+  ],
+  "active_validation_jobs_passed": 5,
+  "scope_jobs_passed": 6,
+  "data_contract": "skipped by scope routing, not failed",
+  "targeted_local_tests_passed": 60,
+  "targeted_solver_calls": 0,
+  "source_sha256": "6426d1b705872d148955839005d95f4aff06b6d6992d1e435fe2e252474afe7b",
+  "editorial_PR": {
+    "number": 169,
+    "draft": true,
+    "merge_requested": false
+  },
+  "merge_performed": false,
+  "new_NPAD_jobs": 0
+}

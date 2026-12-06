@@ -1,0 +1,52 @@
+{
+  "schema": "mvp3-pr157-restoration-v2",
+  "date": "2026-12-05",
+  "original_article_sha256": "f2bae48b4784a3603e76b068fa87e12023ca4054acc1614a4c63051f7b9c3793",
+  "original_supplement_sha256": "177dc7ccc8c7f57f8675385a237382858c2e0b8d15aff1e107ee86d3a48413a3",
+  "protected_prefix_bytes": 32417,
+  "protected_prefix_sha256": "d3c2e166f0e98692dbcced72fe7e308ecc90926702b856e2312cc68261ca5ea1",
+  "restored_article_source_lines": 2673,
+  "original_supplement_pages_retained": 81,
+  "original_supplement_page_text_and_render_match": true,
+  "appendix_a_source_sha256": "859dc52b64b6bcf471f7616182d8cadf2b693dbfd19ad4b9248637b5c231b3ed",
+  "article_pages": 43,
+  "supplement_pages": 87,
+  "observed_attempts": 17,
+  "accepted_vectors": 16,
+  "future_population_results": {
+    "h300": "pending",
+    "h400": "pending",
+    "h500": "pending"
+  },
+  "review_deliverables": {
+    "article": {
+      "name": "Artigo-MVP3-EN-base-PR157-hardware-20261206.pdf",
+      "sha256": "82ee81cc2a81bfcdcf2fb40a19870aa8ef29b033e5d6d37683d8a2ac4dba95c2"
+    },
+    "supplement": {
+      "name": "Apendices-MVP3-EN-base-PR157-20261205.pdf",
+      "sha256": "7671c6212e803eb89830fcf475c4635ee10067c2d427ce6c6b61617cec78218e"
+    }
+  },
+  "sources": {
+    "main.tex": "3083411faadc3f60bd03505ae4d179f4500edc429543cab55d644fc2d3285edc",
+    "supplement.tex": "b5c79b20357c77a13640872582eaa21dff780dad14fba7808c8d448251e0d403",
+    "mvp3-methods.tex": "67b219d56a7fc6bae5b74792877b9721a22912f7c68d7ce144e736e6e9a8ad9e",
+    "mvp3-results.tex": "a97ab98178aebe3ccfd9723330309f735ac47fe539511b2faae233892d81303b",
+    "mvp3-discussion.tex": "0119d1ee60be8c854d5f40d93e6f41865bb9884c1101e3b032656f131fef28b8",
+    "mvp3-supplement.tex": "ea0f216250cab77c1c459e63fa05bcb9d0979c9f51e905a8160e7cc164bfb6fe",
+    "mvp3-resource-tables.tex": "f32c4fa2535b3a54825e15b80f96a6cd8c787d6e600579fdbcebd36b10a7da01"
+  },
+  "resources_csv_sha256": "53de72eafac471ec38c6253b3386d0c85e13c4411be30f15255669e33c207ea1",
+  "slide_revision_requested": false,
+  "publication_authorized": false,
+  "previous_review_article": {
+    "name": "Artigo-MVP3-EN-base-PR157-20261205.pdf",
+    "sha256": "6c25406a6a7ae19cd03e20aba3b8fa7f7c7691ce30aa50cf669326955727c437"
+  },
+  "hardware_scope_revision": {
+    "h215_STO_P0_K4": "Intel Xeon E5-2698 v3 / 384 GiB requested",
+    "h300_h400_h500": "amd-3tb / 960 GiB requested",
+    "comparability": "descriptive_by_configuration"
+  }
+}
