@@ -1,0 +1,2960 @@
+{
+  "schema": "mvp3-chronological-sto-p0-k4-synthesis-v1",
+  "scope": "STO, P0, K=4, 9 scenarios in each case. AMD computational comparison covers h300 through h500.",
+  "cases": {
+    "215": {
+      "job": 2307824,
+      "archive_sha256_local": "d3c3daf569db1aaccec959e68910a3e8c26ed3888e12f212c59c7c2f010a8c69",
+      "archive_sha256_remote_confirmed": true,
+      "summary": {
+        "mode": "sto",
+        "profile": "P0",
+        "K": 4,
+        "chronology_sha256": "a992bde3db13f0f040cd7e1af9a1b865552551af295987183ab89bf1334fcc8f",
+        "corrected_baseline_input_sha256": "44f9c67270be5c4446c2355ad61ef89b16e6ec7fbed137f932fff4b0eab151ed",
+        "status": "optimal",
+        "has_solution": true,
+        "objective": 388746932328.7615,
+        "common_relative_gap": 3.7231178144001744e-05,
+        "objective_bound": 388732458822.471,
+        "independent_validation": "accepted",
+        "satisfactory": true,
+        "continuation": {
+          "status": "satisfied",
+          "next_K": null,
+          "K_ref": 4,
+          "baseline_input_sha256": "44f9c67270be5c4446c2355ad61ef89b16e6ec7fbed137f932fff4b0eab151ed",
+          "receipts": [
+            {
+              "K": 1,
+              "input_sha256": "e78b596e21ba8904fb34d161f3227d69d3c04d3ce3cac18a17ed446b211f45ed",
+              "validation_sha256": "de22c429f433e03b30c03721cd4c112c8f90d842412c91c66f10c19935195bfc",
+              "status": "optimal",
+              "satisfactory": false
+            },
+            {
+              "K": 2,
+              "input_sha256": "4ee1d00d647d5edafc1dc73013f50340d61cfe0b47cf96daf9a5c7ede216dab6",
+              "validation_sha256": "1b7490849df162174727731fdcf060bb16a134ba7313977a6ff9826e5123a12c",
+              "status": "optimal",
+              "satisfactory": false
+            },
+            {
+              "K": 3,
+              "input_sha256": "306ffbf15d110ecea0481085a0d65fc107cdc653db2215ec053479bc64f63793",
+              "validation_sha256": "9b27e4632703674430de5370dc81919aab603aafcefc1ba1539ea4b694817c42",
+              "status": "optimal",
+              "satisfactory": false
+            },
+            {
+              "K": 4,
+              "input_sha256": "baff0abbf86c0bd31c6b25980aa3ba911a074e08c531d0b7cb11039e93ea388b",
+              "validation_sha256": "82a89711d5076b0b5d81bc27ea56d462448fc4240f1d9cf0d3f92bcde0a00039",
+              "status": "optimal",
+              "satisfactory": true
+            }
+          ]
+        },
+        "wall_seconds": 3029.360667888075,
+        "new_case_automatically_launched": false
+      },
+      "expected_costs_BRL": {
+        "opening": 0.0,
+        "candidate_capacity": 35266421336.67289,
+        "expansion_fixed": 0.0,
+        "expansion_variable": 1628914500.0,
+        "bulkification_fixed": 0.0,
+        "bulkification_variable": 112706472.74960889,
+        "transport_od": 115470040908.02995,
+        "transport_dc": 191721593725.55453,
+        "transport_dd": 13505595020.751432,
+        "transport_oc": 0.0,
+        "storage": 31041660365.01414,
+        "unmet_demand": 0.0,
+        "emergency_static": 0.0,
+        "emergency_reception": 0.0,
+        "emergency_shipping": 0.0
+      },
+      "expected_grouped_costs_BRL": {
+        "investment": 37008042309.4225,
+        "transport": 320697229654.33594,
+        "storage": 31041660365.01414
+      },
+      "service_by_scenario": [
+        {
+          "scenario": "oferta_baixo__demanda_baixo",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 643826804.3691735,
+          "served_tons": 643826804.3691735,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_baixo__demanda_base",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 677712425.6517606,
+          "served_tons": 677712425.6517606,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_baixo__demanda_alto",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 711598046.9343487,
+          "served_tons": 711598046.9343487,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_base__demanda_baixo",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 643826804.3691735,
+          "served_tons": 643826804.3691735,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_base__demanda_base",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 677712425.6517606,
+          "served_tons": 677712425.6517606,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_base__demanda_alto",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 711598046.9343487,
+          "served_tons": 711598046.9343487,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_alto__demanda_baixo",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 643826804.3691735,
+          "served_tons": 643826804.3691735,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_alto__demanda_base",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 677712425.6517606,
+          "served_tons": 677712425.6517606,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_alto__demanda_alto",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 711598046.9343487,
+          "served_tons": 711598046.9343487,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        }
+      ],
+      "penalties_by_scenario": {
+        "satisfactory": true,
+        "threshold": 1.0000000100000002e-05,
+        "scenario_totals": {
+          "oferta_baixo__demanda_baixo": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 2.6266206987202168e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 1.8189894035458565e-12,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 4.3655745685100555e-11,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 4.3655745685100555e-11,
+              "max_local": 0.0
+            }
+          },
+          "oferta_baixo__demanda_base": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 4.1009116102941334e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 0.0,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.2378011383116245e-10,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 8.512870408594608e-10,
+              "max_local": 0.0
+            }
+          },
+          "oferta_baixo__demanda_alto": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.944933268940076e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 1.4551915228366852e-11,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 1.6370904631912708e-10,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 1.3096723705530167e-10,
+              "max_local": 0.0
+            }
+          },
+          "oferta_base__demanda_baixo": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 2.7557689463719726e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.637978807091713e-12,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.67435859516263e-10,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 2.764863893389702e-10,
+              "max_local": 0.0
+            }
+          },
+          "oferta_base__demanda_base": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.788045432884246e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 0.0,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 5.4569682106375694e-11,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.637978807091713e-10,
+              "max_local": 0.0
+            }
+          },
+          "oferta_base__demanda_alto": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.705736162373796e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 5.820766091346741e-11,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 2.510205376893282e-10,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 7.130438461899757e-10,
+              "max_local": 0.0
+            }
+          },
+          "oferta_alto__demanda_baixo": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 1.7987531464314088e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 9.094947017729282e-13,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 2.7284841053187847e-10,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.7834979593753815e-10,
+              "max_local": 0.0
+            }
+          },
+          "oferta_alto__demanda_base": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.743707566172816e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 0.0,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 2.6557245291769505e-10,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 7.60337570682168e-10,
+              "max_local": 0.0
+            }
+          },
+          "oferta_alto__demanda_alto": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.962668415624648e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 1.4551915228366852e-11,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 5.020410753786564e-10,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 9.167706593871117e-10,
+              "max_local": 0.0
+            }
+          }
+        },
+        "units": {
+          "domestic": "t",
+          "static": "t-period",
+          "reception": "t",
+          "shipping": "t"
+        }
+      },
+      "warehouse": {
+        "candidates": 69,
+        "open_flags": 69,
+        "physically_installed": 69,
+        "installed_tonnes": 28213137.06933831,
+        "existing_expansion_tonnes": 1809905.0,
+        "bulkification_tonnes": 216743.21682617094,
+        "node_identifiers_matched": 215,
+        "coordinate_pairs_present": 215
+      },
+      "telemetry": {
+        "native_observations": {
+          "gurobi_status_code": 2,
+          "gurobi_status_name": "OPTIMAL",
+          "solution_count": 3,
+          "node_count": 1.0,
+          "iteration_count": 1488448.0
+        },
+        "resources": {
+          "scheduler_elapsed_seconds": 3041,
+          "step_elapsed_seconds": 3040,
+          "root_cpus": 32,
+          "step_cpus": 64,
+          "node": "r1i3n12",
+          "memory_requested": "384G",
+          "step_MaxRSS_KiB": 41960596,
+          "step_MaxRSS_GiB": 40.01674270629883,
+          "solver_peak_memory_decimal_GB": 42.664847312,
+          "timings": {
+            "model_build_seconds": 267.16754891350865,
+            "optimization_seconds": 2459.0993008092046,
+            "result_extraction_seconds": 67.31872229278088,
+            "solver_reported_runtime_seconds": 2452.896073818207
+          },
+          "wall_seconds": 3029.360667888075,
+          "resource_scope": "Slurm MaxRSS and solver peak memory are distinct measurements; not a matched hardware performance comparison."
+        }
+      }
+    },
+    "300": {
+      "job": 2316808,
+      "archive_sha256_local": "f06df1e8b417eba1e6b59e225039d8316a8e6c294ef111aae9db7d6fcd1ff380",
+      "archive_sha256_remote_confirmed": false,
+      "summary": {
+        "population": 300,
+        "mode": "sto",
+        "profile": "P0",
+        "K": 4,
+        "comparison": "fixed_reference_K_from_h215",
+        "status": "optimal",
+        "has_solution": true,
+        "objective": 384086162450.4911,
+        "common_relative_gap": 4.355140364410108e-05,
+        "objective_bound": 384069434958.9961,
+        "independent_validation": "accepted",
+        "satisfactory": true,
+        "effective_input_sha256": "dbb57c243f01dfd2076efdc76d29366f90b0bbfe10c08312f2d2340273f95fe7",
+        "elapsed_seconds": 3232.62540073134
+      },
+      "expected_costs_BRL": {
+        "opening": 0.0,
+        "candidate_capacity": 35226046336.67289,
+        "expansion_fixed": 0.0,
+        "expansion_variable": 1657984500.0,
+        "bulkification_fixed": 0.0,
+        "bulkification_variable": 95899477.19553876,
+        "transport_od": 104829821433.01202,
+        "transport_dc": 193818818991.31595,
+        "transport_dd": 17016925085.387173,
+        "transport_oc": 0.0,
+        "storage": 31440666626.91915,
+        "unmet_demand": 0.0,
+        "emergency_static": 0.0,
+        "emergency_reception": 0.0,
+        "emergency_shipping": 0.0
+      },
+      "expected_grouped_costs_BRL": {
+        "investment": 36979930313.86843,
+        "transport": 315665565509.71515,
+        "storage": 31440666626.91915
+      },
+      "service_by_scenario": [
+        {
+          "scenario": "oferta_baixo__demanda_baixo",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 643826804.3691735,
+          "served_tons": 643826804.3691735,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_baixo__demanda_base",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 677712425.6517606,
+          "served_tons": 677712425.6517606,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_baixo__demanda_alto",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 711598046.9343487,
+          "served_tons": 711598046.9343487,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_base__demanda_baixo",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 643826804.3691735,
+          "served_tons": 643826804.3691735,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_base__demanda_base",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 677712425.6517606,
+          "served_tons": 677712425.6517606,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_base__demanda_alto",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 711598046.9343487,
+          "served_tons": 711598046.9343487,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_alto__demanda_baixo",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 643826804.3691735,
+          "served_tons": 643826804.3691735,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_alto__demanda_base",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 677712425.6517606,
+          "served_tons": 677712425.6517606,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_alto__demanda_alto",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 711598046.9343487,
+          "served_tons": 711598046.9343487,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        }
+      ],
+      "penalties_by_scenario": {
+        "satisfactory": true,
+        "threshold": 1.0000000100000002e-05,
+        "scenario_totals": {
+          "oferta_baixo__demanda_baixo": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 5.231413524597883e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 1.4551915228366852e-11,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 1.0913936421275139e-10,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.965396899729967e-10,
+              "max_local": 0.0
+            }
+          },
+          "oferta_baixo__demanda_base": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 4.371941031422466e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 0.0,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 5.238689482212067e-10,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 9.604264050722122e-10,
+              "max_local": 0.0
+            }
+          },
+          "oferta_baixo__demanda_alto": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.2778189051896334e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 5.820766091346741e-11,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 2.9103830456733704e-10,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 2.419255906715989e-10,
+              "max_local": 0.0
+            }
+          },
+          "oferta_base__demanda_baixo": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 2.4374458007514477e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 1.4551915228366852e-11,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 2.764863893389702e-10,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 5.402398528531194e-10,
+              "max_local": 0.0
+            }
+          },
+          "oferta_base__demanda_base": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.7580321077257395e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 1.2005330063402653e-10,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.637978807091713e-12,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 5.093170329928398e-10,
+              "max_local": 0.0
+            }
+          },
+          "oferta_base__demanda_alto": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.962668415624648e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 0.0,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 6.002665031701326e-11,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.1650415621697903e-10,
+              "max_local": 0.0
+            }
+          },
+          "oferta_alto__demanda_baixo": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 1.7716956790536642e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 0.0,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 5.820766091346741e-11,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 4.0381564758718014e-10,
+              "max_local": 0.0
+            }
+          },
+          "oferta_alto__demanda_base": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.004970494657755e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 0.0,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 6.548361852765083e-10,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 6.875779945403337e-10,
+              "max_local": 0.0
+            }
+          },
+          "oferta_alto__demanda_alto": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.5579432733356953e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 0.0,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 1.9281287677586079e-10,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 4.147295840084553e-10,
+              "max_local": 0.0
+            }
+          }
+        },
+        "units": {
+          "domestic": "t",
+          "static": "t-period",
+          "reception": "t",
+          "shipping": "t"
+        }
+      },
+      "warehouse": {
+        "candidates": 154,
+        "open_flags": 154,
+        "physically_installed": 138,
+        "installed_tonnes": 28180837.06933831,
+        "existing_expansion_tonnes": 1842205.0,
+        "bulkification_tonnes": 184422.07152988223,
+        "node_identifiers_matched": 300,
+        "coordinate_pairs_present": 300
+      },
+      "telemetry": {
+        "slurm": {
+          "root_state": "COMPLETED",
+          "root_exit_code": "0:0",
+          "oom_observed": false,
+          "rows": [
+            {
+              "id": "2316808",
+              "state": "COMPLETED",
+              "exit_code": "0:0",
+              "elapsed": "00:54:36",
+              "allocated_cpus": "32",
+              "requested_memory": "960G",
+              "max_rss": "",
+              "node": "fat03",
+              "total_cpu": "05:42:47",
+              "user_cpu": "05:02:46",
+              "system_cpu": "40:00.827"
+            },
+            {
+              "id": "2316808.batch",
+              "state": "COMPLETED",
+              "exit_code": "0:0",
+              "elapsed": "00:54:36",
+              "allocated_cpus": "32",
+              "requested_memory": "",
+              "max_rss": "12464K",
+              "node": "fat03",
+              "total_cpu": "00:00.113",
+              "user_cpu": "00:00.010",
+              "system_cpu": "00:00.102"
+            },
+            {
+              "id": "2316808.extern",
+              "state": "COMPLETED",
+              "exit_code": "0:0",
+              "elapsed": "00:54:36",
+              "allocated_cpus": "32",
+              "requested_memory": "",
+              "max_rss": "1504K",
+              "node": "fat03",
+              "total_cpu": "00:00.001",
+              "user_cpu": "00:00:00",
+              "system_cpu": "00:00.001"
+            },
+            {
+              "id": "2316808.0",
+              "state": "COMPLETED",
+              "exit_code": "0:0",
+              "elapsed": "00:54:13",
+              "allocated_cpus": "64",
+              "requested_memory": "",
+              "max_rss": "75131452K",
+              "node": "fat03",
+              "total_cpu": "05:42:47",
+              "user_cpu": "05:02:46",
+              "system_cpu": "40:00.723"
+            }
+          ]
+        },
+        "native_metadata": {
+          "gurobi_status_code": 2,
+          "gurobi_status_name": "OPTIMAL",
+          "solution_count": 3,
+          "work_units": 2652.2202368037633,
+          "node_count": 1.0,
+          "solver_peak_memory_decimal_gb": 77.17524476,
+          "timings": {
+            "model_build_seconds": 310.77964491955936,
+            "optimization_seconds": 2529.1797458622605,
+            "result_extraction_seconds": 82.47235583979636,
+            "solver_reported_runtime_seconds": 2524.32230591774
+          },
+          "expected_cost_breakdown": null,
+          "expected_service_rate": null,
+          "expected_domestic_service_ratio": null
+        },
+        "threads": {
+          "header_ceiling": [
+            32
+          ],
+          "barrier": [
+            29
+          ],
+          "final": [
+            32
+          ]
+        },
+        "native_log_timing": {
+          "presolve": [
+            177.46
+          ],
+          "root_relaxation": [
+            1867.89
+          ],
+          "search_report": [
+            2524.16
+          ]
+        },
+        "thresholds": [
+          {
+            "gap": 0.1,
+            "status": "MIPSOL_gap_threshold",
+            "native_seconds": 2103.6707260608673,
+            "application_seconds": 2444.314307693392
+          },
+          {
+            "gap": 0.05,
+            "status": "MIPSOL_gap_threshold",
+            "native_seconds": 2103.6707260608673,
+            "application_seconds": 2444.3144073858857
+          },
+          {
+            "gap": 0.01,
+            "status": "MIPSOL_gap_threshold",
+            "native_seconds": 2103.6707260608673,
+            "application_seconds": 2444.31442259904
+          },
+          {
+            "gap": 0.0001,
+            "status": "MIPSOL_gap_threshold",
+            "native_seconds": 2507.3887729644775,
+            "application_seconds": 2848.03235227149
+          }
+        ],
+        "resource_phases": [
+          {
+            "phase": "initialization",
+            "elapsed_seconds": 1.1119709964841604,
+            "last_sample_seconds": 1.0220164796337485,
+            "samples": 2,
+            "process_tree_rss_bytes": {
+              "sampled_max": 27402240,
+              "samples": 2
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 50540544,
+              "samples": 2
+            },
+            "root_native_threads": {
+              "sampled_max": 2,
+              "samples": 2
+            },
+            "largest_sample_interval_s": 0.09635867085307837
+          },
+          {
+            "phase": "load_inputs",
+            "elapsed_seconds": 5.020259132608771,
+            "last_sample_seconds": 6.016110839322209,
+            "samples": 3,
+            "process_tree_rss_bytes": {
+              "sampled_max": 146157568,
+              "samples": 3
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 324714496,
+              "samples": 3
+            },
+            "root_native_threads": {
+              "sampled_max": 2,
+              "samples": 3
+            },
+            "largest_sample_interval_s": 4.843717788346112
+          },
+          {
+            "phase": "derive_case",
+            "elapsed_seconds": 9.541787141934037,
+            "last_sample_seconds": 15.582475732080638,
+            "samples": 3,
+            "process_tree_rss_bytes": {
+              "sampled_max": 165265408,
+              "samples": 3
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 344006656,
+              "samples": 3
+            },
+            "root_native_threads": {
+              "sampled_max": 2,
+              "samples": 3
+            },
+            "largest_sample_interval_s": 5.243089448660612
+          },
+          {
+            "phase": "native_setup",
+            "elapsed_seconds": 11.446694811806083,
+            "last_sample_seconds": 27.0294107189402,
+            "samples": 4,
+            "process_tree_rss_bytes": {
+              "sampled_max": 178421760,
+              "samples": 4
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 362209280,
+              "samples": 4
+            },
+            "root_native_threads": {
+              "sampled_max": 3,
+              "samples": 4
+            },
+            "largest_sample_interval_s": 5.307076112367213
+          },
+          {
+            "phase": "model_build",
+            "elapsed_seconds": 313.3518155924976,
+            "last_sample_seconds": 340.34991301596165,
+            "samples": 5,
+            "process_tree_rss_bytes": {
+              "sampled_max": 21705048064,
+              "samples": 5
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 21933408256,
+              "samples": 5
+            },
+            "root_native_threads": {
+              "sampled_max": 3,
+              "samples": 5
+            },
+            "largest_sample_interval_s": 239.69735796190798
+          },
+          {
+            "phase": "optimization",
+            "elapsed_seconds": 2524.5851378384978,
+            "last_sample_seconds": 2864.9660683702677,
+            "samples": 497,
+            "process_tree_rss_bytes": {
+              "sampled_max": 77448347648,
+              "samples": 497
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 77791870976,
+              "samples": 497
+            },
+            "root_native_threads": {
+              "sampled_max": 34,
+              "samples": 497
+            },
+            "largest_sample_interval_s": 5.218244439922273
+          },
+          {
+            "phase": "native_result_metadata",
+            "elapsed_seconds": 0.17934214882552624,
+            "last_sample_seconds": 2865.1471475102007,
+            "samples": 2,
+            "process_tree_rss_bytes": {
+              "sampled_max": 35016511488,
+              "samples": 2
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 35277631488,
+              "samples": 2
+            },
+            "root_native_threads": {
+              "sampled_max": 3,
+              "samples": 2
+            },
+            "largest_sample_interval_s": 0.08946934714913368
+          },
+          {
+            "phase": "result_extraction",
+            "elapsed_seconds": 82.5496314773336,
+            "last_sample_seconds": 2947.694408099167,
+            "samples": 3,
+            "process_tree_rss_bytes": {
+              "sampled_max": 42885365760,
+              "samples": 3
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 43162148864,
+              "samples": 3
+            },
+            "root_native_threads": {
+              "sampled_max": 3,
+              "samples": 3
+            },
+            "largest_sample_interval_s": 79.2283422332257
+          },
+          {
+            "phase": "independent_validation",
+            "elapsed_seconds": 164.77048681490123,
+            "last_sample_seconds": 3112.3963188277557,
+            "samples": 5,
+            "process_tree_rss_bytes": {
+              "sampled_max": 44677652480,
+              "samples": 5
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 44972097536,
+              "samples": 5
+            },
+            "root_native_threads": {
+              "sampled_max": 3,
+              "samples": 5
+            },
+            "largest_sample_interval_s": 76.55757423583418
+          },
+          {
+            "phase": "native_model_disposal",
+            "elapsed_seconds": 4.7925079027190804,
+            "last_sample_seconds": 3117.2574652982876,
+            "samples": 2,
+            "process_tree_rss_bytes": {
+              "sampled_max": 36172840960,
+              "samples": 2
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 36437835776,
+              "samples": 2
+            },
+            "root_native_threads": {
+              "sampled_max": 3,
+              "samples": 2
+            },
+            "largest_sample_interval_s": 4.7003149054944515
+          },
+          {
+            "phase": "write_outputs",
+            "elapsed_seconds": 115.39815232995898,
+            "last_sample_seconds": 3232.655798523687,
+            "samples": 13,
+            "process_tree_rss_bytes": {
+              "sampled_max": 12847431680,
+              "samples": 13
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 19265531904,
+              "samples": 13
+            },
+            "root_native_threads": {
+              "sampled_max": 3,
+              "samples": 13
+            },
+            "largest_sample_interval_s": 12.793123011477292
+          },
+          {
+            "phase": "outputs_written",
+            "elapsed_seconds": 0.18075207713991404,
+            "last_sample_seconds": 3232.8382264897227,
+            "samples": 2,
+            "process_tree_rss_bytes": {
+              "sampled_max": 12846383104,
+              "samples": 2
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 19265531904,
+              "samples": 2
+            },
+            "root_native_threads": {
+              "sampled_max": 3,
+              "samples": 2
+            },
+            "largest_sample_interval_s": 0.09041660651564598
+          }
+        ],
+        "resource_coverage": {
+          "schema_version": "resource-termination-v1",
+          "execution_status": "completed",
+          "exception_type": null,
+          "elapsed_seconds": 3233.0231995135546,
+          "sampler_work_seconds": 638.0683786859736,
+          "samples": {
+            "resource": 541,
+            "progress": 54
+          },
+          "dropped_samples": {
+            "resource": 0,
+            "progress": 0
+          },
+          "inspection_errors": [],
+          "quality_acceptance": "requires_independent_validation_and_scalar_bound_gap_review"
+        },
+        "matrix": {
+          "schema_version": "resource-matrix-v1",
+          "observations": [
+            {
+              "scope": "original",
+              "phase": "model_build",
+              "backend": "gurobipy",
+              "variables": 25269544.0,
+              "binary_variables": 392.0,
+              "integer_variables": 392.0,
+              "constraints": 1140122.0,
+              "nonzeros": 95296086.0,
+              "general_constraints": 249480.0,
+              "coefficient_min": 1.0,
+              "coefficient_max": 52686113.534917206,
+              "integer_count_semantics": "includes_binary"
+            },
+            {
+              "scope": "presolved_log",
+              "phase": "optimization",
+              "backend": "gurobipy",
+              "constraints": 1093873,
+              "variables": 22667518,
+              "nonzeros": 86697476
+            }
+          ],
+          "qualification": "Missing fields are unavailable; no presolved model copy is created."
+        },
+        "cgroup": {
+          "scope": "same_memory_cgroup_as_worker",
+          "effective_limit_bytes": 1030792151040,
+          "before": {
+            "version": 1,
+            "counters": {
+              "memory.max_usage_in_bytes": "48803840",
+              "memory.failcnt": "0"
+            }
+          },
+          "after": {
+            "version": 1,
+            "counters": {
+              "memory.max_usage_in_bytes": "77854781440",
+              "memory.failcnt": "0"
+            }
+          }
+        },
+        "logtools": {
+          "status": "parsed",
+          "version": "4.0.1",
+          "log_sha256": "6ca7f3ef4ee2792ea2701b229b3f129962d1385b949af69e7bddff21430da13a",
+          "mip_runtime_printed_s": 2524.16,
+          "thread_declarations": {
+            "header_ceiling": [
+              32
+            ],
+            "barrier": [
+              29
+            ],
+            "final": [
+              32
+            ]
+          },
+          "warnings": [
+            "Model contains large bounds"
+          ],
+          "parser_observations": [
+            {
+              "Version": "14.0.0",
+              "Status": "OPTIMAL",
+              "Runtime": 2524.16,
+              "Work": 2652.22,
+              "Threads": 32,
+              "NumConstrs": 1140122,
+              "NumVars": 25269544,
+              "NumNZs": 95296086,
+              "PresolvedNumConstrs": 1093873,
+              "PresolvedNumVars": 22667518,
+              "PresolvedNumNZs": 86697476,
+              "Fingerprint": "0x8d80a417",
+              "PresolveTime": 177.46,
+              "RelaxTime": 1867.89,
+              "OrderingTime": 78.25,
+              "BarIterCount": 139,
+              "NodeCount": 1,
+              "SolCount": 3,
+              "ObjVal": 384086162450.5,
+              "ObjBound": 384069434959.0,
+              "MIPGap": 4.4e-05
+            }
+          ],
+          "rootlp_rows": 143,
+          "nodelog_rows": 4
+        }
+      }
+    },
+    "400": {
+      "job": 2316809,
+      "archive_sha256_local": "daa40e7dfac61bfef5cb6a08d77a9c966bc84246fcc4f24447731d8dd07249ca",
+      "archive_sha256_remote_confirmed": false,
+      "summary": {
+        "population": 400,
+        "mode": "sto",
+        "profile": "P0",
+        "K": 4,
+        "comparison": "fixed_reference_K_from_h215",
+        "status": "optimal",
+        "has_solution": true,
+        "objective": 379684519191.0885,
+        "common_relative_gap": 3.972837184996602e-05,
+        "objective_bound": 379669434943.3244,
+        "independent_validation": "accepted",
+        "satisfactory": true,
+        "effective_input_sha256": "ac921b86a73a64c2cb4923a3c95a088ee9a8b11fa9629bc72165401f38f47bb0",
+        "elapsed_seconds": 7581.006662521511
+      },
+      "expected_costs_BRL": {
+        "opening": 0.0,
+        "candidate_capacity": 35197808836.67288,
+        "expansion_fixed": 0.0,
+        "expansion_variable": 1678315500.0,
+        "bulkification_fixed": 0.0,
+        "bulkification_variable": 84140820.17684068,
+        "transport_od": 100644354515.73834,
+        "transport_dc": 195338406714.29407,
+        "transport_dd": 14960900986.28983,
+        "transport_oc": 0.0,
+        "storage": 31780591817.931572,
+        "unmet_demand": 0.0,
+        "emergency_static": 0.0,
+        "emergency_reception": 0.0,
+        "emergency_shipping": 0.0
+      },
+      "expected_grouped_costs_BRL": {
+        "investment": 36960265156.849724,
+        "transport": 310943662216.32227,
+        "storage": 31780591817.931572
+      },
+      "service_by_scenario": [
+        {
+          "scenario": "oferta_baixo__demanda_baixo",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 643826804.3691735,
+          "served_tons": 643826804.3691735,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_baixo__demanda_base",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 677712425.6517606,
+          "served_tons": 677712425.6517606,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_baixo__demanda_alto",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 711598046.9343487,
+          "served_tons": 711598046.9343487,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_base__demanda_baixo",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 643826804.3691735,
+          "served_tons": 643826804.3691735,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_base__demanda_base",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 677712425.6517606,
+          "served_tons": 677712425.6517606,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_base__demanda_alto",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 711598046.9343487,
+          "served_tons": 711598046.9343487,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_alto__demanda_baixo",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 643826804.3691735,
+          "served_tons": 643826804.3691735,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_alto__demanda_base",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 677712425.6517606,
+          "served_tons": 677712425.6517606,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_alto__demanda_alto",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 711598046.9343487,
+          "served_tons": 711598046.9343487,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        }
+      ],
+      "penalties_by_scenario": {
+        "satisfactory": true,
+        "threshold": 1.0000000100000002e-05,
+        "scenario_totals": {
+          "oferta_baixo__demanda_baixo": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 5.384208634495735e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 1.546140993013978e-11,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 7.457856554538012e-11,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 2.801243681460619e-10,
+              "max_local": 0.0
+            }
+          },
+          "oferta_baixo__demanda_base": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 4.434696165844798e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 1.2732925824820995e-11,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 4.3655745685100555e-11,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.1650415621697903e-10,
+              "max_local": 0.0
+            }
+          },
+          "oferta_baixo__demanda_alto": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 4.059984348714352e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 0.0,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.3651303965598345e-10,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 4.001776687800884e-11,
+              "max_local": 0.0
+            }
+          },
+          "oferta_base__demanda_baixo": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.5824996302835643e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 1.4551915228366852e-11,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 6.293703336268663e-10,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 8.767528925091028e-10,
+              "max_local": 0.0
+            }
+          },
+          "oferta_base__demanda_base": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 2.5174813345074654e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 7.275957614183426e-12,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 7.203198038041592e-10,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 8.512870408594608e-10,
+              "max_local": 0.0
+            }
+          },
+          "oferta_base__demanda_alto": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.830791683867574e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 1.4551915228366852e-11,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 5.711626727133989e-10,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 9.313225746154785e-10,
+              "max_local": 0.0
+            }
+          },
+          "oferta_alto__demanda_baixo": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.0895535019226372e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 0.0,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 9.89530235528946e-10,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 1.3023964129388332e-09,
+              "max_local": 0.0
+            }
+          },
+          "oferta_alto__demanda_base": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.363766154507175e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 7.275957614183426e-12,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 1.025910023599863e-09,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 1.1241354513913393e-09,
+              "max_local": 0.0
+            }
+          },
+          "oferta_alto__demanda_alto": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 2.004526322707534e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 0.0,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 1.1095835361629725e-09,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 1.1641532182693481e-09,
+              "max_local": 0.0
+            }
+          }
+        },
+        "units": {
+          "domestic": "t",
+          "static": "t-period",
+          "reception": "t",
+          "shipping": "t"
+        }
+      },
+      "warehouse": {
+        "candidates": 254,
+        "open_flags": 254,
+        "physically_installed": 206,
+        "installed_tonnes": 28158247.06933831,
+        "existing_expansion_tonnes": 1864795.0,
+        "bulkification_tonnes": 161809.26957084745,
+        "node_identifiers_matched": 400,
+        "coordinate_pairs_present": 400
+      },
+      "telemetry": {
+        "slurm": {
+          "root_state": "COMPLETED",
+          "root_exit_code": "0:0",
+          "oom_observed": false,
+          "rows": [
+            {
+              "id": "2316809",
+              "state": "COMPLETED",
+              "exit_code": "0:0",
+              "elapsed": "02:06:58",
+              "allocated_cpus": "32",
+              "requested_memory": "960G",
+              "max_rss": "",
+              "node": "fat03",
+              "total_cpu": "13:04:32",
+              "user_cpu": "11:47:47",
+              "system_cpu": "01:16:45"
+            },
+            {
+              "id": "2316809.batch",
+              "state": "COMPLETED",
+              "exit_code": "0:0",
+              "elapsed": "02:06:58",
+              "allocated_cpus": "32",
+              "requested_memory": "",
+              "max_rss": "12400K",
+              "node": "fat03",
+              "total_cpu": "00:00.097",
+              "user_cpu": "00:00.009",
+              "system_cpu": "00:00.088"
+            },
+            {
+              "id": "2316809.extern",
+              "state": "COMPLETED",
+              "exit_code": "0:0",
+              "elapsed": "02:06:58",
+              "allocated_cpus": "32",
+              "requested_memory": "",
+              "max_rss": "1504K",
+              "node": "fat03",
+              "total_cpu": "00:00.001",
+              "user_cpu": "00:00:00",
+              "system_cpu": "00:00.001"
+            },
+            {
+              "id": "2316809.0",
+              "state": "COMPLETED",
+              "exit_code": "0:0",
+              "elapsed": "02:06:55",
+              "allocated_cpus": "64",
+              "requested_memory": "",
+              "max_rss": "124031936K",
+              "node": "fat03",
+              "total_cpu": "13:04:32",
+              "user_cpu": "11:47:47",
+              "system_cpu": "01:16:45"
+            }
+          ]
+        },
+        "native_metadata": {
+          "gurobi_status_code": 2,
+          "gurobi_status_name": "OPTIMAL",
+          "solution_count": 3,
+          "work_units": 6369.582529536197,
+          "node_count": 1.0,
+          "solver_peak_memory_decimal_gb": 130.812598008,
+          "timings": {
+            "model_build_seconds": 529.7157155200839,
+            "optimization_seconds": 6413.402186266147,
+            "result_extraction_seconds": 140.9306426430121,
+            "solver_reported_runtime_seconds": 6405.313088178635
+          },
+          "expected_cost_breakdown": null,
+          "expected_service_rate": null,
+          "expected_domestic_service_ratio": null
+        },
+        "threads": {
+          "header_ceiling": [
+            32
+          ],
+          "barrier": [
+            29
+          ],
+          "final": [
+            32
+          ]
+        },
+        "native_log_timing": {
+          "presolve": [
+            316.62
+          ],
+          "root_relaxation": [
+            4870.98
+          ],
+          "search_report": [
+            6405.07
+          ]
+        },
+        "thresholds": [
+          {
+            "gap": 0.1,
+            "status": "MIPSOL_gap_threshold",
+            "native_seconds": 5297.066979169846,
+            "application_seconds": 5859.4443457061425
+          },
+          {
+            "gap": 0.05,
+            "status": "MIPSOL_gap_threshold",
+            "native_seconds": 5297.066979169846,
+            "application_seconds": 5859.444486049004
+          },
+          {
+            "gap": 0.01,
+            "status": "MIPSOL_gap_threshold",
+            "native_seconds": 5297.066979169846,
+            "application_seconds": 5859.444501001388
+          },
+          {
+            "gap": 0.0001,
+            "status": "MIPSOL_gap_threshold",
+            "native_seconds": 6366.492448091507,
+            "application_seconds": 6928.8698174273595
+          }
+        ],
+        "resource_phases": [
+          {
+            "phase": "initialization",
+            "elapsed_seconds": 0.7509580990299582,
+            "last_sample_seconds": 0.6607604268938303,
+            "samples": 2,
+            "process_tree_rss_bytes": {
+              "sampled_max": 27602944,
+              "samples": 2
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 31436800,
+              "samples": 2
+            },
+            "root_native_threads": {
+              "sampled_max": 2,
+              "samples": 2
+            },
+            "largest_sample_interval_s": 0.09311729110777378
+          },
+          {
+            "phase": "load_inputs",
+            "elapsed_seconds": 5.156589929945767,
+            "last_sample_seconds": 5.6600996647030115,
+            "samples": 3,
+            "process_tree_rss_bytes": {
+              "sampled_max": 180465664,
+              "samples": 3
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 184893440,
+              "samples": 3
+            },
+            "root_native_threads": {
+              "sampled_max": 2,
+              "samples": 3
+            },
+            "largest_sample_interval_s": 4.877994569018483
+          },
+          {
+            "phase": "derive_case",
+            "elapsed_seconds": 7.8468093033879995,
+            "last_sample_seconds": 13.662219572812319,
+            "samples": 3,
+            "process_tree_rss_bytes": {
+              "sampled_max": 210567168,
+              "samples": 3
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 214089728,
+              "samples": 3
+            },
+            "root_native_threads": {
+              "sampled_max": 2,
+              "samples": 3
+            },
+            "largest_sample_interval_s": 5.1357991229742765
+          },
+          {
+            "phase": "native_setup",
+            "elapsed_seconds": 11.412858455441892,
+            "last_sample_seconds": 25.073962694965303,
+            "samples": 4,
+            "process_tree_rss_bytes": {
+              "sampled_max": 214011904,
+              "samples": 4
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 212582400,
+              "samples": 4
+            },
+            "root_native_threads": {
+              "sampled_max": 4,
+              "samples": 4
+            },
+            "largest_sample_interval_s": 5.4449054738506675
+          },
+          {
+            "phase": "model_build",
+            "elapsed_seconds": 537.0413204226643,
+            "last_sample_seconds": 561.8423517309129,
+            "samples": 7,
+            "process_tree_rss_bytes": {
+              "sampled_max": 36340068352,
+              "samples": 7
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 36406157312,
+              "samples": 7
+            },
+            "root_native_threads": {
+              "sampled_max": 4,
+              "samples": 7
+            },
+            "largest_sample_interval_s": 376.3306536609307
+          },
+          {
+            "phase": "optimization",
+            "elapsed_seconds": 6405.575235703029,
+            "last_sample_seconds": 6967.690598887391,
+            "samples": 1258,
+            "process_tree_rss_bytes": {
+              "sampled_max": 130849329152,
+              "samples": 1258
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 131103354880,
+              "samples": 1258
+            },
+            "root_native_threads": {
+              "sampled_max": 35,
+              "samples": 1258
+            },
+            "largest_sample_interval_s": 5.22302780020982
+          },
+          {
+            "phase": "native_result_metadata",
+            "elapsed_seconds": 0.1815566699951887,
+            "last_sample_seconds": 6967.8744340818375,
+            "samples": 2,
+            "process_tree_rss_bytes": {
+              "sampled_max": 58229309440,
+              "samples": 2
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 58338361344,
+              "samples": 2
+            },
+            "root_native_threads": {
+              "sampled_max": 3,
+              "samples": 2
+            },
+            "largest_sample_interval_s": 0.09065030980855227
+          },
+          {
+            "phase": "result_extraction",
+            "elapsed_seconds": 141.0152736240998,
+            "last_sample_seconds": 7108.887602345087,
+            "samples": 4,
+            "process_tree_rss_bytes": {
+              "sampled_max": 71434657792,
+              "samples": 4
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 71569899520,
+              "samples": 4
+            },
+            "root_native_threads": {
+              "sampled_max": 3,
+              "samples": 4
+            },
+            "largest_sample_interval_s": 120.17952926643193
+          },
+          {
+            "phase": "independent_validation",
+            "elapsed_seconds": 273.9773324644193,
+            "last_sample_seconds": 7382.595442588441,
+            "samples": 7,
+            "process_tree_rss_bytes": {
+              "sampled_max": 77684051968,
+              "samples": 7
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 77870088192,
+              "samples": 7
+            },
+            "root_native_threads": {
+              "sampled_max": 3,
+              "samples": 7
+            },
+            "largest_sample_interval_s": 83.27752270177007
+          },
+          {
+            "phase": "native_model_disposal",
+            "elapsed_seconds": 8.735647421330214,
+            "last_sample_seconds": 7391.323716131039,
+            "samples": 3,
+            "process_tree_rss_bytes": {
+              "sampled_max": 59359354880,
+              "samples": 3
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 59474149376,
+              "samples": 3
+            },
+            "root_native_threads": {
+              "sampled_max": 3,
+              "samples": 3
+            },
+            "largest_sample_interval_s": 5.462346657179296
+          },
+          {
+            "phase": "write_outputs",
+            "elapsed_seconds": 189.44113420508802,
+            "last_sample_seconds": 7581.041754866019,
+            "samples": 19,
+            "process_tree_rss_bytes": {
+              "sampled_max": 19163635712,
+              "samples": 19
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 29543514112,
+              "samples": 19
+            },
+            "root_native_threads": {
+              "sampled_max": 3,
+              "samples": 19
+            },
+            "largest_sample_interval_s": 13.143949683755636
+          },
+          {
+            "phase": "outputs_written",
+            "elapsed_seconds": 0.18222837150096893,
+            "last_sample_seconds": 7581.226084550843,
+            "samples": 2,
+            "process_tree_rss_bytes": {
+              "sampled_max": 19160539136,
+              "samples": 2
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 29543497728,
+              "samples": 2
+            },
+            "root_native_threads": {
+              "sampled_max": 3,
+              "samples": 2
+            },
+            "largest_sample_interval_s": 0.09134661871939898
+          }
+        ],
+        "resource_coverage": {
+          "schema_version": "resource-termination-v1",
+          "execution_status": "completed",
+          "exception_type": null,
+          "elapsed_seconds": 7581.372294639237,
+          "sampler_work_seconds": 1100.7194349160418,
+          "samples": {
+            "resource": 1314,
+            "progress": 83
+          },
+          "dropped_samples": {
+            "resource": 0,
+            "progress": 0
+          },
+          "inspection_errors": [],
+          "quality_acceptance": "requires_independent_validation_and_scalar_bound_gap_review"
+        },
+        "matrix": {
+          "schema_version": "resource-matrix-v1",
+          "observations": [
+            {
+              "scope": "original",
+              "phase": "model_build",
+              "backend": "gurobipy",
+              "variables": 42322944.0,
+              "binary_variables": 492.0,
+              "integer_variables": 492.0,
+              "constraints": 1572222.0,
+              "nonzeros": 161736086.0,
+              "general_constraints": 411480.0,
+              "coefficient_min": 1.0,
+              "coefficient_max": 52686113.534917206,
+              "integer_count_semantics": "includes_binary"
+            },
+            {
+              "scope": "presolved_log",
+              "phase": "optimization",
+              "backend": "gurobipy",
+              "constraints": 1520473,
+              "variables": 38528091,
+              "nonzeros": 148967297
+            }
+          ],
+          "qualification": "Missing fields are unavailable; no presolved model copy is created."
+        },
+        "cgroup": {
+          "scope": "same_memory_cgroup_as_worker",
+          "effective_limit_bytes": 1030792151040,
+          "before": {
+            "version": 1,
+            "counters": {
+              "memory.max_usage_in_bytes": "29802496",
+              "memory.failcnt": "0"
+            }
+          },
+          "after": {
+            "version": 1,
+            "counters": {
+              "memory.max_usage_in_bytes": "131178848256",
+              "memory.failcnt": "0"
+            }
+          }
+        },
+        "logtools": {
+          "status": "parsed",
+          "version": "4.0.1",
+          "log_sha256": "569f4a917a555619663c2bd8a84ca77895cac3e51ddda5c339b6eb442636bbac",
+          "mip_runtime_printed_s": 6405.07,
+          "thread_declarations": {
+            "header_ceiling": [
+              32
+            ],
+            "barrier": [
+              29
+            ],
+            "final": [
+              32
+            ]
+          },
+          "warnings": [
+            "Model contains large bounds"
+          ],
+          "parser_observations": [
+            {
+              "Version": "14.0.0",
+              "Status": "OPTIMAL",
+              "Runtime": 6405.07,
+              "Work": 6369.58,
+              "Threads": 32,
+              "NumConstrs": 1572222,
+              "NumVars": 42322944,
+              "NumNZs": 161736086,
+              "PresolvedNumConstrs": 1520473,
+              "PresolvedNumVars": 38528091,
+              "PresolvedNumNZs": 148967297,
+              "Fingerprint": "0x6537ff57",
+              "PresolveTime": 316.62,
+              "RelaxTime": 4870.98,
+              "OrderingTime": 147.9,
+              "BarIterCount": 199,
+              "NodeCount": 1,
+              "SolCount": 3,
+              "ObjVal": 379684519191.1,
+              "ObjBound": 379669434943.3,
+              "MIPGap": 4e-05
+            }
+          ],
+          "rootlp_rows": 203,
+          "nodelog_rows": 7
+        }
+      }
+    },
+    "500": {
+      "job": 2316810,
+      "archive_sha256_local": "2d369f8334de87c0315817f880e22381f12052cdaf7e5f7e82d4d0a1605e39c6",
+      "archive_sha256_remote_confirmed": true,
+      "summary": {
+        "population": 500,
+        "mode": "sto",
+        "profile": "P0",
+        "K": 4,
+        "comparison": "fixed_reference_K_from_h215",
+        "status": "optimal",
+        "has_solution": true,
+        "objective": 373894601783.65857,
+        "common_relative_gap": 1.7095668042550716e-05,
+        "objective_bound": 373888209805.6636,
+        "independent_validation": "accepted",
+        "satisfactory": true,
+        "effective_input_sha256": "cb2d6ba2bbd2a08a5d705f180667e4d4468bfbb09eaa56103cd77919e39eb518",
+        "elapsed_seconds": 14028.22341259662
+      },
+      "expected_costs_BRL": {
+        "opening": 0.0,
+        "candidate_capacity": 35173654291.218346,
+        "expansion_fixed": 0.0,
+        "expansion_variable": 1695706772.7272725,
+        "bulkification_fixed": 0.0,
+        "bulkification_variable": 67903343.0105665,
+        "transport_od": 101712527368.45125,
+        "transport_dc": 188010396138.68826,
+        "transport_dd": 15197872387.585304,
+        "transport_oc": 0.0,
+        "storage": 32036541481.98518,
+        "unmet_demand": 0.0,
+        "emergency_static": 0.0,
+        "emergency_reception": 0.0,
+        "emergency_shipping": 0.0
+      },
+      "expected_grouped_costs_BRL": {
+        "investment": 36937264406.956184,
+        "transport": 304920795894.7248,
+        "storage": 32036541481.98518
+      },
+      "service_by_scenario": [
+        {
+          "scenario": "oferta_baixo__demanda_baixo",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 643826804.3691735,
+          "served_tons": 643826804.3691735,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_baixo__demanda_base",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 677712425.6517606,
+          "served_tons": 677712425.6517606,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_baixo__demanda_alto",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 711598046.9343487,
+          "served_tons": 711598046.9343487,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_base__demanda_baixo",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 643826804.3691735,
+          "served_tons": 643826804.3691735,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_base__demanda_base",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 677712425.6517606,
+          "served_tons": 677712425.6517606,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_base__demanda_alto",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 711598046.9343487,
+          "served_tons": 711598046.9343487,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_alto__demanda_baixo",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 643826804.3691735,
+          "served_tons": 643826804.3691735,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_alto__demanda_base",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 677712425.6517606,
+          "served_tons": 677712425.6517606,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        },
+        {
+          "scenario": "oferta_alto__demanda_alto",
+          "probability": 0.1111111111111111,
+          "input_demand_tons": 711598046.9343487,
+          "served_tons": 711598046.9343487,
+          "unmet_tons": 0.0,
+          "service_level": 1.0
+        }
+      ],
+      "penalties_by_scenario": {
+        "satisfactory": true,
+        "threshold": 1.0000000100000002e-05,
+        "scenario_totals": {
+          "oferta_baixo__demanda_baixo": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 2.975866664201021e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 0.0,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 1.4551915228366852e-10,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 4.220055416226387e-10,
+              "max_local": 0.0
+            }
+          },
+          "oferta_baixo__demanda_base": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.004970494657755e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 0.0,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 2.8558133635669947e-10,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 1.1823431123048067e-10,
+              "max_local": 0.0
+            }
+          },
+          "oferta_baixo__demanda_alto": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 4.538378561846912e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 2.3646862246096134e-11,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 4.547473508864641e-11,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 9.640643838793039e-11,
+              "max_local": 0.0
+            }
+          },
+          "oferta_base__demanda_baixo": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 2.972683432744816e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 7.275957614183426e-12,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 2.8558133635669947e-10,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.7834979593753815e-10,
+              "max_local": 0.0
+            }
+          },
+          "oferta_base__demanda_base": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.979948814958334e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 0.0,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 0.0,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 8.731149137020111e-11,
+              "max_local": 0.0
+            }
+          },
+          "oferta_base__demanda_alto": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 5.220499588176608e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 2.3646862246096134e-11,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 9.276845958083868e-11,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 1.418811734765768e-10,
+              "max_local": 0.0
+            }
+          },
+          "oferta_alto__demanda_baixo": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 2.7348505682311952e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 0.0,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 5.165929906070232e-10,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 6.330083124339581e-10,
+              "max_local": 0.0
+            }
+          },
+          "oferta_alto__demanda_base": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 2.6193447411060333e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 1.8189894035458565e-12,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 5.602487362921238e-10,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 7.457856554538012e-10,
+              "max_local": 0.0
+            }
+          },
+          "oferta_alto__demanda_alto": {
+            "domestic": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 3.6925484891980886e-09,
+              "max_local": 0.0
+            },
+            "static": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 0.0,
+              "max_local": 0.0
+            },
+            "reception": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 6.075424607843161e-10,
+              "max_local": 0.0
+            },
+            "shipping": {
+              "declared": 0.0,
+              "negative_residue": 0.0,
+              "physical": 6.111804395914078e-10,
+              "max_local": 0.0
+            }
+          }
+        },
+        "units": {
+          "domestic": "t",
+          "static": "t-period",
+          "reception": "t",
+          "shipping": "t"
+        }
+      },
+      "warehouse": {
+        "candidates": 354,
+        "open_flags": 354,
+        "physically_installed": 251,
+        "installed_tonnes": 28138923.432974674,
+        "existing_expansion_tonnes": 1884118.6363636365,
+        "bulkification_tonnes": 130583.35194339714,
+        "node_identifiers_matched": 500,
+        "coordinate_pairs_present": 500
+      },
+      "telemetry": {
+        "slurm": {
+          "root_state": "COMPLETED",
+          "root_exit_code": "0:0",
+          "oom_observed": false,
+          "rows": [
+            {
+              "id": "2316810",
+              "state": "COMPLETED",
+              "exit_code": "0:0",
+              "elapsed": "03:54:20",
+              "allocated_cpus": "32",
+              "requested_memory": "960G",
+              "max_rss": "",
+              "node": "fat03",
+              "total_cpu": "1-00:32:38",
+              "user_cpu": "22:09:35",
+              "system_cpu": "02:23:02"
+            },
+            {
+              "id": "2316810.batch",
+              "state": "COMPLETED",
+              "exit_code": "0:0",
+              "elapsed": "03:54:20",
+              "allocated_cpus": "32",
+              "requested_memory": "",
+              "max_rss": "12448K",
+              "node": "fat03",
+              "total_cpu": "00:00.090",
+              "user_cpu": "00:00.011",
+              "system_cpu": "00:00.079"
+            },
+            {
+              "id": "2316810.extern",
+              "state": "COMPLETED",
+              "exit_code": "0:0",
+              "elapsed": "03:54:20",
+              "allocated_cpus": "32",
+              "requested_memory": "",
+              "max_rss": "1508K",
+              "node": "fat03",
+              "total_cpu": "00:00.001",
+              "user_cpu": "00:00:00",
+              "system_cpu": "00:00.001"
+            },
+            {
+              "id": "2316810.0",
+              "state": "COMPLETED",
+              "exit_code": "0:0",
+              "elapsed": "03:54:17",
+              "allocated_cpus": "64",
+              "requested_memory": "",
+              "max_rss": "196357444K",
+              "node": "fat03",
+              "total_cpu": "1-00:32:38",
+              "user_cpu": "22:09:35",
+              "system_cpu": "02:23:02"
+            }
+          ]
+        },
+        "native_metadata": {
+          "gurobi_status_code": 2,
+          "gurobi_status_name": "OPTIMAL",
+          "solution_count": 3,
+          "work_units": 11990.618475827185,
+          "node_count": 1.0,
+          "solver_peak_memory_decimal_gb": 203.55534614400003,
+          "timings": {
+            "model_build_seconds": 795.8069060770795,
+            "optimization_seconds": 12266.833607263863,
+            "result_extraction_seconds": 217.346285039559,
+            "solver_reported_runtime_seconds": 12254.704761981964
+          },
+          "expected_cost_breakdown": null,
+          "expected_service_rate": null,
+          "expected_domestic_service_ratio": null
+        },
+        "threads": {
+          "header_ceiling": [
+            32
+          ],
+          "barrier": [
+            29
+          ],
+          "final": [
+            32
+          ]
+        },
+        "native_log_timing": {
+          "presolve": [
+            508.45
+          ],
+          "root_relaxation": [
+            9943.34
+          ],
+          "search_report": [
+            12254.34
+          ]
+        },
+        "thresholds": [
+          {
+            "gap": 0.1,
+            "status": "MIPSOL_gap_threshold",
+            "native_seconds": 10675.637582063675,
+            "application_seconds": 11514.887171143666
+          },
+          {
+            "gap": 0.05,
+            "status": "MIPSOL_gap_threshold",
+            "native_seconds": 10675.637582063675,
+            "application_seconds": 11514.887249222957
+          },
+          {
+            "gap": 0.01,
+            "status": "MIPSOL_gap_threshold",
+            "native_seconds": 10675.637582063675,
+            "application_seconds": 11514.887263854966
+          },
+          {
+            "gap": 0.0001,
+            "status": "MIPSOL_gap_threshold",
+            "native_seconds": 12209.612028121948,
+            "application_seconds": 13048.861612694338
+          }
+        ],
+        "resource_phases": [
+          {
+            "phase": "initialization",
+            "elapsed_seconds": 0.9990213410928845,
+            "last_sample_seconds": 0.9085395270958543,
+            "samples": 2,
+            "process_tree_rss_bytes": {
+              "sampled_max": 27508736,
+              "samples": 2
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 31424512,
+              "samples": 2
+            },
+            "root_native_threads": {
+              "sampled_max": 2,
+              "samples": 2
+            },
+            "largest_sample_interval_s": 0.10681486222893
+          },
+          {
+            "phase": "load_inputs",
+            "elapsed_seconds": 6.17528435587883,
+            "last_sample_seconds": 6.83976046461612,
+            "samples": 3,
+            "process_tree_rss_bytes": {
+              "sampled_max": 248836096,
+              "samples": 3
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 230424576,
+              "samples": 3
+            },
+            "root_native_threads": {
+              "sampled_max": 2,
+              "samples": 3
+            },
+            "largest_sample_interval_s": 4.898827837780118
+          },
+          {
+            "phase": "derive_case",
+            "elapsed_seconds": 12.235148327425122,
+            "last_sample_seconds": 19.31847385317087,
+            "samples": 4,
+            "process_tree_rss_bytes": {
+              "sampled_max": 264728576,
+              "samples": 4
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 265326592,
+              "samples": 4
+            },
+            "root_native_threads": {
+              "sampled_max": 2,
+              "samples": 4
+            },
+            "largest_sample_interval_s": 5.540672594681382
+          },
+          {
+            "phase": "native_setup",
+            "elapsed_seconds": 13.283822988159955,
+            "last_sample_seconds": 32.60137491952628,
+            "samples": 4,
+            "process_tree_rss_bytes": {
+              "sampled_max": 269545472,
+              "samples": 4
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 265318400,
+              "samples": 4
+            },
+            "root_native_threads": {
+              "sampled_max": 3,
+              "samples": 4
+            },
+            "largest_sample_interval_s": 7.5104812774807215
+          },
+          {
+            "phase": "model_build",
+            "elapsed_seconds": 806.3582083713263,
+            "last_sample_seconds": 838.9211978493258,
+            "samples": 7,
+            "process_tree_rss_bytes": {
+              "sampled_max": 55011745792,
+              "samples": 7
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 55117488128,
+              "samples": 7
+            },
+            "root_native_threads": {
+              "sampled_max": 3,
+              "samples": 7
+            },
+            "largest_sample_interval_s": 368.5576983289793
+          },
+          {
+            "phase": "optimization",
+            "elapsed_seconds": 12254.994537904859,
+            "last_sample_seconds": 13093.954542892054,
+            "samples": 2406,
+            "process_tree_rss_bytes": {
+              "sampled_max": 202645426176,
+              "samples": 2406
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 203042459648,
+              "samples": 2406
+            },
+            "root_native_threads": {
+              "sampled_max": 34,
+              "samples": 2406
+            },
+            "largest_sample_interval_s": 5.221064951270819
+          },
+          {
+            "phase": "native_result_metadata",
+            "elapsed_seconds": 0.17886719200760126,
+            "last_sample_seconds": 13094.135382541455,
+            "samples": 2,
+            "process_tree_rss_bytes": {
+              "sampled_max": 89178497024,
+              "samples": 2
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 89354993664,
+              "samples": 2
+            },
+            "root_native_threads": {
+              "sampled_max": 3,
+              "samples": 2
+            },
+            "largest_sample_interval_s": 0.08934629242867231
+          },
+          {
+            "phase": "result_extraction",
+            "elapsed_seconds": 217.49350919853896,
+            "last_sample_seconds": 13311.62371012289,
+            "samples": 4,
+            "process_tree_rss_bytes": {
+              "sampled_max": 109087891456,
+              "samples": 4
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 109303832576,
+              "samples": 4
+            },
+            "root_native_threads": {
+              "sampled_max": 3,
+              "samples": 4
+            },
+            "largest_sample_interval_s": 168.52082908246666
+          },
+          {
+            "phase": "independent_validation",
+            "elapsed_seconds": 414.8242116654292,
+            "last_sample_seconds": 13726.440639670007,
+            "samples": 7,
+            "process_tree_rss_bytes": {
+              "sampled_max": 114069475328,
+              "samples": 7
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 114350927872,
+              "samples": 7
+            },
+            "root_native_threads": {
+              "sampled_max": 3,
+              "samples": 7
+            },
+            "largest_sample_interval_s": 126.67358089890331
+          },
+          {
+            "phase": "native_model_disposal",
+            "elapsed_seconds": 12.02696465421468,
+            "last_sample_seconds": 13738.37711839471,
+            "samples": 3,
+            "process_tree_rss_bytes": {
+              "sampled_max": 89364058112,
+              "samples": 3
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 89546117120,
+              "samples": 3
+            },
+            "root_native_threads": {
+              "sampled_max": 3,
+              "samples": 3
+            },
+            "largest_sample_interval_s": 8.112591540440917
+          },
+          {
+            "phase": "write_outputs",
+            "elapsed_seconds": 289.7517007663846,
+            "last_sample_seconds": 14028.229294832796,
+            "samples": 29,
+            "process_tree_rss_bytes": {
+              "sampled_max": 28546342912,
+              "samples": 29
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 44134809600,
+              "samples": 29
+            },
+            "root_native_threads": {
+              "sampled_max": 3,
+              "samples": 29
+            },
+            "largest_sample_interval_s": 13.112770254723728
+          },
+          {
+            "phase": "outputs_written",
+            "elapsed_seconds": 0.18084962386637926,
+            "last_sample_seconds": 14028.411741953343,
+            "samples": 2,
+            "process_tree_rss_bytes": {
+              "sampled_max": 28544282624,
+              "samples": 2
+            },
+            "cgroup_current_bytes": {
+              "sampled_max": 44134801408,
+              "samples": 2
+            },
+            "root_native_threads": {
+              "sampled_max": 3,
+              "samples": 2
+            },
+            "largest_sample_interval_s": 0.09044568799436092
+          }
+        ],
+        "resource_coverage": {
+          "schema_version": "resource-termination-v1",
+          "execution_status": "completed",
+          "exception_type": null,
+          "elapsed_seconds": 14028.695132218301,
+          "sampler_work_seconds": 1778.0792050017044,
+          "samples": {
+            "resource": 2473,
+            "progress": 100
+          },
+          "dropped_samples": {
+            "resource": 0,
+            "progress": 0
+          },
+          "inspection_errors": [],
+          "quality_acceptance": "requires_independent_validation_and_scalar_bound_gap_review"
+        },
+        "matrix": {
+          "schema_version": "resource-matrix-v1",
+          "observations": [
+            {
+              "scope": "original",
+              "phase": "model_build",
+              "backend": "gurobipy",
+              "variables": 63696344.0,
+              "binary_variables": 592.0,
+              "integer_variables": 592.0,
+              "constraints": 2004322.0,
+              "nonzeros": 245456086.0,
+              "general_constraints": 573480.0,
+              "coefficient_min": 1.0,
+              "coefficient_max": 52686113.534917206,
+              "integer_count_semantics": "includes_binary"
+            },
+            {
+              "scope": "presolved_log",
+              "phase": "optimization",
+              "backend": "gurobipy",
+              "constraints": 1974073,
+              "variables": 60850584,
+              "nonzeros": 236922308
+            }
+          ],
+          "qualification": "Missing fields are unavailable; no presolved model copy is created."
+        },
+        "cgroup": {
+          "scope": "same_memory_cgroup_as_worker",
+          "effective_limit_bytes": 1030792151040,
+          "before": {
+            "version": 1,
+            "counters": {
+              "memory.max_usage_in_bytes": "29790208",
+              "memory.failcnt": "0"
+            }
+          },
+          "after": {
+            "version": 1,
+            "counters": {
+              "memory.max_usage_in_bytes": "203124244480",
+              "memory.failcnt": "0"
+            }
+          }
+        },
+        "logtools": {
+          "status": "parsed",
+          "version": "4.0.1",
+          "log_sha256": "7d14b7e328131312591086bc6644821c7a29a3c7b1d3e6d0f9cc2b815ca10cc2",
+          "mip_runtime_printed_s": 12254.34,
+          "thread_declarations": {
+            "header_ceiling": [
+              32
+            ],
+            "barrier": [
+              29
+            ],
+            "final": [
+              32
+            ]
+          },
+          "warnings": [
+            "Model contains large bounds"
+          ],
+          "parser_observations": [
+            {
+              "Version": "14.0.0",
+              "Status": "OPTIMAL",
+              "Runtime": 12254.34,
+              "Work": 11990.62,
+              "Threads": 32,
+              "NumConstrs": 2004322,
+              "NumVars": 63696344,
+              "NumNZs": 245456086,
+              "PresolvedNumConstrs": 1974073,
+              "PresolvedNumVars": 60850584,
+              "PresolvedNumNZs": 236922308,
+              "Fingerprint": "0xa3b31cea",
+              "PresolveTime": 508.45,
+              "RelaxTime": 9943.34,
+              "OrderingTime": 254.43,
+              "BarIterCount": 239,
+              "NodeCount": 1,
+              "SolCount": 3,
+              "ObjVal": 373894601783.7,
+              "ObjBound": 373888209805.7,
+              "MIPGap": 1.7e-05
+            }
+          ],
+          "rootlp_rows": 245,
+          "nodelog_rows": 4
+        }
+      }
+    }
+  }
+}

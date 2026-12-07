@@ -1,0 +1,76 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Expected costs (billions of BRL) and first-stage capacity for STO/P0/$K=4$. Installed candidates have positive capacity above tolerance.}
+\begin{tabular}{lrrrr}
+\toprule
+Measure & h215 & h300 & h400 & h500\\
+\midrule
+Investment & 37.008 & 36.980 & 36.960 & 36.937\\
+Transport & 320.697 & 315.666 & 310.944 & 304.921\\
+Storage & 31.042 & 31.441 & 31.781 & 32.037\\
+Candidate opening flags & 69 & 154 & 254 & 354\\
+Installed candidates & 69 & 138 & 206 & 251\\
+Candidate capacity (Mt) & 28.213 & 28.181 & 28.158 & 28.139\\
+Existing-site expansion (Mt) & 1.810 & 1.842 & 1.865 & 1.884\\
+Bulk conversion (Mt) & 0.217 & 0.184 & 0.162 & 0.131\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Matrix and resource observations for STO on AMD.}
+\begin{tabular}{lrrr}
+\toprule
+Measure & h300 & h400 & h500\\
+\midrule
+Original variables & 25,269,544 & 42,322,944 & 63,696,344\\
+Original linear rows & 1,140,122 & 1,572,222 & 2,004,322\\
+Original nonzeros & 95,296,086 & 161,736,086 & 245,456,086\\
+Presolved variables & 22,667,518 & 38,528,091 & 60,850,584\\
+Slurm job elapsed & 00:54:36 & 02:06:58 & 03:54:20\\
+Native runtime (s) & 2,524.32 & 6,405.31 & 12,254.70\\
+Native Work & 2,652.22 & 6,369.58 & 11,990.62\\
+Explored MIP nodes & 1 & 1 & 1\\
+Presolve log time (s) & 177.46 & 316.62 & 508.45\\
+Root relaxation log time (s) & 1,867.89 & 4,870.98 & 9,943.34\\
+Slurm step MaxRSS (GiB) & 71.65 & 118.29 & 187.26\\
+Cgroup watermark (GiB) & 72.51 & 122.17 & 189.17\\
+Gurobi peak (decimal GB) & 77.18 & 130.81 & 203.56\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{First observed native seconds to each relative objective-gap threshold on AMD.}
+\begin{tabular}{lrrr}
+\toprule
+Gap & h300 & h400 & h500\\
+\midrule
+10\% & 2,103.67 & 5,297.07 & 10,675.64\\
+5\% & 2,103.67 & 5,297.07 & 10,675.64\\
+1\% & 2,103.67 & 5,297.07 & 10,675.64\\
+0.01\% & 2,507.39 & 6,366.49 & 12,209.61\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{AMD application phases. Entries give wall seconds followed by sampled maximum process-tree RSS in GiB.}
+\begin{tabular}{lrrr}
+\toprule
+Phase & h300 & h400 & h500\\
+\midrule
+Load inputs & 5.02 / 0.14 & 5.16 / 0.17 & 6.18 / 0.23\\
+Derive case & 9.54 / 0.15 & 7.85 / 0.20 & 12.24 / 0.25\\
+Native setup & 11.45 / 0.17 & 11.41 / 0.20 & 13.28 / 0.25\\
+Construct matrix & 313.35 / 20.21 & 537.04 / 33.84 & 806.36 / 51.23\\
+Optimize & 2,524.59 / 72.13 & 6,405.58 / 121.86 & 12,254.99 / 188.73\\
+Extract vector & 82.55 / 39.94 & 141.02 / 66.53 & 217.49 / 101.60\\
+Independently validate & 164.77 / 41.61 & 273.98 / 72.35 & 414.82 / 106.24\\
+Write outputs & 115.40 / 11.97 & 189.44 / 17.85 & 289.75 / 26.59\\
+\bottomrule
+\end{tabular}
+\end{table}

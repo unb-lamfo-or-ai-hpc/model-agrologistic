@@ -1,3 +1,105 @@
+## Current: PR157 restoration and chronological scale plan — 5 December 2026
+
+Read docs/checkpoints/20261205_pr157_restored_resources_and_scale_plan.md
+and docs/mvp3_integral_plan_20261205.md. The author requested a full article
+and separate supplement based on PR157. Keep the 32,417-byte protected
+article prefix and all original text, tables, figures and maps. Preserve
+Appendices A–F and add the chronological evidence in Appendix G. Use the
+restoration assembler. The Spanish presentation is out of scope.
+The h215 resource review includes 16 accepted vectors and the retained
+STO/K2 memory failure, with archived gap milestones and phase coverage.
+h300, h400 and h500 have pending MVP3 results. Keep earlier PR157 results
+historical. The author controls scientific CLI execution and merge.
+
+## Historical integration mandate — 4 December 2026
+
+Researcher now requests preparing ALL open PRs for develop. Live inventory
+contains only PR169. This permits marking it Ready for review after exact-head
+checks; the earlier keep-Draft process instruction below is superseded.
+No merge is authorized. Coauthor scientific review remains pending and must
+not be fabricated. Preserve PR157 protected prefix and all scientific originals.
+The two beta/policy test files now exactly reuse already merged PR168 at
+3f751902; no duplicated test repair or engine change. Final CI/readiness is
+reported in PR169 and output/mvp3-pr169-premerge-status-20261204.json.
+
+## Current: S2-D and technical S3-E/S3-R closed — 4 December 2026
+
+Read docs/checkpoints/20261204_S2D_S3E_S3R_academic_closeout.md first.
+Campaign closed:16 original vectors,8 P5–P8 reuse certificates,no collection pending.
+A4 correction:DET/P0/K4 has69 open binary flags but65 physically installed
+candidates; four zero-capacity flags have no activity. Other15 vectors install69.
+Do not change original vectors or validation. Forty alpha product/scenario
+stock bounds follow from mandatory conserved supply,no disposal,domestic demand
+bounds and alpha. Alpha50 implies99.673822Mt final soybean in DET and same STO
+expected lower bound; terminal stock is free,not a reserve target. Positive
+STO/alpha50 shortage159749.030467t is maize; service remains below100%.
+PR169 stays Draft/open against develop;no merge. PR157 prefix32417bytes intact.
+Local EN review PDF18pages and ES PPTX48slides(22 visible/26 support),6charts,
+14tables,48notes are in output. Spaces page stays unchanged state25 because
+editor runtime unavailable. New local snapshot and delivery hashes are versioned.
+40targeted no-solver tests plus23Pages tests on canonical Git-blob mirror and
+Ruff passed. Import-order assertions repaired only in tests; pending Pages
+manifest refreshed,still unapproved,pipeline unchanged. New-head CI must be
+reported separately; never inherit previous-head green status.
+Coauthor interpretation/cut and own PR169 merge approval remain. No new solver,
+NPAD/CFL/job action,no K5/K6 or repeated starts/collects. Preserve all originals.
+Latest user authority04/12:notify when five-hour allowance is exhausted;credits
+from the reported1923balance are authorized to finish ongoing work. No reset.
+
+## Historical: P5–P8 and A1–A5 numerical synthesis complete — 3 December 2026
+
+Read docs/checkpoints/20261203_P5_P8_A1_A5_robust_intervals_closed.md first.
+Current campaign fully collected:16accepted original vectors,no terminal collection
+pending. Eight DET/STO P5–P8 certificates reuse P3/P4 atK4; no new solve/status/time.
+STO/P4 exact minimum product/scenario service99.8090050108%,aggregate99.9764281981%.
+Keep positive shortages/excesses. All 160 horizon/9600 monthly/3440 warehouse rows
+and conservative coordinate reconstruction envelopes are in
+docs/evidence/mvp3_a1_a5_20261203. Strict interval dominance screens policy
+admissibility in common targetK4 menus,keeping sourceK and modes separate.
+Overlapping equal-service intervals remain unresolved,not global efficiency proof.
+P0Kref4/betaK1 searches stay stopped; no K5/K6,no job/collect repeats.
+PR168 merged;PR169 remains Draft/open against develop. PR157 protected prefix
+remains byte-identical; only methodology onward revised. ES deck48slides/state25,
+two observed scatter panels plus standalone multivariate HTML exhibits.
+No solver/NPAD/CFL/merge action. Preserve originals,all attempts/ledgers/PR167.
+Five targeted no-solver tests and Ruff passed. Coauthor/editorial review next.
+If the5h ordinary allowance is exhausted,ask before using credits or resets.
+
+## Historical: PR168 merged; PR157 prefix protected; all alpha returns accepted — 3 December 2026
+
+Read docs/checkpoints/20261203_PR168_merged_PR169_protected_alpha_closed.md first.
+User explicitly approved PR168 merge; develop merge is3f751902d5e3e755b3fab9edaf69149920f01c13.
+PR169 is retargeted to develop and must remain Draft/open. No PR169 merge.
+Do not alter PR157 title,abstract,Introduction,question,objectives or Related Work.
+Derivative manuscript/mvp3-review/main.tex preserves first32,417bytes exactly;
+only Materials and methods onward may change. Original approved PDF/source intact.
+STO alpha50/2309702 retransmission is now correct,51,138,736bytes,SHA e09d925f,
+accepted/zero validation failures,gap0.0051380245%,aggregate service99.9764282%.
+Positive expected shortage159749.0305t in4scenarios; never report100% for this case.
+P6/P8 reuse via sufficient per-scenario positive-shortage upper bounds for each
+product,beta95 proven; conservative service lower bound99.7249827%,not exact min.
+16unique accepted vectors collected; no new solves or transfer-related rerun.
+P0 Kref4 and beta minima K1 with emergencies remain closed. Presentation ES now
+48slides,state21,original research question restored,Greek font corrected,K1..4
+only,five added empirical frontier slides. Pareto global/robust dominance not proven.
+Continue A1-A5 and numerical intervals; no HPC/CFL intervention or automatic jobs.
+Older pending-merge/truncated-STO-alpha50 headers below are historical.
+
+## Current integration: PR168 green; PR169 editorial Draft — 3 December 2026
+
+Read docs/checkpoints/20261203_PR168_green_PR169_editorial_Draft.md first.
+PR168 targets develop at e7902bd286e40c9cf5d98cd2fccecc39ceed4bd4; all five
+active CI validation jobs passed, six scope jobs passed, data-only job skipped
+by routing. 60 local no-solver tests passed. Initial import-order test failures
+and their test-only repair are preserved. Scientific source6426d1b7 unchanged.
+Own merge approval for PR168 is pending; do not reuse PR167's approval.
+PR169 EN/ES editorial must remain Draft/open; retarget to develop after the
+functional merge before deleting its base branch. Presentation ES saved in
+existing Spaces page, state17,43slides. Preserve originals and all attempts.
+Beta minima K1 with emergencies are closed; P0 Kref4 closed; no new solves,
+NPAD action, job intervention, CFL change or merge by this checkpoint.
+STO alpha50/2309702 still needs its original intact archive; no repeat collect.
+
 ## Current RESUMED: beta/K1 window CLOSED, all four accepted — 3 December 2026
 
 Read docs/checkpoints/20261203_beta_K1_all_four_accepted_closed.md.

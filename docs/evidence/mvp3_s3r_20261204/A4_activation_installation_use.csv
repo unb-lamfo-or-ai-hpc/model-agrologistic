@@ -1,0 +1,17 @@
+case,candidate_open_binary_flags,physically_installed_candidates,used_candidates,used_warehouses,expanded_existing_positive_capacity,bulkified_positive_capacity
+det/P0/K1,69,69,69,215,78,68
+det/P0/K2,69,69,69,215,108,38
+det/P0/K3,69,69,69,215,138,8
+det/P0/K4,69,65,65,211,102,44
+sto/P0/K1,69,69,69,215,79,67
+sto/P0/K2,69,69,69,215,94,52
+sto/P0/K3,69,69,69,215,138,8
+sto/P0/K4,69,69,69,215,102,44
+det/P3/K4,69,69,69,215,143,3
+det/P4/K4,69,69,69,215,144,2
+sto/P3/K4,69,69,69,215,144,2
+sto/P4/K4,69,69,69,215,145,1
+det/P1/K1,69,69,69,215,79,67
+sto/P1/K1,69,69,69,215,80,66
+det/P2/K1,69,69,69,215,79,67
+sto/P2/K1,69,69,69,215,80,66

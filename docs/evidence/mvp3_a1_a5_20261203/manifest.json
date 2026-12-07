@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-03",
+  "files": {
+    ".gitattributes": "6cf8677a51d46a32cf9c1a77e6512a60efb2f70ae8cbba4887c69d26a1fc09b8",
+    "A1_horizon_product_scenario.csv": "ff3854f7746db8f2d2e44cc1a78d43ccb6b6bfbcab8f2ae74e4ca5e518d32b03",
+    "A2_monthly_product_scenario.csv": "93ffa4c077a2d21e360f0c34d6d2997652cacf7f36b52bed31b546e6ba26f2ad",
+    "A3_cost_components.csv": "a714c7b313c41adfe328bebcaec262f95cd08746c9b5f25d42b3e54790443007",
+    "A3_physical_penalties_scenario_month.csv": "5ee549ec249d92e77d08c9b8b517cea81756f33fd52eb0c696944280e7f5057f",
+    "A4_warehouse_investment_use.csv": "e19ff630e2654ef9576e66de446113850687285855c7f010ad65ff4e1abd83fe",
+    "A5_conditional_contrasts.csv": "d95ada16945b5d36975eb0500b79d39b230e0e06371c76d96bd44a5a3798993f",
+    "A5_coordinates_intervals.csv": "c7c2ab6de37cfd630cf7058ce8f7b770312d84990458b21120a1c5a0991a799f",
+    "coordenadas_paralelas_ES.plotly.json": "727f28d0944e3050ca85df60580c3f7ffa9414688fe06b5df339abc6832ca6b1",
+    "coste_servicio_capacidad_ES.plotly.json": "05a942e55311de30a1d0d7964dc5ed7b4249e9542fdb2ca0ab9aecbe6b31e615",
+    "P5_P8_reuse_certificates.json": "5506bdd4ce1cb29e3eaa6f7314a85505298225d40c80323cbeb7f45745a300c6",
+    "README.md": "a5ce9fc98eafa88ba9707660fea642c12ea385a92c50f98ed9208d4718f8334d",
+    "robust_pairwise_policy_screen.csv": "f0da620e36b9c289d1e89f82155a9b853b7a01cb8adfd506992e3c617a192320",
+    "robust_policy_menus.json": "49a651ea58ce3be01372567f82660c4d1c3283bd12415c307ae8d49888cc376b",
+    "summary.json": "93f902600dc3d6a704f872c8dd2f0fa264bc2640563cc6e23d9ce0e47f725cfd",
+    "synthesis_PTBR.md": "098a680258223ca3763d8810f290b1b3ccc1c768ecd7daefb63d7ecf9ef318b7"
+  },
+  "originals_modified": false,
+  "optimizer_calls": 0
+}

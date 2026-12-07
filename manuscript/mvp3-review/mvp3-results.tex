@@ -1,0 +1,171 @@
+\subsection{Chronological h215 experiments}
+\label{mvp3-h215}
+
+The chronological campaign yielded sixteen independently validated plans.
+Eight trace the neutral reference from $K=1$ through $K=4$ in the two
+modes. Four test the service floors at $K=1$, and four test export ceilings
+at $K=4$. We verified eight combined-policy reuses by product and scenario.
+Together these results show how investment opportunity and agricultural
+policy affect service, grain disposition and reliance on emergency capacity.
+
+Both modes first meet the P0 reference criterion at $K=4$. At $K=3$ the
+deterministic plan already serves domestic demand, but still incurs static
+excess. Its stochastic counterpart provides 99.954192\% aggregate service
+with positive shortage and static excess. At $K=4$ all four accumulated
+quantities are within the zero threshold in each scenario. The two
+reference plans cost BRL 383.453 and 388.747 billion, with respective
+relative gaps in $Z$ of 0.004216\% and 0.003723\%. DET installs capacity at
+65 candidates. Four additional opening indicators carry zero capacity and
+zero activity. STO installs capacity at all 69 candidates. Each plan
+expands 102 existing sites.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Selected chronological h215 plans. Cost is the economic component
+in billion BRL and service is the aggregate horizon percentage. Static
+exposure is in million tonne-periods. STO totals are expectations, and
+its aggregate service is a ratio of expected totals.}
+\label{tab:mvp3-policy}
+\begin{tabular}{llrrrr}
+\toprule
+Mode & Policy & $K$ & Service (\%) & Cost & Static exposure\\
+\midrule
+DET & P0 & 4 & 100.0000 & 383.453 & 0\\
+    & $\beta=0.90$ & 1 & 95.9015 & 390.484 & 101.215\\
+    & $\beta=0.95$ & 1 & 97.9508 & 395.400 & 147.369\\
+    & $\alpha=0.60$ & 4 & 100.0000 & 402.332 & 49.752\\
+    & $\alpha=0.50$ & 4 & 100.0000 & 423.355 & 773.268\\
+\addlinespace
+STO & P0 & 4 & 100.0000 & 388.747 & 0\\
+    & $\beta=0.90$ & 1 & 95.9015 & 392.205 & 101.563\\
+    & $\beta=0.95$ & 1 & 97.9508 & 397.507 & 147.530\\
+    & $\alpha=0.60$ & 4 & 100.0000 & 404.892 & 175.459\\
+    & $\alpha=0.50$ & 4 & 99.9764 & 429.156 & 799.496\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each service-floor plan meets its target at $K=1$, the smallest admissible
+integer. Soybean service reaches the specified floor while maize service
+reaches 100\%. Raising the floor from 90\% to 95\% increases economic
+cost by BRL 4.916 billion in DET and 5.301 billion in STO. It also
+increases static exposure in both modes (Table~\ref{tab:mvp3-policy}).
+The plans rely on substantial reception and shipping excess,
+which Appendix G reports alongside the static exposure.
+
+The export restrictions change where grain ends up. Under the 50\% ceiling,
+soybean reaches about 99.674 million tonnes of final inventory in both
+modes on the reported aggregate basis (Fig.~\ref{fig:mvp3-grain}).
+The balance explains the accumulation directly. When all supply enters the
+network, domestic deliveries are bounded by demand and exports by the
+ceiling, the remaining quantity must stay in stock. Soybean reaches that
+lower bound in both modes. The additional 0.040240 million tonnes of
+expected final inventory in STO belongs to maize. The same case leaves
+159,749.03 tonnes of expected maize demand unmet across four scenarios.
+Its minimum product/scenario service is 99.809005\%, alongside
+99.976428\% aggregate service. Appendix G traces the allocation by product
+and reports the positive handling excesses in tonnes.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{mvp3_grain_disposition.pdf}
+\caption{Chronological h215 grain disposition under the three fixed-$K=4$
+policies. Panels separate product and mode. The stock column uses its own
+scale so that the retained grain is visible alongside the larger destination
+flows. Stochastic quantities are means across the nine scenarios.}
+\label{fig:mvp3-grain}
+\end{figure}
+
+Figure~\ref{fig:mvp3-menu} presents the cost and service coordinates and
+the capacity penalty for every accepted vector. The capacity panel retains
+the original monetary dimension without adding incompatible physical units.
+In the broad P0 menu at target $K=4$, the interval rule certifies three
+observed DET plans and five STO plans as dominated. The 60\% export ceiling
+admits both STO ceiling plans, and the 60\% plan dominates the 50\% plan
+there. The stricter policy excludes the former. Identical displayed service
+can leave the interval ordering unresolved. Appendix G provides both the
+admissibility and numerical records for these conclusions.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{mvp3_observed_policy_menu.pdf}
+\caption{Observed h215 cost, service and capacity penalty. Each symbol is
+one validated vector with its source policy and investment factor. Open
+symbols identify plans certified dominated in the broad P0 menu at target
+$K=4$. Filled symbols remain in the observed menu after screening. The
+logarithmic portion of the penalty scale retains wide differences, while its
+linear segment includes actual zero.}
+\label{fig:mvp3-menu}
+\end{figure}
+
+\subsection{Computational resources and time to quality at h215}
+\label{mvp3-resources}
+
+The sixteen accepted runs report 32 threads in the final native Gurobi
+log. The logs record the thread ceiling and, where available, the
+barrier-specific thread count separately. Slurm records the job CPU
+allocation and logical CPUs exposed to its step. These quantities
+describe the observed automatic settings rather than a controlled
+thread comparison.
+
+The neutral $K=4$ deterministic reference takes 26.0 seconds to build,
+159.3 seconds on the native optimization clock and 6.6 seconds to
+extract. The stochastic reference takes 267.2, 2,452.9 and 67.3 seconds,
+respectively. Their Slurm step MaxRSS values are 5.30 and 40.02 GiB.
+The stochastic $K=2$ retry shows the largest step MaxRSS among the
+accepted runs, 265.37 GiB, while its original attempt stopped during
+search after running out of memory. The retry and the original
+attempt each retain their own resource record.
+
+Appendix G reports each phase duration available in the returns and
+each threshold from the original native search logs. Where the
+application events exist, the pre-native window includes model
+construction, and the post-native window includes extraction and
+collection work. Validation and writing were not timed separately in
+these returns. The sampled Slurm peak covers the entire step and the
+Gurobi memory attribute covers solver allocations. The archived
+measurements therefore leave phase-specific memory peaks unobserved.
+
+\subsection{Chronological STO scale assessment at h300, h400 and h500}
+\label{mvp3-scale-results}
+
+The three larger populations extend the chronological STO reference at
+fixed $K=4$, with no policy floor or export ceiling. Each plan serves
+100\% of domestic demand in all nine scenarios. Independent validation
+accepted each vector, and the four penalty quantities satisfy the P0
+tolerance in every scenario. The values of $Z$ and reconstructed economic
+cost coincide for these plans. The historical larger-population observations
+above retain their original formulations and run settings.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Chronological STO/P0 at fixed $K=4$. Objective and bound in
+billions of BRL; final gap in percent.}
+\label{tab:mvp3-scale-accepted}
+\begin{tabular}{llrrrr}
+\toprule
+Population & Platform & Candidates & Objective & Bound & Gap\\
+\midrule
+h215 & Intel & 69 & 388.746932 & 388.732459 & 0.003723\\
+h300 & AMD & 154 & 384.086162 & 384.069435 & 0.004355\\
+h400 & AMD & 254 & 379.684519 & 379.669435 & 0.003973\\
+h500 & AMD & 354 & 373.894602 & 373.888210 & 0.001710\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+From h300 to h500 the objective falls by R\$10.192 billion (2.65\%).
+Expected transport cost falls by R\$10.745 billion while storage cost
+rises by R\$0.596 billion and investment cost falls by R\$0.043 billion.
+The number of physically installed candidates rises from 138 to 251 as
+the total capacity installed at candidate sites moves from 28.181 to
+28.139 million tonnes. The geographic distribution of investment matters
+alongside its aggregate volume.
+
+On the common AMD node and allocation, the original matrix grows from
+25.27 to 63.70 million variables, while the native solver time grows
+from 42.07 to 204.25 minutes. At h500 the reported root relaxation
+takes 9,943 seconds, about 81\% of native runtime. The peak memory
+charged to the job cgroup rises from 72.51 to 189.17 GiB. Appendix G
+reports the economic components, physical investment, computational
+phases, quality milestones and the separate Intel observations for h215.
