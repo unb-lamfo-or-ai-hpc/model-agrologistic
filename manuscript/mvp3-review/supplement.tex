@@ -292,6 +292,11 @@ These appendices accompany the article as separate documents. Appendix A is a sy
 \section{Appendix B Human-supervised AI-assisted
 research}\label{appendix-b-human-supervised-ai-assisted-research}
 
+For the MVP3.0 campaign, independent validation traces the accepted plans to
+the executed sources and normalized inputs. The case identities, physical
+checks and resource evidence are linked in
+\hyperref[appendix-mvp3]{Appendix G}.
+
 \subsection{B1 Purpose and scope}\label{b1-purpose-and-scope}
 
 AI assistants supported the development of this work through
@@ -2208,6 +2213,35 @@ STO W / Native / 1T & 6.297240 & 0.207432 & 373.173 & ND & 592 & 84.46 &
 
 \newpage{}
 
+\subsection{Historical computational exhibits from PR157}
+
+The following figures retain the original thread and root-method observations
+from the historical warehouse-only design. Their original settings and
+outcomes are documented in this appendix. The chronological protocol and its
+resource records appear in \hyperref[appendix-mvp3]{Appendix G}.
+
+\begin{figure}[h]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{scalar_threads.pdf}}
+
+}
+
+\caption{\label{fig-scalar-threads}Thread-count observations at 300
+sites.}
+
+\end{figure}%
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{h300_root_final.pdf}
+\caption{Completed root-relaxation and native terminal times for accepted h300 STO/W observations with standard heuristics. Methods 1, 2, 4 and 6 denote dual simplex, barrier, deterministic concurrent optimization and PDHG. Each point represents one configuration; line segments connect adjacent available core settings. Unshown settings have no accepted result in this block; Appendix C11 retains their outcomes.}
+\label{fig-root-final}
+\end{figure}
+
+\clearpage
+
 \section{Appendix D Data and Preparation of the Experimental
 Instances}\label{appendix-d-data-and-preparation-of-the-experimental-instances}
 
@@ -2441,7 +2475,7 @@ guide} retains the complete numerical mapping to the effective model.
 
 \subsection{D4 Warehouse populations}\label{d4-warehouse-populations}
 
-For the chronological cases, the normalized-v2 inputs and case hashes are indexed in \hyperref[appendix-mvp3]{Appendix G}. The h215 reference population contains 146 existing facilities and 69
+The chronological case records identify the effective v2 coefficients and the 60 months sorted from January 2021 to December 2025. For these cases, the normalized-v2 inputs and case hashes are indexed in \hyperref[appendix-mvp3]{Appendix G}. The h215 reference population contains 146 existing facilities and 69
 candidate anchors. Larger instances retain these facilities and add
 candidates from a deterministic, proportionally stratified ranking of
 the eligible registry. Strata use state, facility type and
@@ -2979,7 +3013,9 @@ flows}\label{appendix-e.-geographic-decisions-and-origin-destination-flows}
 results}\label{e1-reading-the-geographic-results}
 
 The PR157 maps in this appendix locate investments in the accepted historical
-planning solutions. An orange circle denotes a candidate warehouse that
+planning solutions. The corresponding historical cohorts are identified in
+each group of figures. Chronological MVP3.0 investment and location records
+are linked from \hyperref[appendix-mvp3]{Appendix G}. An orange circle denotes a candidate warehouse that
 is opened, a red square denotes an expansion, and a magenta diamond
 denotes conversion to bulk handling. Purple stars identify
 \textbf{export ports}. A warehouse can receive more than one investment,
@@ -4227,28 +4263,24 @@ experimental record before comparing results. The terms applicable to
 the original registry and OpenStreetMap-derived road data are documented
 separately from the software licence.
 
-\subsection{F2. National investment
-summaries}\label{f2.-national-investment-summaries}
+\subsection{F2. Derived MVP3.0 results}\label{f2.-national-investment-summaries}
 
-The proposed companion dataset contains national summaries of candidate
-opening, existing-site expansion and bulk-handling conversion. It
-contains 10 case--decision rows across seven Gurobi configurations. The
-data dictionary distinguishes the binary activation count from modeled
-capacity in metric tonnes. Each value can be recomputed from the
-corresponding GitHub investment list. The package documents coverage,
-source identities, field definitions, licence scope and checksums.
-
-The companion dataset has been prepared and verified locally and is
-awaiting deposit. The v0.2.0 DOI identifies the historical inputs. A future MVP3.0 deposit will have its own reviewed inventory. The
-GitHub investment lists provide the source values for the national
-summaries.
+The candidate inventory for a separate MVP3.0 Zenodo deposit comprises eleven
+files derived from the chronological campaign. It covers the h215 balances
+and decisions, policy contrasts and admissibility, verified reuse, the
+large-population assessment, and resource telemetry. Each file has a stated
+scope, source, access status and checksum in the
+\href{https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/2f2b269376a0044fb2299797416dc42044cde799/data/manifests/mvp3_zenodo_candidate_20261207.json}{versioned MVP3.0 inventory}.
+The deposit is pending. The v0.2.0 DOI in F1 identifies the historical input
+record. The original historical investment summaries and their provenance
+remain available with the PR157 sources.
 
 \subsection{F3. Full-resolution
 outputs}\label{f3.-full-resolution-outputs}
 
 The full positive-flow tables, endpoint-level distance exports, selected
 graphs and SQLite companions are outside the proposed deposit. The
-national investment summaries support verification of those totals.
+versioned manifests identify which derived totals can be verified from the exported records.
 Exact numerical reproduction uses the input, network, model and
 execution records identified in Appendices C--E. The release
 documentation records access and rights by asset. Full-resolution
@@ -4261,10 +4293,13 @@ review.
 \captionsetup[table]{labelformat=default}
 \captionsetup[figure]{labelformat=default}
 
-The preceding appendices document the reference formulations, inputs,
-experiments and maps of the PR157 edition. This appendix follows the new
-chronological h215 study from grain balances through computational
-certification and documents the accepted larger-population evidence.
+The preceding appendices document formulation and input lineage and
+preserve the reference experiments and maps of the PR157 edition.
+This appendix documents the chronological MVP3.0 results, from grain
+balances and policy comparisons at h215 to the validated scale cases
+at h300, h400 and h500. The A1--A5 records support the agricultural
+interpretation, and the phase, memory, thread and gap records support the
+computational assessment within the tested configurations.
 For background and reproduction, read Appendix D for the data, Appendix C
 for implementation and validation, and Appendix E for the provenance and
 interpretation of the retained maps. Appendix B links the research and
