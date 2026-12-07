@@ -1,6 +1,6 @@
 # MVP3.0 repository documentation review plan
 
-Status: proposed for author approval. This draft contains the plan for the review against develop.
+Status: approved by the project owner. Implementation and verification are tracked in [PR #179](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/pull/179).
 
 ## Audit baseline
 

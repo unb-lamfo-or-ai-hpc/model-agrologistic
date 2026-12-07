@@ -1,86 +1,37 @@
-# Reading and reproducing the scientific manuscript
+# MVP3.0 article and separate supplement
 
-The article is **Computational Scalability of Deterministic and Two-Stage
-Stochastic MILP Models for Grain-Storage Network Design and Hub Location**.
-The PR #156 coauthor revision uses the researcher-supplied LaTeX as its
-editorial source. Read the [revised article](author-review/main.tex),
-[revised appendices](author-review/supplement.tex) and
-[revision record](author-review/README.md).
+The published study is **Computational Scalability of Deterministic and Two-Stage Stochastic MILP Models for Grain-Storage Network Design and Hub Location**.
 
-The next GitHub Pages edition builds the exact author-reviewed LaTeX sources
-and frozen dependencies, with complete PDF viewers and matching editable downloads.
-The [Quarto article](index.qmd) and [Quarto supplements](supplement/index.qmd)
-remain a separate editorial representation in GitHub. They are not substituted
-for the researcher-approved article and supplements.
+- [Article and PDF download](https://unb-lamfo-or-ai-hpc.github.io/model-agrologistic/)
+- [Separate supplement, Appendices A–G](https://unb-lamfo-or-ai-hpc.github.io/model-agrologistic/supplementary-review.html)
+- [Complete editable LaTeX project](https://unb-lamfo-or-ai-hpc.github.io/model-agrologistic/editable-sources.zip)
+- [Public manifest with the deployed source revision and SHA-256 values](https://unb-lamfo-or-ai-hpc.github.io/model-agrologistic/publication-manifest.json)
+
+The current editorial sources on this branch are the [article in LaTeX](mvp3-review/main.tex) and [supplement in LaTeX](mvp3-review/supplement.tex). Read the [preservation receipt](mvp3-review/preservation-receipt.json) for the relationship to the frozen [PR157 sources](author-review/README.md). The historical [Quarto sources](index.qmd) remain available as a distinct editorial representation.
 
 ## Reading route
 
-The article introduces the planning decisions, literature context, formulation,
-experimental method and results. The appendices provide complementary detail:
+| Appendix | Purpose |
+| --- | --- |
+| A | Preserved systematic literature review |
+| B | Human-supervised research workflow and verification |
+| C | Implementations, validation and historical computational evidence |
+| D | Data lineage, units, coefficients and construction of the experimental instances |
+| E | Historical geographic decisions, maps and flow-distance evidence |
+| F | Data access, licensing and historical and candidate publication inventories |
+| G | Chronological balances, policy comparisons, scale results and instrumented resources |
 
-| Appendix | Purpose | Source |
-| --- | --- | --- |
-| A | Original systematic literature review | [Preserved PDF](supplement/appendix_a_original.pdf) |
-| B | Human-supervised AI assistance and verification | [Supplement, B1–B6](supplement/index.qmd) |
-| C | Implementations, solver interfaces, parallelism and independent validation | [Appendix C](supplement/appendix_c.qmd) |
-| D | Input sources, actual coefficients, units, facility selection and OSRM preparation | [Appendix D](supplement/appendix_d.qmd) |
-| E | Individual investment maps, facility lists and flow-distance matrices | [Appendix E](supplement/appendix_e.qmd) |
+Start with the [MVP3.0 evidence guide](../docs/mvp3_evidence.md) to trace claims back to the original scientific records. Appendix G explains how the application clock, solver runtime, Slurm time, declared threads and memory measurements were interpreted.
 
-Appendix A is the preserved researcher-supplied original. The
-[source-reading ledger](../docs/literature_full_text_update_20261101.md)
-distinguishes full-text passages, previews and metadata; unavailable text is
-not evidence that a feature or prior contribution is absent.
+## Validate or build locally
 
-## Data and reproducibility
+From the repository root, use Python 3.13 and the [development dependencies](../docs/mvp3_reproduction.md#public-checks-without-a-solver-license). For full PDF compilation, install a TeX distribution with `pdflatex` and the packages specified in the [Pages workflow](../.github/workflows/manuscript-pages.yml).
 
-Start with the [input reproduction guide](../docs/evidence/appendix_input_reproduction_20261028.json)
-and [data distribution catalog](../data/manifests/research_data_distribution_v1.json).
-The gold workbook provides the reference schema and values. The candidate
-registry, exact runtime workbook, facility order, materialized road distances,
-selected product-specific graph and scenario design have separate identities.
-An equal filename or facility count does not establish the same experiment.
+```shell
+python -B scripts/build_author_review.py --check-assets --edition MVP3.0
+python -B scripts/build_author_review.py --edition MVP3.0
+```
 
-Use the [existing v0.2.0 dataset](https://doi.org/10.5281/zenodo.22751909)
-and the catalog's exact archive members and hashes. New flow-distance companions
-and selected-graph exports are identified in the
-[next-release inventory](../data/manifests/zenodo_next_release_inventory_20261101.json).
-Prepared local files are not additional public downloads. The
-[release-readiness register](../data/manifests/zenodo_release_readiness_20261102.json)
-keeps file identity, source attribution, access review and publication state
-separate. Complete distance matrices, admissible arcs and positive solution
-flows serve different purposes and cannot substitute for one another.
+The builder uses the verified LaTeX and asset sources and writes to a fresh `manuscript/_manuscript/` directory. Archive an earlier build elsewhere if that output directory is already occupied. The build runs without optimizers or cluster credentials. The editable ZIP includes the class files, bibliography, artwork, original Appendix A and a checksum inventory.
 
-Appendix D explains tonnes per period, daily handling rates, operating days,
-tonne-period stock exposure, currency coefficients and scenario aggregation.
-Appendix E retains directed endpoint IDs and exact OSRM kilometres. Summing
-flows over transport legs does not measure unique delivered tonnes.
-
-## Computational evidence
-
-The native Gurobi cohort and the common-Pyomo campaign are separate observations.
-The current article includes the independently inspected first h300 one-thread
-Gurobi/HiGHS pair. Later collection receipts are tracked separately until their
-package inspection is complete. Every result binds inputs, settings, original
-validation, attained gap, timing scopes and resource observations; a small MIP
-gap alone does not establish full service or a unique investment plan.
-
-The common formulation uses APPSI interfaces to Gurobi and HiGHS. Appendix C
-distinguishes configured thread ceilings from measured resource use and explains
-why equal seed values do not create equal solver trajectories. The ongoing
-90-cell design has its own progressive qualification and immutable receipts.
-
-## Document build and publication
-
-Document rendering is separate from optimization: Quarto execution is disabled
-and document assets are prepared offline from tracked definitions. See
-[the article configuration](_quarto.yml),
-[the supplement configuration](supplement/_quarto.yml) and
-[asset preparation](../scripts/prepare_document_assets.py).
-Rendering a document does not start a solver or an HPC job.
-
-PR157's working article (36 pages), supplements (81 pages) and complete editable
-project were approved by the researcher on 20 November 2026, followed by its
-authorized merge into develop. See the [promotion and publication plan](../docs/mvp2_main_pages_promotion_20261120.md).
-The pending Pages manifest still requires explicit manual activation on the exact
-authorized main commit. Main promotion, Pages deployment, data deposition and
-journal submission remain separate actions.
+[Publish reviewed manuscript](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/actions/workflows/manuscript-pages.yml) is a manually dispatched GitHub Actions workflow for the reviewed `main` snapshot. Review the source hashes and publication output for the authorized commit. The public manifest identifies the files users receive from the site.

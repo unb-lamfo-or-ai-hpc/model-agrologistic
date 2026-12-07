@@ -1,63 +1,22 @@
-# Scalar R1 qualification
+# Verification guide
 
-The retained full suite checks data, routes, physical constraints, scalar costs,
-source integrity, independent residuals, native lifecycle/resources and historical
-evidence interpretation. Old hierarchy-only tests/workflows are preserved on
-`archive/mvp2-multiobjective-20261019`, not silently skipped to admit a scalar run.
-The `Scalar R1 qualification` Linux workflow requires its exact-head tiny native
-Gurobi/SCIP gate to have zero failures/errors/skips. Local missing/expired licenses
-must be disclosed; skipped tests do not qualify the backend. CI runs public small
-models only, never NPAD or a scalability campaign. The historical catalogue below
-does not restore removed objectives or EVPI/VSS. See the
-[current contract](../docs/mvp2_scalar_contract.md).
+The tests cover workbook and graph definitions, the optimization formulations, independent physical and economic validation, provenance, resource telemetry and the reviewed document build. Use the repository's Python 3.13 environment.
 
-## Historical catalogue
+## Public, no-solver starting point
 
-# Verification strategy
+Run this from the repository root after [installing the test dependencies](../docs/mvp3_reproduction.md#public-checks-without-a-solver-license).
 
-Tests address software and mathematical implementation, not automatic empirical
-validation or agreement with a published numerical result.
-
-| Family | Evidence |
-|---|---|
-| Input contracts | Workbook schema, duplicate normalization, source lineage and candidate activation |
-| Routing | OSRM failure/fallback/cache rules, numerical integrity, selected edges and connectivity |
-| Analytical MILPs | Small licensed Gurobi cases for costs, balances, capacities and scenarios |
-| Native SCIP | Stochastic analytical cases and separately licensed miniature cross-backend parity |
-| Independent validation | Deliberately invalid sparse outputs, local residuals and cost reconstruction |
-| Value analysis | Frozen RP/WS/EV/EEV contracts, first-stage fixing and bound-based certification |
-| Execution integrity | Receipts, completion markers, stale-output rejection and safe retries |
-| Presentation | Reader-facing units, tables, plots and source provenance |
-
-Run from the repository root in the selected environment:
-
-```bash
-python -m ruff check .
-python -m pytest -p no:cacheprovider
-python -m build
+```shell
+python -m pytest -q tests/test_mvp3_chronology.py tests/test_mvp3_s1i_refusal.py
 ```
 
-CI and local development can skip licensed tests when a usable Gurobi license
-is unavailable. Report the pass and skip counts separately. The final NPAD
-quality gate requires zero skipped tests and compatible source/runtime identity.
-Use `scripts/run_validation_suite.py --output-dir <new-directory>` for its receipt;
-replace the placeholder before execution. Do not rerun it in an active campaign
-directory or install a new environment while jobs are still using that checkout.
+These tests use fixtures and mocked native boundaries to check calendar order, cumulative supply and refusal before entering the solver. For changes to K or policy admission, select the relevant fixture tests in `test_mvp3_s1i.py`, `test_mvp3_s1i_refusal.py` and `test_effective_policy.py`. Read the test's scope and prerequisites before extending the selection.
 
-A successful quality receipt is level 2, not completion of all four levels.
-Reference executions require independently validated artifacts and complete
-lexicographic stages as specified by the final validation plan. Time limits,
-incomplete hierarchies and skipped tests remain visible rather than being
-reclassified to obtain a green report.
+## Evidence and release checks
 
-The original four-level reference gate and the later nine-scenario campaign are
-separate protocols. In the latter, input admission only permits an attempt;
-independent feasibility validates an incumbent; quality acceptance additionally
-requires all three priorities and their declared bounds. A no-incumbent run
-cannot establish service success through default-valued reporting fields.
+- [Quality](../.github/workflows/quality.yml) checks lint, tests and distribution packaging. Use `python -m ruff check .` for the repository lint command. The complete suite includes backend-dependent tests, so record the environment and any skips.
+- [Effective-data qualification](../.github/workflows/effective-data.yml) runs the covered data contract without a native solver. [Scope routing](../.github/workflows/ci-scope.yml) determines which checks apply to a PR.
+- [Reviewed-manuscript tests](test_author_review_publication.py) and [Pages tests](test_pages_publication.py) check source custody, publication gating and public download integrity.
+- The accepted small public native qualification and the full scientific experiments have separate scopes. Consult the [MVP3.0 evidence](../docs/mvp3_evidence.md) for accepted scientific results and their archive identities.
 
-Solver-free manuscript checks verify bibliography, author metadata, generated
-table/source hashes, figure integrity and rendered outputs. They neither rerun
-an optimizer nor promote an unsuccessful experiment. See
-[the manuscript build](../manuscript/README.md) and
-[the measurement dictionary](../docs/artifact_dictionary.md).
+Tests that compare frozen evidence should retain the original expected values, units and acceptance criteria. Record a new reviewed lineage when inputs, executable source or controls change.
