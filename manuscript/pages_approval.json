@@ -7,9 +7,9 @@
   "journal_submission_authorized": false,
   "previous_approval_record": "docs/history/pages_approval_before_20261102.json",
   "publication_pipeline_sha256": {
-    ".github/workflows/manuscript-pages.yml": "2d93cf6c435f23f4b568700979306c4f39f7813da56ca4165cf890a880d325be",
+    ".github/workflows/manuscript-pages.yml": "ea2cda7e3908d8544b6c9aa312257cf81e1b46d946fd91f58ddbc729f5ca2662",
     "scripts/assemble_manuscript_outputs.py": "449125d9ad71af93dd3beade5fe73196eb6878c4e1afff145b738079ffdf70eb",
-    "scripts/build_author_review.py": "bbde53e37ac5c077ce4aa039de4785c7be2fec6b35f22201b80d156c91922e18",
+    "scripts/build_author_review.py": "eb03f62cba4513e68988994fbb679211a9cfa0948be0996ca9a545fd2c5fc9bb",
     "scripts/build_s6a_assets.py": "41796f59e9ab7352e6674f873b9a105f553c3cbeaa57929f0aa526d4575a553c",
     "scripts/build_scalar_manuscript.py": "ee204674dcd2edf34202578c1be712badb88fb80485303901efa0ededc3d0434",
     "scripts/build_wd_manuscript.py": "ea68a054c854a08594bc7bc8c238d7b367c383744a07ece1b825c536edef963d",

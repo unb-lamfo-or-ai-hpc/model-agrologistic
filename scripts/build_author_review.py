@@ -14,6 +14,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW = "manuscript/author-review"
+MVP3_REVIEW = "mvp3-review"
+MVP3_DEPENDENCIES = (
+    "main.tex",
+    "supplement.tex",
+    "mvp3-resource-tables.tex",
+    "mvp3-scale-tables.tex",
+    "figures/mvp3_grain_disposition.pdf",
+    "figures/mvp3_monthly_stock.pdf",
+    "figures/mvp3_observed_policy_menu.pdf",
+    "figures/mvp3_policy_admissibility.pdf",
+)
 
 
 def digest(data: bytes) -> str:
@@ -48,12 +59,46 @@ def sources(root: Path = ROOT) -> dict[str, bytes]:
         raise ValueError("Reviewed source or asset differs")
     if digest(payload["appendix_a_original.pdf"]) != record["original_appendix_sha256"]:
         raise ValueError("Original Appendix A differs")
+    validate_graphics(payload)
+    return payload
+
+
+def validate_graphics(payload: dict[str, bytes]) -> None:
     for document in ("main.tex", "supplement.tex"):
         text = payload[document].decode("utf-8")
         for name in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", text):
             if name not in payload:
                 raise ValueError("Missing reviewed graphic: " + name)
-    return payload
+
+
+def mvp3_sources(root: Path = ROOT) -> tuple[dict[str, bytes], dict]:
+    manuscript = root / "manuscript"
+    hashes = json.loads((manuscript / "pages_approval.json").read_bytes())["source_sha256"]
+    payload = sources(root)
+    for member in MVP3_DEPENDENCIES:
+        name = f"{MVP3_REVIEW}/{member}"
+        content = (manuscript / name).read_bytes()
+        if digest(content) != hashes[name]:
+            raise ValueError(f"Reviewed MVP3 dependency differs: {name}")
+        payload[Path(member).name] = content
+    receipt_name = f"{MVP3_REVIEW}/preservation-receipt.json"
+    receipt_data = (manuscript / receipt_name).read_bytes()
+    if digest(receipt_data) != hashes[receipt_name]:
+        raise ValueError("Reviewed MVP3 preservation receipt differs")
+    receipt = json.loads(receipt_data)
+    for name in ("main.tex", "supplement.tex", "mvp3-resource-tables.tex", "mvp3-scale-tables.tex"):
+        if digest(payload[name]) != receipt["sources"][name]:
+            raise ValueError(f"Reviewed MVP3 document differs: {name}")
+    validate_graphics(payload)
+    payload["mvp3-preservation-receipt.json"] = receipt_data
+    return payload, {
+        "edition": "MVP3.0",
+        "expected_pages": {
+            "main": receipt["article_pages"],
+            "supplement": receipt["supplement_pages"],
+        },
+        "files": {name: digest(data) for name, data in payload.items()},
+    }
 
 
 def run(argv: list[str], directory: Path) -> None:
@@ -70,13 +115,13 @@ def run(argv: list[str], directory: Path) -> None:
         raise RuntimeError(f"{Path(argv[0]).name} failed:\n" + result.stdout[-6000:])
 
 
-def check_pdf(directory: Path) -> dict:
+def check_pdf(directory: Path, expected_pages: dict[str, int] | None = None) -> dict:
     """Check full-document references and preservation of all Appendix A pages."""
     from pypdf import PdfReader
 
     result = {}
     texts = {}
-    for name, count in (("main", 36), ("supplement", 81)):
+    for name, count in (expected_pages or {"main": 36, "supplement": 81}).items():
         reader = PdfReader(directory / f"{name}.pdf")
         pages = [re.sub(r"\s+", "", p.extract_text()) for p in reader.pages]
         if len(pages) != count or any("??" in text for text in pages):
@@ -101,8 +146,12 @@ def check_pdf(directory: Path) -> dict:
     return result
 
 
-def landing(title: str, pdf: str, other: str) -> str:
+def landing(title: str, pdf: str, other: str, edition: str = "MVP2") -> str:
     title = html.escape(title)
+    note = (
+        "Author-reviewed Agrologistic MVP3.0 edition with the chronological results."
+        if edition == "MVP3.0" else "Author-reviewed MVP2 edition with the final h300 results."
+    )
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -110,7 +159,7 @@ def landing(title: str, pdf: str, other: str) -> str:
 body{{font:18px system-ui;margin:2rem auto;max-width:72rem;padding:0 1rem;color:#172033}}
 a{{color:#185a8e}}object{{width:100%;height:82vh;border:1px solid #ccd3db}}
 nav a{{margin-right:1rem}}</style></head>
-<body><h1>{title}</h1><p>Author-reviewed MVP2 edition with the final h300 results.</p>
+<body><h1>{title}</h1><p>{note}</p>
 <nav aria-label="Document downloads"><a href="{pdf}">Download PDF</a>
 <a href="{other}">Other document</a>
 <a href="editable-sources.zip">Complete editable LaTeX project</a></nav>
@@ -121,9 +170,14 @@ including its figures, tables and references.</p>
 </body></html>'''
 
 
-def build(root: Path = ROOT, *, pdflatex: str = "pdflatex", bibtex: str = "bibtex") -> dict:
-    payload = sources(root)
-    record = json.loads((root / REVIEW / "publication-source.json").read_bytes())
+def build(
+    root: Path = ROOT, *, pdflatex: str = "pdflatex", bibtex: str = "bibtex", edition: str = "MVP2",
+) -> dict:
+    if edition == "MVP3.0":
+        payload, record = mvp3_sources(root)
+    else:
+        payload = sources(root)
+        record = json.loads((root / REVIEW / "publication-source.json").read_bytes())
     output = root / "manuscript/_manuscript"
     if output.exists():
         raise ValueError("Use a fresh output directory; prior publication outputs are preserved")
@@ -141,11 +195,12 @@ def build(root: Path = ROOT, *, pdflatex: str = "pdflatex", bibtex: str = "bibte
                 stem + ".tex",
             ]
             run(command, stage)
-            if stem == "main":
+            # The MVP3.0 derivative uses the unchanged, approved PR157 bibliography.
+            if stem == "main" and edition == "MVP2":
                 run([bibtex, stem], stage)
             for _ in range(3):
                 run(command, stage)
-        qa = check_pdf(stage)
+        qa = check_pdf(stage, record["expected_pages"])
         payload.update(
             {
                 name + ".pdf": (stage / (name + ".pdf")).read_bytes()
@@ -154,10 +209,10 @@ def build(root: Path = ROOT, *, pdflatex: str = "pdflatex", bibtex: str = "bibte
         )
     payload["author-review-source.json"] = encoded(record)
     payload["README.md"] = (
-        b"# Author-reviewed MVP2 LaTeX project\n\n"
-        b"The editorial sources are main.tex and supplement.tex from manuscript/author-review.\n"
-        b"Compile main.tex with pdfLaTeX, BibTeX, then pdfLaTeX until references settle;\n"
-        b"compile supplement.tex repeatedly until references settle. Disable shell escape.\n"
+        f"# Author-reviewed {edition} LaTeX project\n\n".encode()
+        + b"The editorial sources are main.tex and supplement.tex.\n"
+        b"Use the included bibliography and compile both documents with pdfLaTeX "
+        b"until references settle. Disable shell escape.\n"
         b"All dependencies are flat, individually hashed, and include the original Appendix A.\n"
         b"The documentary GAMS files are preserved; this document build runs no optimizer.\n"
         b"License and publisher notices accompany the reused class, styles and artwork.\n"
@@ -179,13 +234,15 @@ def build(root: Path = ROOT, *, pdflatex: str = "pdflatex", bibtex: str = "bibte
             "for Grain-Storage Network Design and Hub Location",
             "index.pdf",
             "supplementary-review.html",
+            edition,
         ),
         encoding="utf-8",
         newline="\n",
     )
     (output / "supplementary-review.html").write_text(
         landing(
-            "Supplementary material — Agrologistic MVP2", "supplementary-review.pdf", "index.html"
+            f"Supplementary material — Agrologistic {edition}",
+            "supplementary-review.pdf", "index.html", edition,
         ),
         encoding="utf-8",
         newline="\n",
@@ -198,11 +255,13 @@ def main() -> None:
     parser.add_argument("--check-assets", action="store_true")
     parser.add_argument("--pdflatex", default="pdflatex")
     parser.add_argument("--bibtex", default="bibtex")
+    parser.add_argument("--edition", choices=("MVP2", "MVP3.0"), default="MVP2")
     args = parser.parse_args()
     if args.check_assets:
-        print(json.dumps({"reviewed_files_verified": len(sources()), "solver_executed": False}))
+        payload = mvp3_sources()[0] if args.edition == "MVP3.0" else sources()
+        print(json.dumps({"reviewed_files_verified": len(payload), "solver_executed": False}))
     else:
-        print(json.dumps(build(pdflatex=args.pdflatex, bibtex=args.bibtex)))
+        print(json.dumps(build(pdflatex=args.pdflatex, bibtex=args.bibtex, edition=args.edition)))
 
 
 if __name__ == "__main__":

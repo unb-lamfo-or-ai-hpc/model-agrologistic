@@ -45,8 +45,8 @@ jobs:
           "$tex_bin/tlmgr" install orcidlink pgf caption bookmark xurl footnotehyper microtype lm amsfonts geometry natbib etoolbox booktabs tools babel-english parskip xcolor pdfpages eso-pic float framed fancyvrb ragged2e
       - name: Verify and compile the approved author-reviewed edition
         run: |
-          python -B scripts/build_author_review.py --check-assets
-          python -B scripts/build_author_review.py
+          python -B scripts/build_author_review.py --check-assets --edition MVP3.0
+          python -B scripts/build_author_review.py --edition MVP3.0
       - run: python -B scripts/pages_publication.py finalize
       - run: python -B scripts/pages_publication.py check
       - uses: actions/upload-artifact@v4
