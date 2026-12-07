@@ -5,6 +5,7 @@ on:
       - scripts/t1/verify_hash_dependencies.py
       - scripts/t1/npad_t1_hashdeps.sh
       - tests/test_t1_hashdeps_preparation.py
+      - scripts/verify_historical_custody.py
       - .github/workflows/t1-hashdeps.yml
 permissions:
   contents: read
@@ -31,7 +32,7 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          git diff --exit-code "$BASE_SHA" "$HEAD_SHA" -- \
-            src/logic data manuscript \
-            scripts/gurobi14_h215_compat.py scripts/h300_gurobi_root_campaign.py
+          CUSTODY_BASE_REF: ${{ github.event.pull_request.base.ref }}
+          CUSTODY_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          CUSTODY_HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+        run: python -B -I -S scripts/verify_historical_custody.py t1-hashdeps "$BASE_SHA" "$HEAD_SHA"
