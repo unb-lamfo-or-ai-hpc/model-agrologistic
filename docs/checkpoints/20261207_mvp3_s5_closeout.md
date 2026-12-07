@@ -47,10 +47,13 @@ O reparo da PR171 limita-se aos testes de reprodução dos pacotes
 de fonte diferente. A suíte local dirigida completou 46 testes
 sem solver. A PR170 preserva a base dos pacotes de escala e depende
 da telemetria da PR171. A PR169 contém a entrega editorial e o
-manifesto pendente de Pages. Os dois testes históricos na PR169 usam
-exatamente os arquivos da PR171 para evitar conflito na integração.
-As duas PRs técnicas foram marcadas como prontas para revisão e as
-verificações aplicáveis passaram nos respectivos commits.
+manifesto pendente de Pages. As duas PRs técnicas foram marcadas
+como prontas para revisão e as verificações aplicáveis passaram nos
+respectivos commits. A PR169 mantém os testes iguais aos de develop.
+Após a PR171 entrar em develop, a PR169 deve receber os dois blobs
+idênticos da revisão de telemetria, preparados no commit 75a1858.
+Isso resolve a sobreposição das duas branches e requer nova CI da
+PR editorial.
 
 Na próxima decisão de integração, conferir o estado das três PRs e
 integrar, com autorização, PR171, PR170 e PR169 nessa ordem. O escopo
