@@ -1,0 +1,17 @@
+# Presentación Agrologistic MVP3.0 del 14 de diciembre de 2026
+
+La edición final parte del PowerPoint revisado el 4 de diciembre. Conserva
+las 48 diapositivas, la pregunta de investigación y el diseño. La
+diapositiva 41 pasa al recorrido principal e incorpora la tabla
+editable de h300, h400 y h500 STO/P0/K4. Las diapositivas 35, 45 y 47
+explican la lectura de la frontera observada en h215.
+
+Se mantienen los seis gráficos y sus libros de datos. La presentación
+tiene 23 diapositivas visibles, 25 de apoyo y 48 notas. Las fuentes
+numéricas son la síntesis de escala y A1–A5. Las notas de la diapositiva
+41 delimitan la cobertura de DET, STO, α y β y el alcance de las
+comparaciones entre Intel y AMD.
+
+El [recibo](delivery_review.json) registra los SHA-256 y las diapositivas
+afectadas. El [módulo de edición](../revise_mvp3_scale_es_20261207.mjs)
+identifica los cambios que se aplicaron sobre la edición anterior.
