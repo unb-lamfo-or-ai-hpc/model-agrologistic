@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-03",
+  "job": 2309974,
+  "expected_sha256": "f56c8c422e58a176ace058325dace83d4c1415d76c881206dcb863b341fae19f",
+  "actual_sha256": "f56c8c422e58a176ace058325dace83d4c1415d76c881206dcb863b341fae19f",
+  "bytes": 51192819,
+  "sha_matches": true,
+  "archive_extraction_complete": true,
+  "scientific_validation": "accepted",
+  "previous_failed_transfer_diagnostic": "docs/evidence/mvp3_beta_STO95_2309974_transfer_incomplete_20261203.json",
+  "previous_diagnostic_preserved": true,
+  "original_remote_job_repeated": false,
+  "collect_repeated": false,
+  "user_retransferred_to_same_local_path": true,
+  "archive_modified_by_agent": false
+}

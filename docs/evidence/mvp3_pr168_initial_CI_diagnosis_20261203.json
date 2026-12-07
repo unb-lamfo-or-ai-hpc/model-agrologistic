@@ -1,0 +1,11 @@
+{
+  "head": "36d2567cb3c105eab9ad3e63ac979c837a7c7508",
+  "PR": 168,
+  "date": "2026-12-03",
+  "successful_jobs": ["analytical", "pyomo-multisolver", "native-scip"],
+  "failed_jobs": {"Quality": {"run": 47137008252, "job": 144361866285, "passed": 2734, "failed": 13, "skipped": 78}, "Scalar R1": {"run": 47137008291, "job": 144361839199, "passed": 2830, "failed": 13, "separate_native_block_passed": 409}},
+  "failure": "13 assertions assumed gurobipy absent from global sys.modules; full-suite collection had already imported it",
+  "repair": "Autouse test-local import barriers reject new native imports, including cached modules; synthetic preloaded-module regression in each affected test module",
+  "scientific_source_or_solver_parameters_changed": false,
+  "new_scientific_runs_required": false
+}

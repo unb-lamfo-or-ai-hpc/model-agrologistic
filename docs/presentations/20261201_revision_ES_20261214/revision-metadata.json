@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-01",
+  "meeting_date": "2026-12-14",
+  "language": "es-ES",
+  "slides": 43,
+  "original_path": "C:\\Users\\cvict\\OneDrive - unb.br\\Posdoc\\Temp Codex\\model-agrologistic\\Agrologistic_MVP3_Plan_Metodologico_ES_Rev4_20261124.pdf",
+  "original_sha256": "8931615b23bd06b66604b2e0f55cabf89f564dd90156e60aac7a7bc943a5cc21",
+  "original_preserved": true,
+  "page_id": "page_6a6df9b6907481919b829b03d54a576b",
+  "artifactRef": "artifact_external_aa3e2ea8-cde5-45e5-bf4d-f55daebf98c2",
+  "source_summary": "docs/evidence/mvp3_reference_status_20261201.json",
+  "actual_results": [
+    "DET/P0/v2 K1..K4",
+    "STO/P0/v2 K1"
+  ],
+  "pending": [
+    "STO/P0 K2 and later levels if needed",
+    "STO reference",
+    "alpha/beta profiles P1..P8",
+    "investment maps",
+    "monthly disposition and cost-service panels"
+  ],
+  "last_operator_snapshot": {
+    "job": 2305552,
+    "mode": "sto",
+    "K": 2,
+    "state": "FAILED",
+    "step_state": "OUT_OF_MEMORY",
+    "elapsed": "01:31:24"
+  },
+  "visual_review": "All 43 slides rendered and inspected individually; affected slides re-rendered after repairs",
+  "no_optimizer_or_NPAD_or_merge": true,
+  "confirmed_state_version": 14,
+  "native_charts": 1,
+  "native_tables": 13,
+  "speaker_notes": 43,
+  "snapshot_sha256": "4fee99803a12d1e183c7e9877b2b72c43f475a9b93cbb8fb5ac6fb9108c77c1b",
+  "current_case_ceiling": 26,
+  "native_hours_ceiling": 216,
+  "known_operational_failed_attempts": 1,
+  "attempt_ceiling_including_known_OOM": 27,
+  "modified_after_OOM_slides": [
+    25,
+    37
+  ]
+}

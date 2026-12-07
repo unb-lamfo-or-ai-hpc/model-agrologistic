@@ -73,6 +73,10 @@ def settings(config):
 
 
 def build_model(data, cfg, *, max_variables=200000):
+    from src.logic.mvp3_s1i import is_s1i
+
+    if is_s1i(data):
+        raise ValueError("S1-I construction is native-only; no legacy Pyomo fallback.")
     import pyomo.environ as pyo
 
     data, cfg = extensive_form_inputs(data, cfg)

@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-03",
+  "language": "es-ES",
+  "meeting_date": "2026-12-14",
+  "artifactRef": "artifact_external_5918a635-a31d-44ac-ad51-c4ee35aafc57",
+  "page_id": "page_6a6df9b6907481919b829b03d54a576b",
+  "confirmed_state_version": 17,
+  "slides": 43,
+  "native_tables": 13,
+  "native_charts": 1,
+  "snapshot_sha256": "dd1bbbb5378b9744f61fa4cec5db5574739fcf9dee5cc21537d8066aba3877c1",
+  "original_pdf_and_previous_edition_preserved": true,
+  "review": "43 slides rendered; changed panels reviewed at full size and whole deck scanned; repaired panels re-rendered",
+  "remaining": [
+    "STO alpha50 intact transfer",
+    "A1-A5 vector synthesis",
+    "coauthor editorial review"
+  ],
+  "new_optimizer_calls": 0,
+  "new_NPAD_jobs": 0
+}

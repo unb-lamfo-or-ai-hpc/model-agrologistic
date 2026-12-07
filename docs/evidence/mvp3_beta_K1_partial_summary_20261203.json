@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-03",
+  "accepted": [
+    {
+      "mode": "det",
+      "profile": "P1",
+      "beta": 0.9,
+      "K": 1,
+      "job": 2309971,
+      "validation": "accepted",
+      "native_status": "optimal",
+      "gap_percent": 8.342010302720627e-05,
+      "minimum_product_scenario_service_percent": 90.0,
+      "aggregate_service_percent": 95.90150350669938,
+      "minimum_K_proven_on_integer_grid_1_to_6": 1,
+      "economic_cost_BRL": 390483607919.06476,
+      "penalized_objective_BRL": 11173236224465.047,
+      "penalty_quantities": {
+        "domestic": 27776019.999999993,
+        "static": 101215052.66675758,
+        "reception": 57340372.3620641,
+        "shipping": 25509259.78331122
+      },
+      "penalty_units": {
+        "domestic": "t",
+        "static": "t-period",
+        "reception": "t",
+        "shipping": "t"
+      },
+      "step_MaxRSS_GiB": 6.504566192626953,
+      "scheduler_elapsed": "00:05:04"
+    },
+    {
+      "mode": "sto",
+      "profile": "P1",
+      "beta": 0.9,
+      "K": 1,
+      "job": 2309972,
+      "validation": "accepted",
+      "native_status": "optimal",
+      "gap_percent": 0.0014171682712260207,
+      "minimum_product_scenario_service_percent": 90.0,
+      "aggregate_service_percent": 95.90150350669938,
+      "minimum_K_proven_on_integer_grid_1_to_6": 1,
+      "economic_cost_BRL": 392205291817.0988,
+      "penalized_objective_BRL": 11875223835376.906,
+      "penalty_quantities": {
+        "domestic": 27776019.999999993,
+        "static": 101563366.64282031,
+        "reception": 67429492.70895989,
+        "shipping": 30633290.50510431
+      },
+      "penalty_units": {
+        "domestic": "t",
+        "static": "t-period",
+        "reception": "t",
+        "shipping": "t"
+      },
+      "step_MaxRSS_GiB": 50.46851348876953,
+      "scheduler_elapsed": "00:59:32"
+    },
+    {
+      "mode": "det",
+      "profile": "P2",
+      "beta": 0.95,
+      "K": 1,
+      "job": 2309973,
+      "validation": "accepted",
+      "native_status": "optimal",
+      "gap_percent": 0.0018830868384690379,
+      "minimum_product_scenario_service_percent": 94.99999999999964,
+      "aggregate_service_percent": 97.95075175334955,
+      "minimum_K_proven_on_integer_grid_1_to_6": 1,
+      "economic_cost_BRL": 395399733985.60474,
+      "penalized_objective_BRL": 11989686866330.242,
+      "penalty_quantities": {
+        "domestic": 13888010.000000963,
+        "static": 147369326.20451698,
+        "reception": 57340372.362013884,
+        "shipping": 25165106.596683662
+      },
+      "penalty_units": {
+        "domestic": "t",
+        "static": "t-period",
+        "reception": "t",
+        "shipping": "t"
+      },
+      "step_MaxRSS_GiB": 6.506645202636719,
+      "scheduler_elapsed": "00:05:11"
+    }
+  ],
+  "pending_job": 2309974,
+  "pending_reason": "SHA mismatch and gzip EOF in local archive",
+  "optimizer_calls": 0
+}

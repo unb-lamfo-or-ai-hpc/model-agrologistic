@@ -47,6 +47,7 @@ examples/ofertas/*
 !examples/ofertas/.gitkeep
 
 # Scheduler and temporary artifacts
+/tmp/mvp3-single-case-*.zip*
 slurm-*.out
 *.old
 manuscript/.cartography.sqlite3

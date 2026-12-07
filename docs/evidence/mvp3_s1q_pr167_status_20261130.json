@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-30",
+  "operation": "GitHub GET only",
+  "number": 167,
+  "url": "https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/pull/167",
+  "state": "open",
+  "draft": true,
+  "merged": false,
+  "head": "1a794cfc8bf7655d2007926a4432271e39d5bae4",
+  "head_ref": "codex/mvp3-s1-native-policy-20261126",
+  "base": "develop",
+  "base_sha": "22fd493fd74f99320b9f2757d9c4927ffb7551bc",
+  "commits": 7,
+  "changed_files": 35,
+  "remote_mutations": 0
+}

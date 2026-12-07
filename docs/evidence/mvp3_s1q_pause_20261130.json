@@ -1,0 +1,67 @@
+{
+  "schema": "agrologistic-mvp3-s1q-pause-checkpoint-v1",
+  "date": "2026-11-30",
+  "state": "paused_by_explicit_researcher_request",
+  "resume_condition": "explicit researcher return; no automatic follow-up",
+  "public_software_gate": "accepted_for_frozen_source",
+  "job_id": 2303214,
+  "job_and_claim_consumed_terminal": true,
+  "plan_sha256": "bc6a59dfa13c6a8218cd2844258e1ab52ffb3bfe01b6db61ca99d3978bec068e",
+  "source_sha256": "2150e63a74c734ec8063f33a27c2752f698aa16df05fd963c318134fcedfc09d",
+  "archive_sha256": "fa8b2979f22faa073047ffadf221ed3ed6c99448978a758b5d957fe9c007cc61",
+  "audit_sha256": "d07043d9af1a3dd99db1f67cc2fd3ad2b87cb709048e309b7f3060313edf3875",
+  "audit_script_sha256": "0d3c9608a3720e66f055ae9eb052dbfc614f3584278ae76c5ea3aed42fd5dbd3",
+  "PR167": {
+    "url": "https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/pull/167",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head_sha": "1a794cfc8bf7655d2007926a4432271e39d5bae4",
+    "base_sha": "22fd493fd74f99320b9f2757d9c4927ffb7551bc"
+  },
+  "local_branch": "codex/mvp3-s1i-20261128",
+  "successor_PR_published": false,
+  "current_runtime_matches_qualified_files": true,
+  "next_order": [
+    "reviewable dependent S1-I/Q PR and exact-head checks",
+    "own integration approvals",
+    "S1-O separate admission/affinity/memory/claims preparation",
+    "separately authorized S2-A K1..6 active-mode first-success stopping"
+  ],
+  "open_gates": [
+    "no committed successor/head qualification",
+    "no passing exact-head CI supplied",
+    "actual affinity vs four allocated CPUs",
+    "validated process/cgroup memory scopes",
+    "large-license capacity",
+    "production execution admission",
+    "real-data K_ref",
+    "live-source consistency"
+  ],
+  "native_controls": 16,
+  "non_native_guards": 16,
+  "root_slurm_elapsed_seconds": 18,
+  "parent_elapsed_seconds": 9.780351046007127,
+  "local_document_links_verified": 7,
+  "documents_sha256": {
+    "docs/checkpoints/20261130_pause_s1q_2303214_accepted.md": "e5ade0427a8ba3dc68d6c8f0f17f7077929278dc086a39fc12e88606b360ec1f",
+    "docs/mvp3_s1q_npad_2303214_closeout_20261130.md": "fad7bd553341849d86e32ab4925ebd0809864a2e598750b0956f7b8fcc22662c",
+    "docs/mvp3_s1iq_pr_draft_20261130.md": "82aea501127957b1c9f5191d8347ab78efcd1ac9ad400238a29bb2911bef6c40",
+    "docs/mvp3_sprints_prs_20261128.md": "8d7e728c5558533814ee3450cd9f50fce5aa1c805348c1ebd15bec2fd58cbd31",
+    "docs/current_status.md": "8266f47279f2c81ba5b3dbf26677ac06a4cd5f80a77ff5568003f6e7dc6b5be4",
+    "PROJECT_STATE.md": "39f935e5ccf1f158f0fca71995c87e4d4dc1f9cab27c381009ff66e8adc66d7a",
+    "docs/mvp3_s1q_npad_mvp30_commands_20261130.md": "5b67d48c2fabc55c1f968da9eff901e3f28d1a9a6e00cc084da83f1a880f2f91",
+    "docs/mvp3_s1q_2303214_release_commands_20261130.md": "8c3e1e3d9b345dd82e7abf41f16902cdc29702c844a5acc58ec7818c9889060e"
+  },
+  "original_files_preserved_count": 8,
+  "historical_receipts_preserved_count": 5,
+  "actions_in_handoff": {
+    "optimizer_calls": 0,
+    "agent_NPAD_actions": 0,
+    "new_job_or_release": 0,
+    "commit_push": 0,
+    "remote_PR_mutations": 0,
+    "CI_dispatch": 0,
+    "merge": 0
+  }
+}

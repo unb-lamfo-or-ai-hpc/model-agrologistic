@@ -1,0 +1,226 @@
+{
+  "schema": "agrologistic-mvp3-s1m-documentary-protocol-v1",
+  "date": "2026-11-28",
+  "status": "documentary_specification_complete_not_implemented",
+  "execution_authorized": false,
+  "implementation_authorized_by_this_record": false,
+  "native_calls_performed": 0,
+  "source_consistency_certified": false,
+  "scientific_result": {
+    "K_ref_det": null,
+    "K_ref_sto": null,
+    "K_ref_common": null
+  },
+  "topology": "W",
+  "population": 215,
+  "modes": [
+    "det",
+    "sto"
+  ],
+  "products": [
+    "Milho",
+    "Soja"
+  ],
+  "period_count": 60,
+  "scenario_count_sto": 9,
+  "penalties_BRL_per_unit": {
+    "domestic_unmet": 90000,
+    "static_exposure": 45000,
+    "reception": 45000,
+    "shipping": 45000
+  },
+  "K": {
+    "interpretation": "A: candidate and expansion ceilings only",
+    "levels": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "ascending": true,
+    "stop_scope": "per_mode",
+    "stop_on_first_independently_validated_all_four_zero": true,
+    "execute_higher_K_after_mode_passes": false,
+    "automatic_refinement": false,
+    "automatic_above_6": false,
+    "assume_penalty_monotonicity": false,
+    "extra_common_K_search_authorized": false,
+    "stops_sequence_not_native_solver_early": true
+  },
+  "stage_A": {
+    "profile": "P0",
+    "beta": null,
+    "alpha": null,
+    "max_cases": 12,
+    "reference_K1_reused": true,
+    "all_cases_finite_but_no_starts_prepared": true,
+    "operational_or_integrity_failure": "hold affected mode for review; never retry a consumed start",
+    "regular_time_limit": "classify separately; no proof of infeasibility"
+  },
+  "stage_B": {
+    "profiles": {
+      "P1": {
+        "beta": 0.9,
+        "alpha": null
+      },
+      "P2": {
+        "beta": 0.95,
+        "alpha": null
+      },
+      "P3": {
+        "beta": null,
+        "alpha": 0.6
+      },
+      "P4": {
+        "beta": null,
+        "alpha": 0.5
+      },
+      "P5": {
+        "beta": 0.9,
+        "alpha": 0.6
+      },
+      "P6": {
+        "beta": 0.9,
+        "alpha": 0.5
+      },
+      "P7": {
+        "beta": 0.95,
+        "alpha": 0.6
+      },
+      "P8": {
+        "beta": 0.95,
+        "alpha": 0.5
+      }
+    },
+    "max_cases": 16,
+    "automatic_start": false,
+    "require_reference_disposition": true,
+    "reuse_exact_P0": true,
+    "different_refs": "report non-comparable opportunity sets; scientific disposition before B",
+    "beta_only_profiles": "P0 with zero unmet is a feasibility witness for P1/P2 after independent policy revalidation; do not claim a new native execution"
+  },
+  "budget": {
+    "native_seconds_per_case": 28800,
+    "allocation_seconds_per_case": 43200,
+    "memory_GiB_per_case": 192,
+    "max_total_cases_A_and_B": 28,
+    "max_native_hours": 224,
+    "max_allocation_hours": 336,
+    "fixed_repetitions": 0,
+    "fixed_upscale_cases": 0,
+    "concurrency_authorized": false,
+    "minimum_cases_if_both_pass_with_current_data_and_B": 20
+  },
+  "native_options_reference": {
+    "Method": -1,
+    "Threads": 0,
+    "TimeLimit": 28800
+  },
+  "other_native_parameters": "retain native defaults and audit; do not set new MIPGap/Seed/tolerances",
+  "quality_milestones_fraction": {
+    "Q10": 0.1,
+    "Q05": 0.05,
+    "Q01": 0.01,
+    "Q001": 0.0001
+  },
+  "acceptance": {
+    "independent_validation_required": true,
+    "dense_full_precision_required": true,
+    "physical_static_capacity_gate_required": true,
+    "absolute": 1e-05,
+    "relative": 1e-08,
+    "zero_tau": 1.0000000100000002e-05,
+    "components": [
+      "domestic_unmet",
+      "static_exposure",
+      "reception",
+      "shipping"
+    ],
+    "each_scenario_positive_part_totals_checked": true,
+    "no_sparse_allowance_for_zero": true,
+    "no_rounding_to_pass": true,
+    "minimum_MIPGap_required_for_existence": null,
+    "new_formulation_numerically_qualified": false
+  },
+  "candidate_link": {
+    "type": "linear_optimality_preserving_strengthening_plus_independent_physical_gate",
+    "formula": "k_ref_w*q_j_st <= B_st*k_w",
+    "q_bound": "0 <= q_j_st <= B_st",
+    "B": "sum(I0)+cumulative supply through t; cycle-free representative for throughput",
+    "reference": "K1 ceiling, independent of current K",
+    "slacks": [
+      "K",
+      "R",
+      "H"
+    ],
+    "minimum_industrial_module_invented": false,
+    "new_emergency_binary": false,
+    "strict_feasible_set_identity_claim": false,
+    "guard_marginal_static_saving_STO_BRL_t": 5000,
+    "guard_marginal_handling_saving_STO_BRL_t": 30000,
+    "candidate_unit_cost_BRL_t": 1250,
+    "must_revalidate_all_hypotheses_before_implementation": true,
+    "guard_conditions": [
+      "scalable candidate capacity",
+      "K>=1",
+      "positive K1 candidate reference bounds",
+      "candidate initial capacities and inventory zero",
+      "candidate expansion and bulk limits zero",
+      "existing static capacities positive",
+      "candidate unit cost 1250 BRL/t",
+      "nine equiprobable scenarios",
+      "30 operating days",
+      "candidate handling factors 0.2",
+      "positive penalties fixed at 90000/45000/45000/45000",
+      "no investment budget or other adverse restriction on increasing installed capacity",
+      "nonnegative WW unit costs and no mandatory WW minimum flows"
+    ],
+    "implementation_row": "q_j_st <= (B_st/k_ref_w)*k_w, in tonnes"
+  },
+  "efficiency": {
+    "minimize": [
+      "economic_cost",
+      "capacity_penalty_cost"
+    ],
+    "maximize": [
+      "domestic_service"
+    ],
+    "policy_controls": [
+      "K",
+      "beta",
+      "alpha"
+    ],
+    "descriptors": [
+      "actual_investment",
+      "installed_capacity",
+      "actual_exports"
+    ],
+    "global_Pareto_certificate": false,
+    "keep_physical_decomposition": true,
+    "compare_modes_separately": true
+  },
+  "sources": {
+    "workbook_sha256": {
+      "baseline": "92698e05b869d67292cf7b080f56b43f7ccc93a27470b2eee559eadbeebd4a3d",
+      "registry": "68b9933cc171541b151b7ea60c5d0501d5cecc01675819777af1ffefc11cbe7b"
+    },
+    "audit_sha256": "dd531f8726d0792da5a93a98b900e89ed7d6ebd922617fb32bfc13f2209d712c",
+    "mandate_rev3_sha256": "d302d7b566a6723f8ad72cb903de7bd5c4efb7f54524973df9f0187b04803906",
+    "recommendations_sha256": "efa0f45fda4e57fef394e13a0b24249846e18a0c680e79ad7d4e202f9fd2f190",
+    "historical_protocol_sha256": "73de553c5572a4d5d6d32700200bf2d683d57b7fb6524313f6108c2e56ad6d91"
+  },
+  "historical_runtime_qualified": "74ba024cccb9533a589b2594ce8d4ab69f79cd1f",
+  "runtime_qualification_transferred": false,
+  "permissions": {
+    "optimize": false,
+    "HPC": false,
+    "merge": false,
+    "remote_CI": false,
+    "presentation_edit": false,
+    "manuscript_edit": false,
+    "source_or_workbook_edit": false
+  },
+  "screening_K1_zero_reception_excluded": true
+}

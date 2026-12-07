@@ -1,0 +1,21 @@
+{
+  "schema": "agrologistic-s1q-npad-environment-operator-report-v1",
+  "date": "2026-11-30",
+  "evidence_scope": "operator_pasted_metadata_no_agent_NPAD_access",
+  "python": "3.13.15 | packaged by conda-forge | (main, Aug 10 2026, 13:05:01) [GCC 14.4.0]",
+  "prefix": "/home/vrrcelestino/venv313_g14",
+  "packages": {
+    "gurobipy": "14.0.0",
+    "numpy": "2.5.2",
+    "pandas": "2.3.3",
+    "openpyxl": "3.1.5",
+    "PyYAML": "6.0.3",
+    "psutil": "7.2.2"
+  },
+  "optimizer_called": false,
+  "native_engine_imported": false,
+  "status": "metadata_accepted_native_compute_qualification_pending",
+  "new_target_workspace": "/home/vrrcelestino/model-agrologistic-mvp30",
+  "new_artifacts_directly_in_home": false,
+  "agent_remote_actions": 0
+}

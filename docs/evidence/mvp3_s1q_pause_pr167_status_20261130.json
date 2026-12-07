@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-30",
+  "operation": "GitHub GET only",
+  "pr": {
+    "url": "https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/pull/167",
+    "number": 167,
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "draft": true,
+    "body": "Sealed effective v2 inputs now reach the retained native DET/STO W builder with original input/scenario checks, full-horizon beta/alpha rows, dense export and independent original-unit validation. K remains a one-time investment-ceiling transformation. The scalar objective, unit prices, initial assets, bulk limits and frozen graph retain their reference meaning.\n\nThe exact-source local public numerical-software gate is now ACCEPTED: all 32 fixed native v4 controls passed on Gurobi 14.0.0. Qualified runtime: `74ba024cccb9533a589b2594ce8d4ab69f79cd1f`. The current head changes only seven documentation/evidence files; qualified runtime blobs are unchanged.\n\n## Accepted public v4 qualification\n\nThe researcher authorized one cohort with GRB_LICENSE_FILE=C:\\gurobi1400\\gurobi.lic only in the owned child, preserving v1/v2/v3 and excluding h215/HPC/merge. The immutable plan SHA-256 is `f9e69634eba7e2b0ee95b6bc8af7a104f1b536f7a7bfab10852ac9f3f0d45e83`.\n\n- 32/32 accepted: 16 DET and 16 nine-scenario STO; 26 optimal controls and six expected native infeasibilities.\n- All 26 optimal JSON vectors passed separate post-return dense coverage and original-unit physical/cost/policy validation, without a native import or solve. Analytical objective/export/service/investment targets agree; maximum absolute objective discrepancy is 3.64e-12.\n- The six deliberate candidate-K1/expansion-K1/blocked-shipping controls returned native status 3, with null objective/common gap and empty planning vectors. They are accepted negative controls, not feasible plans.\n- All 32 lifecycle records show one disposed model. Each model checked 181 software parameters; only OutputFlag=0 and TimeLimit=60 differed from defaults. Method=-1/Threads=0 remained automatic; selected MIPGap, Seed and other native defaults matched readback.\n- The fixed cohort completed in 20.5904543 parent-wall seconds, within 60 seconds/model and a 2700-second worker ceiling. Maximum observed size was 65 variables and 83 linear constraints.\n- Source, installed engine-code and interpreter hashes were verified afterward. Worker/parent returned accepted/0; collection passed. No retry or later native action occurred.\n\nThe common objective-bound gap is zero on the 26 optima. Unavailable native MIPGap remains null on the 22 optimal continuous controls; four optimal investment controls report native gap zero. These fields are kept separate.\n\nThe archive linked below contains exactly 36 original public JSON files: plan/start/terminal/worker summary and 32 case receipts. Each extracted file was verified byte-for-byte against its original. It includes no license file, native binary, raw startup/exception log, source-tree copy or private agricultural input.\n\n## Implementation and preparation checks\n\nThe fresh scientific EN Rev4 profile remains Method=-1, Threads=0, TimeLimit=28800, with MIPGap and Seed unset. The public 60-second profile is separately typed, restricted to exact literal fixtures and an explicitly owned environment. DET retains its original seal after its one-scenario embedding is projected back for validation.\n\nThe public audit excludes connection names before querying, normalizing case/underscores without relaxing software-default acceptance. Safe source/audit/failure diagnostics and the retained native phase hook improve observability; the mathematical builder and scalar optimize function retain their previous implementation.\n\n105 focused tests and 47 mocked facade/pre-optimization tests passed with exact-source fingerprints, plus full-repository Ruff. These remain software checks, separate from the accepted native v4 observations. Earlier T2, packaging and 24 frozen-input-assembly receipts remain scoped to their own sources.\n\n## Preserved history and remaining gates\n\nAll original v1/v2/v3 sources and receipt hashes remain unchanged. V1 retains unknown cause/activity counts, v2 retains NO_LICENSE before model/optimizer calls, and v3 retains successful environment startup followed by ValueError with unknown exact origin/activity counts. V4 does not rewrite those observations or retroactively prove v3's precise cause. All four starts are consumed.\n\nBased on develop `22fd493fd74f99320b9f2757d9c4927ffb7551bc`. The EN Rev4 initial 24 h215 cases, scientific budgets and conditional larger-case progression remain unchanged. No agricultural observation was executed. Tiny timings are not a production-performance projection.\n\nKeep this PR Draft under the local-checks-only/no-merge mandate. Large-license capacity, production construction/export memory, full resource telemetry, finite scientific queue admission and fresh staging/live-source consistency remain open. Source consistency remains uncertified. No further native execution, h215/HPC action, shared-setting change, installation, merge or publication is authorized. Remote CI remains withheld via [skip ci]; no workflow/branch-protection rule was weakened.\n\nReview: [accepted checkpoint](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/1a794cfc8bf7655d2007926a4432271e39d5bae4/docs/checkpoints/20261126_s1_native_public_v4_accepted.md), [accepted audit and 32 case summaries](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/1a794cfc8bf7655d2007926a4432271e39d5bae4/docs/evidence/mvp3_s1_public_native_v4_accepted_20261126.json), [36 original public JSON receipts](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/1a794cfc8bf7655d2007926a4432271e39d5bae4/docs/evidence/mvp3_s1_public_native_v4_originals_20261126.zip), [preparation checks](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/1a794cfc8bf7655d2007926a4432271e39d5bae4/docs/evidence/mvp3_s1_audit_origin_hooks_local_20261126.json), [public runbook](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/1a794cfc8bf7655d2007926a4432271e39d5bae4/docs/mvp3_s1_public_native_qualification_20261126.md), [native integration](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/1a794cfc8bf7655d2007926a4432271e39d5bae4/docs/mvp3_s1_native_integration_20261126.md).",
+    "title": "MVP3 S1: integrate native DET/STO W effective data and beta/alpha/K",
+    "base": "develop",
+    "base_sha": "22fd493fd74f99320b9f2757d9c4927ffb7551bc",
+    "head": "codex/mvp3-s1-native-policy-20261126",
+    "head_sha": "1a794cfc8bf7655d2007926a4432271e39d5bae4",
+    "head_repo_id": 1345231627,
+    "head_repo_full_name": "unb-lamfo-or-ai-hpc/model-agrologistic",
+    "merge_commit_sha": "be986e54024b578d761e980c70cb27841460d0c0",
+    "user": {
+      "login": "cvictorr2508",
+      "name": "cvictorr2508",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/7276453?v=4",
+      "id": 7276453
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-11-26T14:58:49Z",
+    "updated_at": "2026-11-26T21:42:33Z",
+    "closed_at": null,
+    "merged_at": null,
+    "commits": 7,
+    "changed_files": 35,
+    "additions": 5283,
+    "deletions": 120,
+    "display_url": "https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/pull/167",
+    "display_title": "MVP3 S1: integrate native DET/STO W effective data and beta/alpha/K"
+  },
+  "combined_status": {
+    "statuses": []
+  },
+  "workflow_runs": {
+    "workflow_runs": []
+  },
+  "remote_mutations": 0
+}

@@ -1,0 +1,737 @@
+{
+  "baseline_sha256": "92698e05b869d67292cf7b080f56b43f7ccc93a27470b2eee559eadbeebd4a3d",
+  "sets": {
+    "origins": 37,
+    "warehouses": 215,
+    "existing_warehouses": 146,
+    "candidate_warehouses": 69,
+    "bulk_eligible_warehouses": 122,
+    "customers": 37,
+    "domestic_customers": 27,
+    "export_customers": 10,
+    "products": 2,
+    "periods": 60,
+    "scenarios": 9
+  },
+  "field_counts": {
+    "supply": 4440,
+    "supply_s": 39960,
+    "demand_dom": 3240,
+    "demand_dom_s": 29160,
+    "demand_exp": 1200,
+    "demand_exp_s": 10800,
+    "static_capacity": 500,
+    "reception_capacity": 500,
+    "shipping_capacity": 500,
+    "initial_inventory": 1000,
+    "max_candidate_capacity": 354,
+    "opening_fixed_cost": 354,
+    "candidate_capacity_cost": 354,
+    "max_expand_capacity": 146,
+    "expand_fixed_cost": 146,
+    "expand_variable_cost": 146,
+    "max_bulk_capacity": 92,
+    "bulk_fixed_cost": 92,
+    "bulk_variable_cost": 92,
+    "freight_origin": 37,
+    "freight_dest": 37,
+    "freight_warehouse": 500,
+    "transshipment_cost": 500,
+    "storage_tariff": 1000,
+    "unmet_demand_penalty": 54,
+    "emergency_static_capacity_penalty": 500,
+    "emergency_reception_capacity_penalty": 500,
+    "scenario_prob": 9
+  },
+  "minimum_capacity_fields_found": [],
+  "configuration": {
+    "candidate_capacity_mode": "scalable",
+    "allow_capacity_expansion": true,
+    "capacity_coupling_policy": "daily_factors",
+    "candidate_reception_daily_factor": 0.2,
+    "candidate_shipping_daily_factor": 0.2,
+    "expansion_reception_daily_factor": 0.2,
+    "expansion_shipping_daily_factor": 0.2,
+    "bulkification_reception_daily_factor": 1.0,
+    "bulkification_shipping_daily_factor": 1.0,
+    "allow_emergency_static_capacity": true,
+    "allow_emergency_reception_capacity": true,
+    "separate_emergency_capacity_slacks": true,
+    "days_per_period": 30,
+    "days_per_period_by_period": {},
+    "feasibility_tolerance": 1e-06
+  },
+  "capacities": {
+    "existing": {
+      "static_capacity": {
+        "count": 146,
+        "zero": 0,
+        "negative": 0,
+        "min": 890,
+        "max": 100000,
+        "sum": 2026655.0
+      },
+      "reception_capacity": {
+        "count": 146,
+        "zero": 2,
+        "negative": 0,
+        "min": 0,
+        "max": 720,
+        "sum": 12323.0
+      },
+      "shipping_capacity": {
+        "count": 146,
+        "zero": 2,
+        "negative": 0,
+        "min": 0,
+        "max": 800,
+        "sum": 11821.0
+      }
+    },
+    "candidate": {
+      "static_capacity": {
+        "count": 69,
+        "zero": 69,
+        "negative": 0,
+        "min": 0,
+        "max": 0,
+        "sum": 0.0
+      },
+      "reception_capacity": {
+        "count": 69,
+        "zero": 69,
+        "negative": 0,
+        "min": 0,
+        "max": 0,
+        "sum": 0.0
+      },
+      "shipping_capacity": {
+        "count": 69,
+        "zero": 69,
+        "negative": 0,
+        "min": 0,
+        "max": 0,
+        "sum": 0.0
+      }
+    }
+  },
+  "investment": {
+    "max_candidate_capacity": {
+      "count": 69,
+      "zero": 0,
+      "negative": 0,
+      "min": 9240,
+      "max": 307079,
+      "sum": 7408444.0
+    },
+    "candidate_capacity_cost": {
+      "count": 69,
+      "zero": 0,
+      "negative": 0,
+      "min": 1250,
+      "max": 1250,
+      "sum": 86250.0
+    },
+    "opening_fixed_cost": {
+      "count": 69,
+      "zero": 69,
+      "negative": 0,
+      "min": 0,
+      "max": 0,
+      "sum": 0.0
+    },
+    "max_expand_capacity": {
+      "count": 146,
+      "zero": 0,
+      "negative": 0,
+      "min": 222.5,
+      "max": 25000,
+      "sum": 506663.75
+    },
+    "expand_variable_cost": {
+      "count": 146,
+      "zero": 0,
+      "negative": 0,
+      "min": 900,
+      "max": 900,
+      "sum": 131400.0
+    },
+    "max_bulk_capacity": {
+      "count": 146,
+      "zero": 54,
+      "negative": 0,
+      "min": 0,
+      "max": 55300,
+      "sum": 649980.0
+    }
+  },
+  "penalties": {
+    "unmet_demand_penalty": {
+      "count": 54,
+      "zero": 0,
+      "negative": 0,
+      "min": 90000,
+      "max": 90000,
+      "sum": 4860000.0
+    },
+    "emergency_static_capacity_penalty": {
+      "count": 215,
+      "zero": 0,
+      "negative": 0,
+      "min": 45000,
+      "max": 45000,
+      "sum": 9675000.0
+    },
+    "emergency_reception_capacity_penalty": {
+      "count": 215,
+      "zero": 0,
+      "negative": 0,
+      "min": 45000,
+      "max": 45000,
+      "sum": 9675000.0
+    }
+  },
+  "aggregate_availability": {
+    "det:deterministic:Milho": {
+      "supply_t": 619552308.1548781,
+      "domestic_demand_t": 399952225.65176076,
+      "supply_minus_demand_t": 219600082.50311738,
+      "minimum_prefix_supply_minus_demand_t": [
+        2025629.2741566962,
+        "2021-01"
+      ]
+    },
+    "det:deterministic:Soja": {
+      "supply_t": 754868044.9299188,
+      "domestic_demand_t": 277760200.0,
+      "supply_minus_demand_t": 477107844.92991877,
+      "minimum_prefix_supply_minus_demand_t": [
+        9446416.992196707,
+        "2021-01"
+      ]
+    },
+    "sto:oferta_baixo__demanda_baixo:Milho": {
+      "supply_t": 526619461.9316464,
+      "domestic_demand_t": 379954614.36917275,
+      "supply_minus_demand_t": 146664847.56247365,
+      "minimum_prefix_supply_minus_demand_t": [
+        1374692.4184488617,
+        "2021-01"
+      ]
+    },
+    "sto:oferta_baixo__demanda_baixo:Soja": {
+      "supply_t": 641637838.1904309,
+      "domestic_demand_t": 263872190.0,
+      "supply_minus_demand_t": 377765648.1904309,
+      "minimum_prefix_supply_minus_demand_t": [
+        7774482.757190686,
+        "2021-01"
+      ]
+    },
+    "sto:oferta_baixo__demanda_base:Milho": {
+      "supply_t": 526619461.9316464,
+      "domestic_demand_t": 399952225.65176076,
+      "supply_minus_demand_t": 126667236.27988565,
+      "minimum_prefix_supply_minus_demand_t": [
+        1201146.1861566957,
+        "2021-01"
+      ]
+    },
+    "sto:oferta_baixo__demanda_base:Soja": {
+      "supply_t": 641637838.1904309,
+      "domestic_demand_t": 277760200.0,
+      "supply_minus_demand_t": 363877638.1904309,
+      "minimum_prefix_supply_minus_demand_t": [
+        7646996.914102428,
+        "2021-01"
+      ]
+    },
+    "sto:oferta_baixo__demanda_alto:Milho": {
+      "supply_t": 526619461.9316464,
+      "domestic_demand_t": 419949836.9343488,
+      "supply_minus_demand_t": 106669624.99729759,
+      "minimum_prefix_supply_minus_demand_t": [
+        1027599.9538645307,
+        "2021-01"
+      ]
+    },
+    "sto:oferta_baixo__demanda_alto:Soja": {
+      "supply_t": 641637838.1904309,
+      "domestic_demand_t": 291648210.0,
+      "supply_minus_demand_t": 349989628.1904309,
+      "minimum_prefix_supply_minus_demand_t": [
+        7519511.07101417,
+        "2021-01"
+      ]
+    },
+    "sto:oferta_base__demanda_baixo:Milho": {
+      "supply_t": 619552308.1548781,
+      "domestic_demand_t": 379954614.36917275,
+      "supply_minus_demand_t": 239597693.7857054,
+      "minimum_prefix_supply_minus_demand_t": [
+        2199175.506448862,
+        "2021-01"
+      ]
+    },
+    "sto:oferta_base__demanda_baixo:Soja": {
+      "supply_t": 754868044.9299188,
+      "domestic_demand_t": 263872190.0,
+      "supply_minus_demand_t": 490995854.92991877,
+      "minimum_prefix_supply_minus_demand_t": [
+        9573902.835284965,
+        "2021-01"
+      ]
+    },
+    "sto:oferta_base__demanda_base:Milho": {
+      "supply_t": 619552308.1548781,
+      "domestic_demand_t": 399952225.65176076,
+      "supply_minus_demand_t": 219600082.50311738,
+      "minimum_prefix_supply_minus_demand_t": [
+        2025629.2741566962,
+        "2021-01"
+      ]
+    },
+    "sto:oferta_base__demanda_base:Soja": {
+      "supply_t": 754868044.9299188,
+      "domestic_demand_t": 277760200.0,
+      "supply_minus_demand_t": 477107844.92991877,
+      "minimum_prefix_supply_minus_demand_t": [
+        9446416.992196707,
+        "2021-01"
+      ]
+    },
+    "sto:oferta_base__demanda_alto:Milho": {
+      "supply_t": 619552308.1548781,
+      "domestic_demand_t": 419949836.9343488,
+      "supply_minus_demand_t": 199602471.22052932,
+      "minimum_prefix_supply_minus_demand_t": [
+        1852083.041864531,
+        "2021-01"
+      ]
+    },
+    "sto:oferta_base__demanda_alto:Soja": {
+      "supply_t": 754868044.9299188,
+      "domestic_demand_t": 291648210.0,
+      "supply_minus_demand_t": 463219834.92991877,
+      "minimum_prefix_supply_minus_demand_t": [
+        9318931.149108449,
+        "2021-01"
+      ]
+    },
+    "sto:oferta_alto__demanda_baixo:Milho": {
+      "supply_t": 712485154.3781098,
+      "domestic_demand_t": 379954614.36917275,
+      "supply_minus_demand_t": 332530540.00893706,
+      "minimum_prefix_supply_minus_demand_t": [
+        3023658.5944488617,
+        "2021-01"
+      ]
+    },
+    "sto:oferta_alto__demanda_baixo:Soja": {
+      "supply_t": 868098251.6694065,
+      "domestic_demand_t": 263872190.0,
+      "supply_minus_demand_t": 604226061.6694065,
+      "minimum_prefix_supply_minus_demand_t": [
+        11373322.913379245,
+        "2021-01"
+      ]
+    },
+    "sto:oferta_alto__demanda_base:Milho": {
+      "supply_t": 712485154.3781098,
+      "domestic_demand_t": 399952225.65176076,
+      "supply_minus_demand_t": 312532928.72634906,
+      "minimum_prefix_supply_minus_demand_t": [
+        2850112.3621566957,
+        "2021-01"
+      ]
+    },
+    "sto:oferta_alto__demanda_base:Soja": {
+      "supply_t": 868098251.6694065,
+      "domestic_demand_t": 277760200.0,
+      "supply_minus_demand_t": 590338051.6694065,
+      "minimum_prefix_supply_minus_demand_t": [
+        11245837.070290986,
+        "2021-01"
+      ]
+    },
+    "sto:oferta_alto__demanda_alto:Milho": {
+      "supply_t": 712485154.3781098,
+      "domestic_demand_t": 419949836.9343488,
+      "supply_minus_demand_t": 292535317.443761,
+      "minimum_prefix_supply_minus_demand_t": [
+        2676566.1298645306,
+        "2021-01"
+      ]
+    },
+    "sto:oferta_alto__demanda_alto:Soja": {
+      "supply_t": 868098251.6694065,
+      "domestic_demand_t": 291648210.0,
+      "supply_minus_demand_t": 576450041.6694065,
+      "minimum_prefix_supply_minus_demand_t": [
+        11118351.227202728,
+        "2021-01"
+      ]
+    }
+  },
+  "initial_inventory": {
+    "count": 430,
+    "zero": 430,
+    "negative": 0,
+    "min": 0,
+    "max": 0,
+    "sum": 0.0
+  },
+  "K_ceiling_totals": [
+    {
+      "K": 1,
+      "candidate_limit_sum_t": 7408444.0,
+      "expansion_limit_sum_t": 506663.75
+    },
+    {
+      "K": 2,
+      "candidate_limit_sum_t": 14816888.0,
+      "expansion_limit_sum_t": 1013327.5
+    },
+    {
+      "K": 3,
+      "candidate_limit_sum_t": 22225332.0,
+      "expansion_limit_sum_t": 1519991.25
+    },
+    {
+      "K": 4,
+      "candidate_limit_sum_t": 29633776.0,
+      "expansion_limit_sum_t": 2026655.0
+    },
+    {
+      "K": 5,
+      "candidate_limit_sum_t": 37042220.0,
+      "expansion_limit_sum_t": 2533318.75
+    },
+    {
+      "K": 6,
+      "candidate_limit_sum_t": 44450664.0,
+      "expansion_limit_sum_t": 3039982.5
+    }
+  ],
+  "example_locators": {
+    "max_candidate_capacity": "Investments!C2",
+    "max_expand_capacity": "Investments!C209",
+    "candidate_capacity_cost": "Investments!C140",
+    "emergency_reception_capacity_penalty": "Penalties!C271"
+  },
+  "registry": {
+    "sha256": "68b9933cc171541b151b7ea60c5d0501d5cecc01675819777af1ffefc11cbe7b",
+    "retained_rows": 18086,
+    "h215_rows": 215,
+    "h215_ids_equal": true,
+    "headers": [
+      "CDA",
+      "Status",
+      "Município",
+      "UF",
+      "Latitude",
+      "Longitude",
+      "Armazenador",
+      "Tipo",
+      "Cap. Estática (t)",
+      "Reception source value (model t/day)",
+      "Shipping source value (model t/day)",
+      "Maximum static capacity - source placeholder (t)",
+      "Opening cost - source placeholder (BRL)",
+      "Em_h215",
+      "Em_h300",
+      "Em_h400",
+      "Em_h500",
+      "order_h215",
+      "order_h300",
+      "order_h400",
+      "order_h500",
+      "modeled_in_baseline",
+      "model_K0_t",
+      "model_R0_t_day",
+      "model_H0_t_day",
+      "candidate_limit_t",
+      "source_id",
+      "transformation",
+      "expansion_limit_ref_t",
+      "opening_unit_cost_BRL_t",
+      "expansion_unit_cost_BRL_t",
+      "bulk_unit_cost_BRL_t"
+    ],
+    "candidate_model_K0": {
+      "count": 69,
+      "zero": 69,
+      "negative": 0,
+      "min": 0,
+      "max": 0,
+      "sum": 0.0
+    },
+    "candidate_source_static": {
+      "count": 69,
+      "zero": 0,
+      "negative": 0,
+      "min": 9240,
+      "max": 307079,
+      "sum": 7408444.0
+    }
+  },
+  "candidate_other_investment_limits": {
+    "max_expand_capacity": {
+      "count": 69,
+      "zero": 69,
+      "negative": 0,
+      "min": 0,
+      "max": 0,
+      "sum": 0.0
+    },
+    "max_bulk_capacity": {
+      "count": 69,
+      "zero": 69,
+      "negative": 0,
+      "min": 0,
+      "max": 0,
+      "sum": 0.0
+    }
+  },
+  "nonnegative_economic_fields": {
+    "freight_origin": {
+      "count": 37,
+      "zero": 0,
+      "negative": 0,
+      "min": 0.1842,
+      "max": 0.4014,
+      "sum": 10.4383
+    },
+    "freight_warehouse": {
+      "count": 215,
+      "zero": 0,
+      "negative": 0,
+      "min": 0.1842,
+      "max": 0.4014,
+      "sum": 61.9781
+    },
+    "transshipment_cost": {
+      "count": 215,
+      "zero": 215,
+      "negative": 0,
+      "min": 0,
+      "max": 0,
+      "sum": 0.0
+    },
+    "storage_tariff": {
+      "count": 430,
+      "zero": 0,
+      "negative": 0,
+      "min": 45,
+      "max": 48,
+      "sum": 19995.0
+    }
+  },
+  "scenario_probabilities": {
+    "count": 9,
+    "zero": 0,
+    "negative": 0,
+    "min": 0.1111111111111111,
+    "max": 0.1111111111111111,
+    "sum": 1.0
+  },
+  "candidate_marginal_dominance": {
+    "candidate_unit_cost_BRL_t": 1250,
+    "minimum_STO_static_penalty_saving_per_t": 5000.0,
+    "minimum_STO_reception_penalty_saving_per_installed_t": 30000.0,
+    "minimum_STO_shipping_penalty_saving_per_installed_t": 30000.0,
+    "strictly_dominates_candidate_unit_cost": true
+  },
+  "scope": {
+    "date": "2026-11-28",
+    "population": 215,
+    "method": "Read-only XLSX rows and arithmetic; no model import or construction",
+    "optimization_performed": false,
+    "workbooks_modified": false,
+    "restricted_source_rows_republished": false,
+    "source_consistency_certified": false,
+    "forbidden_optimizer_modules_loaded": []
+  },
+  "inspected_source_sha256": {
+    "src/logic/model_config.py": "7a2bae4ae6e46448847689c092fd8dce9b8d2e186b56107ffe05dc09ca7ab172",
+    "src/logic/model_data.py": "0c833e67e9e47e4809865b655fd24289acabcd37d38a59a720f430d15f2db975",
+    "src/logic/solution_validation.py": "1260f22598c0021e1456368e030c37c2940220e65eb29da09a0505b60096a4e0",
+    "src/logic/optimization_gurobipy.py": "e0df7d669dba7a9c0ead30512ad6c73157986ac1e32af5de8116f0614226d504",
+    "src/logic/optimization_gurobipy_stochastic.py": "a515fc9872c80272a6f8b423c4f5971519c9f3073f55c82625fc8d38a5cf1704",
+    "src/logic/native_effective.py": "73522cf79aa35664b588e2fcf97a3f26d54b97996afe57ae650ee5729d9d3e7f",
+    "src/logic/effective_baseline.py": "b63ec53c2ad6066d193882d5d6e2b0e24935b1de010355706b51fd5675f9d09a",
+    "src/logic/mvp3_preparation.py": "dd35dd7e4394e3fe482a1f0df4c453422c0df666f73951c70e2876545ba5d531",
+    "experiments/proposals/mvp3_t3_staged_design_20261124.json": "73de553c5572a4d5d6d32700200bf2d683d57b7fb6524313f6108c2e56ad6d91",
+    "docs/mvp3_methodology_20261123/plan.tex": "1982be78ad4f23c106732095872006300812db7f34b358802bdbb14a29dab801",
+    "src/logic/effective_policy_validation.py": "68fea6a0ffacfe3a31bc40ea04abe5edfe5ddad6dc032ba8d1fb28bddc8e3813",
+    "src/logic/parametric_scenarios.py": "ec7c242c78916e5193860d5588906a3438411fb394aebc91e51e9e20193db434"
+  },
+  "tolerances": {
+    "independent_absolute": 1e-05,
+    "independent_relative": 1e-08,
+    "model_config_feasibility": 1e-06,
+    "historical_sparse_threshold": 1e-07,
+    "effective_exports_dense": true,
+    "proposed_zero_against_zero_cutoff": 1.0000000100000002e-05,
+    "zero_penalty_upper_BRL_per_scenario": 2.2500000225000005,
+    "not_new_native_parameter_settings": true,
+    "new_formulation_numerically_qualified": false
+  },
+  "aggregate_necessary_capacity_checks": {
+    "det:deterministic": {
+      "reception_K_lower_bound": 1.1225408416714793,
+      "domestic_shipping_K_lower_bound": 0,
+      "static_K_lower_bound_using_export_upper_bounds": 0,
+      "relaxes_network_location_and_expansion_bulk_exclusion": true,
+      "sufficiency_claim": false
+    },
+    "sto:oferta_baixo__demanda_baixo": {
+      "reception_K_lower_bound": 0.8914028628687501,
+      "domestic_shipping_K_lower_bound": 0,
+      "static_K_lower_bound_using_export_upper_bounds": 0,
+      "relaxes_network_location_and_expansion_bulk_exclusion": true,
+      "sufficiency_claim": false
+    },
+    "sto:oferta_baixo__demanda_base": {
+      "reception_K_lower_bound": 0.8914028628687501,
+      "domestic_shipping_K_lower_bound": 0,
+      "static_K_lower_bound_using_export_upper_bounds": 0,
+      "relaxes_network_location_and_expansion_bulk_exclusion": true,
+      "sufficiency_claim": false
+    },
+    "sto:oferta_baixo__demanda_alto": {
+      "reception_K_lower_bound": 0.8914028628687501,
+      "domestic_shipping_K_lower_bound": 0.007338006216890016,
+      "static_K_lower_bound_using_export_upper_bounds": 0,
+      "relaxes_network_location_and_expansion_bulk_exclusion": true,
+      "sufficiency_claim": false
+    },
+    "sto:oferta_base__demanda_baixo": {
+      "reception_K_lower_bound": 1.1225408416714793,
+      "domestic_shipping_K_lower_bound": 0,
+      "static_K_lower_bound_using_export_upper_bounds": 0,
+      "relaxes_network_location_and_expansion_bulk_exclusion": true,
+      "sufficiency_claim": false
+    },
+    "sto:oferta_base__demanda_base": {
+      "reception_K_lower_bound": 1.1225408416714793,
+      "domestic_shipping_K_lower_bound": 0,
+      "static_K_lower_bound_using_export_upper_bounds": 0,
+      "relaxes_network_location_and_expansion_bulk_exclusion": true,
+      "sufficiency_claim": false
+    },
+    "sto:oferta_base__demanda_alto": {
+      "reception_K_lower_bound": 1.1225408416714793,
+      "domestic_shipping_K_lower_bound": 0.007338006216890016,
+      "static_K_lower_bound_using_export_upper_bounds": 0,
+      "relaxes_network_location_and_expansion_bulk_exclusion": true,
+      "sufficiency_claim": false
+    },
+    "sto:oferta_alto__demanda_baixo": {
+      "reception_K_lower_bound": 1.3536788204742085,
+      "domestic_shipping_K_lower_bound": 0,
+      "static_K_lower_bound_using_export_upper_bounds": 0,
+      "relaxes_network_location_and_expansion_bulk_exclusion": true,
+      "sufficiency_claim": false
+    },
+    "sto:oferta_alto__demanda_base": {
+      "reception_K_lower_bound": 1.3536788204742085,
+      "domestic_shipping_K_lower_bound": 0,
+      "static_K_lower_bound_using_export_upper_bounds": 0,
+      "relaxes_network_location_and_expansion_bulk_exclusion": true,
+      "sufficiency_claim": false
+    },
+    "sto:oferta_alto__demanda_alto": {
+      "reception_K_lower_bound": 1.3536788204742085,
+      "domestic_shipping_K_lower_bound": 0.007338006216890016,
+      "static_K_lower_bound_using_export_upper_bounds": 0,
+      "relaxes_network_location_and_expansion_bulk_exclusion": true,
+      "sufficiency_claim": false
+    }
+  },
+  "reception_necessary_condition": {
+    "formula": "A_st <= d*sum(R0)+d*0.2*K*(sum(k_ref)+sum(e_ref))+d*sum(b_max)",
+    "d": 30,
+    "K_variable_coefficient_t": 47490646.5,
+    "base_plus_optimistic_bulk_t": 19869090.0,
+    "witnesses": {
+      "det:deterministic": {
+        "period": "2025-03",
+        "mandatory_supply_t": 73179280.29363269,
+        "optimistic_reception_upper_K1_t": 67359736.5,
+        "minimum_aggregate_reception_excess_at_K1_t": 5819543.793632686,
+        "necessary_K_for_zero_reception_excess": 1.1225408416714793
+      },
+      "sto:oferta_alto__demanda_alto": {
+        "period": "2025-03",
+        "mandatory_supply_t": 84156172.3376776,
+        "optimistic_reception_upper_K1_t": 67359736.5,
+        "minimum_aggregate_reception_excess_at_K1_t": 16796435.837677598,
+        "necessary_K_for_zero_reception_excess": 1.3536788204742085
+      },
+      "sto:oferta_alto__demanda_baixo": {
+        "period": "2025-03",
+        "mandatory_supply_t": 84156172.3376776,
+        "optimistic_reception_upper_K1_t": 67359736.5,
+        "minimum_aggregate_reception_excess_at_K1_t": 16796435.837677598,
+        "necessary_K_for_zero_reception_excess": 1.3536788204742085
+      },
+      "sto:oferta_alto__demanda_base": {
+        "period": "2025-03",
+        "mandatory_supply_t": 84156172.3376776,
+        "optimistic_reception_upper_K1_t": 67359736.5,
+        "minimum_aggregate_reception_excess_at_K1_t": 16796435.837677598,
+        "necessary_K_for_zero_reception_excess": 1.3536788204742085
+      },
+      "sto:oferta_baixo__demanda_alto": {
+        "period": "2025-03",
+        "mandatory_supply_t": 62202388.24958779,
+        "optimistic_reception_upper_K1_t": 67359736.5,
+        "minimum_aggregate_reception_excess_at_K1_t": 0,
+        "necessary_K_for_zero_reception_excess": 0.8914028628687501
+      },
+      "sto:oferta_baixo__demanda_baixo": {
+        "period": "2025-03",
+        "mandatory_supply_t": 62202388.24958779,
+        "optimistic_reception_upper_K1_t": 67359736.5,
+        "minimum_aggregate_reception_excess_at_K1_t": 0,
+        "necessary_K_for_zero_reception_excess": 0.8914028628687501
+      },
+      "sto:oferta_baixo__demanda_base": {
+        "period": "2025-03",
+        "mandatory_supply_t": 62202388.24958779,
+        "optimistic_reception_upper_K1_t": 67359736.5,
+        "minimum_aggregate_reception_excess_at_K1_t": 0,
+        "necessary_K_for_zero_reception_excess": 0.8914028628687501
+      },
+      "sto:oferta_base__demanda_alto": {
+        "period": "2025-03",
+        "mandatory_supply_t": 73179280.29363269,
+        "optimistic_reception_upper_K1_t": 67359736.5,
+        "minimum_aggregate_reception_excess_at_K1_t": 5819543.793632686,
+        "necessary_K_for_zero_reception_excess": 1.1225408416714793
+      },
+      "sto:oferta_base__demanda_baixo": {
+        "period": "2025-03",
+        "mandatory_supply_t": 73179280.29363269,
+        "optimistic_reception_upper_K1_t": 67359736.5,
+        "minimum_aggregate_reception_excess_at_K1_t": 5819543.793632686,
+        "necessary_K_for_zero_reception_excess": 1.1225408416714793
+      },
+      "sto:oferta_base__demanda_base": {
+        "period": "2025-03",
+        "mandatory_supply_t": 73179280.29363269,
+        "optimistic_reception_upper_K1_t": 67359736.5,
+        "minimum_aggregate_reception_excess_at_K1_t": 5819543.793632686,
+        "necessary_K_for_zero_reception_excess": 1.1225408416714793
+      }
+    },
+    "claim": "Necessary condition excludes zero reception excess at K=1 for DET and high-supply STO; not solver infeasibility and not sufficient at K=2"
+  },
+  "availability_bound": {
+    "formula": "B_st=sum(I0)+sum_{tau<=t,o,p}A_soptau",
+    "K_independent": true,
+    "throughput_scope": "Cycle-free representative; optimality-preserving with nonnegative cycle costs, not all unconstrained circulations",
+    "candidate_link": "k_ref*q_j_st <= B_st*k for j=K,R,H; denominator/reference remains K1"
+  }
+}

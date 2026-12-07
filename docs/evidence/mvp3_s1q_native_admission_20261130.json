@@ -1,0 +1,221 @@
+{
+  "schema": "agrologistic-s1q-native-admission-preparation-v1",
+  "date": "2026-11-30",
+  "status": "prepared_locally_checked_not_executed",
+  "source_sha256": "2150e63a74c734ec8063f33a27c2752f698aa16df05fd963c318134fcedfc09d",
+  "previous_source_sha256_preserved_as_historical": "f7e7d994e6f4eaa888148afd4bd6346b183d653e31e7b5b7dbb182da3b85003c",
+  "source_basis": "frozen_uncommitted_working_tree_bytes_not_remote_PR167_runtime",
+  "local_branch": "codex/mvp3-s1i-20261128",
+  "tests": {
+    "data_algebra_admission": {
+      "tests": 333,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml": "tmp/s1q-admission-final.xml",
+      "xml_sha256": "feeeb8e47e05984b811b353f83b131cb5f06b83af776e32b9b15d586a9342747",
+      "barrier": {
+        "pytest_exit": 0,
+        "native_import_attempts": 0,
+        "forbidden_execution_attempts": 0,
+        "loaded_native_modules": []
+      },
+      "barrier_sha256": "73eab66816848e225eed4780a2b70c96a736ec2726823206321f9ba174f3ae52"
+    },
+    "capsule_integrity": {
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml": "tmp/s1q-integrity-final.xml",
+      "xml_sha256": "c22fe1f620fa9d1b46b2b2511936e5d8b66c94b73e644edbcbde4caa030d4c5e",
+      "barrier": {
+        "pytest_exit": 0,
+        "native_import_attempts": 0,
+        "forbidden_execution_attempts": 0
+      },
+      "barrier_sha256": "688b599e2698b0174545addab60352d3cd3c16c4065eb6c31cde735535aa7bfd"
+    },
+    "mocked_worker_launcher_facade": {
+      "tests": 51,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml": "tmp/s1q-launcher-final.xml",
+      "xml_sha256": "9e75fb77ef1dd276b2b8386aa5e8b105d723488f88f6ca585ce60e4f04f41b68",
+      "barrier": {
+        "pytest_exit": 0,
+        "scope": "mocked worker launcher and pre-import facade seams only",
+        "native_import_attempts": 0,
+        "forbidden_execution_attempts": 0
+      },
+      "barrier_sha256": "a74bb67663ce3dd2352d5108d5bad5c6c17a58b9621bed2316f2611a58c11fed"
+    },
+    "ci_routing_repeated_not_double_counted": {
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xml": "tmp/s1q-ci-registration-final.xml",
+      "xml_sha256": "b1160aeab74f7d4a0ee127d42ff492d469e7ff458e60793d42c83009c7dad4d4",
+      "barrier": {
+        "pytest_exit": 0,
+        "native_import_attempts": 0,
+        "forbidden_execution_attempts": 0
+      },
+      "barrier_sha256": "688b599e2698b0174545addab60352d3cd3c16c4065eb6c31cde735535aa7bfd"
+    }
+  },
+  "unique_tests": 399,
+  "CI_routing_repeat_is_not_double_counted": true,
+  "capsule": {
+    "directory": "tmp/s1q-native-20261130-v1",
+    "plan_sha256": "23d27bb7d79ff8476930660ef18a92e428e9ed207f6941ed861016bfa5cddeb3",
+    "manifest_sha256": "282f29123a77bad90671ab4e3eae0e463175d4b064a765d1b082e89dc4b4174e",
+    "runtime_files_verified_before_and_after_copy": 60,
+    "limits": {
+      "Method": -1,
+      "Threads": 0,
+      "controls": 32,
+      "indicators": 64,
+      "linear_rows": 512,
+      "models": 16,
+      "native_seconds_each": 60,
+      "variables": 256,
+      "wall_seconds": 2700,
+      "workers": 1
+    },
+    "preparation_assertions": 32,
+    "frozen_check_status": "checked_not_executed",
+    "check_native_calls": 0,
+    "check_barrier_blocks": 0,
+    "claim_consumed": false,
+    "start_worker_result_terminal_files_absent": true
+  },
+  "source_files_sha256": {
+    "src/logic/s1q_public_admission.py": "ccccac1effa9417707d8989eca2482bcb94f94b9eaba2a95d3b4435703b9a443",
+    "src/logic/mvp3_s1i.py": "e08460ad182d33c017b7bc9abdda1dffa37c1635c0aa3f074599a1290f6d7bba",
+    "src/logic/native_effective.py": "6ee2a404e2b419041554620912d11cab0fc0378201f5a83804de79e7f8797678",
+    "src/logic/optimization_gurobipy.py": "ebe8d574f2444102bdba1441e2822b4d1d532f30a6bc881906e1181ac3a9f199",
+    "src/logic/optimization_gurobipy_stochastic.py": "6a49785dc620cbeb49f243f6e115d368dc45f96ffb136cf813d3ddaaf2c4dcf8",
+    "scripts/qualify_s1q_native.py": "c9a9705ead6310300621ef3fdc7af94c07353fd480b129ee506402f9a3f24971",
+    "scripts/check_effective_contract.py": "12675de3abfc28d413def117654ff833783c7d5fa30bf2ec62fa5f1e304200d9",
+    "scripts/s1q_public_controls.py": "5d1e28364ae28d5ab6213e91b718eceaab8f9409a75c7d3fe56c0246e2dfd53b",
+    "tests/test_s1q_native_admission.py": "e53bc75571824181098b062bcb04d70b2e500d0ce00bdc9a4ba1d9a3d37cd33f",
+    "tests/test_s1q_native_launcher.py": "b6d618f294be4a3c1364fb7dfb8cc6d2abe1be65a545b8c960aee7df20518338",
+    "tests/test_s1q_worker_protocol.py": "e33dbf48d98f861c0908e54cdfe493a818c2e85af61836aaa719eaa12ec1c101",
+    "tests/test_s1q_capsule_integrity.py": "1541d6f101911795fd8c415ea8076b7efcb9eab5795391d337ded92e113235cf"
+  },
+  "documents_sha256": {
+    "docs/mvp3_s1q_native_admission_20261130.md": "1304aa2e109f1fc391af466f4e7dc0e413851abfa0e41667a019b7b99f9cb45e",
+    "docs/checkpoints/20261130_s1q_native_admission_prepared.md": "5e2d26934e0aa83581d34bd65e638e681e8371f2fcd7c1c12d9c1259ed001ce3",
+    "docs/evidence/mvp3_s1q_native_pr167_status_20261130.json": "d66371ae1f64ebaef4f2207f5f7c07a70cb8f2d987527f3aceb2b45f83c74369",
+    "PROJECT_STATE.md": "b00a7689baa72aeef1e5c49823b9178175aa70d3c201e4a585013f9a668741d8",
+    "docs/current_status.md": "e41177aeedad1af520f5ec75a1a88209b57a707535508af0f264801e8a7576c9"
+  },
+  "originals": {
+    "originals": {
+      "OPENING_PROMPT_EN.txt": {
+        "sha256": "14091198675438079d7d67a6623d5920dcbf0986983c801d409d19b6fd58ac01",
+        "matches_preparation": true
+      },
+      "CHECKPOINT_EN.md": {
+        "sha256": "0ecb4967eab908dc42c66ea8d099a09a59040f573489d7db1e0219bc4400dc1c",
+        "matches_preparation": true
+      },
+      "Agrologistic_MVP3_DELL5300_Handoff_Merged_20261126.zip": {
+        "sha256": "3d6435d5ec0415d71839e74ac3d638e389d4ee81aafe91d1fcd8e9a37e5e4f5e",
+        "matches_preparation": true
+      },
+      "Agrologistic_MVP3_Methodological_Plan_EN_Rev4_20261124.zip": {
+        "sha256": "f7aa5ed69f7336c8fce9e874d3e5321f061f4a1b745026046d1549fc55986f91",
+        "matches_preparation": true
+      },
+      "Agrologistic_MVP3_Methodological_Plan_EN_Rev4_20261124.pdf": {
+        "sha256": "63a467115b1b8cfd8f91097c01966fa25b60a14e3ed2b7d4552499c513b4c7e5",
+        "matches_preparation": true
+      },
+      "Agrologistic_MVP3_Plano_Metodologico_PTBR_Rev2_20261124.pdf": {
+        "sha256": "15cfa057c0180c492523ad929947fb78f8924b8535e166bbd602ad1401d8a4d2",
+        "matches_preparation": true
+      },
+      "agrologistic_warehouse_registry_v2.xlsx": {
+        "sha256": "68b9933cc171541b151b7ea60c5d0501d5cecc01675819777af1ffefc11cbe7b",
+        "matches_preparation": true
+      },
+      "agrologistic_effective_baseline_v2.xlsx": {
+        "sha256": "92698e05b869d67292cf7b080f56b43f7ccc93a27470b2eee559eadbeebd4a3d",
+        "matches_preparation": true
+      }
+    },
+    "historical": {
+      "mvp3_s1_public_native_v1_rejected_20261126.json": {
+        "sha256": "052ad447d14783db01a7e72c13fc0c47a1faeeb8cb87f10453474b3e3a735d6a",
+        "matches_preparation": true
+      },
+      "mvp3_s1_public_native_v2_rejected_20261126.json": {
+        "sha256": "360da58aeffee34f779ef939a3d4b67011e2d523f5e44140a48502dfbe05ffb3",
+        "matches_preparation": true
+      },
+      "mvp3_s1_public_native_v3_rejected_20261126.json": {
+        "sha256": "dcf114fde39ca61570b82cad9162bb9e19c1a4a9ed969eabc978c25ce261ffbc",
+        "matches_preparation": true
+      },
+      "mvp3_s1_public_native_v4_accepted_20261126.json": {
+        "sha256": "9ed2c4c7899c2cb9ed5c51fb0e2eb6b6d35f01b8c5183b4ed9e6d645ed0a676a",
+        "matches_preparation": true
+      },
+      "mvp3_s1_public_native_v4_originals_20261126.zip": {
+        "sha256": "0571c4872aa285f946e9e1b569ec7aca5b3e454054db97dabac91361d527ea44",
+        "matches_preparation": true
+      }
+    }
+  },
+  "normalized_bundle": {
+    "manifest_sha256": "4889bfee9928c86d91319edbbfca46c6be847f45898cae40f62f9b17c3861354",
+    "support_files": {
+      "arcs.csv": "95bea771d0f114c9cbe1d993022222aa42246be5cc2f0ef2f105554a9d24d7c7",
+      "configs.json": "bbdaaccf4f07c7a0dfa3407727344f3f4db8b7ea40bfa91ff1861beaddc22e4a",
+      "metadata.json": "3c0ec7be51c50012320380c4176704cd387b6355bb520e221b25e3393d08d306",
+      "nodes.json": "4d5fc0d36852f719959610fbd1b5858654973566ed123c31a3c75209fd98fa2d",
+      "parameters.csv": "71104271ed3be02d10b54caf64fc5743c3ee6343164a224bece35fa47d3595fb",
+      "sets.csv": "c5b9feaabf6c63d457c105e32805a8a3e93277edfdffb019bcb970a009a34017",
+      "sources.json": "72e8909b3bc41ce328b88e58d00d6b39d8a021bdabceb5e578d3a5ec6e52bbe9"
+    },
+    "all_support_files_match": true
+  },
+  "PR167": {
+    "url": "https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/pull/167",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "1a794cfc8bf7655d2007926a4432271e39d5bae4",
+    "head_branch": "codex/mvp3-s1-native-policy-20261126",
+    "base": "22fd493fd74f99320b9f2757d9c4927ffb7551bc",
+    "base_branch": "develop",
+    "observed_date": "2026-11-30",
+    "remote_mutations": 0
+  },
+  "license_contents_read_hashed_copied": false,
+  "license_selection": "explicit path pinned for future owned child only; parent OS unchanged",
+  "ruff": "passed",
+  "targeted_git_whitespace_check": "passed",
+  "optimizer_calls": 0,
+  "native_models_allocated": 0,
+  "native_imports": 0,
+  "new_hpc_jobs": 0,
+  "remote_mutations": 0,
+  "commits_or_pushes": 0,
+  "merges": 0,
+  "native_qualification_accepted": false,
+  "execution_authorized": false,
+  "scientific_admission": false,
+  "source_consistency_certified": false,
+  "limitations": [
+    "Manual witnesses and mocked native seams are not observed native solves.",
+    "No Gurobi/license startup, native result or K_ref was obtained.",
+    "The current request authorizes preparation only; execute needs separate authorization.",
+    "Earlier public S1 v1-v4 approvals are consumed and do not authorize this S1-Q capsule.",
+    "One development-only test session was interrupted before a final source-bound rerun."
+  ]
+}

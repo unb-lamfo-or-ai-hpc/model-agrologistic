@@ -1,0 +1,51 @@
+{
+  "schema": "agrologistic-human-execution-snapshot-v1",
+  "date": "2026-12-02",
+  "basis": "Researcher preflight, real submission ID and sacct; no agent NPAD query",
+  "job": 2307824,
+  "test_only_prediction_id": 2307823,
+  "mode": "sto",
+  "profile": "P0",
+  "K": 4,
+  "preflight": "ACCEPTED_K3_LEDGER; NEXT_STO_K=4; NO_SOLVER",
+  "case_identity_basis": "Operator preflight and recipe; original request pending return",
+  "partition": "intel-512",
+  "memory_requested": "384G",
+  "node": "r1i3n12",
+  "sacct": {
+    "root": {
+      "state": "RUNNING",
+      "elapsed_seconds": 239,
+      "exit_display": "0:0",
+      "AllocCPUs": 32
+    },
+    "batch": {
+      "state": "RUNNING",
+      "elapsed_seconds": 239,
+      "exit_display": "0:0",
+      "AllocCPUs": 32
+    },
+    "extern": {
+      "state": "RUNNING",
+      "elapsed_seconds": 239,
+      "exit_display": "0:0",
+      "AllocCPUs": 32
+    },
+    "step_0": {
+      "state": "RUNNING",
+      "elapsed_seconds": 238,
+      "exit_display": "0:0",
+      "AllocCPUs": 64
+    }
+  },
+  "MaxRSS": null,
+  "terminal_result_received": false,
+  "validated_vector_received": false,
+  "K_ref_selected": false,
+  "advance_K5": false,
+  "repeat_start_authorized": false,
+  "agent_NPAD_actions": 0,
+  "merge": false,
+  "pause_requested": true,
+  "automatic_monitoring": false
+}

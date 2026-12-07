@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-28",
+  "original_files": {
+    "OPENING_PROMPT_EN.txt": {
+      "sha256": "14091198675438079d7d67a6623d5920dcbf0986983c801d409d19b6fd58ac01",
+      "bytes": 1405
+    },
+    "CHECKPOINT_EN.md": {
+      "sha256": "0ecb4967eab908dc42c66ea8d099a09a59040f573489d7db1e0219bc4400dc1c",
+      "bytes": 2126
+    },
+    "Agrologistic_MVP3_DELL5300_Handoff_Merged_20261126.zip": {
+      "sha256": "3d6435d5ec0415d71839e74ac3d638e389d4ee81aafe91d1fcd8e9a37e5e4f5e",
+      "bytes": 35201031
+    },
+    "Agrologistic_MVP3_Methodological_Plan_EN_Rev4_20261124.zip": {
+      "sha256": "f7aa5ed69f7336c8fce9e874d3e5321f061f4a1b745026046d1549fc55986f91",
+      "bytes": 5900449
+    },
+    "Agrologistic_MVP3_Methodological_Plan_EN_Rev4_20261124.pdf": {
+      "sha256": "63a467115b1b8cfd8f91097c01966fa25b60a14e3ed2b7d4552499c513b4c7e5",
+      "bytes": 515877
+    },
+    "Agrologistic_MVP3_Plano_Metodologico_PTBR_Rev2_20261124.pdf": {
+      "sha256": "15cfa057c0180c492523ad929947fb78f8924b8535e166bbd602ad1401d8a4d2",
+      "bytes": 309285
+    },
+    "agrologistic_warehouse_registry_v2.xlsx": {
+      "sha256": "68b9933cc171541b151b7ea60c5d0501d5cecc01675819777af1ffefc11cbe7b",
+      "bytes": 2634214
+    },
+    "agrologistic_effective_baseline_v2.xlsx": {
+      "sha256": "92698e05b869d67292cf7b080f56b43f7ccc93a27470b2eee559eadbeebd4a3d",
+      "bytes": 4104165
+    }
+  },
+  "v2_workbooks_match_frozen_hashes": true,
+  "other_incoming_files_scope": "Current read-only hashes, no new content qualification or prior-digest comparison inferred",
+  "historical_receipts": {
+    "mvp3_s1_public_native_v1_rejected_20261126.json": "052ad447d14783db01a7e72c13fc0c47a1faeeb8cb87f10453474b3e3a735d6a",
+    "mvp3_s1_public_native_v2_rejected_20261126.json": "360da58aeffee34f779ef939a3d4b67011e2d523f5e44140a48502dfbe05ffb3",
+    "mvp3_s1_public_native_v3_rejected_20261126.json": "dcf114fde39ca61570b82cad9162bb9e19c1a4a9ed969eabc978c25ce261ffbc",
+    "mvp3_s1_public_native_v4_accepted_20261126.json": "9ed2c4c7899c2cb9ed5c51fb0e2eb6b6d35f01b8c5183b4ed9e6d645ed0a676a",
+    "mvp3_s1_public_native_v4_originals_20261126.zip": "0571c4872aa285f946e9e1b569ec7aca5b3e454054db97dabac91361d527ea44"
+  },
+  "source_consistency_certified": false,
+  "original_data_overwritten": false
+}

@@ -1,0 +1,120 @@
+{
+  "schema": "agrologistic-mvp3-zenodo-candidate-v1",
+  "date": "2026-12-07",
+  "repository": "https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic",
+  "repository_commit": "fa361fed03405ee4317d2d15400c438f728e8a72",
+  "scope": "Campanha cronológica MVP3.0, h215 DET/STO e h300–h500 STO/P0/K4.",
+  "deposit_authorized": false,
+  "historical_inputs_reference": "https://doi.org/10.5281/zenodo.22751909",
+  "files": [
+    {
+      "file": "A1_horizon_product_scenario.csv",
+      "origin": "docs/evidence/mvp3_a1_a5_20261203/A1_horizon_product_scenario.csv",
+      "git_blob": "619cba65c6ee9654c583c15bbfdced5c5065a7a5",
+      "bytes": 33104,
+      "sha256": "ff3854f7746db8f2d2e44cc1a78d43ccb6b6bfbcab8f2ae74e4ca5e518d32b03",
+      "description_pt_br": "Balanço nacional por produto e cenário ao longo do horizonte, em toneladas.",
+      "access_review": "Candidato à redistribuição após aprovação específica do pesquisador e confirmação dos termos das fontes."
+    },
+    {
+      "file": "A2_monthly_product_scenario.csv",
+      "origin": "docs/evidence/mvp3_a1_a5_20261203/A2_monthly_product_scenario.csv",
+      "git_blob": "2e1c5b0d6aacd35e10538fba01f635fe14b9733b",
+      "bytes": 2553468,
+      "sha256": "93ffa4c077a2d21e360f0c34d6d2997652cacf7f36b52bed31b546e6ba26f2ad",
+      "description_pt_br": "Contas nacionais mensais por produto e cenário, em toneladas.",
+      "access_review": "Candidato à redistribuição após aprovação específica do pesquisador e confirmação dos termos das fontes."
+    },
+    {
+      "file": "A3_cost_components.csv",
+      "origin": "docs/evidence/mvp3_a1_a5_20261203/A3_cost_components.csv",
+      "git_blob": "cd12b81583e00a2d84ae3a8072b19b255ddf0c41",
+      "bytes": 19273,
+      "sha256": "a714c7b313c41adfe328bebcaec262f95cd08746c9b5f25d42b3e54790443007",
+      "description_pt_br": "Componentes econômicos e penalidades nas unidades registradas.",
+      "access_review": "Candidato à redistribuição após aprovação específica do pesquisador e confirmação dos termos das fontes."
+    },
+    {
+      "file": "A3_physical_penalties_scenario_month.csv",
+      "origin": "docs/evidence/mvp3_a1_a5_20261203/A3_physical_penalties_scenario_month.csv",
+      "git_blob": "976fef1683d987c8c3e90bded34a3e69a1d68f50",
+      "bytes": 104516,
+      "sha256": "5ee549ec249d92e77d08c9b8b517cea81756f33fd52eb0c696944280e7f5057f",
+      "description_pt_br": "Penalidades físicas por cenário e mês, com a unidade de cada componente.",
+      "access_review": "Candidato à redistribuição após aprovação específica do pesquisador e confirmação dos termos das fontes."
+    },
+    {
+      "file": "A5_conditional_contrasts.csv",
+      "origin": "docs/evidence/mvp3_a1_a5_20261203/A5_conditional_contrasts.csv",
+      "git_blob": "73930eeb1bff23bad281cb060ef9d6d8c082f47b",
+      "bytes": 2835,
+      "sha256": "d95ada16945b5d36975eb0500b79d39b230e0e06371c76d96bd44a5a3798993f",
+      "description_pt_br": "Contrastes condicionais dentro das políticas avaliadas.",
+      "access_review": "Candidato à redistribuição após aprovação específica do pesquisador e confirmação dos termos das fontes."
+    },
+    {
+      "file": "A5_coordinates_intervals.csv",
+      "origin": "docs/evidence/mvp3_a1_a5_20261203/A5_coordinates_intervals.csv",
+      "git_blob": "17640923892a983c9a282b030a47b289ed586ea1",
+      "bytes": 8139,
+      "sha256": "c7c2ab6de37cfd630cf7058ce8f7b770312d84990458b21120a1c5a0991a799f",
+      "description_pt_br": "Coordenadas e envelopes numéricos de reconstrução.",
+      "access_review": "Candidato à redistribuição após aprovação específica do pesquisador e confirmação dos termos das fontes."
+    },
+    {
+      "file": "P5_P8_reuse_certificates.json",
+      "origin": "docs/evidence/mvp3_a1_a5_20261203/P5_P8_reuse_certificates.json",
+      "git_blob": "b4c3a60708e79aa0577ea08cdf61e0756b8de481",
+      "bytes": 49967,
+      "sha256": "5506bdd4ce1cb29e3eaa6f7314a85505298225d40c80323cbeb7f45745a300c6",
+      "description_pt_br": "Oito certificados com identificação dos vetores de origem.",
+      "access_review": "Candidato à redistribuição após aprovação específica do pesquisador e confirmação dos termos das fontes."
+    },
+    {
+      "file": "robust_pairwise_policy_screen.csv",
+      "origin": "docs/evidence/mvp3_a1_a5_20261203/robust_pairwise_policy_screen.csv",
+      "git_blob": "96ae202d1ad9ffed35efc855b315894761a4aa26",
+      "bytes": 7889,
+      "sha256": "f0da620e36b9c289d1e89f82155a9b853b7a01cb8adfd506992e3c617a192320",
+      "description_pt_br": "Resultados da comparação intervalar entre planos admissíveis.",
+      "access_review": "Candidato à redistribuição após aprovação específica do pesquisador e confirmação dos termos das fontes."
+    },
+    {
+      "file": "robust_policy_menus.json",
+      "origin": "docs/evidence/mvp3_a1_a5_20261203/robust_policy_menus.json",
+      "git_blob": "fd0afeacb36fafde5cc05c700bbfa6a32289e4af",
+      "bytes": 7145,
+      "sha256": "49a651ea58ce3be01372567f82660c4d1c3283bd12415c307ae8d49888cc376b",
+      "description_pt_br": "Conjuntos observados por modo e política.",
+      "access_review": "Candidato à redistribuição após aprovação específica do pesquisador e confirmação dos termos das fontes."
+    },
+    {
+      "file": "h215_run_resources.csv",
+      "origin": "docs/evidence/mvp3_resources_20261205/h215_run_resources.csv",
+      "git_blob": "534e52b3ff8593f2e50c504c6b22c109d8d85eca",
+      "bytes": 9843,
+      "sha256": "53de72eafac471ec38c6253b3386d0c85e13c4411be30f15255669e33c207ea1",
+      "description_pt_br": "Tempos, qualidade, threads, memória e censura para h215.",
+      "access_review": "Candidato à redistribuição após aprovação específica do pesquisador e confirmação dos termos das fontes."
+    },
+    {
+      "file": "mvp3_sto_scale_synthesis_20261207.json",
+      "origin": "docs/evidence/mvp3_sto_scale_synthesis_20261207.json",
+      "git_blob": "c761b92c8c009b1f5be761b86a5bd87ea5a8daa3",
+      "bytes": 95187,
+      "sha256": "34e46c2a2fddde0ae5e21a64e2dedf9adc775e9f02bff491d87c5e42bf13fdfb",
+      "description_pt_br": "Síntese e validação STO/P0/K4 de h215, h300, h400 e h500.",
+      "access_review": "Candidato à redistribuição após aprovação específica do pesquisador e confirmação dos termos das fontes."
+    }
+  ],
+  "not_packaged": [
+    "MVP2",
+    "planilhas e cadastros de origem",
+    "matrizes de rotas",
+    "fluxos por arco",
+    "vetores de decisão originais",
+    "logs integrais",
+    "credenciais e licenças do solver"
+  ],
+  "provenance_note": "h300 e h400 têm hashes locais verificados. h500 também está vinculado ao hash informado no NPAD."
+}

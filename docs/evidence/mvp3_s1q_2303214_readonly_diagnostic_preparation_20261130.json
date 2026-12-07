@@ -1,0 +1,127 @@
+{
+  "schema": "agrologistic-s1q-2303214-readonly-diagnostic-preparation-v1",
+  "date": "2026-11-30",
+  "status": "commands_ready_actual_diagnosis_pending_human_execution",
+  "job_id": "2303214",
+  "probe_vectors": [
+    [
+      "scontrol",
+      "--version"
+    ],
+    [
+      "squeue",
+      "--version"
+    ],
+    [
+      "sacct",
+      "--version"
+    ],
+    [
+      "scontrol",
+      "-d",
+      "-o",
+      "show",
+      "job",
+      "2303214"
+    ],
+    [
+      "squeue",
+      "-h",
+      "-j",
+      "2303214",
+      "-o",
+      "%i|%u|%T|%D|%C|%R"
+    ],
+    [
+      "squeue",
+      "--local",
+      "-h",
+      "-j",
+      "2303214",
+      "-o",
+      "%i|%u|%T|%D|%C|%R"
+    ],
+    [
+      "squeue",
+      "-h",
+      "-j",
+      "2303214",
+      "-O",
+      "JobID:12,UserName:18,State:16,NumNodes:10,MaxNodes:10,NumCPUs:10,NumTasks:10,cpus-per-task:14,Reason:24"
+    ],
+    [
+      "scontrol",
+      "--json",
+      "show",
+      "job",
+      "2303214"
+    ],
+    [
+      "squeue",
+      "--json",
+      "-j",
+      "2303214"
+    ],
+    [
+      "sacct",
+      "-X",
+      "-n",
+      "-P",
+      "-j",
+      "2303214",
+      "--format=JobIDRaw,User%32,Account%32,Partition%32,QOS,State,ReqNodes,NNodes,ReqCPUS,AllocCPUS,ReqMem,ReqTRES,AllocTRES,NodeList,Submit,Start,End,SubmitLine%1000"
+    ],
+    [
+      "scontrol",
+      "write",
+      "batch_script",
+      "2303214",
+      "-"
+    ],
+    [
+      "scontrol",
+      "-o",
+      "show",
+      "partition",
+      "intel-256"
+    ],
+    [
+      "scontrol",
+      "-d",
+      "-o",
+      "show",
+      "job",
+      "2303214"
+    ]
+  ],
+  "probe_count": 13,
+  "per_probe_seconds": 20,
+  "termination_margin_seconds": 5,
+  "retries": 0,
+  "new_artifact_root": "/home/vrrcelestino/model-agrologistic-mvp30/.s1q-readonly-2303214-XXXXXXXX",
+  "writes_to_prepared_claim": false,
+  "scheduler_mutations": 0,
+  "local_bash_syntax": "passed",
+  "embedded_python_syntax": "passed",
+  "synthetic_formatter_cases_passed": 2,
+  "synthetic_native_import_attempts": 0,
+  "synthetic_forbidden_execution_attempts": 0,
+  "actual_Slurm_queries_executed_by_agent": 0,
+  "solver_calls": 0,
+  "script_and_documents_sha256": {
+    "tmp/s1q-readonly-2303214.sh": "84297fe013ab914bf982e1acef18a9eee603c00cd0d6fb1ca6fdfeb528ec7aac",
+    "docs/mvp3_s1q_2303214_readonly_diagnostic_20261130.md": "c1b882a48f12c4a79e4206c6c40bf44367e7fd95d1ed6cb142962cde76f759e4",
+    "docs/checkpoints/20261130_s1q_2303214_readonly_diagnostic_prepared.md": "2ea8ddaaa99d3736bb7502919e05006c73f6569892eb4ad72a741090fc6d6eea",
+    "PROJECT_STATE.md": "de58c19072b00a9d1428dd959052c0ace0016418e670ec757a009eee290b132a",
+    "docs/current_status.md": "fac194ac5788dec43e4f1f3bb00cba95048e0f4d67b125fa5fb9f7aa020f19ad"
+  },
+  "package_sha256": "25d8aba901a53bb9cb01f6d3e91f80427b0f763e1d3b466ea430b041d546c1f0",
+  "package_unchanged": true,
+  "old_windows_claim_unchanged": true,
+  "withdrawn_update_release_helper_disabled": true,
+  "actual_node_discrepancy": "unresolved; raw diagnostic response not yet supplied",
+  "new_job_actions": 0,
+  "h215_runs": 0,
+  "merges": 0,
+  "source_consistency_certified": false
+}

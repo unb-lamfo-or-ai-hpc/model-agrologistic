@@ -1,0 +1,169 @@
+{
+  "schema": "agrologistic-beta-K1-four-case-closeout-v1",
+  "date": "2026-12-03",
+  "accepted": [
+    {
+      "mode": "det",
+      "profile": "P1",
+      "beta": 0.9,
+      "K": 1,
+      "job": 2309971,
+      "validation": "accepted",
+      "native_status": "optimal",
+      "gap_percent": 8.342010302720627e-05,
+      "minimum_product_scenario_service_percent": 90.0,
+      "aggregate_service_percent": 95.90150350669938,
+      "minimum_K_proven_on_integer_grid_1_to_6": 1,
+      "economic_cost_BRL": 390483607919.06476,
+      "penalized_objective_BRL": 11173236224465.047,
+      "penalty_quantities": {
+        "domestic": 27776019.999999993,
+        "static": 101215052.66675758,
+        "reception": 57340372.3620641,
+        "shipping": 25509259.78331122
+      },
+      "penalty_units": {
+        "domestic": "t",
+        "static": "t-period",
+        "reception": "t",
+        "shipping": "t"
+      },
+      "step_MaxRSS_GiB": 6.504566192626953,
+      "scheduler_elapsed": "00:05:04"
+    },
+    {
+      "mode": "sto",
+      "profile": "P1",
+      "beta": 0.9,
+      "K": 1,
+      "job": 2309972,
+      "validation": "accepted",
+      "native_status": "optimal",
+      "gap_percent": 0.0014171682712260207,
+      "minimum_product_scenario_service_percent": 90.0,
+      "aggregate_service_percent": 95.90150350669938,
+      "minimum_K_proven_on_integer_grid_1_to_6": 1,
+      "economic_cost_BRL": 392205291817.0988,
+      "penalized_objective_BRL": 11875223835376.906,
+      "penalty_quantities": {
+        "domestic": 27776019.999999993,
+        "static": 101563366.64282031,
+        "reception": 67429492.70895989,
+        "shipping": 30633290.50510431
+      },
+      "penalty_units": {
+        "domestic": "t",
+        "static": "t-period",
+        "reception": "t",
+        "shipping": "t"
+      },
+      "step_MaxRSS_GiB": 50.46851348876953,
+      "scheduler_elapsed": "00:59:32"
+    },
+    {
+      "mode": "det",
+      "profile": "P2",
+      "beta": 0.95,
+      "K": 1,
+      "job": 2309973,
+      "validation": "accepted",
+      "native_status": "optimal",
+      "gap_percent": 0.0018830868384690379,
+      "minimum_product_scenario_service_percent": 94.99999999999964,
+      "aggregate_service_percent": 97.95075175334955,
+      "minimum_K_proven_on_integer_grid_1_to_6": 1,
+      "economic_cost_BRL": 395399733985.60474,
+      "penalized_objective_BRL": 11989686866330.242,
+      "penalty_quantities": {
+        "domestic": 13888010.000000963,
+        "static": 147369326.20451698,
+        "reception": 57340372.362013884,
+        "shipping": 25165106.596683662
+      },
+      "penalty_units": {
+        "domestic": "t",
+        "static": "t-period",
+        "reception": "t",
+        "shipping": "t"
+      },
+      "step_MaxRSS_GiB": 6.506645202636719,
+      "scheduler_elapsed": "00:05:11"
+    },
+    {
+      "mode": "sto",
+      "profile": "P2",
+      "beta": 0.95,
+      "K": 1,
+      "job": 2309974,
+      "validation": "accepted",
+      "native_status": "optimal",
+      "gap_percent": 0.0013425899700761548,
+      "minimum_product_scenario_service_percent": 95.0,
+      "aggregate_service_percent": 97.95075175334969,
+      "minimum_K_proven_on_integer_grid_1_to_6": 1,
+      "economic_cost_BRL": 397506695854.85596,
+      "penalized_objective_BRL": 12683039383092.1,
+      "penalty_quantities": {
+        "domestic": 13888010.000000004,
+        "static": 147530196.1519649,
+        "reception": 67429947.55218665,
+        "shipping": 30275673.790009353
+      },
+      "penalty_units": {
+        "domestic": "t",
+        "static": "t-period",
+        "reception": "t",
+        "shipping": "t"
+      },
+      "step_MaxRSS_GiB": 49.95782470703125,
+      "scheduler_elapsed": "01:00:04"
+    }
+  ],
+  "review_paths": [
+    "docs/evidence/mvp3_beta_P1_det_K1_2309971_review_20261203.json",
+    "docs/evidence/mvp3_beta_P1_sto_K1_2309972_review_20261203.json",
+    "docs/evidence/mvp3_beta_P2_det_K1_2309973_review_20261203.json",
+    "docs/evidence/mvp3_beta_P2_sto_K1_2309974_review_20261203.json"
+  ],
+  "minimum_K_proven_by_mode_and_target": {
+    "det": {
+      "beta_090": 1,
+      "beta_095": 1
+    },
+    "sto": {
+      "beta_090": 1,
+      "beta_095": 1
+    }
+  },
+  "scope": "Integer grid1..6 with penalized emergency capacities permitted and alpha absent",
+  "all_four_native_solves_accepted": true,
+  "no_K2_K3_needed_for_minimum_service": true,
+  "original_P0_Kref_4_unchanged": true,
+  "beta95_vs_beta90": {
+    "det": {
+      "economic_cost_95_minus_90_BRL": 4916126066.539978,
+      "economic_cost_change_percent": 1.2589839795679625,
+      "economic_cost_scope": "Descriptive accepted incumbent components, not separate economic optima",
+      "penalized_optimum_difference_interval_BRL": [
+        816224865649.8418,
+        816459962590.3652
+      ],
+      "penalized_objective_intervals_disjoint": true,
+      "comparison_scope": "Same mode/K/baseline/objective, beta constraint tightened; native bounds under tolerances, no cross-mode VSS inference"
+    },
+    "sto": {
+      "economic_cost_95_minus_90_BRL": 5301404037.757141,
+      "economic_cost_change_percent": 1.3516911037063206,
+      "economic_cost_scope": "Descriptive accepted incumbent components, not separate economic optima",
+      "penalized_optimum_difference_interval_BRL": [
+        807645266500.5352,
+        807983839619.5254
+      ],
+      "penalized_objective_intervals_disjoint": true,
+      "comparison_scope": "Same mode/K/baseline/objective, beta constraint tightened; native bounds under tolerances, no cross-mode VSS inference"
+    }
+  },
+  "optimizer_calls_by_agent": 0,
+  "NPAD_actions_by_agent": 0,
+  "merge": false
+}

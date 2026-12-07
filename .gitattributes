@@ -13,3 +13,7 @@
 /manuscript/figures/runtime_memory_comparison.pdf -text
 /manuscript/figures/human_ai_workflow.svg -text
 /manuscript/supplement/appendix_e_paired_h300_index.json -text
+
+# MVP3 source-bound receipts and supplied prompts retain their recorded bytes.
+/docs/evidence/mvp3_s1* -text
+/docs/evidence/mvp3_s1q_public_preparation_20261130/** -text

@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-02",
+  "job": 2309702,
+  "mode": "sto",
+  "profile": "P4",
+  "K": 4,
+  "archive_filename": "mvp3-P4-sto-K4-policy-v1-terminal-2309702.tgz",
+  "local_path": "C:\\Users\\cvict\\OneDrive - unb.br\\Posdoc\\Temp Codex\\model-agrologistic\\mvp3-P4-sto-K4-policy-v1-terminal-2309702.tgz",
+  "local_bytes": 43778048,
+  "expected_sha256": "e09d925f976d0b9944459380963861c6ada9a76390bd85a0473301a739e73182",
+  "actual_local_sha256": "c89601e0f2c4c78383c8b302966d24cc180307444d7d127fd7967412ff2c92ca",
+  "sha256_matches": false,
+  "gzip_complete": false,
+  "gzip_error_class": "EOFError",
+  "decompressed_bytes_before_error": 3028287488,
+  "classification": "local_archive_truncated_not_solver_failure",
+  "scientific_result": null,
+  "scheduler_terminal_state_verified": false,
+  "next_action": "Preserve current copy and manually re-download existing remote archive into a fresh local destination; no new collect/submit/solve",
+  "original_local_file_modified_by_agent": false,
+  "NPAD_actions": 0,
+  "optimizer_calls": 0
+}

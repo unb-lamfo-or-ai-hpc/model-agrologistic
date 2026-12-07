@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-03",
+  "repository": "unb-lamfo-or-ai-hpc/model-agrologistic",
+  "open_pull_requests_at_initial_query": [],
+  "confirmed_by_direct_collection": "https://api.github.com/repos/unb-lamfo-or-ai-hpc/model-agrologistic/pulls?state=open&per_page=100",
+  "develop_at_query": "d0692bbc656b77c9bb39d6dc98be00f2d3e58201",
+  "PR167": {"status": "merged", "head": "8c7508112495a17a4f569a4f96d1dd4d585c42bc", "date": "2026-12-01"},
+  "PR166_EN_Rev4": {"status": "merged", "date": "2026-11-24"},
+  "decision": "Prepare a new functional integration PR and a separate Draft editorial EN/ES update; do not reopen historical merged PRs"
+}

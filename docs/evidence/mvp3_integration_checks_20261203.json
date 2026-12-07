@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-03",
+  "scope": "Academic MVP3 integration after PR167; no new scientific solve",
+  "pytest": {"passed": 58, "failures": 0, "seconds": 65.54, "files": ["tests/test_mvp3_chronology.py", "tests/test_mvp3_policy_case.py", "tests/test_mvp3_beta_frontier.py", "tests/test_mvp3_single_case.py"], "solver_called": false},
+  "ruff": "passed on changed Python source and tests",
+  "git_diff_check": "passed",
+  "working_and_staged_scientific_source_sha256": "6426d1b705872d148955839005d95f4aff06b6d6992d1e435fe2e252474afe7b",
+  "native_qualification": "Reuse accepted S1-Q and original returned vectors; not repeated",
+  "private_packages_vectors_licenses_tmp_output_published": false,
+  "new_NPAD_jobs": 0,
+  "new_solver_calls": 0,
+  "merge_performed": false,
+  "post_CI_import_order_repair": {"targeted_tests_passed": 60, "failures": 0, "seconds": 42.06, "solver_called": false, "ruff": "passed", "scientific_source_unchanged": true}
+}

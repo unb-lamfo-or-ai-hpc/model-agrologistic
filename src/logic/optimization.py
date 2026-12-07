@@ -188,8 +188,11 @@ def project_deterministic_result(result: OptimizationResult) -> OptimizationResu
     result.metrics.update(
         total_flow=sum(row["value"] for row in result.flows),
         total_unmet_demand=sum(row["value"] for row in result.unmet_demand),
-        total_emergency_capacity=sum(row["value"] for row in result.emergency_capacity),
     )
+    if "mvp3_s1i_input_sha256" not in result.metadata:
+        result.metrics["total_emergency_capacity"] = sum(
+            row["value"] for row in result.emergency_capacity
+        )
     result.metadata["deterministic_scenario_probability"] = 1.0
     return result
 
@@ -233,6 +236,9 @@ def solve_model(
         Common result object independent of backend.
     """
 
+    from src.logic.mvp3_s1i import require_execution_withheld
+
+    require_execution_withheld(data)
     if run_config is not None and (model_config is not None or solver_config is not None):
         raise ValueError("Provide either run_config or model_config/solver_config, not both.")
 
@@ -254,7 +260,11 @@ def solve_model(
             require_distances=require_distances,
         )
 
-    if uses_gurobi(solver_config):
+    # Effective native seals/profile precede license selection; historical dispatch stays intact.
+    effective_native = (
+        solver_config.backend == "gurobipy" and "effective_baseline" in data.metadata
+    )
+    if uses_gurobi(solver_config) and not effective_native:
         configure_gurobi_wls_license(solver_config)
 
     if solver_config.backend == "gurobipy":

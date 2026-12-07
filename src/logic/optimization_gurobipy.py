@@ -20,16 +20,33 @@ def _finite_attribute(model, name):
         return None
 
 
-def solve_model_gurobipy(data, model_config, solver_config):
+def solve_model_gurobipy(data, model_config, solver_config, *, native_environment=None,
+                       native_phase_hook=None):
     """Use one extensive-form builder for DET and STO, with one scalar solve."""
+    from src.logic.mvp3_s1i import require_execution_withheld
+
+    require_execution_withheld(data, model_config, solver_config)
     from src.logic.mathematical_contract import extensive_form_inputs
+    from src.logic.native_effective import finish_effective_result, prepare_effective_native
+    from src.logic.native_public_controls import check_native_environment
     from src.logic.optimization import configure_gurobi_wls_license, project_deterministic_result
     from src.logic.optimization_gurobipy_stochastic import solve_stochastic_model_gurobipy
 
+    check_native_environment(solver_config, native_environment)
+    effective = prepare_effective_native(data, model_config, solver_config)
     configure_gurobi_wls_license(solver_config)
     prepared, config = extensive_form_inputs(data, model_config)
-    result = solve_stochastic_model_gurobipy(prepared, config, solver_config)
-    return project_deterministic_result(result) if model_config.mode == "det" else result
+    kwargs = {"effective_context": effective} if effective is not None else {}
+    if native_environment is not None:
+        kwargs["native_environment"] = native_environment
+    if native_phase_hook is not None:
+        kwargs["native_phase_hook"] = native_phase_hook
+    result = solve_stochastic_model_gurobipy(prepared, config, solver_config, **kwargs)
+    if model_config.mode == "det":
+        result = project_deterministic_result(result)
+        if effective is not None:
+            finish_effective_result(effective, result)
+    return result
 
 
 def _solve_deterministic_core(data, model_config, solver_config):
@@ -59,6 +76,22 @@ def _optimize_scalar(model, GRB, *, native_phase_hook=None):
         gurobi_message(native_model, where, GRB.Callback, session)
 
     model.optimize(observe)
+    if session is not None and session.native_quality:
+        incumbent = _finite_attribute(model, "ObjVal") if model.SolCount else None
+        bound = _finite_attribute(model, "ObjBound")
+        runtime = _finite_attribute(model, "Runtime")
+        work = _finite_attribute(model, "Work")
+        solver_peak = _finite_attribute(model, "MaxMemUsed")
+        session.observe_gap(
+            "terminal_gap_threshold", incumbent=incumbent, bound=bound,
+            native_seconds=runtime, work=work,
+        )
+        session.event(
+            "native_termination", incumbent=incumbent, bound=bound, native_seconds=runtime,
+            work=work, nodes=_finite_attribute(model, "NodeCount"), status=model.Status,
+            solver_peak_memory_bytes=solver_peak * 1e9 if solver_peak is not None else None,
+        )
+        phase("native_result_metadata")
     if native_phase_hook is not None:
         native_phase_hook("export_validation", model, GRB)
     return progress
@@ -82,7 +115,8 @@ def _apply_solver_parameters(model: Any, solver_config: SolverConfig) -> None:
     if solver_config.time_limit is not None:
         model.Params.TimeLimit = solver_config.time_limit
 
-    model.Params.MIPGap = solver_config.mip_gap
+    if solver_config.mip_gap is not None:
+        model.Params.MIPGap = solver_config.mip_gap
 
     if solver_config.threads is not None:
         model.Params.Threads = solver_config.threads

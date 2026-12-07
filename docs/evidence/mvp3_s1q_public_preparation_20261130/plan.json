@@ -1,0 +1,377 @@
+{
+  "schema": "agrologistic-s1q-public-preparation-v1",
+  "status": "prepared_non_executable_pending_native_admission",
+  "source_sha256": "f7e7d994e6f4eaa888148afd4bd6346b183d653e31e7b5b7dbb182da3b85003c",
+  "controls": [
+    {
+      "id": "s1q-det-zero_reference",
+      "mode": "det",
+      "name": "zero_reference",
+      "kind": "prospective_native_positive",
+      "analytical_objective": 20.0,
+      "expected_native_status": "OPTIMAL",
+      "expected_validation_status": "accepted",
+      "expected_zero_witness": true,
+      "observed_native_status": null,
+      "observed_native_objective": null
+    },
+    {
+      "id": "s1q-det-shipping_overflow",
+      "mode": "det",
+      "name": "shipping_overflow",
+      "kind": "prospective_native_positive",
+      "analytical_objective": 450020.0,
+      "expected_native_status": "OPTIMAL",
+      "expected_validation_status": "accepted",
+      "expected_zero_witness": false,
+      "observed_native_status": null,
+      "observed_native_objective": null
+    },
+    {
+      "id": "s1q-det-reception_overflow",
+      "mode": "det",
+      "name": "reception_overflow",
+      "kind": "prospective_native_positive",
+      "analytical_objective": 450020.0,
+      "expected_native_status": "OPTIMAL",
+      "expected_validation_status": "accepted",
+      "expected_zero_witness": false,
+      "observed_native_status": null,
+      "observed_native_objective": null
+    },
+    {
+      "id": "s1q-det-static_overflow",
+      "mode": "det",
+      "name": "static_overflow",
+      "kind": "prospective_native_positive",
+      "analytical_objective": 405460.0,
+      "expected_native_status": "OPTIMAL",
+      "expected_validation_status": "accepted",
+      "expected_zero_witness": false,
+      "observed_native_status": null,
+      "observed_native_objective": null
+    },
+    {
+      "id": "s1q-det-carryover_shipping",
+      "mode": "det",
+      "name": "carryover_shipping",
+      "kind": "prospective_native_positive",
+      "analytical_objective": 450470.0,
+      "expected_native_status": "OPTIMAL",
+      "expected_validation_status": "accepted",
+      "expected_zero_witness": false,
+      "observed_native_status": null,
+      "observed_native_objective": null
+    },
+    {
+      "id": "s1q-det-shared_products",
+      "mode": "det",
+      "name": "shared_products",
+      "kind": "prospective_native_positive",
+      "analytical_objective": 450020.0,
+      "expected_native_status": "OPTIMAL",
+      "expected_validation_status": "accepted",
+      "expected_zero_witness": false,
+      "observed_native_status": null,
+      "observed_native_objective": null
+    },
+    {
+      "id": "s1q-det-candidate_K1",
+      "mode": "det",
+      "name": "candidate_K1",
+      "kind": "prospective_native_positive",
+      "analytical_objective": 361270.0,
+      "expected_native_status": "OPTIMAL",
+      "expected_validation_status": "accepted",
+      "expected_zero_witness": false,
+      "observed_native_status": null,
+      "observed_native_objective": null
+    },
+    {
+      "id": "s1q-det-candidate_K2",
+      "mode": "det",
+      "name": "candidate_K2",
+      "kind": "prospective_native_positive",
+      "analytical_objective": 2103.3333333333335,
+      "expected_native_status": "OPTIMAL",
+      "expected_validation_status": "accepted",
+      "expected_zero_witness": true,
+      "observed_native_status": null,
+      "observed_native_objective": null
+    },
+    {
+      "id": "s1q-det-closed_candidate",
+      "mode": "det",
+      "name": "closed_candidate",
+      "kind": "non_native_guard",
+      "observed_native_status": null,
+      "expected_validation_status": "rejected",
+      "expected_zero_witness": null
+    },
+    {
+      "id": "s1q-det-open_zero_static",
+      "mode": "det",
+      "name": "open_zero_static",
+      "kind": "non_native_guard",
+      "observed_native_status": null,
+      "expected_validation_status": "rejected",
+      "expected_zero_witness": null
+    },
+    {
+      "id": "s1q-det-missing_shipping",
+      "mode": "det",
+      "name": "missing_shipping",
+      "kind": "non_native_guard",
+      "observed_native_status": null,
+      "expected_validation_status": "rejected",
+      "expected_zero_witness": null
+    },
+    {
+      "id": "s1q-det-duplicate_shipping",
+      "mode": "det",
+      "name": "duplicate_shipping",
+      "kind": "non_native_guard",
+      "observed_native_status": null,
+      "expected_validation_status": "rejected",
+      "expected_zero_witness": null
+    },
+    {
+      "id": "s1q-det-wrong_case_identity",
+      "mode": "det",
+      "name": "wrong_case_identity",
+      "kind": "non_native_guard",
+      "observed_native_status": null,
+      "expected_validation_status": "rejected",
+      "expected_zero_witness": null
+    },
+    {
+      "id": "s1q-det-changed_shipping_penalty",
+      "mode": "det",
+      "name": "changed_shipping_penalty",
+      "kind": "non_native_guard",
+      "observed_native_status": null,
+      "expected_validation_status": "expected_preconstruction_rejection",
+      "expected_zero_witness": null
+    },
+    {
+      "id": "s1q-det-positive_residue_sum",
+      "mode": "det",
+      "name": "positive_residue_sum",
+      "kind": "non_native_guard",
+      "observed_native_status": null,
+      "expected_validation_status": "accepted",
+      "expected_zero_witness": false
+    },
+    {
+      "id": "s1q-det-negative_residue_sum",
+      "mode": "det",
+      "name": "negative_residue_sum",
+      "kind": "non_native_guard",
+      "observed_native_status": null,
+      "expected_validation_status": "accepted",
+      "expected_zero_witness": false
+    },
+    {
+      "id": "s1q-sto-zero_reference",
+      "mode": "sto",
+      "name": "zero_reference",
+      "kind": "prospective_native_positive",
+      "analytical_objective": 20.0,
+      "expected_native_status": "OPTIMAL",
+      "expected_validation_status": "accepted",
+      "expected_zero_witness": true,
+      "observed_native_status": null,
+      "observed_native_objective": null
+    },
+    {
+      "id": "s1q-sto-shipping_overflow",
+      "mode": "sto",
+      "name": "shipping_overflow",
+      "kind": "prospective_native_positive",
+      "analytical_objective": 450020.0,
+      "expected_native_status": "OPTIMAL",
+      "expected_validation_status": "accepted",
+      "expected_zero_witness": false,
+      "observed_native_status": null,
+      "observed_native_objective": null
+    },
+    {
+      "id": "s1q-sto-reception_overflow",
+      "mode": "sto",
+      "name": "reception_overflow",
+      "kind": "prospective_native_positive",
+      "analytical_objective": 450020.0,
+      "expected_native_status": "OPTIMAL",
+      "expected_validation_status": "accepted",
+      "expected_zero_witness": false,
+      "observed_native_status": null,
+      "observed_native_objective": null
+    },
+    {
+      "id": "s1q-sto-static_overflow",
+      "mode": "sto",
+      "name": "static_overflow",
+      "kind": "prospective_native_positive",
+      "analytical_objective": 405460.0,
+      "expected_native_status": "OPTIMAL",
+      "expected_validation_status": "accepted",
+      "expected_zero_witness": false,
+      "observed_native_status": null,
+      "observed_native_objective": null
+    },
+    {
+      "id": "s1q-sto-carryover_shipping",
+      "mode": "sto",
+      "name": "carryover_shipping",
+      "kind": "prospective_native_positive",
+      "analytical_objective": 450470.0,
+      "expected_native_status": "OPTIMAL",
+      "expected_validation_status": "accepted",
+      "expected_zero_witness": false,
+      "observed_native_status": null,
+      "observed_native_objective": null
+    },
+    {
+      "id": "s1q-sto-shared_products",
+      "mode": "sto",
+      "name": "shared_products",
+      "kind": "prospective_native_positive",
+      "analytical_objective": 450020.0,
+      "expected_native_status": "OPTIMAL",
+      "expected_validation_status": "accepted",
+      "expected_zero_witness": false,
+      "observed_native_status": null,
+      "observed_native_objective": null
+    },
+    {
+      "id": "s1q-sto-candidate_K1",
+      "mode": "sto",
+      "name": "candidate_K1",
+      "kind": "prospective_native_positive",
+      "analytical_objective": 361270.0,
+      "expected_native_status": "OPTIMAL",
+      "expected_validation_status": "accepted",
+      "expected_zero_witness": false,
+      "observed_native_status": null,
+      "observed_native_objective": null
+    },
+    {
+      "id": "s1q-sto-candidate_K2",
+      "mode": "sto",
+      "name": "candidate_K2",
+      "kind": "prospective_native_positive",
+      "analytical_objective": 2103.3333333333335,
+      "expected_native_status": "OPTIMAL",
+      "expected_validation_status": "accepted",
+      "expected_zero_witness": true,
+      "observed_native_status": null,
+      "observed_native_objective": null
+    },
+    {
+      "id": "s1q-sto-closed_candidate",
+      "mode": "sto",
+      "name": "closed_candidate",
+      "kind": "non_native_guard",
+      "observed_native_status": null,
+      "expected_validation_status": "rejected",
+      "expected_zero_witness": null
+    },
+    {
+      "id": "s1q-sto-open_zero_static",
+      "mode": "sto",
+      "name": "open_zero_static",
+      "kind": "non_native_guard",
+      "observed_native_status": null,
+      "expected_validation_status": "rejected",
+      "expected_zero_witness": null
+    },
+    {
+      "id": "s1q-sto-missing_shipping",
+      "mode": "sto",
+      "name": "missing_shipping",
+      "kind": "non_native_guard",
+      "observed_native_status": null,
+      "expected_validation_status": "rejected",
+      "expected_zero_witness": null
+    },
+    {
+      "id": "s1q-sto-duplicate_shipping",
+      "mode": "sto",
+      "name": "duplicate_shipping",
+      "kind": "non_native_guard",
+      "observed_native_status": null,
+      "expected_validation_status": "rejected",
+      "expected_zero_witness": null
+    },
+    {
+      "id": "s1q-sto-wrong_case_identity",
+      "mode": "sto",
+      "name": "wrong_case_identity",
+      "kind": "non_native_guard",
+      "observed_native_status": null,
+      "expected_validation_status": "rejected",
+      "expected_zero_witness": null
+    },
+    {
+      "id": "s1q-sto-changed_shipping_penalty",
+      "mode": "sto",
+      "name": "changed_shipping_penalty",
+      "kind": "non_native_guard",
+      "observed_native_status": null,
+      "expected_validation_status": "expected_preconstruction_rejection",
+      "expected_zero_witness": null
+    },
+    {
+      "id": "s1q-sto-positive_residue_sum",
+      "mode": "sto",
+      "name": "positive_residue_sum",
+      "kind": "non_native_guard",
+      "observed_native_status": null,
+      "expected_validation_status": "accepted",
+      "expected_zero_witness": false
+    },
+    {
+      "id": "s1q-sto-negative_residue_sum",
+      "mode": "sto",
+      "name": "negative_residue_sum",
+      "kind": "non_native_guard",
+      "observed_native_status": null,
+      "expected_validation_status": "accepted",
+      "expected_zero_witness": false
+    }
+  ],
+  "native_control_count_proposed": 16,
+  "non_native_guard_count": 16,
+  "execution_authorized": false,
+  "native_worker_present": false,
+  "native_entrypoint": null,
+  "proposal_only_limits": {
+    "TimeLimit_seconds_per_native_control": 60,
+    "parent_wall_seconds": 2700,
+    "variables_per_model": 256,
+    "linear_rows_per_model": 512,
+    "indicators_per_model": 64,
+    "sequential_workers": 1
+  },
+  "native_defaults_reference": {
+    "Method": -1,
+    "Threads": 0
+  },
+  "MIPGap_and_Seed": "leave at native defaults",
+  "scientific_TimeLimit_seconds_unchanged": 28800,
+  "license": "not accessed; future child-only selection requires its own admission",
+  "private_data_or_h215": false,
+  "old_v4_qualification_transferred": false,
+  "qualification_accepted": false,
+  "required_future_native_evidence": [
+    "new source-bound admission reviewed before engine import",
+    "literal public fixtures only, never private inputs or h215",
+    "source and fixture hashes verified before and after",
+    "Gurobi14 version and default-parameter readback",
+    "one owned model and disposal per native control",
+    "independent dense-vector, activation, mass and cost validation",
+    "observed native results distinct from analytical witnesses",
+    "no automatic retry and preserved partial/failure receipts",
+    "child-only license selection without reading or copying license contents"
+  ]
+}

@@ -1,0 +1,86 @@
+\begin{table}[p]
+\centering\small
+\caption{Application phase times at h215, in seconds. Pre-native and post-native windows include other columns. The OOM attempt ended during optimization.}
+\label{tab:mvp3-phase-times}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Case & Load & Pre-native & Build & Optimize & Extract & Post-native & App. clock\\
+\midrule
+DET/P0/K1 & 3.93 & 32.90 & 26.18 & 147.03 & 6.56 & 31.54 & 206.64\\
+DET/P0/K2 & 3.63 & 32.43 & 25.99 & 411.03 & 6.62 & 32.40 & 471.32\\
+DET/P0/K3 & 3.70 & 32.67 & 26.16 & 239.51 & 6.78 & 32.73 & 300.29\\
+DET/P0/K4 & 3.68 & 32.48 & 26.00 & 159.97 & 6.59 & 31.86 & 219.73\\
+STO/P0/K1 & 6.03 & 275.99 & 259.09 & 3735.54 & 70.34 & 303.24 & 4305.52\\
+STO/P0/K2 & 6.08 & 269.59 & 253.37 & 5313.17 & 72.25 & 299.99 & 5873.65\\
+STO/P0/K3 & 6.32 & 283.27 & 266.21 & 5026.68 & 67.46 & 302.90 & 5603.39\\
+STO/P0/K4 & 5.78 & 283.30 & 267.17 & 2459.10 & 67.32 & 295.87 & 3029.36\\
+DET/P3/K4 & -- & -- & 26.80 & 272.80 & 6.83 & -- & 338.07\\
+DET/P4/K4 & -- & -- & 27.43 & 278.00 & 6.80 & -- & 343.49\\
+STO/P3/K4 & -- & -- & 255.35 & 2311.18 & 66.35 & -- & 2884.00\\
+STO/P4/K4 & -- & -- & 250.85 & 2196.73 & 66.20 & -- & 2770.90\\
+DET/P1/K1 & -- & -- & 26.70 & 237.87 & 6.73 & -- & 287.85\\
+STO/P1/K1 & -- & -- & 255.50 & 3004.89 & 66.31 & -- & 3462.96\\
+DET/P2/K1 & -- & -- & 26.88 & 237.19 & 6.59 & -- & 287.62\\
+STO/P2/K1 & -- & -- & 254.66 & 3035.74 & 66.53 & -- & 3494.13\\
+STO/P0/K2 (OOM) & 5.70 & 273.09 & -- & -- & -- & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[p]
+\centering\small
+\caption{Native h215 times in seconds. The asterisk denotes terminal certification of a gap threshold. The four milestones use the gap of the scalar objective.}
+\label{tab:mvp3-gap-times}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Case & Presolve & Root & 10\% & 5\% & 1\% & 0.01\% & Runtime\\
+\midrule
+DET/P0/K1 & 17.87 & 113.53 & 135 & 135 & 135 & 146 & 146.38\\
+DET/P0/K2 & 18.15 & 90.00 & 114 & 114 & 245 & 410.39\textsuperscript{*} & 410.39\\
+DET/P0/K3 & 18.03 & 78.54 & 102 & 102 & 203 & 238.85\textsuperscript{*} & 238.85\\
+DET/P0/K4 & 18.12 & 62.83 & 87 & 87 & 87 & 159 & 159.34\\
+STO/P0/K1 & 170.64 & 2089.98 & 2308 & 2308 & 2308 & 3725 & 3729.41\\
+STO/P0/K2 & 177.31 & 2020.85 & 2274 & 2274 & 2626 & 5307.08\textsuperscript{*} & 5307.08\\
+STO/P0/K3 & 172.52 & 1813.37 & 2047 & 2047 & 4443 & 5015 & 5020.45\\
+STO/P0/K4 & 174.22 & 1875.38 & 2131 & 2131 & 2131 & 2450 & 2452.90\\
+DET/P3/K4 & 18.19 & 108.26 & 131 & 131 & 131 & 271 & 272.17\\
+DET/P4/K4 & 21.13 & 126.17 & 152 & 152 & 152 & 277.32\textsuperscript{*} & 277.32\\
+STO/P3/K4 & 175.67 & 1655.40 & 1886 & 1886 & 2302 & 2304.92\textsuperscript{*} & 2304.92\\
+STO/P4/K4 & 176.69 & 1534.11 & 1773 & 1773 & 1773 & 2190.53\textsuperscript{*} & 2190.53\\
+DET/P1/K1 & 17.77 & 126.31 & 149 & 149 & 149 & 236 & 237.21\\
+STO/P1/K1 & 172.70 & 2348.62 & 2572 & 2572 & 2572 & 2996 & 2998.65\\
+DET/P2/K1 & 20.53 & 137.53 & 162 & 162 & 162 & 236 & 236.54\\
+STO/P2/K1 & 174.25 & 2376.18 & 2599 & 2599 & 2599 & 3027 & 3029.52\\
+STO/P0/K2 (OOM) & 168.07 & 2129.91 & 2370 & 2370 & 2720 & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[p]
+\centering\small
+\caption{h215 resources. Elapsed time is in seconds, Slurm step MaxRSS in GiB and Gurobi peak memory in decimal GB. Threads are the final native count.}
+\label{tab:mvp3-resource-use}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Case & Job & Elapsed & ReqMem & Threads & Barrier & MaxRSS & Solver GB\\
+\midrule
+DET/P0/K1 & 2305143 & 213 & 192G & 32 & 29 & 5.43 & 5.14\\
+DET/P0/K2 & 2305301 & 477 & 192G & 32 & 29 & 52.77 & 56.63\\
+DET/P0/K3 & 2305326 & 306 & 192G & 32 & 29 & 21.36 & 32.70\\
+DET/P0/K4 & 2305484 & 226 & 192G & 32 & 29 & 5.30 & 4.97\\
+STO/P0/K1 & 2305292 & 4318 & 192G & 32 & 29 & 75.40 & 90.59\\
+STO/P0/K2 & 2306130 & 5887 & 384G & 32 & 29 & 265.37 & 358.10\\
+STO/P0/K3 & 2306597 & 5619 & 384G & 32 & 29 & 207.30 & 295.50\\
+STO/P0/K4 & 2307824 & 3041 & 384G & 32 & 29 & 40.02 & 42.66\\
+DET/P3/K4 & 2309699 & 340 & 192G & 32 & 29 & 9.69 & 10.79\\
+DET/P4/K4 & 2309700 & 345 & 192G & 32 & 29 & 8.38 & 9.94\\
+STO/P3/K4 & 2309701 & 2887 & 384G & 32 & 29 & 47.06 & 55.32\\
+STO/P4/K4 & 2309702 & 2773 & 384G & 32 & 29 & 51.70 & 55.32\\
+DET/P1/K1 & 2309971 & 304 & 192G & 32 & 29 & 6.50 & 10.13\\
+STO/P1/K1 & 2309972 & 3572 & 384G & 32 & 29 & 50.47 & 55.43\\
+DET/P2/K1 & 2309973 & 311 & 192G & 32 & 29 & 6.51 & 8.49\\
+STO/P2/K1 & 2309974 & 3604 & 384G & 32 & 29 & 49.96 & 55.19\\
+STO/P0/K2 (OOM) & 2305552 & 5484 & 192G & -- & 29 & 180.69 & --\\
+\bottomrule
+\end{tabular}
+\end{table}

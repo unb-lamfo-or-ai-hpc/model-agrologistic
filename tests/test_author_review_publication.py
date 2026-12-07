@@ -92,3 +92,17 @@ def test_pages_build_selects_approved_sources_and_has_no_push_trigger():
     assert '"-no-shell-escape"' in (ROOT / "scripts/build_author_review.py").read_text()
     record = json.loads((ROOT / AUTHOR.REVIEW / "publication-source.json").read_bytes())
     assert record["publication_authorized"] is False
+
+
+def test_mvp3_pages_selects_final_article_and_preserves_pr157_assets():
+    payload, record = AUTHOR.mvp3_sources(ROOT)
+    historical = AUTHOR.sources(ROOT)
+    assert record["expected_pages"] == {"main": 43, "supplement": 89}
+    assert b"millions of decision variables" in payload["main.tex"]
+    assert b"Chronological STO scale records" in payload["supplement.tex"]
+    assert payload["appendix_a_original.pdf"] == historical["appendix_a_original.pdf"]
+    assert payload["main.bbl"] == historical["main.bbl"]
+    assert "mvp3-scale-tables.tex" in payload
+    assert not any(n.endswith((".xlsx", ".lic", ".log", ".csv")) for n in payload)
+    workflow = (ROOT / ".github/workflows/manuscript-pages.yml").read_text()
+    assert "build_author_review.py --edition MVP3.0" in workflow

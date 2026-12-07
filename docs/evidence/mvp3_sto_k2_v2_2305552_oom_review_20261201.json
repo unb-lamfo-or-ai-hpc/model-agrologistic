@@ -1,0 +1,87 @@
+{
+  "schema": "agrologistic-mvp3-operational-failure-review-v1",
+  "date": "2026-12-01",
+  "archive": {
+    "path": "C:\\Users\\cvict\\OneDrive - unb.br\\Posdoc\\Temp Codex\\model-agrologistic\\mvp3-P0-sto-K2-results-v2-terminal.tgz",
+    "bytes": 12377,
+    "sha256": "6bd3e23f0aeea7d5cb28b6adecd8068fda1bc04a93f0569bab607419d03eceae",
+    "sha256_verified": true,
+    "original_modified": false
+  },
+  "job": 2305552,
+  "case": {
+    "mode": "sto",
+    "K": 2,
+    "profile": "P0",
+    "population": 215,
+    "source_sha256": "6426d1b705872d148955839005d95f4aff06b6d6992d1e435fe2e252474afe7b",
+    "corrected_baseline_input_sha256": "44f9c67270be5c4446c2355ad61ef89b16e6ec7fbed137f932fff4b0eab151ed",
+    "effective_input_sha256": "951ee1310f4b09dae80d643b3e27726953a55a1b398a4a07067799407a1dd4d1"
+  },
+  "scheduler": {
+    "root_state": "FAILED",
+    "root_exit": "1:0",
+    "step_state": "OUT_OF_MEMORY",
+    "step_exit": "0:125",
+    "elapsed_seconds": 5484,
+    "root_cpus": 32,
+    "step_cpus": 64,
+    "requested_memory": "192G",
+    "step_maxrss_KiB": 189467808,
+    "step_maxrss_GiB": 180.69058227539062,
+    "node": "r1i3n3",
+    "oom_events_reported": 2
+  },
+  "failure_phase": "native MIP search after root LP/crossover; before extraction/export/validation",
+  "log": {
+    "rows": 772837,
+    "columns": 14170754,
+    "nonzeros": 52408486,
+    "binaries": 307,
+    "fingerprint": "0xe01692bb",
+    "native_thread_limit_reported": 32,
+    "presolved_columns": 12373890,
+    "root_barrier_seconds": 1669.55,
+    "concurrent_spin_seconds": 585.55,
+    "last_printed_explored_nodes": 32,
+    "last_printed_unexplored_nodes": 54,
+    "last_printed_native_seconds": 5165,
+    "last_logged_incumbent_approx_BRL": 3693621000000.0,
+    "last_logged_gap_display": "0.10%",
+    "log_only_not_validated_solution": true
+  },
+  "missing_artifacts": [
+    "result.json",
+    "ledger.json",
+    "summary.json",
+    "terminal.json",
+    "worker-failure.json"
+  ],
+  "scientific_result": {
+    "accepted": false,
+    "satisfactory": null,
+    "objective_validated": null,
+    "gap_terminal": null,
+    "K_ref": null,
+    "infeasibility_proven": false,
+    "advance_K3": false
+  },
+  "resource_retry_prepared": {
+    "same_K": 2,
+    "attempt": "m384-r1",
+    "memory": "384G",
+    "partition": "intel-512",
+    "native_threads_parameter": 0,
+    "native_method": -1,
+    "source_and_inputs_unchanged": true,
+    "parent_license_env_unchanged": true,
+    "manual_execution_only": true,
+    "submitted": false
+  },
+  "source_references": [
+    "https://npad.ufrn.br/tutorials/intermediate/introduction_part_3/",
+    "https://slurm.schedmd.com/sbatch.html",
+    "https://docs.gurobi.com/projects/optimizer/en/current/concepts/parameters/guidelines.html"
+  ],
+  "npad_tutorial_review_basis": "Retained complete local capture of 2026-11-30, re-read; live NPAD page unavailable via web tool on 2026-12-01"
+}

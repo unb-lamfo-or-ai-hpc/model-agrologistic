@@ -33,7 +33,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --yes coinor-cbc
-          python -m pip install -e '.[dev,scip,multisolver]' 'pyscipopt==6.2.1'
+          # This retained regression replays MVP2 version-bound receipts.
+          python -m pip install -e '.[dev,scip,multisolver]' 'pyscipopt==6.2.1' 'gurobipy==13.0.3' 'pyomo==6.10.1' 'highspy==1.15.1'
       - name: R2 wrapper syntax, no scheduler or cluster access
         run: |
           bash -n scripts/npad_scalar_r2.sh
