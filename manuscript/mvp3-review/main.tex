@@ -1342,8 +1342,8 @@ warehouse-only STO policy at the h215 reference value $K=4$. The input
 qualification covers facility membership, the directed network, the
 calendar and the mathematical case. The chronological h215 STO/P0/K4
 reference ran on Intel Xeon E5-2698 v3 hardware with 384~GiB requested.
-The larger populations are planned on AMD nodes in the
-\texttt{amd-3tb} partition, requesting 32 CPUs and 960~GiB per job.
+The larger populations ran on AMD nodes in the
+\texttt{amd-3tb} partition, with 32 CPUs and 960~GiB requested per job.
 The return records identify the processor, affinity, solver threads
 and effective memory limit for each attempt.
 
@@ -1355,12 +1355,12 @@ requires runs under matched computing conditions. Agricultural
 comparisons use validated plans under the common policy, with their
 attained objective bounds and gaps.
 An unavailable larger deterministic instance requires its own input and
-construction qualification. The comparison will retain unsuccessful and
+construction qualification. The comparison retains unsuccessful and
 censored attempts with their original outcomes.
 
 \section{Results}\label{results}
 
-We first report the original computational and geographic observations with their recorded inputs and settings. Sections~\ref{mvp3-h215} and \ref{mvp3-scale-results} then present the chronological h215 results and the planned assessment of larger populations.
+We first report the original computational and geographic observations with their recorded inputs and settings. Sections~\ref{mvp3-h215} and \ref{mvp3-scale-results} then present the chronological h215 results and the completed assessment of larger populations.
 
 The h215 comparison examines the effect of direct deliveries and
 scenario-dependent operation. The historical native W STO series then
@@ -2779,7 +2779,7 @@ cgroup criteria at the same 192 GiB allocation. The largest sampled
 worker peak was within 0.21 GiB of its follow-up ceiling. Appendix C
 gives the scope and limits for each observation. A completed single
 repetition provides evidence for those runs and leaves the memory
-requirements of repetitions and h500 open.
+requirements of repetitions and h500 open within that historical campaign.
 
 The closed root-method block locates an important part of the computational response in the initial LP relaxation. With standard heuristics, barrier reduced root time as physical cores increased, while dual simplex and deterministic concurrent optimization had higher terminal times at sixteen cores than at one. Barrier's greater parallel responsiveness coexisted with a longer absolute solution time than one-core dual simplex. Selecting a solver configuration therefore requires considering elapsed time, memory and accepted solution quality together. The nine time-limited PDHG returns and the two distinct memory protections explain why terminal runtime alone cannot rank all configurations. These observations characterize one fixed instance and one temporal block; the omitted repetitions leave temporal repeatability unmeasured.
 
@@ -2932,11 +2932,11 @@ apply to the represented scenarios, calendar, sites and prices.
 
 \subsection{Future work}\label{future-work}
 
-Future studies should assess the repeatability of the method-specific root-time response, examine formulations or decomposition strategies that reduce the extensive-form memory burden, and evaluate service, export and capacity scenarios against an explicitly frozen effective baseline. These investigations extend the closed MVP2 assessment and require separate experimental protocols. Agricultural improvement should be measured through admissible investment and operating plans, domestic service and physical exceedances alongside economic cost.
+Future studies should assess the repeatability of the method-specific root-time response, examine formulations or decomposition strategies that reduce the extensive-form memory burden, and evaluate additional service, export and capacity scenarios against an explicitly frozen effective baseline. These investigations extend the closed MVP2 assessment and require separate experimental protocols. Agricultural improvement should be measured through admissible investment and operating plans, domestic service and physical exceedances alongside economic cost.
 
 
-Repeat the h400 thread grid under comparable conditions to quantify
-variability in time, attainment and memory headroom. Progression to h500
+Repeat the historical h400 thread grid under comparable conditions to quantify
+variability in time, attainment and memory headroom. Extending that thread grid to h500
 depends on a separate resource qualification. Retain the matrix,
 stopping, timing and memory identities needed for each comparison, as
 specified in Appendix C.

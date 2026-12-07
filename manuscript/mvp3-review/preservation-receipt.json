@@ -20,18 +20,22 @@
   },
   "review_deliverables": {
     "article": {
-      "name": "Artigo-MVP3-EN-base-PR157-20261207.pdf",
-      "sha256": "722093ad1836bf89a943cbf8100fa1078c5fc75f32915b6fbf31b4d2901bf06f"
+      "name": "Artigo-MVP3-EN-base-PR157-20261207-S5.pdf",
+      "sha256": "8c39c333584472f4bf1be9c5442ca0f42dbd04b4af651f1b2c8cc016cd5c9fcb"
     },
     "supplement": {
       "name": "Apendices-MVP3-EN-base-PR157-20261207.pdf",
       "sha256": "6953e83fe9976d08c35c98d5bc32d4f3c57c8b906be87e1ec0bb25564edfb3e3"
+    },
+    "editable_sources": {
+      "name": "MVP3-EN-fontes-editaveis-PR157-20261207-S5.zip",
+      "sha256": "98846d038b612ccd46c25f5591f3887e623476bbe51c7a6c447b7f778ab8a8eb"
     }
   },
   "sources": {
-    "main.tex": "9a90ebc62e3485df6a4f6276654dc6465047329e217a9ce31c6d1856f3e81a20",
+    "main.tex": "97da582c7fac08e355ea89a9f2fe53d11a56efcd8275660f4b6fa1479956cc9d",
     "supplement.tex": "27a60b1bfb0ccdcd1ee52f5403d3cda5c932f7e423e660c02288a5661ea0e681",
-    "mvp3-methods.tex": "67b219d56a7fc6bae5b74792877b9721a22912f7c68d7ce144e736e6e9a8ad9e",
+    "mvp3-methods.tex": "c5af79726e18221163342cbfdde09fd990ef8fad0641be13031ff506ecfb45ad",
     "mvp3-results.tex": "0b457a129eac94a4e92d3e83b17969e9a1f0e4f019057b69b4c358c19a7bd648",
     "mvp3-discussion.tex": "c8557a846ba5fabe81e947df5f009781b857864a8e1ffa60e3a34b13341a003e",
     "mvp3-supplement.tex": "e43f83adba96d90b74103a15d4ad805a22f7aeb44e80aeca5569cfc268c557d0",
@@ -66,5 +70,14 @@
       "sha256": "7671c6212e803eb89830fcf475c4635ee10067c2d427ce6c6b61617cec78218e"
     }
   },
-  "scale_evidence_json_sha256": "34e46c2a2fddde0ae5e21a64e2dedf9adc775e9f02bff491d87c5e42bf13fdfb"
+  "scale_evidence_json_sha256": "34e46c2a2fddde0ae5e21a64e2dedf9adc775e9f02bff491d87c5e42bf13fdfb",
+  "s5_reference_article": {
+    "name": "Artigo-MVP3-EN-base-PR157-20261207.pdf",
+    "sha256": "722093ad1836bf89a943cbf8100fa1078c5fc75f32915b6fbf31b4d2901bf06f"
+  },
+  "s5_changed_article_pages": [
+    18,
+    36,
+    39
+  ]
 }

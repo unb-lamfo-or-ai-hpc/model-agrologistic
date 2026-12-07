@@ -32,6 +32,22 @@ def reject_native_imports(monkeypatch):
     monkeypatch.setattr(builtins, "__import__", guarded)
 
 
+@pytest.fixture(autouse=True)
+def frozen_policy_campaign_source(monkeypatch):
+    """Replay the historical package identity alongside newer source files."""
+    from src.logic import parametric_scenarios
+
+    monkeypatch.setattr(parametric_scenarios, "source_identity", lambda: runner.SOURCE)
+
+
+def test_new_source_is_rejected_for_frozen_policy_package(tmp_path, monkeypatch):
+    from src.logic import parametric_scenarios
+
+    monkeypatch.setattr(parametric_scenarios, "source_identity", lambda: "0" * 64)
+    with pytest.raises(ValueError, match="Use the preserved v2 scientific source"):
+        runner.check(args_for(tmp_path))
+
+
 def args_for(tmp_path, mode="det", profile="P3"):
     report = json.loads((ROOT / "docs/evidence" / REVIEWS[mode]).read_bytes())
     ref = tmp_path / ("reference-" + mode)

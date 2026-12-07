@@ -47,7 +47,7 @@ def main():
             "We first report the original computational and geographic observations "
             "with their recorded inputs and settings. Sections~\\ref{mvp3-h215} and "
             "\\ref{mvp3-scale-results} then present the chronological h215 results "
-            "and the planned assessment of larger populations."
+            "and the completed assessment of larger populations."
         ),
         discussion: (
             "The computational interpretation below follows the reference experiments. "
@@ -58,6 +58,23 @@ def main():
     for anchor, prose in introductions.items():
         assert main_tex.count(anchor) == 1
         main_tex = main_tex.replace(anchor, anchor + b"\n\n" + prose.encode("ascii"))
+    clarifications = {
+        b"requirements of repetitions and h500 open.": (
+            b"requirements of repetitions and h500 open within that historical campaign."
+        ),
+        b"and evaluate service, export and capacity scenarios against": (
+            b"and evaluate additional service, export and capacity scenarios against"
+        ),
+        b"Repeat the h400 thread grid under comparable conditions to quantify": (
+            b"Repeat the historical h400 thread grid under comparable conditions to quantify"
+        ),
+        b"Progression to h500\ndepends on a separate resource qualification.": (
+            b"Extending that thread grid to h500\ndepends on a separate resource qualification."
+        ),
+    }
+    for before, after in clarifications.items():
+        assert main_tex.count(before) == 1
+        main_tex = main_tex.replace(before, after)
     for anchor, name in (
         (result, "mvp3-methods.tex"),
         (discussion, "mvp3-results.tex"),

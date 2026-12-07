@@ -42,23 +42,23 @@ dos coautores permanecem em aberto.
 
 ## Integração
 
-O reparo da PR171 limita-se aos testes de reprodução dos pacotes
-α e β congelados. Um teste verifica a rejeição de uma identidade
-de fonte diferente. A suíte local dirigida completou 46 testes
-sem solver. A PR170 preserva a base dos pacotes de escala e depende
-da telemetria da PR171. A PR169 contém a entrega editorial e o
-manifesto pendente de Pages. As duas PRs técnicas foram marcadas
-como prontas para revisão e as verificações aplicáveis passaram nos
-respectivos commits. A PR169 mantém os testes iguais aos de develop.
-Após a PR171 entrar em develop, a PR169 deve receber os dois blobs
-idênticos da revisão de telemetria, preparados no commit 75a1858.
-Isso resolve a sobreposição das duas branches e requer nova CI da
-PR editorial.
+O pesquisador autorizou os merges técnicos em `develop`. A PR171
+entrou em `0ebf3e6` e a PR170 em `486ddac`. A PR169 conciliou
+os dois testes de reprodução dos pacotes α e β com os arquivos
+efetivamente integrados em `develop`. A comparação também confirmou
+que o conteúdo coincide com a preparação anterior em `75a1858`.
+Permanece a verificação que rejeita uma identidade de fonte diferente.
 
-Na próxima decisão de integração, conferir o estado das três PRs e
-integrar, com autorização, PR171, PR170 e PR169 nessa ordem. O escopo
-experimentado é suficiente para a síntese do MVP acadêmico. Os
-SHA-256 locais de todos os retornos de escala foram verificados e os
-checks internos validados. Os comprovantes remotos independentes de
-h300 e h400 podem ser confrontados com o registro consolidado da
-série. O original h500 coincide também com o hash informado na coleta.
+A revisão do mandato do chat 01.01 corrige o tempo verbal onde o artigo
+apresentava como prevista a série já executada. Também delimita as
+repetições e a eventual extensão da grade de threads histórica.
+O recibo editorial registra as páginas alteradas e os SHA-256 da
+entrega. O manifesto de Pages continua pendente.
+
+Os SHA-256 locais dos três retornos conferem com a síntese e com os
+registros de validação. O hash h500 coincide com o comprovante da coleta.
+Os comprovantes remotos independentes de h300 e h400 continuam em aberto.
+A leitura dos trechos protegidos e a autorização para integrar a PR169
+cabem ao pesquisador. Após essa integração, duas PRs distintas poderão
+tratar dos ajustes pontuais da apresentação em espanhol e da revisão
+do inventário de materiais do MVP3.0 para Zenodo.
