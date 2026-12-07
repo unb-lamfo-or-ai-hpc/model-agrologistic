@@ -27,6 +27,14 @@ def reject_native_imports(monkeypatch):
     monkeypatch.setattr(builtins, "__import__", guarded)
 
 
+@pytest.fixture(autouse=True)
+def frozen_beta_campaign_source(monkeypatch):
+    """Replay the historical package identity alongside newer source files."""
+    from src.logic import parametric_scenarios
+
+    monkeypatch.setattr(parametric_scenarios, "source_identity", lambda: runner.base.SOURCE)
+
+
 def previous(profile="P1", K=1, decision="target_met", beta95=False):
     return {"profile": profile, "K": K, "decision": decision,
             "beta_095_met": beta95, "proven_lower_K_infeasible": list(range(1, K))}
