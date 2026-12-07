@@ -30,6 +30,7 @@ def rows(path):
 
 
 def summarize(output):
+    """Keep sampled phase peaks and the native and application milestone clocks separate."""
     directory = output / "resources"
     observations = defaultdict(list)
     for record in rows(directory / "resource_timeseries.csv"):
@@ -54,6 +55,7 @@ def summarize(output):
             milestones.setdefault(float(row["gap_threshold"]), row)
     phases = []
     for index, (name, start) in enumerate(boundaries):
+        # A partial worker can leave the final phase without an end event or any samples.
         end = boundaries[index + 1][1] if index + 1 < len(boundaries) else terminal
         samples = observations[name]
         peaks = {}
