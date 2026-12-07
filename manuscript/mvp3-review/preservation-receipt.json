@@ -1,41 +1,42 @@
 {
-  "schema": "mvp3-pr157-restoration-v2",
-  "date": "2026-12-05",
+  "schema": "mvp3-pr157-restoration-v3",
+  "date": "2026-12-07",
   "original_article_sha256": "f2bae48b4784a3603e76b068fa87e12023ca4054acc1614a4c63051f7b9c3793",
   "original_supplement_sha256": "177dc7ccc8c7f57f8675385a237382858c2e0b8d15aff1e107ee86d3a48413a3",
   "protected_prefix_bytes": 32417,
   "protected_prefix_sha256": "d3c2e166f0e98692dbcced72fe7e308ecc90926702b856e2312cc68261ca5ea1",
-  "restored_article_source_lines": 2673,
+  "restored_article_source_lines": 3044,
   "original_supplement_pages_retained": 81,
   "original_supplement_page_text_and_render_match": true,
   "appendix_a_source_sha256": "859dc52b64b6bcf471f7616182d8cadf2b693dbfd19ad4b9248637b5c231b3ed",
   "article_pages": 43,
-  "supplement_pages": 87,
+  "supplement_pages": 89,
   "observed_attempts": 17,
   "accepted_vectors": 16,
   "future_population_results": {
-    "h300": "pending",
-    "h400": "pending",
-    "h500": "pending"
+    "h300": "accepted",
+    "h400": "accepted",
+    "h500": "accepted"
   },
   "review_deliverables": {
     "article": {
-      "name": "Artigo-MVP3-EN-base-PR157-hardware-20261206.pdf",
-      "sha256": "82ee81cc2a81bfcdcf2fb40a19870aa8ef29b033e5d6d37683d8a2ac4dba95c2"
+      "name": "Artigo-MVP3-EN-base-PR157-20261207.pdf",
+      "sha256": "722093ad1836bf89a943cbf8100fa1078c5fc75f32915b6fbf31b4d2901bf06f"
     },
     "supplement": {
-      "name": "Apendices-MVP3-EN-base-PR157-20261205.pdf",
-      "sha256": "7671c6212e803eb89830fcf475c4635ee10067c2d427ce6c6b61617cec78218e"
+      "name": "Apendices-MVP3-EN-base-PR157-20261207.pdf",
+      "sha256": "6953e83fe9976d08c35c98d5bc32d4f3c57c8b906be87e1ec0bb25564edfb3e3"
     }
   },
   "sources": {
-    "main.tex": "3083411faadc3f60bd03505ae4d179f4500edc429543cab55d644fc2d3285edc",
-    "supplement.tex": "b5c79b20357c77a13640872582eaa21dff780dad14fba7808c8d448251e0d403",
+    "main.tex": "9a90ebc62e3485df6a4f6276654dc6465047329e217a9ce31c6d1856f3e81a20",
+    "supplement.tex": "27a60b1bfb0ccdcd1ee52f5403d3cda5c932f7e423e660c02288a5661ea0e681",
     "mvp3-methods.tex": "67b219d56a7fc6bae5b74792877b9721a22912f7c68d7ce144e736e6e9a8ad9e",
-    "mvp3-results.tex": "a97ab98178aebe3ccfd9723330309f735ac47fe539511b2faae233892d81303b",
-    "mvp3-discussion.tex": "0119d1ee60be8c854d5f40d93e6f41865bb9884c1101e3b032656f131fef28b8",
-    "mvp3-supplement.tex": "ea0f216250cab77c1c459e63fa05bcb9d0979c9f51e905a8160e7cc164bfb6fe",
-    "mvp3-resource-tables.tex": "f32c4fa2535b3a54825e15b80f96a6cd8c787d6e600579fdbcebd36b10a7da01"
+    "mvp3-results.tex": "0b457a129eac94a4e92d3e83b17969e9a1f0e4f019057b69b4c358c19a7bd648",
+    "mvp3-discussion.tex": "c8557a846ba5fabe81e947df5f009781b857864a8e1ffa60e3a34b13341a003e",
+    "mvp3-supplement.tex": "e43f83adba96d90b74103a15d4ad805a22f7aeb44e80aeca5569cfc268c557d0",
+    "mvp3-resource-tables.tex": "f32c4fa2535b3a54825e15b80f96a6cd8c787d6e600579fdbcebd36b10a7da01",
+    "mvp3-scale-tables.tex": "3bf29889cd9343ea781c18d53b3a45a5f39e536fdefbda31203d1c9a17a8b9ee"
   },
   "resources_csv_sha256": "53de72eafac471ec38c6253b3386d0c85e13c4411be30f15255669e33c207ea1",
   "slide_revision_requested": false,
@@ -48,5 +49,22 @@
     "h215_STO_P0_K4": "Intel Xeon E5-2698 v3 / 384 GiB requested",
     "h300_h400_h500": "amd-3tb / 960 GiB requested",
     "comparability": "descriptive_by_configuration"
-  }
+  },
+  "supplement_preservation_scope": "Appendices A-F pages 2 through 81; page 1 contents include the Appendix G entry.",
+  "scale_acceptance": {
+    "h300": 2316808,
+    "h400": 2316809,
+    "h500": 2316810
+  },
+  "previous_review_deliverables": {
+    "article": {
+      "name": "Artigo-MVP3-EN-base-PR157-hardware-20261206.pdf",
+      "sha256": "82ee81cc2a81bfcdcf2fb40a19870aa8ef29b033e5d6d37683d8a2ac4dba95c2"
+    },
+    "supplement": {
+      "name": "Apendices-MVP3-EN-base-PR157-20261205.pdf",
+      "sha256": "7671c6212e803eb89830fcf475c4635ee10067c2d427ce6c6b61617cec78218e"
+    }
+  },
+  "scale_evidence_json_sha256": "34e46c2a2fddde0ae5e21a64e2dedf9adc775e9f02bff491d87c5e42bf13fdfb"
 }

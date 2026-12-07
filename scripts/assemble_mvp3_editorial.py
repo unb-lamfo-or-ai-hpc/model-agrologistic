@@ -81,12 +81,12 @@ apply to the represented scenarios, calendar, sites and prices.
         main_tex,
         reproducibility,
         rb"""
-The next chronological experiments extend the qualified inputs to h300,
-then h400 and h500, with a common neutral STO policy at $K=4$.
-The validated plans will support comparisons of service and investment.
-We will report computational performance separately for the Intel and
-AMD configurations. Section~\ref{mvp3-scale-results} and Appendix G
-provide the results locations for these experiments.
+The neutral chronological STO plans for h300, h400 and h500 satisfy the
+physical reference criterion at $K=4$ in all nine scenarios. The common
+AMD series documents the economic and computational trade-offs of larger
+candidate sets. The Intel h215 run provides a separately characterized
+reference. Section~\ref{mvp3-scale-results} and Appendix G give the
+validated outcomes and measurement conditions.
 """,
     )
     main_tex = main_tex.replace(

@@ -126,31 +126,46 @@ these returns. The sampled Slurm peak covers the entire step and the
 Gurobi memory attribute covers solver allocations. The archived
 measurements therefore leave phase-specific memory peaks unobserved.
 
-\subsection{Prospective assessment at h300, h400 and h500}
+\subsection{Chronological STO scale assessment at h300, h400 and h500}
 \label{mvp3-scale-results}
 
-This section reserves the comparison for the chronological scale campaign.
-The historical larger-population observations above retain their original
-formulations and run settings. The new comparison will report matrix
-dimensions, validated attainment of the quality target, elapsed times
-and memory alongside investment, service, exports and the four penalty
-quantities. Table~\ref{tab:mvp3-scale-pending} records the current coverage.
-Appendix G reserves the detailed case, quality and resource tables.
-Elapsed time and memory use will be reported separately for the Intel
-h215 reference and the AMD scale series at their respective allocations.
+The three larger populations extend the chronological STO reference at
+fixed $K=4$, with no policy floor or export ceiling. Each plan serves
+100\% of domestic demand in all nine scenarios. Independent validation
+accepted each vector, and the four penalty quantities satisfy the P0
+tolerance in every scenario. The values of $Z$ and reconstructed economic
+cost coincide for these plans. The historical larger-population observations
+above retain their original formulations and run settings.
 
 \begin{table}[htbp]
 \centering\small
-\caption{Coverage of the chronological MVP3 scale campaign.}
-\label{tab:mvp3-scale-pending}
-\begin{tabular}{llll}
+\caption{Chronological STO/P0 at fixed $K=4$. Objective and bound in
+billions of BRL; final gap in percent.}
+\label{tab:mvp3-scale-accepted}
+\begin{tabular}{llrrrr}
 \toprule
-Population & Candidate sites & Platform & Chronological MVP3 results\\
+Population & Platform & Candidates & Objective & Bound & Gap\\
 \midrule
-h215 & 69 & Intel & Sixteen validated original vectors\\
-h300 & 154 & AMD & Input qualified, result pending\\
-h400 & 254 & AMD & Input qualified, result pending\\
-h500 & 354 & AMD & Input qualified, result pending\\
+h215 & Intel & 69 & 388.746932 & 388.732459 & 0.003723\\
+h300 & AMD & 154 & 384.086162 & 384.069435 & 0.004355\\
+h400 & AMD & 254 & 379.684519 & 379.669435 & 0.003973\\
+h500 & AMD & 354 & 373.894602 & 373.888210 & 0.001710\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+From h300 to h500 the objective falls by R\$10.192 billion (2.65\%).
+Expected transport cost falls by R\$10.745 billion while storage cost
+rises by R\$0.596 billion and investment cost falls by R\$0.043 billion.
+The number of physically installed candidates rises from 138 to 251 as
+the total capacity installed at candidate sites moves from 28.181 to
+28.139 million tonnes. The geographic distribution of investment matters
+alongside its aggregate volume.
+
+On the common AMD node and allocation, the original matrix grows from
+25.27 to 63.70 million variables, while the native solver time grows
+from 42.07 to 204.25 minutes. At h500 the reported root relaxation
+takes 9,943 seconds, about 81\% of native runtime. The peak memory
+charged to the job cgroup rises from 72.51 to 189.17 GiB. Appendix G
+reports the economic components, physical investment, computational
+phases, quality milestones and the separate Intel observations for h215.

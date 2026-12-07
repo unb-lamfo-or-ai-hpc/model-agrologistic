@@ -210,27 +210,67 @@ clocks, gap basis and source hashes, including the uncensored information
 before the memory stop.
 
 \input{mvp3-resource-tables.tex}
+\clearpage
 
-\subsection{G5. Reserved records for h300, h400 and h500}
+\subsection{G5. Chronological STO scale records}
 
-The chronological scale campaign will populate the following registers
-after the corresponding data, network and construction checks. The
-historical observations in Appendix C and the maps in Appendix E remain
-reference exhibits. Each new case will identify the executed policy,
-population, ordered inputs, clock limits, hardware and returned evidence.
-The scale comparison will record raw censored attempts alongside accepted
-plans and will report scenario and product detail where a plan is available.
+The h300, h400 and h500 cases use the same neutral STO policy at fixed
+$K=4$, 60 chronological months and nine scenarios. Their effective
+input hashes and archived results identify each population and run.
+The historical observations in Appendix C and the maps in Appendix E
+retain their original data and interpretation. The returned warehouse
+identifiers match the normalized site metadata in each population.
 
-\begin{table}[htbp]
+Jobs 2316808, 2316809 and 2316810 yielded three validated incumbents.
+The three batch starts in the earlier v1 chain exited before the native
+steps and remain in the campaign history. The h215/K2 out-of-memory
+attempt stays in the h215 run records, with the accepted K2 return and
+the telemetry replication identified separately.
+
+The h215/K2 replication (job 2315696) reproduced the incumbent, bound,
+Work and 423 explored nodes of the accepted K2 run. It recorded
+5,443.50 seconds of native runtime and a 0.009205\% final gap.
+The callbacks first observed the 10\%, 5\%, 1\% and 0.01\% thresholds at
+2,313.62, 2,313.62, 2,681.54 and 5,425.02 native seconds. The Gurobi log
+declared 32 threads in its header, 29 for barrier and 32 at termination.
+This test characterizes memory pressure and the measurement pipeline
+at h215/K2. The h215 scale reference uses K4.
+
+\begin{table}[!htbp]
 \centering\small
-\caption{Reserved chronology and performance records for the MVP3 scale campaign.}
-\begin{tabular}{lp{0.31\linewidth}p{0.43\linewidth}}
+\caption{Application times and sampled process-tree RSS for the
+instrumented h215/K2 replication.}
+\begin{tabular}{lrrr}
 \toprule
-Size & Case and physical evidence & Computational and geographic evidence\\
+Phase & Wall seconds & RSS (GiB) & Samples\\
 \midrule
-h300 & Pending qualification and policy selection & Reserved for matrix, times, memory, objective, bound, gap and verified maps\\
-h400 & Pending h300 assessment & Reserved for matched contrasts and site provenance\\
-h500 & Pending h400 assessment & Reserved for the final scale comparison and site provenance\\
+Load inputs & 5.13 & 0.12 & 3\\
+Derive case & 4.42 & 0.13 & 2\\
+Native setup & 8.44 & 0.15 & 4\\
+Construct matrix & 271.37 & 11.68 & 10\\
+Optimize & 5,443.64 & 265.13 & 1,078\\
+Extract vector & 67.94 & 70.52 & 4\\
+Independently validate & 127.10 & 72.19 & 8\\
+Write outputs & 104.32 & 14.51 & 15\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+On AMD, Gurobi declared a ceiling of 32 threads in its header, 29 for
+barrier and 32 at termination in each case. Slurm accounted for 32 CPUs
+at the job level and 64 at the step level. The recorded worker affinity
+was 32 logical CPUs. All three cases used node fat03 with a 960-GiB
+effective memory ceiling. Solver, cgroup and Slurm memory measurements
+cover different scopes. Phase RSS is a sampled process-tree maximum.
+Long intervals between samples limit its resolution during construction.
+The cgroup watermark is a run-level counter maintained by the kernel.
+
+The milestones are first observed callback times using the native solver
+clock. The 10\%, 5\% and 1\% milestones coincide for each AMD case
+because a single observed progress event crosses all three thresholds.
+The application-clock observations and sample coverage accompany the
+case records. Presolve and root relaxation times are reported as printed
+by the solver. These entries may span overlapping intervals.
+GRBLogTools was used offline to parse the preserved log tables.
+
+\input{mvp3-scale-tables.tex}

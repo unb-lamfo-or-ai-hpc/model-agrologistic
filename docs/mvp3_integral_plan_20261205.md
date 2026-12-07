@@ -3,10 +3,11 @@
 O MVP3 investiga como o tamanho da rede, a oportunidade de investimento
 e as políticas de serviço e exportação afetam as decisões de armazenagem
 e a qualidade que se consegue atingir dentro de um orçamento de computação.
-A campanha cronológica de h215 está coletada. A extensão experimental
-a h300, h400 e h500 continua pendente. A revisão para 14/12 pode apresentar
-h215 e discutir o próximo desenho, com o estudo de escalabilidade da PR157
-identificado como evidência histórica.
+A campanha cronológica de h215 está coletada. A extensão STO/P0/K4
+entregou vetores aceitos em h300, h400 e h500. A síntese de 07/12
+reúne a análise agrícola, as medidas por fase e os marcos de qualidade.
+O estudo de escalabilidade da PR157 permanece identificado por seus
+dados, formulações e configurações históricas.
 
 ## Base científica e editorial
 
@@ -41,11 +42,11 @@ documentos em conjunto à medida que os experimentos avançarem.
 | S2-A/B/C | Referências DET/STO K4, quatro casos β/K1 e quatro casos α/K4 validados. Preservar a tentativa STO/K2 interrompida e sua repetição aceita. | PR168 integrada. |
 | S2-D | Síntese A1–A5, reutilizações P5–P8, intervalos e comparação empírica por modo e política. Telemetria disponível de h215 consolidada a partir dos originais. | Evidência e revisão na PR169. |
 | S3-E/R | Restaurar artigo e apêndices da PR157, atualizar a interpretação h215 e verificar PDFs e figuras. Preparar leitura dos coautores para 14/12. | PR169, com avaliação científica dos autores e integração mediante autorização. |
-| S4a | Qualificar e executar h300. Reter referência e contrastes representativos de h215. Avaliar qualidade, memória, tempo e implicações agrícolas antes de ampliar. | PR de preparação delimitada à campanha de escala, se necessária após identificar as mudanças. |
-| S4b | Qualificar e executar h400 após ler h300. Manter casos comparáveis e registrar mudanças de população e recursos. | Mesma linha científica, com novo pacote e recibo próprios. |
-| S4c | Qualificar e executar h500 após ler h400. Completar a comparação de escala e documentar censura. | Mesmo protocolo com autorização de execução própria. |
+| S4a | h300 STO/P0/K4 aceito no job 2316808. Réplica h215/K2 instrumentada no job 2315696 e preservada em separado. | PR170 para escala e PR171 para telemetria h215/K2. |
+| S4b | h400 STO/P0/K4 aceito no job 2316809, no mesmo nó AMD, com a mesma alocação de h300. | Série v2 e recibo próprio. |
+| S4c | h500 STO/P0/K4 aceito no job 2316810. Evidência computacional e lançamentos v1 preservados. | Série v2 e recibo próprio. |
 | S2-R e diagnóstico S3 do Rev4 | Repetições ou tratamentos dirigidos por uma dúvida concreta que a evidência corrente não resolver, com condições comparáveis e orçamento definido. | Incremento específico se necessário. |
-| S5 | Integrar a análise h215–h500 ao artigo e suplemento, reconciliar mapas e dados, conferir reprodutibilidade, limites, autoria e materiais finais. | Revisão e autorização de integração. Publicação e depósito seguem decisões próprias. |
+| S5 | Análise h215–h500 consolidada no artigo e no Apêndice G. Identificadores de armazéns reconciliados com os dados da rede. Leitura científica solicitável pelo prompt preparado para 01.01. | PR169. Integração sujeita à autorização do pesquisador. Publicação e depósito seguem decisões próprias. |
 
 ## Desenho da extensão h300–h500
 
