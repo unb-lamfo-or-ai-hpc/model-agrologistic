@@ -1,6 +1,7 @@
 import subprocess
 
 import pytest
+
 from scripts.verify_historical_custody import is_promotion, verify
 
 
