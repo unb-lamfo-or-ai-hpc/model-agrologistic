@@ -250,6 +250,8 @@ the project code is released under the MIT licence. File-level
 redistribution conditions are recorded in the dataset inventories.""",
     )
 
+    supplement = replace_once(supplement, br"\date{2026-11-18}", br"\date{2026-12-07}")
+    supplement = replace_once(supplement, "PAREI A ANÁLISE AQUI\n\n".encode(), b"")
     appendix_d = b"\\section{Appendix D Data and Preparation"
     supplement = section_before(
         supplement, appendix_d,
