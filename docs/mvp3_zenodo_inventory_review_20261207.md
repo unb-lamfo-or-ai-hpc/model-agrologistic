@@ -1,24 +1,22 @@
-# Inventário para revisão do depósito MVP3.0
+# Inventário de depósito do Agrologistic MVP3.0
 
-Proposta de depósito acadêmico para os experimentos cronológicos do MVP3.0.
-O registro histórico Agrologistic v0.2.0 e os materiais anteriores são
-citados por versão e usados como antecedentes das evidências de escala.
+O conjunto candidato reúne 11 arquivos derivados da campanha cronológica,
+com identificação do commit, tamanho, SHA-256 e origem por arquivo.
+O registro histórico Agrologistic v0.2.0 é citado como antecedente.
 
-| Classe | Material em revisão | Proveniência |
-| --- | --- | --- |
-| Descrição dos experimentos | Escopo, parâmetros efetivos, calendário, critérios de aceitação e representação de censura | Plano integral e checkpoint do MVP3.0 |
-| Resultados h215 | Síntese A1–A5, comparações admissíveis, intervalos e oito certificados P5–P8 | `docs/evidence/mvp3_a1_a5_20261203/manifest.json` |
-| Resultados h300–h500 | Síntese STO/P0/K4, validação independente, componentes de custo e serviço por cenário | `docs/evidence/mvp3_sto_scale_synthesis_20261207.json` |
-| Recursos e qualidade | Tabelas derivadas de fases, memória, threads e tempos aos limiares de gap, com distinção entre Intel e AMD | Registro h215 e síntese de escala |
-| Reprodutibilidade | Identificação do código por commit, instruções de leitura dos retornos, hashes dos insumos e dicionário de campos | Repositório e recibos de preservação |
+| Evidência | Conteúdo do conjunto candidato |
+| --- | --- |
+| h215 | Balanços por produto e cenário, contas mensais, custos, penalidades físicas e contrastes A1–A5 |
+| Políticas | Menus admissíveis, relações de dominância intervalar e oito certificados P5–P8 |
+| Escala | Síntese de h215 e dos três retornos STO/P0/K4 em h300–h500, com serviço, custos e validação |
+| Computação | Telemetria h215 e da série de escala, com indicação de censura e das configurações Intel e AMD |
 
-Antes de fechar a lista de arquivos, conferir unidade, escopo de
-uso e possibilidade de redistribuição por arquivo. Os retornos completos,
-as planilhas de origem, os vetores de grande resolução e os logs ficam
-como referências de custódia até a avaliação de acesso e dos termos
-de origem. O registro de escala distingue os hashes locais de h300/h400
-do hash h500 confirmado no NPAD.
+A seleção exclui os dados históricos, os originais de terceiros, fluxos
+por arco, matrizes de rotas e resultados brutos. As referências de
+proveniência permitem localizar essas fontes. Os três retornos de
+escala foram verificados localmente. A confirmação independente pelo
+NPAD consta para h500.
 
-A versão candidata deve identificar SHA do código, arquivo, tamanho,
-SHA-256, origem, licença ou condição de acesso e evidência associada.
-A seleção e o depósito seguem aprovação própria do pesquisador.
+O [manifesto por arquivo](../data/manifests/mvp3_zenodo_candidate_20261207.json)
+registra o estado de avaliação de redistribuição. A aprovação de depósito
+e a confirmação dos termos de uso permanecem decisões do pesquisador.
