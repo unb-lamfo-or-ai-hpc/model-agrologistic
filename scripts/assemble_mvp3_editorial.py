@@ -129,10 +129,14 @@ three contributions.""",
         article, b"The study comprises the reference experiments",
         br"The investment formulation follows \citet{rosa2026thesis}",
         rb"""The MVP3.0 study evaluates chronological warehouse-only networks for
-soybean and maize. The investment and flow equations below establish the
-common DET and STO formulation. Section~\ref{mvp3-methods} specifies the
-calendar, the added receipt and shipment constraints, and the capacity and
-policy controls used to generate the reported plans.""",
+soybean and maize. The DET and STO equations below give the reference
+formulation. Section~\ref{mvp3-methods} defines the chronological changes
+to the objective, calendar and capacity and policy controls. Appendix G
+gives the capacity rows, including the added shipping slack.""",
+    )
+    article = replace_once(
+        article, b"S2--S9 are the full\nscenario system",
+        b"S2--S9 give the reference\nscenario system",
     )
     article = replace_between(
         article, b"The model records unmet domestic demand, stock above static storage",
