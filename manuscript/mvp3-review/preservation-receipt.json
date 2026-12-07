@@ -1,13 +1,13 @@
 {
-  "schema": "mvp3-pr157-restoration-v3",
+  "schema": "mvp3-pr157-restoration-v4",
   "date": "2026-12-07",
   "original_article_sha256": "f2bae48b4784a3603e76b068fa87e12023ca4054acc1614a4c63051f7b9c3793",
   "original_supplement_sha256": "177dc7ccc8c7f57f8675385a237382858c2e0b8d15aff1e107ee86d3a48413a3",
   "protected_prefix_bytes": 32417,
   "protected_prefix_sha256": "d3c2e166f0e98692dbcced72fe7e308ecc90926702b856e2312cc68261ca5ea1",
-  "restored_article_source_lines": 3044,
+  "restored_article_source_lines": 3045,
   "original_supplement_pages_retained": 81,
-  "original_supplement_page_text_and_render_match": true,
+  "original_supplement_page_text_and_render_match": false,
   "appendix_a_source_sha256": "859dc52b64b6bcf471f7616182d8cadf2b693dbfd19ad4b9248637b5c231b3ed",
   "article_pages": 43,
   "supplement_pages": 89,
@@ -20,25 +20,25 @@
   },
   "review_deliverables": {
     "article": {
-      "name": "Artigo-MVP3-EN-base-PR157-20261207-S5.pdf",
-      "sha256": "8c39c333584472f4bf1be9c5442ca0f42dbd04b4af651f1b2c8cc016cd5c9fcb"
+      "name": "Artigo-MVP3-EN-final-20261207.pdf",
+      "sha256": "553322990207bc8761f0234e88839cb70ce6c7945a05583009ce85a45041d31c"
     },
     "supplement": {
-      "name": "Apendices-MVP3-EN-base-PR157-20261207.pdf",
-      "sha256": "6953e83fe9976d08c35c98d5bc32d4f3c57c8b906be87e1ec0bb25564edfb3e3"
+      "name": "Apendices-MVP3-EN-final-20261207.pdf",
+      "sha256": "9ced17bb506e66e7f8324063d27a57ff2d823c8440ef361120720efc0192972c"
     },
     "editable_sources": {
-      "name": "MVP3-EN-fontes-editaveis-PR157-20261207-S5.zip",
-      "sha256": "98846d038b612ccd46c25f5591f3887e623476bbe51c7a6c447b7f778ab8a8eb"
+      "name": "MVP3-EN-fontes-editaveis-final-20261207.zip",
+      "sha256": "f79447f8b0a3c5cf00f96c9b01073ee4baf91ad8980606df6f88d97984327adf"
     }
   },
   "sources": {
-    "main.tex": "97da582c7fac08e355ea89a9f2fe53d11a56efcd8275660f4b6fa1479956cc9d",
-    "supplement.tex": "27a60b1bfb0ccdcd1ee52f5403d3cda5c932f7e423e660c02288a5661ea0e681",
+    "main.tex": "8d3a06b90ed89d2d336f48cd7228b7da423d5f8ebff09b6cc773bee877181ff0",
+    "supplement.tex": "9d908e240ef71f97631de7619ef634a06902b76fa324702f2b28901b9f6585a6",
     "mvp3-methods.tex": "c5af79726e18221163342cbfdde09fd990ef8fad0641be13031ff506ecfb45ad",
     "mvp3-results.tex": "0b457a129eac94a4e92d3e83b17969e9a1f0e4f019057b69b4c358c19a7bd648",
     "mvp3-discussion.tex": "c8557a846ba5fabe81e947df5f009781b857864a8e1ffa60e3a34b13341a003e",
-    "mvp3-supplement.tex": "e43f83adba96d90b74103a15d4ad805a22f7aeb44e80aeca5569cfc268c557d0",
+    "mvp3-supplement.tex": "736599337f25c1efa9e59db83260b16a9fca4be9b0414e0b6bb36782249380c5",
     "mvp3-resource-tables.tex": "f32c4fa2535b3a54825e15b80f96a6cd8c787d6e600579fdbcebd36b10a7da01",
     "mvp3-scale-tables.tex": "3bf29889cd9343ea781c18d53b3a45a5f39e536fdefbda31203d1c9a17a8b9ee"
   },
@@ -54,7 +54,7 @@
     "h300_h400_h500": "amd-3tb / 960 GiB requested",
     "comparability": "descriptive_by_configuration"
   },
-  "supplement_preservation_scope": "Appendices A-F pages 2 through 81; page 1 contents include the Appendix G entry.",
+  "supplement_preservation_scope": "Appendix A is embedded byte-for-byte and rendered identically. B-F preserve content and figures with author-approved pointers and labels; G is the chronological evidence.",
   "scale_acceptance": {
     "h300": 2316808,
     "h400": 2316809,
@@ -76,8 +76,65 @@
     "sha256": "722093ad1836bf89a943cbf8100fa1078c5fc75f32915b6fbf31b4d2901bf06f"
   },
   "s5_changed_article_pages": [
-    18,
-    36,
+    1,
+    2,
+    3,
     39
+  ],
+  "s5_before_author_corrections": {
+    "article": {
+      "name": "Artigo-MVP3-EN-base-PR157-20261207-S5.pdf",
+      "sha256": "8c39c333584472f4bf1be9c5442ca0f42dbd04b4af651f1b2c8cc016cd5c9fcb"
+    },
+    "supplement": {
+      "name": "Apendices-MVP3-EN-base-PR157-20261207.pdf",
+      "sha256": "6953e83fe9976d08c35c98d5bc32d4f3c57c8b906be87e1ec0bb25564edfb3e3"
+    },
+    "editable_sources": {
+      "name": "MVP3-EN-fontes-editaveis-PR157-20261207-S5.zip",
+      "sha256": "98846d038b612ccd46c25f5591f3887e623476bbe51c7a6c447b7f778ab8a8eb"
+    }
+  },
+  "approved_edition_prefix_bytes": 32418,
+  "approved_edition_prefix_sha256": "b22b4d918d1b0a487cd22e28996cb36a00bb8b98741f89e588a4a756eba3a04a",
+  "approved_prefix_edits": [
+    {
+      "before": "millions of strategic decisions",
+      "after": "millions of decision variables"
+    },
+    {
+      "before": "a open-source solver",
+      "after": "an open-source solver"
+    },
+    {
+      "before": "the larger 500-facility instance reaches",
+      "after": "the historical 500-facility run reached"
+    },
+    {
+      "before": "How computational scalability affects",
+      "after": "How does computational scalability affect"
+    },
+    {
+      "before": "HPC infrastruture to",
+      "after": "HPC infrastructure to"
+    },
+    {
+      "before": "HPC infrastruture.",
+      "after": "HPC infrastructure."
+    },
+    {
+      "before": "Complementarily, \\citet{garima2024}",
+      "after": "In addition, \\citet{garima2024}"
+    }
+  ],
+  "original_appendix_a_page_text_and_render_match": true,
+  "author_approved_supplement_pages_with_text_changes": [
+    23,
+    37,
+    50,
+    57,
+    81,
+    82,
+    88
   ]
 }

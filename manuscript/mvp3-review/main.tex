@@ -237,7 +237,7 @@ Fe},country={Argentina},countrysep={,},postcodesep={}}
 
 \begin{abstract}
 Brazilian grain production reached 352 million metric tons in the 2024/25 crop year, while national static storage capacity remains below 65\% of that volume and logistics depend on a non-optimized network. Brazilian government has investment plans for high performance computing (HPC) infrastructure with the intent to prioritize agricultural research.
-Designing grain-storage networks requires decisions about facility location, storage capacity and grain handling before uncertain supply and demand are known. The resulting mixed-integer linear programming (MILP) can contain millions of strategic decisions, making computational requirements central to their use in agricultural planning. This study evaluates deterministic and two-stage stochastic models through computing upscale, speedup, efficiency and scaling assessment of MILP solution in HPC. Warehouse-only instances contain 215, 300, 400 and 500 facilities, with nine supply--demand scenarios in the stochastic model. The stochastic formulation grows from 14.1 to 63.4 million variables across this range. All nine warehouse-only observations satisfy the prescribed 1\% relative-gap criterion; the larger 500-facility instance reaches a 0.21\% gap in approximately 128 minutes of native optimization. In the common Pyomo h300 experiment, a commercial solver (Gurobi) reached the 1\% target in all 15 runs and a open-source solver (HiGHS) reached it in three one-thread runs. The returned stochastic plans allocate capacity investment across the admitted candidate sites, indicating distributed capacity sizing within the available network. However, substantial handling and storage exceedances and unmet demand are necessary to maintain solutions feasibility. The first partial h300 root-method experiment additionally suggests that the initial LP relaxation can dominate solver effort even when the branch-and-bound tree contains few explored nodes. These preliminary results motivate a controlled comparison of root algorithms, incumbent heuristics and physical-core allocation, without establishing a general speedup. Evaluating solution quality together with computation metrics provide decision support about optimized plans for grain-storage planning.
+Designing grain-storage networks requires decisions about facility location, storage capacity and grain handling before uncertain supply and demand are known. The resulting mixed-integer linear programming (MILP) can contain millions of decision variables, making computational requirements central to their use in agricultural planning. This study evaluates deterministic and two-stage stochastic models through computing upscale, speedup, efficiency and scaling assessment of MILP solution in HPC. Warehouse-only instances contain 215, 300, 400 and 500 facilities, with nine supply--demand scenarios in the stochastic model. The stochastic formulation grows from 14.1 to 63.4 million variables across this range. All nine warehouse-only observations satisfy the prescribed 1\% relative-gap criterion; the historical 500-facility run reached a 0.21\% gap in approximately 128 minutes of native optimization. In the common Pyomo h300 experiment, a commercial solver (Gurobi) reached the 1\% target in all 15 runs and an open-source solver (HiGHS) reached it in three one-thread runs. The returned stochastic plans allocate capacity investment across the admitted candidate sites, indicating distributed capacity sizing within the available network. However, substantial handling and storage exceedances and unmet demand are necessary to maintain solutions feasibility. The first partial h300 root-method experiment additionally suggests that the initial LP relaxation can dominate solver effort even when the branch-and-bound tree contains few explored nodes. These preliminary results motivate a controlled comparison of root algorithms, incumbent heuristics and physical-core allocation, without establishing a general speedup. Evaluating solution quality together with computation metrics provide decision support about optimized plans for grain-storage planning.
 \end{abstract}
 
 
@@ -267,7 +267,7 @@ selection of warehouse sites and the sizing of storage and handling
 capacity combine discrete investment choices with flows that vary across
 products, periods and scenarios. A larger network increases the number
 of decisions and can place substantial demands on model construction,
-memory and solution time. This study uses experiments at an HPC infrastruture to
+memory and solution time. This study uses experiments at an HPC infrastructure to
 examine the conditions under which deterministic and two-stage
 stochastic mixed-integer linear programs yield optimization plans for soybean and corn storage networks. The analysis relates measured computation metrics and attainable solution quality to the investment and strategic decisions that the models
 return.
@@ -277,13 +277,13 @@ uncertainty has also been addressed through wheat-network design and tactical so
 and distributed computing already provide computational precedents in agricultural MILP \citep{shastri2011}. The study connects the effort
 needed to construct and solve these models with the certified quality and agricultural implications of the plans they return.
 
-Therefore, the research question is: How computational scalability affects
+Therefore, the research question is: How does computational scalability affect
 the optimal resolution of grain-storage network design and hub location models? Optimality is evaluated in terms of MILP solution quality attainable.
 
 A complementary diagnostic question concerns whether the initial LP relaxation, rather than extensive branch-and-bound exploration, accounts for a substantial share of solution effort, and how its observed time and incumbent attainment vary with the root method, heuristic profile and physical-core allocation.
 
 The general objective is to investigate the effects of computational scalability in the resolution of grain-storage network design and hub
-location models in an HPC infrastruture.
+location models in an HPC infrastructure.
 The specific objectives seek three distinct contributions. C1 characterizes observed
 matrix dimensions, construction and solution effort, memory and certified gaps across the evaluated populations. C2 interprets the returned investment and operating decisions by separating financial
 costs, artificial penalties, domestic service and capacity exceedances.
@@ -343,7 +343,7 @@ problem}\label{grain-storage-planning-as-an-integrated-decision-problem}
 
 The systematic review by \citet{rosa2025} places grain-warehouse
 location within a broader family of mathematical planning models.
-Complementarily, \citet{garima2024} organize grain supply-chain decision
+In addition, \citet{garima2024} organize grain supply-chain decision
 research around operational complexity, risk, infrastructure,
 stakeholders and solution methods. Together, these perspectives show why
 adding sites to a location model is insufficient: a strategic design
@@ -2930,6 +2930,13 @@ ceilings retain grain, and the interval comparison identifies observed
 dominated plans within explicitly admissible policy menus. These findings
 apply to the represented scenarios, calendar, sites and prices.
 
+The neutral chronological STO plans for h300, h400 and h500 satisfy the
+physical reference criterion at $K=4$ in all nine scenarios. The common
+AMD series documents the economic and computational trade-offs of larger
+candidate sets. The Intel h215 run provides a separately characterized
+reference. Section~\ref{mvp3-scale-results} and Appendix G give the
+validated outcomes and measurement conditions.
+
 \subsection{Future work}\label{future-work}
 
 Future studies should assess the repeatability of the method-specific root-time response, examine formulations or decomposition strategies that reduce the extensive-form memory burden, and evaluate additional service, export and capacity scenarios against an explicitly frozen effective baseline. These investigations extend the closed MVP2 assessment and require separate experimental protocols. Agricultural improvement should be measured through admissible investment and operating plans, domestic service and physical exceedances alongside economic cost.
@@ -2944,13 +2951,6 @@ specified in Appendix C.
 A separate planning study could test calibrated costs and service
 requirements. That comparison would evaluate how the resulting
 investments change relative to the present plans.
-
-The neutral chronological STO plans for h300, h400 and h500 satisfy the
-physical reference criterion at $K=4$ in all nine scenarios. The common
-AMD series documents the economic and computational trade-offs of larger
-candidate sets. The Intel h215 run provides a separately characterized
-reference. Section~\ref{mvp3-scale-results} and Appendix G give the
-validated outcomes and measurement conditions.
 
 \section{Reproducibility and
 availability}\label{reproducibility-and-availability}
@@ -2970,8 +2970,9 @@ input, warehouse population, settings, decisions and original
 validation. A later integrity check does not change the identities of
 the executed software or its results.
 
-The article and supplementary material are written in Quarto\footnote{\url{https://quarto.org/}}
-and can be rendered without an optimizer or HPC credentials. Appendix A
+The PR157 materials were prepared in Quarto\footnote{\url{https://quarto.org/}}.
+This reviewed edition includes editable LaTeX sources and can be rendered without
+an optimizer or HPC credentials. Appendix A
 presents the literature review; Appendix B explains AI-assisted research
 and verification; Appendix C describes the Python implementations,
 independent validation and GAMS\footnote{\url{https://www.gams.com/products/solvers/}}

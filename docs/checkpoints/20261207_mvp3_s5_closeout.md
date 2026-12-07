@@ -26,19 +26,19 @@
 
 ## Entrega editorial
 
-A edição mantém os 32.417 bytes protegidos da PR157 e preserva o
-artigo histórico e seus mapas, tabelas e figuras. O suplemento
-mantém A–F e o Apêndice A integral. O Apêndice G recebe os novos
-resultados, a réplica e as medidas da série. O índice passou a
-mostrar a entrada de G. A apresentação em espanhol ficou fora da
-revisão.
+A referência PR157 de 32.417 bytes foi preservada. Na edição final,
+o trecho derivado difere dela somente nas microcorreções aprovadas
+pelo pesquisador. O artigo histórico e seus mapas, tabelas e figuras
+foram mantidos. O Apêndice A permanece integral e de renderização
+idêntica, com remissões e rótulos pontuais aprovados em B–G. O
+Apêndice G reúne os novos resultados, a réplica instrumentada e as
+medidas da série cronológica. A apresentação em espanhol segue
+para revisão em PR própria.
 
 A síntese verificável está em
 [mvp3_sto_scale_synthesis_20261207.json](../evidence/mvp3_sto_scale_synthesis_20261207.json).
 O [prompt para o chat 01.01](../mvp3_prompt_chat_01_01_20261207.md)
-solicita avaliação das microalterações nas seções protegidas e trata
-as dúvidas na interpretação dos resultados. As decisões editoriais
-dos coautores permanecem em aberto.
+registra a consulta editorial que antecedeu as microalterações aprovadas.
 
 ## Integração
 
@@ -58,7 +58,7 @@ entrega. O manifesto de Pages continua pendente.
 Os SHA-256 locais dos três retornos conferem com a síntese e com os
 registros de validação. O hash h500 coincide com o comprovante da coleta.
 Os comprovantes remotos independentes de h300 e h400 continuam em aberto.
-A leitura dos trechos protegidos e a autorização para integrar a PR169
-cabem ao pesquisador. Após essa integração, duas PRs distintas poderão
-tratar dos ajustes pontuais da apresentação em espanhol e da revisão
-do inventário de materiais do MVP3.0 para Zenodo.
+O pesquisador autorizou as microcorreções e o merge da PR169 após
+conferência da edição final. A continuidade terá PRs distintas para
+a apresentação em espanhol, o inventário MVP3.0 para Zenodo e a
+preparação da promoção para main e do GitHub Pages.

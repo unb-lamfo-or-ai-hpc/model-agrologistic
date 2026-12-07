@@ -7,6 +7,16 @@ ROOT = Path(__file__).resolve().parents[1]
 FROZEN = ROOT / "manuscript/author-review"
 REVIEW = ROOT / "manuscript/mvp3-review"
 
+APPROVED_PREFIX_EDITS = (
+    (b"millions of strategic decisions", b"millions of decision variables"),
+    (b"a open-source solver", b"an open-source solver"),
+    (b"the larger 500-facility instance reaches", b"the historical 500-facility run reached"),
+    (b"How computational scalability affects", b"How does computational scalability affect"),
+    (b"HPC infrastruture to", b"HPC infrastructure to"),
+    (b"HPC infrastruture.", b"HPC infrastructure."),
+    (br"Complementarily, \citet{garima2024}", br"In addition, \citet{garima2024}"),
+)
+
 
 def read(folder, name):
     return (folder / name).read_bytes()
@@ -16,6 +26,20 @@ def section_before(source, key, content):
     if source.count(key) != 1:
         raise ValueError(f"Expected unique insertion anchor {key!r}")
     return source.replace(key, content.strip() + b"\n\n" + key)
+
+
+def replace_once(source, before, after):
+    if source.count(before) != 1:
+        raise ValueError(f"Expected unique replacement anchor {before!r}")
+    return source.replace(before, after)
+
+
+def approved_article_prefix(prefix):
+    if len(prefix) != 32417:
+        raise ValueError("Unexpected PR157 protected prefix size")
+    for before, after in APPROVED_PREFIX_EDITS:
+        prefix = replace_once(prefix, before, after)
+    return prefix
 
 
 def main():
@@ -34,8 +58,9 @@ def main():
     discussion = b"\\section{Discussion}\\label{discussion}"
     final = b"\\section{Final considerations, limitations and future"
     future = b"\\subsection{Future work}\\label{future-work}"
-    reproducibility = b"\\section{Reproducibility and"
-    main_tex = original
+    prefix, body = original.split(methods, 1)
+    approved_prefix = approved_article_prefix(prefix)
+    main_tex = approved_prefix + methods + body
     introductions = {
         methods: (
             "The study comprises the reference experiments reported in PR157 and a "
@@ -96,7 +121,7 @@ apply to the represented scenarios, calendar, sites and prices.
     )
     main_tex = section_before(
         main_tex,
-        reproducibility,
+        future,
         rb"""
 The neutral chronological STO plans for h300, h400 and h500 satisfy the
 physical reference criterion at $K=4$ in all nine scenarios. The common
@@ -106,7 +131,8 @@ reference. Section~\ref{mvp3-scale-results} and Appendix G give the
 validated outcomes and measurement conditions.
 """,
     )
-    main_tex = main_tex.replace(
+    main_tex = replace_once(
+        main_tex,
         b"availability}\\label{reproducibility-and-availability}",
         rb"""availability}\label{reproducibility-and-availability}
 
@@ -117,12 +143,51 @@ validated vectors and contain the numerical envelopes behind the figures.
 The retained workbook, registry, routing and solver records identify the
 scope of the executable experiments.""",
     )
-    prefix = original.split(methods)[0]
+    main_tex = replace_once(
+        main_tex,
+        rb"""The article and supplementary material are written in Quarto\footnote{\url{https://quarto.org/}}
+and can be rendered without an optimizer or HPC credentials.""",
+        rb"""The PR157 materials were prepared in Quarto\footnote{\url{https://quarto.org/}}.
+This reviewed edition includes editable LaTeX sources and can be rendered without
+an optimizer or HPC credentials.""",
+    )
     # BibTeX appends the extension in this build. Retain the same bibliography.
     main_tex = main_tex.replace(br"\bibliography{references.bib}", br"\bibliography{references}")
-    assert len(prefix) == 32417 and main_tex.startswith(prefix)
+    assert main_tex.split(methods, 1)[0] == approved_prefix
     assert b"\\appendix" not in main_tex and b"\\includepdf" not in main_tex
 
+    appendix_edits = (
+        (
+            b"through mathematical review and computational verification.",
+            b"through mathematical review and computational verification. "
+            br"\hyperref[appendix-mvp3]{Appendix G} traces that evidence "
+            b"in the chronological campaign.",
+        ),
+        (
+            b"The original gate in C8.2 used a sampled worker-tree peak ceiling of",
+            b"In the historical thread grid, the original gate in C8.2 used a sampled "
+            b"worker-tree peak ceiling of",
+        ),
+        (
+            b"The h215 reference population contains 146 existing facilities and 69",
+            b"For the chronological cases, the normalized-v2 inputs and case hashes "
+            br"are indexed in \hyperref[appendix-mvp3]{Appendix G}. "
+            b"The h215 reference population contains 146 existing facilities and 69",
+        ),
+        (
+            b"The maps in this appendix locate the investments in each accepted\n"
+            b"planning solution.",
+            b"The PR157 maps in this appendix locate investments in the accepted historical\n"
+            b"planning solutions.",
+        ),
+        (
+            b"The v0.2.0 DOI identifies the historical inputs. The",
+            b"The v0.2.0 DOI identifies the historical inputs. "
+            b"A future MVP3.0 deposit will have its own reviewed inventory. The",
+        ),
+    )
+    for before, after in appendix_edits:
+        supplement = replace_once(supplement, before, after)
     supplement = section_before(supplement, b"\\end{document}", read(REVIEW, "mvp3-supplement.tex"))
     (REVIEW / "main.tex").write_bytes(main_tex)
     (REVIEW / "supplement.tex").write_bytes(supplement)
