@@ -29,7 +29,7 @@ export async function reviseCoauthorES(presentation, { live = false } = {}) {
     return table;
   };
 
-  set(17, "Panel heading", "Cuatro componentes dentro de tolerancia", 2);
+  set(17, "Panel heading", "Cuatro componentes", 2);
   set(17, "Comentario", "Umbral de cero cercano a 0,00001 en la unidad de cada componente acumulado.");
 
   set(26, "Title", "Inversión instalada y destino del grano");
@@ -38,7 +38,7 @@ export async function reviseCoauthorES(presentation, { live = false } = {}) {
   if (live) {
     replace(investment[0], "Aperturas binarias: 69 en cada modo.\nCon capacidad instalada: DET 65, STO 69.\nAmpliaciones existentes: 102 por modo.\nCapacidad estática: DET 28,119 Mt, STO 32,050 Mt.");
   } else {
-    replace(investment[0], "Con capacidad instalada: DET 65, STO 69.");
+    replace(investment[0], "Con capacidad instalada: DET 65, STO 69.\nAmpliaciones existentes: 102 en cada modo.\nCapacidad estática: DET 28,119 Mt, STO 32,050 Mt.");
   }
   set(26, "Comentario", "DET y STO registran 69 aperturas binarias. En DET, cuatro de ellas carecen de capacidad y actividad.");
   notes(26, [
@@ -180,6 +180,9 @@ export async function reviseCoauthorES(presentation, { live = false } = {}) {
   for (const chart of slide(46).charts.items) {
     chart.xAxis.textStyle = { fontSize: "11pt" };
     chart.yAxis.textStyle = { fontSize: "11pt" };
+    for (const series of chart.series.items) {
+      series.dataLabels.textStyle = { fontSize: "9pt" };
+    }
   }
   notes(46, ["La proyección conserva ocho vectores por modo. Para certificar dominancia se necesitan la tercera coordenada y los intervalos de A5."], [agricultural, menus]);
 
@@ -195,7 +198,7 @@ export async function reviseCoauthorES(presentation, { live = false } = {}) {
     set(47, "Contenido", body, i);
   }
   notes(47, [
-    "El techo del 50 % deja una cota inferior de 99,674 Mt de existencias finales de soja bajo las hipótesis del balance. El plan STO observado retiene 99,714 Mt.",
+    "Las existencias finales STO son 5,329 Mt en P0, 32,820 Mt con alfa del 60 % y 99,714 Mt con alfa del 50 %. El balance con alfa del 50 % exige al menos 99,674 Mt de soja.",
     "Una relación certificada en el conjunto de planes observados no establece una frontera global.",
   ], [agricultural, menus]);
 }
