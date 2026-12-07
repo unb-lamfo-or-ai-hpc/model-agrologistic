@@ -76,6 +76,22 @@ def _optimize_scalar(model, GRB, *, native_phase_hook=None):
         gurobi_message(native_model, where, GRB.Callback, session)
 
     model.optimize(observe)
+    if session is not None and session.native_quality:
+        incumbent = _finite_attribute(model, "ObjVal") if model.SolCount else None
+        bound = _finite_attribute(model, "ObjBound")
+        runtime = _finite_attribute(model, "Runtime")
+        work = _finite_attribute(model, "Work")
+        solver_peak = _finite_attribute(model, "MaxMemUsed")
+        session.observe_gap(
+            "terminal_gap_threshold", incumbent=incumbent, bound=bound,
+            native_seconds=runtime, work=work,
+        )
+        session.event(
+            "native_termination", incumbent=incumbent, bound=bound, native_seconds=runtime,
+            work=work, nodes=_finite_attribute(model, "NodeCount"), status=model.Status,
+            solver_peak_memory_bytes=solver_peak * 1e9 if solver_peak is not None else None,
+        )
+        phase("native_result_metadata")
     if native_phase_hook is not None:
         native_phase_hook("export_validation", model, GRB)
     return progress

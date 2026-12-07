@@ -1,5 +1,6 @@
 """Scientific-entry/continuation tests with hand-assigned vectors and no solver."""
 import argparse
+import hashlib
 import json
 import os
 from dataclasses import replace
@@ -73,6 +74,34 @@ def test_k_jump_and_stopped_mode_refused(tmp_path, monkeypatch):
     runner.write(path, state)
     with pytest.raises(ValueError, match="next active"):
         runner.case_state({"mode": "det", "K": 2, "previous_ledger": str(path)})
+
+
+def test_sto_k2_replication_accepts_only_pinned_historical_ledger(tmp_path, monkeypatch):
+    from src.logic.mathematical_contract import canonical_hash
+
+    historical = initial_state()
+    historical["source_sha256"] = runner.STO_K1_SOURCE_SHA256
+    historical["modes"]["sto"]["next_K"] = 2
+    historical.pop("sha256")
+    historical["sha256"] = canonical_hash(historical)
+    ledger = tmp_path / "historical.json"
+    runner.write(ledger, historical)
+    original = ledger.read_bytes()
+    monkeypatch.setattr(runner, "STO_K1_LEDGER_SHA256", hashlib.sha256(original).hexdigest())
+    request = {
+        "K": 2, "mode": "sto", "population": 215,
+        "previous_ledger": ledger, "resource_telemetry": True, "sto_k2_replication": True,
+        "expected_effective_input_sha256": runner.STO_K2_EFFECTIVE_SHA256,
+    }
+    assert runner.case_state(request) == historical
+    with pytest.raises(ValueError, match="integrity/source"):
+        runner.case_state({**request, "sto_k2_replication": False})
+    with pytest.raises(ValueError, match="scoped"):
+        runner.case_state({**request, "mode": "det"})
+    assert ledger.read_bytes() == original
+    ledger.write_bytes(original + b" ")
+    with pytest.raises(ValueError, match="original STO/P0/K1 ledger bytes"):
+        runner.case_state(request)
 
 
 def test_one_child_child_only_license_and_existing_output_refusal(tmp_path, monkeypatch):
