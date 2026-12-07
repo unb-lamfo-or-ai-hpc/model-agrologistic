@@ -1,35 +1,22 @@
 # Changelog
 
-All notable changes to tagged research releases are documented here.
+This file records notable software and research changes. The project milestone and the package version identify different things.
 
-## [Unreleased]
+## Unreleased
 
-- Freeze the TRL 6 reproducibility protocol and international documentation.
+- Refresh the repository landing pages, evidence navigation and reproduction guidance for MVP3.0.
 
-## [0.1.0] - Pending
+## MVP3.0 research milestone
 
-### Added
+- Established the chronological DET and STO formulation used for the 60-month warehouse network experiments.
+- Documented the h215 P0 reference at K4, the beta service and alpha export results, and the reuse certificates for combined policies.
+- Completed and independently validated STO/P0/K4 for h300, h400 and h500. Reported resource observations by computing configuration.
+- Published the English article and separate Appendices A–G with editable LaTeX. The public [publication manifest](https://unb-lamfo-or-ai-hpc.github.io/model-agrologistic/publication-manifest.json) records the deployed revision. The Spanish coauthor presentation is in [the repository](docs/presentations/20261207_S5_ES_20261214/README.md).
+- Prepared the separate MVP3.0 candidate dataset inventory for review.
 
-- canonical Excel ingestion and model validation;
-- deterministic native Gurobi formulation;
-- two-stage stochastic extensive form with configurable scenarios;
-- warehouse transshipment and optional direct origin-demand routes;
-- candidate opening, capacity expansion, and bulkification decisions;
-- complete-recourse diagnostics for unmet demand and emergency capacity;
-- DynCap, Turnover, EVPI, and VSS metrics and decomposition;
-- structured local and Slurm experiment execution;
-- controlled Artur benchmark reconstruction and normalization;
-- deterministic, three-scenario, and nine-scenario evidence gates;
-- repository hygiene and scientific-evidence consolidation.
+The [MVP3.0 evidence guide](docs/mvp3_evidence.md) links the original return summaries and computational records.
 
-### Scientific interpretation
+## Earlier software tags
 
-- Gate 2B is a bounded reproduction of a controlled Artur instance.
-- Gates 2C and 2D are controlled stochastic extensions.
-- Emergency capacity is an infrastructure-gap indicator, not a release failure.
-- Big-M penalty components are not interpreted as observed monetary costs.
-
-### Known limitations
-
-- the historical OSRM snapshot and forecasting path were not reconstructed;
-- only native Gurobi is validated for the TRL 6 demonstrator.
+- [`v0.2.0-mvp1`](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/tree/v0.2.0-mvp1) preserves the MVP1 software baseline.
+- [`v0.1.0`](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/tree/v0.1.0) covers the initial Excel ingestion, native Gurobi DET and STO models, facility decisions, emergency and service diagnostics, structured experiments and bounded Artur benchmark reproduction. The original [release notes](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/e4d5c56b28d033ff78bc084a169f3e9cf325a5ba/CHANGELOG.md) preserve the earlier metrics and scientific qualifications.

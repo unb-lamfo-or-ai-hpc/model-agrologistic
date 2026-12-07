@@ -1,70 +1,24 @@
-# Current R1 implementation
-
-The active model uses one sparse scalar extensive form for DET and STO.
-`optimization_gurobipy_stochastic` supplies the shared builder; the deterministic
-interface embeds base arrays as one scenario/probability one. Native SCIP is a
-complementary scalar backend. `solution_validation` reconstructs original-unit
-constraints and all economic/penalty components independently. `resource_telemetry`,
-`model_lifecycle` and `run_integrity` retain resource, disposal and provenance controls.
-Manifest v2 and `mvp2_scalar_contract.md` govern new runs; no NPAD admission in R1.
-
-The module catalogue below is historical where it names retired priority/value
-analysis components. Their implementations are available only from the
-[archived source](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/tree/5f9daa55b3afb5bbcb3449bc83c970cf10a28ca6/src).
-
-## Historical catalogue
-
 # Implementation architecture
 
-The import namespace is `src.logic`. The scientific pipeline is intentionally
-separated into input translation, mathematical policy, solver construction and
-independent output validation.
+The [MVP3.0 methods and evidence guide](../docs/mvp3_evidence.md) describes the chronological warehouse-only experiments and their scientific claims. User-facing commands are in [scripts](../scripts/README.md). Python source is organized by responsibility.
 
-| Responsibility | Principal modules in `logic/` |
-|---|---|
-| Canonical data and configuration | `model_data`, `model_config`, `excel_loader`, `model_validation` |
-| Historical input lineage | `artur_benchmark`, `artur_instance`, `artur_normalization`, `artur_adapter` |
-| Real population extension | `warehouse_population`, `warehouse_workbook` |
-| Road-distance authority | `osrm`, `policy_osrm` |
-| Selected graph | `route_filtering`, `route_coverage`, `route_connectivity`, `interhub_connectivity` |
-| Frozen mathematical semantics | `mathematical_contract`, `capacity_bounds` |
-| Solver facade and native models | `optimization`, `optimization_gurobipy`, `optimization_gurobipy_stochastic`, `optimization_scip` |
-| Value-of-information analysis | `stochastic_analysis_gurobipy` |
-| Independent checks and identities | `solution_validation`, `run_integrity`, `v020_validation` |
-| Execution and diagnostics | `experiment_runner`, `model_audit`, `objective_diagnostics`, `solver_diagnostics` |
-| Metrics and presentation | `metrics`, `scientific_evidence`, `scientific_plots`, `scientific_results` |
+| Layer | Main modules | Responsibility |
+| --- | --- | --- |
+| Data and lineage | [`model_data.py`](logic/model_data.py), [`excel_loader.py`](logic/excel_loader.py), [`effective_baseline.py`](logic/effective_baseline.py) | Load, check and seal model inputs and coefficient identities. |
+| Chronology and profiles | [`mvp3_chronology.py`](logic/mvp3_chronology.py), [`mvp3_s1i.py`](logic/mvp3_s1i.py) | Establish month order before constructing inventory balances and cumulative availability. Apply the declared K and profile to a sealed case and maintain separate decision ledgers by mode. |
+| Native model | [`native_effective.py`](logic/native_effective.py), [`optimization_gurobipy.py`](logic/optimization_gurobipy.py), [`optimization_gurobipy_stochastic.py`](logic/optimization_gurobipy_stochastic.py) | Apply the native case configuration and build the shared DET/STO formulation. DET embeds one realization. STO shares the investment decisions across scenarios. |
+| Validation | [`solution_validation.py`](logic/solution_validation.py), [`effective_policy_validation.py`](logic/effective_policy_validation.py) | Reconstruct physical balances, capacity, costs and policy compliance from returned decisions in their original units. |
+| Observation and custody | [`resource_telemetry.py`](logic/resource_telemetry.py), [`model_lifecycle.py`](logic/model_lifecycle.py), [`run_integrity.py`](logic/run_integrity.py) | Record phases, resource samples, solver observations, cleanup and artifact identities. |
+| Reporting and language | [`visualization/`](visualization/), [`locales/`](locales/README.md) | Support the presentation of evidence and maintain stable translation keys. |
 
-First-stage investments are common to scenarios in the extensive form. Flow,
-inventory and slack decisions are scenario-indexed. Freeze selected routes and
-penalties before RP/WS/EV/EEV projections so these calculations represent one
-scientific contract rather than separately reconfigured networks.
+## Contracts worth knowing
 
-The independent solution validator must not import solver expressions or reuse
-their capacity/cost construction helpers. Its ability to detect implementation
-errors depends on reconstructing the constraints from input and output records.
+The [K ledger](logic/mvp3_s1i.py) accepts only the next active K for a sealed input and source identity. It stops a mode at the first satisfactory validated P0 result. A missing vector or unproven terminal status leaves the sequence unresolved.
 
-`run_integrity` hashes normalized Python source in `logic/` and numerical package
-versions. **Comments and docstrings in these files affect the identity**, even
-when executable semantics are unchanged. Preserve old receipts and run them
-against their original checkout/runtime; never rewrite a hash to admit evidence.
+The policy assembly and policy validation use separate inputs. [Pyomo policy construction](logic/effective_policy.py) and [native policy construction](logic/native_effective.py) constrain product-by-scenario horizon totals. The validator reconstructs those totals from the exported flows and shortages. Its conservative allowance for sparse omitted values matters near a policy threshold.
 
-## Legacy and optional modules
+A candidate with no positive installed static capacity cannot use emergency handling as a substitute for activation. Binary opening counts and installed capacity are distinct in the model and the reported results.
 
-`optimization_pyomo` is not a parity-certified alternative to the native model.
-The native SCIP stochastic backend implements shared first-stage decisions and
-scenario-dependent recourse with sequential service/capacity/economic passes.
-Analytical and licensed miniature cross-backend qualification passed on NPAD.
-That qualification does not imply large-instance convergence: the completed
-215/300-warehouse SCIP/SoPlex attempts yielded no incumbent within their budgets.
-Deterministic SCIP, EVPI/VSS and IIS are explicitly unsupported. See the
-[comparison report](../docs/evidence/sprint_c_final_20260920/comparison_summary.md).
+Telemetry samples have application phases and clocks. Solver quality, declared threads and resource limits belong to their own measurement scopes. See the [resource evidence](../docs/evidence/mvp3_resources_20261205/README.md) for coverage and units.
 
-`prediction`
-retains exploratory forecasting code outside the reference campaign; importing
-it can invoke historical environment-repair logic, so it is not an import-only
-documentation probe. No forecasting reconstruction is claimed for the thesis.
-
-`i18n`, `utils` and [locales](locales/README.md) preserve earlier interface
-contracts. English documentation does not justify changing Portuguese runtime
-keys, geographic names or workbook schemas. The reference workflow is CLI-based,
-not a certified graphical user interface.
+The effective source identity hashes Python modules under `src/logic`, including docstrings and comments. Reuse accepted artifacts with the source identities recorded in their receipts. The [experiment catalogue](../experiments/README.md) identifies the earlier Pyomo, SCIP and other solver cohorts and their own qualification scope.

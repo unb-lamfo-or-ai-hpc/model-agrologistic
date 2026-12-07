@@ -1,9 +1,4 @@
-"""
-Command-line entry point for model-agrologistic.
-
-The web frontend was removed. Use scripts/run_single_instance.py
-or scripts/build_distance_matrix.py for command-line workflows.
-"""
+"""Package entry stub. The current research commands are listed in scripts/README.md."""
 
 def main() -> None:
     raise SystemExit(
