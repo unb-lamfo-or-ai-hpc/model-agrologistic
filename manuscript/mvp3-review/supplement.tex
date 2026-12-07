@@ -2451,12 +2451,12 @@ freight coefficient and directed road distance. These coefficients are a
 declared cost approximation, rather than observed prices for each road
 movement.
 
-The scalar objective uses three artificial coefficients: 90000 BRL per
-tonne of unmet domestic demand, 45000 BRL per tonne of static exceedance
-in each period, and 45000 BRL per tonne of reception overflow. They are
-identical across the reported scalar experiments. Static exceedance
-summed across periods is expressed in tonne-periods; reception overflow
-is already a period flow and is not multiplied by operating days again.
+The chronological objective charges BRL 90,000 per tonne of unmet
+domestic demand and BRL 45,000 per unit of each capacity exceedance.
+Static exceedance is reported in tonne-periods. Reception and shipping
+exceedances are already period flows in tonnes, so their aggregation
+requires no further multiplication by operating days.
+The earlier scalar objective retained in Appendix C has no shipping term.
 
 These weights allow the optimizer to trade investment and operation
 against specified shortages or exceedances. They are not calibrated

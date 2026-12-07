@@ -1037,20 +1037,18 @@ same builder. It is not the average of the nine STO trajectories.
 \subsection{Operational slacks and
 penalties}\label{operational-slacks-and-penalties}
 
-The model records unmet domestic demand, stock above static storage
-capacity, and arrivals above reception capacity using separate slack
-variables. They measure where the returned plan departs from the modeled
-operating conditions. The objective adds these penalties to investment,
-transport and inventory-holding costs. The study reports the economic subtotal
-and each physical diagnostic separately.
+The chronological model records unmet domestic demand and the
+excesses of static storage, reception and shipping in four separate
+slack variables. The objective adds the associated penalties to
+investment, transport and inventory-holding costs. We report the
+economic subtotal and each physical quantity separately.
 
-The accepted experiments use \(\lambda^D=90000\) BRL per tonne of unmet
-demand, \(\lambda^K=45000\) BRL per tonne of stock exceedance per period
-and \(\lambda^R=45000\) BRL per tonne of reception overflow. Stock
-exceedance accumulated over the horizon is reported in tonne-periods.
-Unmet demand and excess arrivals are period flows summed in tonnes.
-Appendix C describes how the implementations link these slacks to
-candidate activation. Appendix D provides the unit conversions.
+Unmet demand costs BRL 90,000 per tonne. Each capacity exceedance costs
+BRL 45,000 per unit, with tonne-periods for static storage and tonnes
+for reception and shipping. Appendix C describes the links between
+capacity slacks and candidate activation. Appendix D provides the
+unit conversions. Section~\ref{mvp3-methods} gives the chronological
+objective and the policy constraints.
 
 \subsection{Data lineage and network
 construction}\label{data-lineage-and-network-construction}

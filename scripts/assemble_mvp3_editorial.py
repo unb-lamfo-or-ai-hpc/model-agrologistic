@@ -135,6 +135,22 @@ calendar, the added receipt and shipment constraints, and the capacity and
 policy controls used to generate the reported plans.""",
     )
     article = replace_between(
+        article, b"The model records unmet domestic demand, stock above static storage",
+        br"\subsection{Data lineage and network",
+        rb"""The chronological model records unmet domestic demand and the
+excesses of static storage, reception and shipping in four separate
+slack variables. The objective adds the associated penalties to
+investment, transport and inventory-holding costs. We report the
+economic subtotal and each physical quantity separately.
+
+Unmet demand costs BRL 90,000 per tonne. Each capacity exceedance costs
+BRL 45,000 per unit, with tonne-periods for static storage and tonnes
+for reception and shipping. Appendix C describes the links between
+capacity slacks and candidate activation. Appendix D provides the
+unit conversions. Section~\ref{mvp3-methods} gives the chronological
+objective and the policy constraints.""",
+    )
+    article = replace_between(
         article, b"\\subsection{Experimental and validation\nprotocol}",
         br"\subsection{Geographic figures}",
         rb"""\subsection{Validation and solution quality}
@@ -281,6 +297,16 @@ checks and resource evidence are linked in
         b"The chronological case records identify the effective v2 coefficients and "
         b"the 60 months sorted from January 2021 to December 2025. "
         b"For these cases, the normalized-v2 inputs and case hashes ",
+    )
+    supplement = replace_between(
+        supplement, b"The scalar objective uses three artificial coefficients",
+        b"These weights allow the optimizer",
+        rb"""The chronological objective charges BRL 90,000 per tonne of unmet
+domestic demand and BRL 45,000 per unit of each capacity exceedance.
+Static exceedance is reported in tonne-periods. Reception and shipping
+exceedances are already period flows in tonnes, so their aggregation
+requires no further multiplication by operating days.
+The earlier scalar objective retained in Appendix C has no shipping term.""",
     )
     supplement = replace_once(
         supplement,
