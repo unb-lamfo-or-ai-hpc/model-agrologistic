@@ -2,6 +2,7 @@
 
 import importlib.util
 import json
+import re
 import zipfile
 from pathlib import Path
 
@@ -97,8 +98,15 @@ def test_pages_build_selects_approved_sources_and_has_no_push_trigger():
 def test_mvp3_pages_selects_final_article_and_preserves_pr157_assets():
     payload, record = AUTHOR.mvp3_sources(ROOT)
     historical = AUTHOR.sources(ROOT)
-    assert record["expected_pages"] == {"main": 43, "supplement": 89}
-    assert b"millions of decision variables" in payload["main.tex"]
+    assert record["expected_pages"] == {"main": 25, "supplement": 92}
+    article = payload["main.tex"].decode()
+    abstract = article.split(r"\begin{abstract}", 1)[1].split(r"\end{abstract}", 1)[0]
+    assert len(re.findall(r"[\w]+(?:[.,-][\w]+)*", abstract)) <= 250
+    assert "138, 206 and 251" in abstract
+    assert "A complementary diagnostic question" not in article
+    assert b"scalar_threads.pdf" not in payload["main.tex"]
+    assert b"{scalar_threads.pdf}" in payload["supplement.tex"]
+    assert b"{h300_root_final.pdf}" in payload["supplement.tex"]
     assert b"Chronological STO scale records" in payload["supplement.tex"]
     assert payload["appendix_a_original.pdf"] == historical["appendix_a_original.pdf"]
     assert payload["main.bbl"] == historical["main.bbl"]

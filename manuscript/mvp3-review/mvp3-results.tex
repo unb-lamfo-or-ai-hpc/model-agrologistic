@@ -14,10 +14,10 @@ excess. Its stochastic counterpart provides 99.954192\% aggregate service
 with positive shortage and static excess. At $K=4$ all four accumulated
 quantities are within the zero threshold in each scenario. The two
 reference plans cost BRL 383.453 and 388.747 billion, with respective
-relative gaps in $Z$ of 0.004216\% and 0.003723\%. DET installs capacity at
-65 candidates. Four additional opening indicators carry zero capacity and
-zero activity. STO installs capacity at all 69 candidates. Each plan
-expands 102 existing sites.
+relative gaps in $Z$ of 0.004216\% and 0.003723\%. Both plans activate
+69 binary opening indicators. DET installs capacity at 65 candidates,
+with zero capacity and activity at the other four. STO installs capacity
+at all 69 candidates. Each plan expands 102 existing sites.
 
 \begin{table}[htbp]
 \centering\small
@@ -134,22 +134,22 @@ fixed $K=4$, with no policy floor or export ceiling. Each plan serves
 100\% of domestic demand in all nine scenarios. Independent validation
 accepted each vector, and the four penalty quantities satisfy the P0
 tolerance in every scenario. The values of $Z$ and reconstructed economic
-cost coincide for these plans. The historical larger-population observations
-above retain their original formulations and run settings.
+cost coincide for these plans.
 
 \begin{table}[htbp]
 \centering\small
-\caption{Chronological STO/P0 at fixed $K=4$. Objective and bound in
-billions of BRL; final gap in percent.}
+\caption{Chronological STO/P0 at fixed $K=4$. Available and installed
+are candidate counts. Objective and bound are in billions of BRL. The
+final gap is in percent.}
 \label{tab:mvp3-scale-accepted}
-\begin{tabular}{llrrrr}
+\begin{tabular}{llrrrrr}
 \toprule
-Population & Platform & Candidates & Objective & Bound & Gap\\
+Population & Platform & Available & Installed & Objective & Bound & Gap\\
 \midrule
-h215 & Intel & 69 & 388.746932 & 388.732459 & 0.003723\\
-h300 & AMD & 154 & 384.086162 & 384.069435 & 0.004355\\
-h400 & AMD & 254 & 379.684519 & 379.669435 & 0.003973\\
-h500 & AMD & 354 & 373.894602 & 373.888210 & 0.001710\\
+h215 & Intel & 69 & 69 & 388.746932 & 388.732459 & 0.003723\\
+h300 & AMD & 154 & 138 & 384.086162 & 384.069435 & 0.004355\\
+h400 & AMD & 254 & 206 & 379.684519 & 379.669435 & 0.003973\\
+h500 & AMD & 354 & 251 & 373.894602 & 373.888210 & 0.001710\\
 \bottomrule
 \end{tabular}
 \end{table}

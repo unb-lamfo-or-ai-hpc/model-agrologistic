@@ -1,31 +1,29 @@
-# PR157-based article and separate supplement for coauthor review
+# Agrologistic MVP3.0 coauthor review
 
-The 5 December revision restores the full PR157 article and Appendices A–F.
-The source for each document is the corresponding frozen LaTeX file in
-`manuscript/author-review`. The approved article supplies the unchanged
-32,417-byte prefix through Related Work. Original paragraphs, equations,
-tables, figures, maps, bibliography and declarations remain in the revised
-article, with explicit historical context in the relevant sections.
+The article reports the chronological experiments. The h215 reference and
+policy results precede the instrumented STO scale results for h300, h400
+and h500. The case records distinguish installed capacity from opening
+indicators and separate the economic costs from emergency penalties.
 
-The chronological MVP3 material enters from Materials and methods onwards.
-Its observed data cover h215. The article reserves h300, h400 and h500
-results, with detailed registers in Appendix G. The supplement includes the
-frozen Appendix A PDF and retains the other original appendices. Appendix G
-provides the new equations, agricultural balances, policy screens and
-computational timings. All appendices are in the separate supplement.
+The title, research question and general objective follow the approved
+article. The revision aligns the abstract, the introduction's specific
+objectives and contributions, the discussion and the conclusion with the
+chronological evidence. The complete historical article, including the
+topology, thread, solver and root-method experiments, remains in the
+[frozen PR157 sources](../author-review). The
+[prior published MVP3.0 article](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/2f2b269376a0044fb2299797416dc42044cde799/manuscript/mvp3-review/main.tex)
+preserves the earlier arrangement of these results.
 
-`mvp3-methods.tex`, `mvp3-results.tex`, `mvp3-discussion.tex` and
-`mvp3-supplement.tex` are the authored additions.
-`scripts/render_mvp3_resource_tables.py` renders the resource tables.
-`scripts/assemble_mvp3_editorial.py` checks the frozen source hashes and
-assembles the two LaTeX documents. `scripts/plot_mvp3_editorial.py` renders
-vector figures using Seaborn and Matplotlib and the versioned A1–A5 tables.
-The source package contains the reviewed artwork and build dependencies.
+The separate supplement retains Appendix A in its original PDF and
+Appendices B–F with updated provenance and links. Appendix C also carries
+the two historical computational figures previously included only in the
+article. Appendix E preserves the historical maps. Appendix G documents the
+chronological equations, balances, policy comparisons and computational
+resources. Appendix F identifies the candidate inventory of eleven
+MVP3.0-derived files. The new Zenodo deposit is pending.
 
-The 4 December compact derivative is historical. Its editable
-`methodology-onward.md` and generated `methodology-onward.tex` are retained
-for traceability. Use the assembler above for this edition.
-
-Pending coauthor review concerns the interpretation and selection of
-contrasts for the larger-population campaign. Review PDFs are local
-working documents and the Pages candidate remains unapproved.
+Run `scripts/assemble_mvp3_editorial.py` to regenerate the article and the
+supplement from their frozen sources and reviewed additions. The Pages
+builder compiles the reviewed LaTeX project without an optimizer. The
+legacy `methodology-onward.md` and `methodology-onward.tex` are retained
+for provenance. The revised edition is under coauthor review.

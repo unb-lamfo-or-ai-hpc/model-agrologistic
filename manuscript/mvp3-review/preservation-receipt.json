@@ -1,5 +1,5 @@
 {
-  "schema": "mvp3-pr157-restoration-v4",
+  "schema": "mvp3-pr157-restoration-v5",
   "date": "2026-12-07",
   "original_article_sha256": "f2bae48b4784a3603e76b068fa87e12023ca4054acc1614a4c63051f7b9c3793",
   "original_supplement_sha256": "177dc7ccc8c7f57f8675385a237382858c2e0b8d15aff1e107ee86d3a48413a3",
@@ -9,8 +9,8 @@
   "original_supplement_pages_retained": 81,
   "original_supplement_page_text_and_render_match": false,
   "appendix_a_source_sha256": "859dc52b64b6bcf471f7616182d8cadf2b693dbfd19ad4b9248637b5c231b3ed",
-  "article_pages": 43,
-  "supplement_pages": 89,
+  "article_pages": 25,
+  "supplement_pages": 92,
   "observed_attempts": 17,
   "accepted_vectors": 16,
   "future_population_results": {
@@ -18,27 +18,13 @@
     "h400": "accepted",
     "h500": "accepted"
   },
-  "review_deliverables": {
-    "article": {
-      "name": "Artigo-MVP3-EN-final-20261207.pdf",
-      "sha256": "553322990207bc8761f0234e88839cb70ce6c7945a05583009ce85a45041d31c"
-    },
-    "supplement": {
-      "name": "Apendices-MVP3-EN-final-20261207.pdf",
-      "sha256": "9ced17bb506e66e7f8324063d27a57ff2d823c8440ef361120720efc0192972c"
-    },
-    "editable_sources": {
-      "name": "MVP3-EN-fontes-editaveis-final-20261207.zip",
-      "sha256": "f79447f8b0a3c5cf00f96c9b01073ee4baf91ad8980606df6f88d97984327adf"
-    }
-  },
   "sources": {
-    "main.tex": "8d3a06b90ed89d2d336f48cd7228b7da423d5f8ebff09b6cc773bee877181ff0",
-    "supplement.tex": "9d908e240ef71f97631de7619ef634a06902b76fa324702f2b28901b9f6585a6",
-    "mvp3-methods.tex": "c5af79726e18221163342cbfdde09fd990ef8fad0641be13031ff506ecfb45ad",
-    "mvp3-results.tex": "0b457a129eac94a4e92d3e83b17969e9a1f0e4f019057b69b4c358c19a7bd648",
-    "mvp3-discussion.tex": "c8557a846ba5fabe81e947df5f009781b857864a8e1ffa60e3a34b13341a003e",
-    "mvp3-supplement.tex": "736599337f25c1efa9e59db83260b16a9fca4be9b0414e0b6bb36782249380c5",
+    "main.tex": "5f9a243d870717c0ddf21cf286381082c3ee70c487a2a7acd41cb24175d24324",
+    "supplement.tex": "732c19751ea03f4a6a4dbddaf9130f40ed64b55a911d0563c8dbe56b5fb06fa0",
+    "mvp3-methods.tex": "6ba6e0ff60f731c62ebb83505be9a9dfe08f94103b0fdcb99cee44de97f7b68c",
+    "mvp3-results.tex": "6ed0f8efe84e2c2a58c4b3a7cf305851bb82ca185c89faf4d75427d8dafcebe0",
+    "mvp3-discussion.tex": "6f11cdea581d75fac9b8daa7ae8ba9d94803ec6bc5a35cc2eee24f789d81cf39",
+    "mvp3-supplement.tex": "055f04e2b957f9bbe3d1808429d649a34cd49e83b3b5507f3b3aebf9b8068acc",
     "mvp3-resource-tables.tex": "f32c4fa2535b3a54825e15b80f96a6cd8c787d6e600579fdbcebd36b10a7da01",
     "mvp3-scale-tables.tex": "3bf29889cd9343ea781c18d53b3a45a5f39e536fdefbda31203d1c9a17a8b9ee"
   },
@@ -54,7 +40,7 @@
     "h300_h400_h500": "amd-3tb / 960 GiB requested",
     "comparability": "descriptive_by_configuration"
   },
-  "supplement_preservation_scope": "Appendix A is embedded byte-for-byte and rendered identically. B-F preserve content and figures with author-approved pointers and labels; G is the chronological evidence.",
+  "supplement_preservation_scope": "The original Appendix A PDF remains embedded. B-F preserve their format, with scoped additions, provenance and data-access clarifications. Appendix C retains two historical figures previously in the article. Appendix E preserves the maps. Appendix G documents the chronological evidence.",
   "scale_acceptance": {
     "h300": 2316808,
     "h400": 2316809,
@@ -95,8 +81,8 @@
       "sha256": "98846d038b612ccd46c25f5591f3887e623476bbe51c7a6c447b7f778ab8a8eb"
     }
   },
-  "approved_edition_prefix_bytes": 32418,
-  "approved_edition_prefix_sha256": "b22b4d918d1b0a487cd22e28996cb36a00bb8b98741f89e588a4a756eba3a04a",
+  "approved_edition_prefix_bytes": 31957,
+  "approved_edition_prefix_sha256": "a89be68fec6033f8804fa4ece09d7003d390f5b0995f9f796114fce4f7c2309d",
   "approved_prefix_edits": [
     {
       "before": "millions of strategic decisions",
@@ -136,5 +122,39 @@
     81,
     82,
     88
-  ]
+  ],
+  "previous_published_edition": {
+    "source_commit": "2f2b269376a0044fb2299797416dc42044cde799",
+    "article_pages": 43,
+    "supplement_pages": 89,
+    "source_sha256": {
+      "main.tex": "8d3a06b90ed89d2d336f48cd7228b7da423d5f8ebff09b6cc773bee877181ff0",
+      "supplement.tex": "9d908e240ef71f97631de7619ef634a06902b76fa324702f2b28901b9f6585a6"
+    },
+    "approved_edition_prefix_bytes": 32418,
+    "approved_edition_prefix_sha256": "b22b4d918d1b0a487cd22e28996cb36a00bb8b98741f89e588a4a756eba3a04a",
+    "review_deliverables": {
+      "article": {
+        "name": "Artigo-MVP3-EN-final-20261207.pdf",
+        "sha256": "553322990207bc8761f0234e88839cb70ce6c7945a05583009ce85a45041d31c"
+      },
+      "supplement": {
+        "name": "Apendices-MVP3-EN-final-20261207.pdf",
+        "sha256": "9ced17bb506e66e7f8324063d27a57ff2d823c8440ef361120720efc0192972c"
+      },
+      "editable_sources": {
+        "name": "MVP3-EN-fontes-editaveis-final-20261207.zip",
+        "sha256": "f79447f8b0a3c5cf00f96c9b01073ee4baf91ad8980606df6f88d97984327adf"
+      }
+    }
+  },
+  "coauthor_revision": {
+    "abstract_words": 230,
+    "scope": "Chronological MVP3.0 article and separate supplement",
+    "approval_reference": "Author-approved coauthor revision in PR177",
+    "historical_figures_transferred_to_appendix_c": [
+      "scalar_threads.pdf",
+      "h300_root_final.pdf"
+    ]
+  }
 }
