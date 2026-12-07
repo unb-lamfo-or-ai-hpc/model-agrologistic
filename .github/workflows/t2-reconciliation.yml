@@ -6,6 +6,7 @@ on:
       - 'scripts/t2/**'
       - 'tests/t2/**'
       - scripts/effective_ci_scope.py
+      - scripts/verify_historical_custody.py
       - docs/mvp3_t2_verification_protocol_20261123.md
       - docs/mvp3_t3_protocol_readiness_20261123.md
       - docs/evidence/mvp3_t3_readiness_20261123.json
@@ -37,8 +38,7 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          git diff --exit-code "$BASE_SHA" "$HEAD_SHA" -- \
-            src/logic data manuscript pyproject.toml scripts/t1 \
-            scripts/gurobi14_h215_compat.py scripts/h300_gurobi_root_campaign.py \
-            scripts/h215_policy_campaign.py
+          CUSTODY_BASE_REF: ${{ github.event.pull_request.base.ref }}
+          CUSTODY_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          CUSTODY_HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+        run: python -B -I -S scripts/verify_historical_custody.py t2 "$BASE_SHA" "$HEAD_SHA"

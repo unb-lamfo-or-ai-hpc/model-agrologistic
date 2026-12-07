@@ -10,6 +10,7 @@ on:
       - scripts/npad_gurobi14_h215_compat.sh
       - tests/test_gurobi14_environment_preparation.py
       - tests/test_gurobi14_h215_compat.py
+      - scripts/verify_historical_custody.py
       - .github/workflows/gurobi14-environment.yml
 permissions:
   contents: read
@@ -38,12 +39,11 @@ jobs:
       - name: Test controls without Gurobi or solver installation
         run: python -B -m unittest discover -s tests -p 'test_gurobi14*.py' -v
       - name: Verify retained mathematical and validation sources are unchanged
-        run: |
-          git diff --exit-code "$BASE_SHA" "$SOURCE_SHA" -- \
-            src/logic/optimization_gurobipy.py \
-            src/logic/optimization_gurobipy_stochastic.py \
-            src/logic/mathematical_contract.py src/logic/model_config.py \
-            src/logic/solution_validation.py experiments/mvp2_scalar_r3a_h215.yaml
+        env:
+          CUSTODY_BASE_REF: ${{ github.event.pull_request.base.ref }}
+          CUSTODY_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          CUSTODY_HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+        run: python -B -I -S scripts/verify_historical_custody.py gurobi14 "$BASE_SHA" "$SOURCE_SHA"
       - name: Inspect the pinned public source archive and generated job
         run: |
           curl --fail --location --retry 0 \
