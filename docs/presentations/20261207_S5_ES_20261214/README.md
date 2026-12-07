@@ -21,3 +21,9 @@ diapositivas tal como los dejó el autor. Los parámetros alfa y beta
 se escriben por extenso en las diapositivas para conservar la lectura
 en distintos visores. El [módulo de corrección](../fix_policy_symbols_es_20261207.mjs)
 aplica ese cambio de manera reproducible.
+
+## Revisión de coautores para el 14 de diciembre
+
+Se precisó el recuento de aperturas y candidatos instalados en la diapositiva 26. La secuencia 38–41 distingue el cierre de la campaña STO/P0/K4 de los preparativos editoriales y conserva su tabla editable. La síntesis 43–47 incorpora A1–A5, la evaluación de admisibilidad y el alcance de la dominancia observada. Se mejoraron las unidades, los rótulos y la legibilidad en los gráficos de la diapositiva 46.
+
+El [módulo de revisión](../revise_mvp3_coauthor_es_20261207.mjs) registra los cambios. El recibo identifica el PowerPoint anterior por su SHA-256 y documenta la conservación de los gráficos, sus libros de datos y las dos primeras diapositivas.
