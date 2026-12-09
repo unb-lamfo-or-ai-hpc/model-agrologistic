@@ -28,3 +28,9 @@ The [original implementation](https://github.com/unb-lamfo-or-ai-hpc/model-agrol
 ## Historical CPU telemetry
 
 The archived instrumented cases also provide the sampled maximum number of threads present in the Python root process and the Slurm step's `TotalCPU / Elapsed` mean CPU equivalents. The existing time series includes `process_tree_cpu_seconds` for a future offline estimate by phase when samples cover the phase. Compute CPU-time changes over elapsed wall time for valid sample windows and report coverage. The aggregate data support CPU occupancy estimates and the log identifies Gurobi's reported thread counts. Per-thread CPU attribution requires per-thread CPU counters linked to the solver process and phase.
+
+## Per-thread measurements for the VSS and EVPI experiments
+
+Plan a telemetry pilot alongside the first required native solve, then apply the qualified sampling to the remaining EV, EEV, or WS solves that require execution. At timestamped intervals, capture cumulative user and system CPU time by OS thread ID for the solver process and relevant child processes. Align samples with application phases and the native log. Preserve the sampling interval, coverage, overhead, and any windows with incomplete data.
+
+For each phase, report the number of threads that accrued CPU time per sampling window and the mean CPU equivalents. Attribute activity specifically to Gurobi only where thread identity is supported. Record any reused artifact with its original telemetry coverage. Compare sampling coverage and overhead during the pilot before using the measurements for cross-run comparisons.
