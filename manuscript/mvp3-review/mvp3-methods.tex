@@ -119,3 +119,41 @@ attained objective bounds and gaps.
 An unavailable larger deterministic instance requires its own input and
 construction qualification. The comparison retains unsuccessful and
 censored attempts with their original outcomes.
+
+\subsection{Value of stochastic planning and perfect information}
+\label{mvp3-voi-methods}
+
+The value-of-information experiment uses the h215 warehouse network,
+P0, $K=4$ and nine equiprobable chronological trajectories. Every
+comparator minimizes the same economic costs and four P0 penalties.
+The recourse problem (RP) chooses one investment plan before the
+trajectory is known and allows operations to adapt by scenario.
+The expected-value model (EV) averages primitive scenario inputs
+and recomputes the derived bounds. Its selected investment is fixed
+in EEV, which evaluates it over the original nine trajectories.
+In each wait-and-see problem (WS), both investment and operations
+can use the full trajectory. Investment is charged once in RP and
+EEV and is included in each scenario objective for the weighted
+WS aggregate \citep{birge2011}.
+
+With \(Z_{\mathrm{WS}}=\sum_s p_s Z_{\mathrm{WS},s}\), the value of
+the stochastic solution is \(Z_{\mathrm{EEV}}-Z_{\mathrm{RP}}\)
+(VSS), and the expected value of perfect information is
+\(Z_{\mathrm{RP}}-Z_{\mathrm{WS}}\) (EVPI). The bounds of each
+difference are the lower bound of its first term minus the upper
+bound of its second, and the upper bound of its first minus the
+lower bound of its second. The EV solve retains a positive certified
+gap, so the VSS interval is conditional on the selected and independently
+validated EV investment. The accepted h215 STO reference and the
+equivalent central DET scenario supply RP and WS-05. Ten additional
+solves supply EV, EEV and the other eight WS cases.
+
+The new runs record elapsed time and sampled process-tree RSS at
+application phases, including construction, optimization, extraction,
+independent validation and writing. Native callbacks record the first
+observations at the four gap thresholds. The resource analysis combines
+solver log declarations parsed offline using GRBLogTools with cumulative
+OS thread CPU counters sampled about once per second. CPU equivalents
+divide CPU seconds by the wall time covered by complete windows.
+Appendix G defines the telemetry sources and identifies the historical
+coverage retained for RP and WS-05.

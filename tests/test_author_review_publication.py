@@ -4,6 +4,7 @@ import importlib.util
 import json
 import re
 import zipfile
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -95,19 +96,27 @@ def test_pages_build_selects_approved_sources_and_has_no_push_trigger():
     assert record["publication_authorized"] is False
 
 
-def test_mvp3_pages_selects_final_article_and_preserves_pr157_assets():
+def test_mvp3_pages_selects_complete_article_and_preserves_pr157_assets():
     payload, record = AUTHOR.mvp3_sources(ROOT)
     historical = AUTHOR.sources(ROOT)
-    assert record["expected_pages"] == {"main": 25, "supplement": 92}
+    assert record["expected_pages"] == {"main": 44, "supplement": 91}
     article = payload["main.tex"].decode()
     abstract = article.split(r"\begin{abstract}", 1)[1].split(r"\end{abstract}", 1)[0]
     assert len(re.findall(r"[\w]+(?:[.,-][\w]+)*", abstract)) <= 250
     assert "138, 206 and 251" in abstract
-    assert "A complementary diagnostic question" not in article
-    assert b"scalar_threads.pdf" not in payload["main.tex"]
-    assert b"{scalar_threads.pdf}" in payload["supplement.tex"]
-    assert b"{h300_root_final.pdf}" in payload["supplement.tex"]
+    assert "A complementary diagnostic question" in article
+    assert "penalized-objective intervals for VSS and EVPI" in abstract
+    graphic = rb"\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}"
+    label = rb"\\label\{([^}]+)\}"
+    for document in ("main.tex", "supplement.tex"):
+        for pattern in (graphic, label):
+            original = Counter(re.findall(pattern, historical[document]))
+            restored = Counter(re.findall(pattern, payload[document]))
+            assert original <= restored, (document, original - restored)
+    assert b"{scalar_threads.pdf}" in payload["main.tex"]
+    assert b"{h300_root_final.pdf}" in payload["main.tex"]
     assert b"Chronological STO scale records" in payload["supplement.tex"]
+    assert b"tab:g7-voi-gap" in payload["supplement.tex"]
     assert payload["appendix_a_original.pdf"] == historical["appendix_a_original.pdf"]
     assert payload["main.bbl"] == historical["main.bbl"]
     assert "mvp3-scale-tables.tex" in payload

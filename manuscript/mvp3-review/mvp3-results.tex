@@ -126,6 +126,36 @@ these returns. The sampled Slurm peak covers the entire step and the
 Gurobi memory attribute covers solver allocations. The archived
 measurements therefore leave phase-specific memory peaks unobserved.
 
+\subsection{Value of information at h215/P0/K4}
+\label{mvp3-voi-results}
+
+The weighted WS objective lies between BRL 385.382648 and 385.404486
+billion, the RP objective between BRL 388.732459 and 388.746932 billion,
+and the EEV objective is BRL 450.769118 billion at the reported precision.
+The resulting VSS is BRL 62.022--62.037 billion for the selected EV
+investment, and EVPI is BRL 3.328--3.364 billion. Both intervals refer
+to the penalized planning objective. Appendix G lists the component
+bounds and the provenance of each comparator.
+
+Both RP and EEV serve all domestic demand in all nine trajectories.
+EEV uses an expected 1.463 million tonne-periods of static emergency
+capacity, with positive use in four trajectories. Low supply and
+high demand account for 66.35\% of the expected exceedance. RP reduces
+this quantity to zero within tolerance. Across the accepted incumbents,
+moving from EEV to RP adds BRL 3.823 billion in economic cost and removes
+BRL 65.845 billion in the static capacity penalty. Emergency reception
+and shipping are zero in the two incumbents.
+
+For EEV, construction, optimization and independent validation took
+262.24, 526.94 and 130.63 seconds on the application clock. The sampled
+process-tree RSS peaks in those phases were 13.35, 20.59 and 21.13 GiB.
+The native optimization reached a gap of 0.01\% at 524.02 seconds and
+averaged 15.06 CPU equivalents over 99.26\% of its application optimization
+phase covered by complete sampling windows. The Gurobi log reported
+32 threads in the header and at termination and 30 in barrier. Appendix G
+reports the corresponding phase, memory, thread and time-to-gap records
+for the other cases, with the original coverage of RP and WS-05.
+
 \subsection{Chronological STO scale assessment at h300, h400 and h500}
 \label{mvp3-scale-results}
 

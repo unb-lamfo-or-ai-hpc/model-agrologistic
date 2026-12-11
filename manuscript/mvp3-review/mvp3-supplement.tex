@@ -279,3 +279,151 @@ by the solver. These entries may span overlapping intervals.
 GRBLogTools was used offline to parse the preserved log tables.
 
 \input{mvp3-scale-tables.tex}
+
+\clearpage
+\subsection{G6. Value of information at h215/P0/K4}
+\label{g6-voi}
+
+All cases use the chronological W network and the penalized P0 objective
+at \(K=4\). Each observed trajectory has probability \(1/9\). RP and
+WS-05 reuse the accepted h215 STO and equivalent central DET records,
+respectively. The other ten components come from validated terminal
+returns. EV supplies the selected fixed investment for EEV and is
+reported separately from the nine WS objectives. The certified EV gap
+makes the VSS result conditional on the selected EV plan. The study
+manifest and the EV plan digest, along with the original case archive
+digests, are recorded in the
+\href{https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/pull/180}{companion workflow and evidence}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{S6 case certificates. WS labels give supply and demand in that order. Bounds are in billion BRL and the final gap is a percentage.}
+\label{tab:g6-voi-components}
+\begin{tabular}{lrlrrr}
+\toprule
+Case & Slurm job & WS trajectory & Lower & Upper & Gap\\
+\midrule
+RP & 2307824 & -- & 388.732459 & 388.746932 & 0.003723\\
+EV & 2327727 & -- & 383.436561 & 383.455606 & 0.004967\\
+EEV & 2327765 & -- & 450.769118 & 450.769118 & 0.000000\\
+WS-01 & 2327789 & low / low & 334.795109 & 334.815950 & 0.006225\\
+WS-02 & 2327793 & low / central & 342.121618 & 342.149419 & 0.008125\\
+WS-03 & 2327794 & low / high & 350.376659 & 350.409275 & 0.009308\\
+WS-04 & 2327797 & central / low & 377.722148 & 377.732024 & 0.002614\\
+WS-05 & 2305484 & central / central & 383.436487 & 383.452652 & 0.004216\\
+WS-06 & 2327798 & central / high & 389.792363 & 389.817469 & 0.006440\\
+WS-07 & 2327801 & high / low & 425.395673 & 425.413638 & 0.004223\\
+WS-08 & 2327802 & high / central & 429.875039 & 429.893230 & 0.004232\\
+WS-09 & 2327832 & high / high & 434.928732 & 434.956720 & 0.006435\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The expected WS interval is \([385.382648,385.404486]\) billion BRL.
+The resulting VSS and EVPI intervals are \([62.022186,62.036659]\)
+and \([3.327973,3.364285]\) billion BRL in the penalized objective.
+Both EEV and RP have full domestic service in every trajectory. EEV
+uses static emergency capacity in four trajectories, totaling
+1,463,229.49 tonne-periods in expectation. The low-supply, high-demand
+trajectory contributes 66.35\% of the expected exceedance. The
+corresponding RP quantity is zero within tolerance. EEV and RP
+economic costs are 384.924 and 388.747 billion BRL, respectively.
+Expected emergency reception and shipping are zero in both incumbents.
+
+\subsection{G7. Phase and thread telemetry for the value-of-information cases}
+\label{g7-voi-telemetry}
+
+Phase times use the worker clock. The phase RSS peaks are sampled over
+the worker process tree. Solver peak memory is the native attribute and
+MaxRSS is the Slurm step record. The published phase CSV retains the
+remaining phases, coverage and provenance. RP and WS-05 retain their
+historical split of phase times and run-level memory. Empty measurements
+in those records are shown as an en dash.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Wall time by phase in seconds. RP and WS-05 report the archived phase timings.}
+\label{tab:g7-voi-phases}
+\begin{tabular}{lrrrrrr}
+\toprule
+Case & Load & Build & Optimize & Extract & Validate & Write\\
+\midrule
+RP & 5.78 & 267.17 & 2459.10 & 67.32 & -- & --\\
+EV & 5.83 & 26.37 & 157.82 & 7.04 & 13.53 & 10.03\\
+EEV & 6.10 & 262.24 & 526.94 & 76.41 & 130.63 & 101.04\\
+WS-01 & 6.95 & 26.62 & 162.71 & 7.06 & 13.45 & 9.65\\
+WS-02 & 5.65 & 26.45 & 170.05 & 6.92 & 13.60 & 10.09\\
+WS-03 & 5.64 & 26.23 & 171.27 & 8.23 & 13.96 & 10.62\\
+WS-04 & 5.86 & 26.81 & 152.50 & 7.20 & 13.63 & 9.87\\
+WS-05 & 3.68 & 26.00 & 159.97 & 6.59 & -- & --\\
+WS-06 & 5.59 & 25.63 & 149.09 & 6.88 & 13.67 & 9.71\\
+WS-07 & 5.79 & 26.09 & 138.13 & 7.40 & 13.59 & 10.35\\
+WS-08 & 5.80 & 26.41 & 144.80 & 7.04 & 13.52 & 9.87\\
+WS-09 & 5.64 & 26.60 & 158.28 & 7.19 & 13.66 & 10.13\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ten new workers sampled cumulative user and system CPU by OS thread
+identity at approximately one-second intervals. A complete window stays
+within one phase and uses the same observed identities and valid counter
+deltas at both ends. CPU equivalents are the summed CPU seconds divided by
+covered wall seconds. Threads with CPU are distinct identities that
+accumulated CPU during a window in the process tree. A window can contain
+more active identities than CPUs because threads can take turns on the same
+CPU. RP and WS-05 retain their log declarations without per-thread
+sampling. The ten new workers each observed 32 logical CPUs in their
+affinity masks. GRBLogTools 4.0.1 processed the 12 solver logs offline.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Resource observations. Log threads show header, barrier and final count. CPU eq. is the mean and peak in complete optimization windows, IDs is peak active identities, and Cov. is phase coverage (\%). RSS shows sampled build, optimization and validation peaks. The last two columns give solver peak memory and Slurm step MaxRSS. Memory is in GiB.}
+\label{tab:g7-voi-threads}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Case & Log threads & CPU eq. & IDs & Cov. & Phase RSS & Solver & Step\\
+\midrule
+RP & 32 / 29 / 32 & -- & -- & -- & -- & 39.73 & 40.02\\
+EV & 32 / 29 / 32 & 8.90 / 29.65 & 33 & 96.95 & 1.42 / 5.42 / 2.67 & 4.78 & 5.44\\
+EEV & 32 / 30 / 32 & 15.06 / 31.90 & 34 & 99.26 & 13.35 / 20.59 / 21.13 & 15.41 & 21.15\\
+WS-01 & 32 / 29 / 32 & 8.92 / 29.26 & 33 & 96.50 & 1.41 / 5.43 / 2.93 & 4.81 & 5.45\\
+WS-02 & 32 / 29 / 32 & 9.12 / 29.66 & 33 & 96.45 & 1.42 / 8.00 / 4.46 & 7.82 & 6.47\\
+WS-03 & 32 / 29 / 32 & 9.17 / 29.70 & 33 & 96.35 & 1.42 / 8.47 / 5.14 & 8.76 & 7.92\\
+WS-04 & 32 / 29 / 32 & 8.25 / 29.56 & 32 & 96.40 & 1.42 / 5.42 / 3.12 & 4.78 & 5.44\\
+WS-05 & 32 / 29 / 32 & -- & -- & -- & -- & 4.63 & 5.30\\
+WS-06 & 32 / 29 / 32 & 8.83 / 30.48 & 33 & 96.60 & 1.41 / 5.42 / 3.17 & 4.60 & 5.44\\
+WS-07 & 32 / 29 / 32 & 8.62 / 29.79 & 33 & 95.78 & 1.42 / 5.42 / 3.16 & 4.60 & 5.45\\
+WS-08 & 32 / 29 / 32 & 8.69 / 29.43 & 33 & 96.69 & 1.40 / 5.42 / 2.97 & 4.65 & 5.44\\
+WS-09 & 32 / 29 / 32 & 8.44 / 30.28 & 32 & 96.67 & 1.42 / 5.43 / 2.48 & 4.79 & 5.45\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Milestones are first observations at the stated relative gap on the
+native clock. Callback times and rounded log times are identified
+separately. These timings describe the observed search and computing
+configuration.
+
+\begin{table}[htbp]
+\centering\small
+\caption{First observations of relative gap thresholds, in native seconds.}
+\label{tab:g7-voi-gap}
+\begin{tabular}{llrrrr}
+\toprule
+Case & Source & 10\% & 5\% & 1\% & 0.01\%\\
+\midrule
+RP & Rounded log & 2131.00 & 2131.00 & 2131.00 & 2450.00\\
+EV & Callback & 86.07 & 86.07 & 86.07 & 156.87\\
+EEV & Callback & 524.02 & 524.02 & 524.02 & 524.02\\
+WS-01 & Callback & 86.77 & 86.77 & 86.77 & 161.77\\
+WS-02 & Callback & 91.50 & 91.50 & 91.50 & 169.85\\
+WS-03 & Callback & 91.36 & 91.36 & 91.36 & 171.07\\
+WS-04 & Callback & 79.03 & 79.03 & 79.03 & 151.48\\
+WS-05 & Rounded log & 87.00 & 87.00 & 87.00 & 159.00\\
+WS-06 & Callback & 86.95 & 86.95 & 86.95 & 148.13\\
+WS-07 & Callback & 78.14 & 78.14 & 78.14 & 137.15\\
+WS-08 & Callback & 80.27 & 80.27 & 80.27 & 143.86\\
+WS-09 & Callback & 84.20 & 84.20 & 84.20 & 157.29\\
+\bottomrule
+\end{tabular}
+\end{table}
