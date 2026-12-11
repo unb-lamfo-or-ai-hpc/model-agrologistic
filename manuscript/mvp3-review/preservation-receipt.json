@@ -9,8 +9,8 @@
   "original_supplement_pages_retained": 81,
   "original_supplement_page_text_and_render_match": false,
   "appendix_a_source_sha256": "859dc52b64b6bcf471f7616182d8cadf2b693dbfd19ad4b9248637b5c231b3ed",
-  "article_pages": 25,
-  "supplement_pages": 92,
+  "article_pages": 26,
+  "supplement_pages": 94,
   "observed_attempts": 17,
   "accepted_vectors": 16,
   "future_population_results": {
@@ -19,12 +19,12 @@
     "h500": "accepted"
   },
   "sources": {
-    "main.tex": "5f9a243d870717c0ddf21cf286381082c3ee70c487a2a7acd41cb24175d24324",
-    "supplement.tex": "732c19751ea03f4a6a4dbddaf9130f40ed64b55a911d0563c8dbe56b5fb06fa0",
-    "mvp3-methods.tex": "6ba6e0ff60f731c62ebb83505be9a9dfe08f94103b0fdcb99cee44de97f7b68c",
-    "mvp3-results.tex": "6ed0f8efe84e2c2a58c4b3a7cf305851bb82ca185c89faf4d75427d8dafcebe0",
-    "mvp3-discussion.tex": "6f11cdea581d75fac9b8daa7ae8ba9d94803ec6bc5a35cc2eee24f789d81cf39",
-    "mvp3-supplement.tex": "055f04e2b957f9bbe3d1808429d649a34cd49e83b3b5507f3b3aebf9b8068acc",
+    "main.tex": "d82364ed846fce07e616908e6c7bed1328531ea4c74061f385f6133da7481426",
+    "supplement.tex": "4f99cb619f1ffe0e9cda1fc22dc76b8b237d77f2a1815e6f42e48dccf9d19c54",
+    "mvp3-methods.tex": "26dd2162d8f3ee03e523a554dbab31b1ee28326eb7254ec0f840058c52425249",
+    "mvp3-results.tex": "eea6f2c095b47c53260ff033c700040a2abe1bb9c4a3d55ec15027e62303e35e",
+    "mvp3-discussion.tex": "8b245dfa710cc404ac2d29fed33e973e1bf29e4882868d1de4c5f7dbd46fa6d5",
+    "mvp3-supplement.tex": "26948d42230d3e09bae8cecc8c0695f6d4d9eb46150f324c603955e00e3681ee",
     "mvp3-resource-tables.tex": "f32c4fa2535b3a54825e15b80f96a6cd8c787d6e600579fdbcebd36b10a7da01",
     "mvp3-scale-tables.tex": "3bf29889cd9343ea781c18d53b3a45a5f39e536fdefbda31203d1c9a17a8b9ee"
   },
@@ -156,5 +156,38 @@
       "scalar_threads.pdf",
       "h300_root_final.pdf"
     ]
+  },
+  "s6_editorial_review": {
+    "date": "2026-12-11",
+    "base_develop_commit": "e4d5c56b28d033ff78bc084a169f3e9cf325a5ba",
+    "study_sha256": "d64c61fde3dbe974885b9ff41a29376f712628bad22b7fa8e1c41b8b7c61eece",
+    "previous_edition": {
+      "article_pages": 25,
+      "supplement_pages": 92,
+      "sources": {
+        "main.tex": "5f9a243d870717c0ddf21cf286381082c3ee70c487a2a7acd41cb24175d24324",
+        "supplement.tex": "732c19751ea03f4a6a4dbddaf9130f40ed64b55a911d0563c8dbe56b5fb06fa0",
+        "mvp3-methods.tex": "6ba6e0ff60f731c62ebb83505be9a9dfe08f94103b0fdcb99cee44de97f7b68c",
+        "mvp3-results.tex": "6ed0f8efe84e2c2a58c4b3a7cf305851bb82ca185c89faf4d75427d8dafcebe0",
+        "mvp3-discussion.tex": "6f11cdea581d75fac9b8daa7ae8ba9d94803ec6bc5a35cc2eee24f789d81cf39",
+        "mvp3-supplement.tex": "055f04e2b957f9bbe3d1808429d649a34cd49e83b3b5507f3b3aebf9b8068acc",
+        "mvp3-resource-tables.tex": "f32c4fa2535b3a54825e15b80f96a6cd8c787d6e600579fdbcebd36b10a7da01",
+        "mvp3-scale-tables.tex": "3bf29889cd9343ea781c18d53b3a45a5f39e536fdefbda31203d1c9a17a8b9ee"
+      }
+    },
+    "front_matter_source_identical": true,
+    "supplement_source_through_appendix_f_identical": true,
+    "appendix_a_identical_rendered_pages": 19,
+    "optimize_calls": 0,
+    "pdfs": {
+      "main": {
+        "name": "Agrologistic-MVP3-EN-Article-S6E-20261211.pdf",
+        "sha256": "5fcb9efdb7e63021343778de19dcb926e88b807b5db4450ec8ce6b86a2453c98"
+      },
+      "supplement": {
+        "name": "Agrologistic-MVP3-EN-Supplement-S6E-20261211.pdf",
+        "sha256": "ac1cd496cca4bf98d91734184e9ea512b0520580628b62198e27b7f680d80e2a"
+      }
+    }
   }
 }

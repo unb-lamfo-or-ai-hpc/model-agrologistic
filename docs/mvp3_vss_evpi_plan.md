@@ -1,6 +1,6 @@
 # Optional VSS and EVPI analysis for MVP3.0
 
-This document records the development plan and the implemented optional workflow. The scientific pilot and production of VSS and EVPI results are pending.
+This document describes the optional workflow and its completed h215/P0/K4 study. The study comprises ten accepted new runs and two accepted references reused after an input-equivalence check.
 
 ## Entry points and compatibility
 
@@ -19,11 +19,38 @@ The [original implementation](https://github.com/unb-lamfo-or-ai-hpc/model-agrol
 4. **WS.** Evaluate nine independent single-scenario problems with first-stage choices free. Reuse a central-scenario vector and bound only after verifying equivalence to the corresponding single-scenario model. Aggregate each available lower bound and incumbent with the original weights. Keep any unresolved scenario visible and preserve its valid partial evidence.
 5. **Report.** For minimization, use `VSS = EEV - RP` and `EVPI = RP - WS`, with `WS <= RP <= EEV` for the comparable problems. For objective intervals `[L, U]`, difference intervals are `[L_EEV - U_RP, U_EEV - L_RP]` and `[L_RP - U_WS, U_RP - L_WS]`. Attach the source, bounds, native status, gap, and independent validation to each component. Mark incomplete comparators and intervals that overlap zero. Investigate materially negative certified intervals before interpreting their magnitudes.
 
-## Verification and publication
+## Completed h215/P0/K4 study
+
+| Quantity | Objective interval (billion BRL) |
+|---|---:|
+| Expected wait-and-see (WS) | 385.382648–385.404486 |
+| Recourse problem (RP) | 388.732459–388.746932 |
+| Expected performance of the selected EV investment (EEV) | 450.769118–450.769118 |
+| VSS for the selected EV investment | 62.022186–62.036659 |
+| EVPI | 3.327973–3.364285 |
+
+Both metrics use the P0 objective with its four penalties. The intervals
+apply to h215, the W network, the 60 monthly periods and the nine
+equiprobable trajectories. The positive EV gap limits the VSS claim
+to the independently validated EV investment evaluated in EEV.
+In all nine trajectories, both EEV and RP delivered full domestic
+service. RP removed 1.463 million expected tonne-periods of static
+emergency capacity within tolerance. The incumbent comparison adds
+BRL 3.823 billion in economic cost and removes BRL 65.845 billion from
+the static penalty when moving from EEV to RP.
+
+The [component records](evidence/mvp3_s6_20261211/component-bounds.csv)
+identify the job, scenario, probability, status and bounds.
+The [machine-readable summary](evidence/mvp3_s6_20261211/summary.json)
+retains archive digests for the ten runs and the reused references,
+the study and EV-plan digests, and the cost and emergency-capacity
+breakdowns. Those tables support the article and Appendix G.
+
+## Verification and reporting
 
 - Use focused local tests for archive matching, nonuniform probability weights, fixed first-stage completeness, objective accounting, interval arithmetic, and missing or censored outcomes. Check the `optimization.py` Git blob against the base and run suitable existing solver-free regressions.
 - Inventory the archived components first. Decide which qualified native solves are necessary after that inventory. Scientific CLI execution and merge remain subject to the author's approval.
-- Document the original optimization and the optional analysis as separate examples. After accepted results exist, describe the experiment and its limits in the article and add the component evidence to Appendix G. Carry the h215 study through review before considering larger populations.
+- Keep the original optimization and optional analysis separately reproducible. The article and Appendix G describe the h215 experiment, its bounds and measurement coverage.
 
 ## Historical CPU telemetry
 
@@ -65,3 +92,29 @@ The runner accepts case identifiers `rp`, `ev`, `eev`, and `ws-01` through `ws-0
 - `thread-summary.json` joins the snapshots to the phase boundaries in `resources/solver_progress.csv`. It reports complete and incomplete windows, covered wall time, peak count of threads that accrued CPU time during a complete window, mean CPU equivalents over covered time, and observer CPU and inspection wall time. Windows crossing phase boundaries are excluded. Thread creation or exit, counter resets, missing reads, and sampling gaps limit coverage. The reported observer cost characterizes measurement overhead in the supervisor.
 - `resource-summary.json` preserves the Gurobi log declarations and gap milestones alongside the existing time and memory telemetry. Use the native log and callback events as context for OS activity. The thread count is activity over a sampling interval, with worker and descendant threads included. Solver-specific thread attribution requires additional evidence.
 - Review the pilot's coverage, sampling gaps and observer cost before choosing the interval for later runs. Original reused archives retain their own telemetry coverage and never inherit the pilot's measurements.
+
+### Reading the completed resource tables
+
+The [phase table](evidence/mvp3_s6_20261211/phase-resources.csv) reports elapsed
+time, sampled process-tree RSS, CPU coverage and active thread IDs where
+observed. `worker_phase_and_samples` identifies the ten instrumented cases.
+`archived_phase_timing` identifies the older phase clocks for RP and WS-05.
+Empty cells mark unavailable measurements. Read the named phases individually
+and use `job_wall_s` or `step_wall_s` for end-to-end elapsed time.
+
+The [run table](evidence/mvp3_s6_20261211/instrumented-runs.csv) distinguishes
+Slurm CPUs, worker CPU affinity, the Gurobi header, barrier and terminal
+thread declarations, and observed CPU activity. CPU equivalents divide
+CPU seconds by elapsed seconds in complete windows. A thread ID is active
+if it accrued CPU during the window. Thread IDs can take turns on the same
+CPU within a window. Solver peak memory, Slurm step MaxRSS and sampled
+phase RSS cover different sources. The EEV step MaxRSS is 21.15 GiB,
+the solver peak is 15.41 GiB, and sampled validation RSS peaks at 21.13 GiB.
+
+The [gap table](evidence/mvp3_s6_20261211/gap-milestones.csv) retains the first
+observations at 10%, 5%, 1% and 0.01% relative gap. The `native_callback` rows
+use the solver callback clock. The `rounded_log` rows preserve the time
+resolution of the two historical logs. GRBLogTools 4.0.1 parsed the
+preserved native logs offline for root and node progress and summary
+fields. The measured per-thread CPU activity comes from the OS counters
+in `threads.jsonl` and their alignment with the worker phase boundaries.

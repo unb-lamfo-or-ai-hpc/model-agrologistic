@@ -437,6 +437,12 @@ AMD series documents the economic and computational trade-offs of larger
 candidate sets. The Intel h215 run provides a separately characterized
 reference. Section~\ref{mvp3-scale-results} and Appendix G give the
 validated outcomes and measurement conditions.
+
+At h215/P0/K4, the value-of-information analysis shows how planning
+across scenarios reduces dependence on emergency storage while meeting
+domestic demand in every trajectory. Section~\ref{mvp3-voi-results}
+reports the gain over the selected EV investment and the additional
+value of perfect information within the experimental objective.
 """,
     )
     main_tex = replace_once(

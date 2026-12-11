@@ -22,6 +22,11 @@ chronological equations, balances, policy comparisons and computational
 resources. Appendix F identifies the candidate inventory of eleven
 MVP3.0-derived files. The new Zenodo deposit is pending.
 
+The value-of-information extension reports the h215/P0/K4 VSS and EVPI
+intervals in the article and the component, resource and gap records in
+Appendix G. The optional analysis and tabular evidence are documented in
+the [VSS and EVPI workflow](../../docs/mvp3_vss_evpi_plan.md).
+
 Run `scripts/assemble_mvp3_editorial.py` to regenerate the article and the
 supplement from their frozen sources and reviewed additions. The Pages
 builder compiles the reviewed LaTeX project without an optimizer. The

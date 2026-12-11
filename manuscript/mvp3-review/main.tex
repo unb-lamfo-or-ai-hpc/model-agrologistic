@@ -1290,6 +1290,44 @@ An unavailable larger deterministic instance requires its own input and
 construction qualification. The comparison retains unsuccessful and
 censored attempts with their original outcomes.
 
+\subsection{Value of stochastic planning and perfect information}
+\label{mvp3-voi-methods}
+
+The value-of-information experiment uses the h215 warehouse network,
+P0, $K=4$ and nine equiprobable chronological trajectories. Every
+comparator minimizes the same economic costs and four P0 penalties.
+The recourse problem (RP) chooses one investment plan before the
+trajectory is known and allows operations to adapt by scenario.
+The expected-value model (EV) averages primitive scenario inputs
+and recomputes the derived bounds. Its selected investment is fixed
+in EEV, which evaluates it over the original nine trajectories.
+In each wait-and-see problem (WS), both investment and operations
+can use the full trajectory. Investment is charged once in RP and
+EEV and is included in each scenario objective for the weighted
+WS aggregate \citep{birge2011}.
+
+With \(Z_{\mathrm{WS}}=\sum_s p_s Z_{\mathrm{WS},s}\), the value of
+the stochastic solution is \(Z_{\mathrm{EEV}}-Z_{\mathrm{RP}}\)
+(VSS), and the expected value of perfect information is
+\(Z_{\mathrm{RP}}-Z_{\mathrm{WS}}\) (EVPI). The bounds of each
+difference are the lower bound of its first term minus the upper
+bound of its second, and the upper bound of its first minus the
+lower bound of its second. The EV solve retains a positive certified
+gap, so the VSS interval is conditional on the selected and independently
+validated EV investment. The accepted h215 STO reference and the
+equivalent central DET scenario supply RP and WS-05. Ten additional
+solves supply EV, EEV and the other eight WS cases.
+
+The new runs record elapsed time and sampled process-tree RSS at
+application phases, including construction, optimization, extraction,
+independent validation and writing. Native callbacks record the first
+observations at the four gap thresholds. The resource analysis combines
+solver log declarations parsed offline using GRBLogTools with cumulative
+OS thread CPU counters sampled about once per second. CPU equivalents
+divide CPU seconds by the wall time covered by complete windows.
+Appendix G defines the telemetry sources and identifies the historical
+coverage retained for RP and WS-05.
+
 \section{Results}\label{results}
 
 The results follow the evidence used to assess the research question.
@@ -1428,6 +1466,36 @@ these returns. The sampled Slurm peak covers the entire step and the
 Gurobi memory attribute covers solver allocations. The archived
 measurements therefore leave phase-specific memory peaks unobserved.
 
+\subsection{Value of information at h215/P0/K4}
+\label{mvp3-voi-results}
+
+The weighted WS objective lies between BRL 385.382648 and 385.404486
+billion, the RP objective between BRL 388.732459 and 388.746932 billion,
+and the EEV objective is BRL 450.769118 billion at the reported precision.
+The resulting VSS is BRL 62.022--62.037 billion for the selected EV
+investment, and EVPI is BRL 3.328--3.364 billion. Both intervals refer
+to the penalized planning objective. Appendix G lists the component
+bounds and the provenance of each comparator.
+
+Both RP and EEV serve all domestic demand in all nine trajectories.
+EEV uses an expected 1.463 million tonne-periods of static emergency
+capacity, with positive use in four trajectories. Low supply and
+high demand account for 66.35\% of the expected exceedance. RP reduces
+this quantity to zero within tolerance. Across the accepted incumbents,
+moving from EEV to RP adds BRL 3.823 billion in economic cost and removes
+BRL 65.845 billion in the static capacity penalty. Emergency reception
+and shipping are zero in the two incumbents.
+
+For EEV, construction, optimization and independent validation took
+262.24, 526.94 and 130.63 seconds on the application clock. The sampled
+process-tree RSS peaks in those phases were 13.35, 20.59 and 21.13 GiB.
+The native optimization reached a gap of 0.01\% at 524.02 seconds and
+averaged 15.06 CPU equivalents over 99.26\% of its application optimization
+phase covered by complete sampling windows. The Gurobi log reported
+32 threads in the header and at termination and 30 in barrier. Appendix G
+reports the corresponding phase, memory, thread and time-to-gap records
+for the other cases, with the original coverage of RP and WS-05.
+
 \subsection{Chronological STO scale assessment at h300, h400 and h500}
 \label{mvp3-scale-results}
 
@@ -1508,9 +1576,18 @@ The direction of the economic cost change is clear for the observed
 investment and operating response to the scalar objective. A lower gap in
 $Z$ gives a tighter certificate for that objective. The three-coordinate
 comparison instead describes feasible plans and their trade-offs.
-Differences between modes describe distinct planning formulations. An
-estimate of stochastic value would require evaluating the corresponding
-first-stage policy under a common scenario distribution.
+Differences between the ordinary DET and STO results describe distinct
+planning formulations. The additional h215/P0/K4 experiment evaluates
+the EV and RP investments under a common scenario distribution. Its
+VSS interval measures the value of accounting for uncertainty when
+choosing the investment. For this case the main physical benefit is
+reduced dependence on emergency storage with domestic service already
+complete. The money-valued gain depends on the experimental penalty.
+EVPI measures the further improvement available if the full trajectory
+were known before investing. Its interpretation is conditional on the
+nine trajectories, the fixed network and budget, and the P0 objective.
+Estimating the value of a forecast would also require its information
+quality, timing and effect on the investment decision.
 
 The chronological scale cases extend the neutral STO assessment to a
 larger set of investment opportunities. Each observed incumbent reduces
@@ -1553,6 +1630,12 @@ AMD series documents the economic and computational trade-offs of larger
 candidate sets. The Intel h215 run provides a separately characterized
 reference. Section~\ref{mvp3-scale-results} and Appendix G give the
 validated outcomes and measurement conditions.
+
+At h215/P0/K4, the value-of-information analysis shows how planning
+across scenarios reduces dependence on emergency storage while meeting
+domestic demand in every trajectory. Section~\ref{mvp3-voi-results}
+reports the gain over the selected EV investment and the additional
+value of perfect information within the experimental objective.
 
 \subsection{Future work}\label{future-work}
 
