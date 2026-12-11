@@ -74,8 +74,8 @@ At fixed $K=4$, the three larger stochastic cases serve all domestic demand
 in every scenario and install capacity at 138, 206 and 251 candidate sites,
 respectively. From 300 to 500 sites, observed economic cost falls by
 BRL 10.19 billion, predominantly through lower transport costs.
-At h215/P0/K4, VSS spans BRL 62.022--62.037 billion and EVPI spans
-BRL 3.328--3.364 billion in the penalized objective.
+At h215/P0/K4, the penalized-objective intervals for VSS and EVPI
+are BRL 62.022--62.037 and 3.328--3.364 billion, respectively.
 Resource measurements describe the tested computing configurations.
 These results connect attainable solution quality to agricultural decisions
 under the represented network, scenarios and costs.
@@ -110,7 +110,8 @@ admissible policy menus.""",
         b"h400 and h500, with admissible policy comparisons at h215 & C2",
     )
     article = replace_once(
-        article, b"The study comprises the reference experiments reported in PR157 and a chronological policy extension.",
+        article, b"The study comprises the reference experiments reported in PR157 "
+        b"and a chronological policy extension.",
         b"The study comprises the historical reference experiments reported in PR157 "
         b"and the chronological MVP3.0 experiments for warehouse-only soybean and maize networks.",
     )
@@ -184,7 +185,11 @@ the model to a specific planning decision.""",
         rb"""The versioned chronological MVP3.0 inventory identifies eleven derived
 files supporting the balances, policy comparisons, certified reuses,
 scale assessment and resource measurements. The
-\href{https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/2f2b269376a0044fb2299797416dc42044cde799/data/manifests/mvp3_zenodo_candidate_20261207.json}{MVP3.0 inventory}
+"""
+        rb"\href{https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/"
+        rb"2f2b269376a0044fb2299797416dc42044cde799/data/manifests/"
+        rb"mvp3_zenodo_candidate_20261207.json}{MVP3.0 inventory}"
+        rb"""
 records the source, checksum and access conditions. Its Zenodo deposit
 is pending. The S6 extension provides a separate
 \href{https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/pull/180}{versioned analysis record}
@@ -215,7 +220,11 @@ Appendix~\hyperref[appendix-mvp3]{G} gives the chronological equations.""",
 The candidate inventory for a separate MVP3.0 Zenodo deposit comprises
 eleven derived files for the h215 balances, policy comparisons, certified
 reuse, scale campaign and resource telemetry. The
-\href{https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/2f2b269376a0044fb2299797416dc42044cde799/data/manifests/mvp3_zenodo_candidate_20261207.json}{versioned MVP3.0 inventory}
+"""
+        rb"\href{https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/"
+        rb"2f2b269376a0044fb2299797416dc42044cde799/data/manifests/"
+        rb"mvp3_zenodo_candidate_20261207.json}{versioned MVP3.0 inventory}"
+        rb"""
 records their source, scope, checksum and access status. The deposit is
 pending. The v0.2.0 DOI in F1 identifies the historical inputs. The
 value-of-information study tables accompany the S6 workflow in PR180.""",
