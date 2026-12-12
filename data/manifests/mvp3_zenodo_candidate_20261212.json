@@ -1,8 +1,8 @@
 {
-  "schema": "agrologistic-mvp3-zenodo-candidate-v2",
+  "schema": "agrologistic-mvp3-zenodo-candidate-v3",
   "date": "2026-12-12",
   "repository": "https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic",
-  "scope": "Chronological MVP3.0 derived results only",
+  "scope": "Chronological MVP3.0 source workbooks, case controls and derived results only",
   "planned_record_type": "dataset",
   "deposit_authorized": false,
   "dataset_license": null,
@@ -22,7 +22,7 @@
   },
   "not_packaged": [
     "MVP2 experiment outputs and copies of the historical input dataset",
-    "Source workbooks, registries, routing matrices and arc-level flows",
+    "Other source workbooks and registries, routing matrices and arc-level flows",
     "Warehouse-level decisions, original vectors and full logs",
     "Solver licenses, credentials, manuscript PDFs, presentation and source code"
   ],
@@ -202,6 +202,46 @@
       "sha256": "2802dfb1829eacfe9560f9bc46a9c9c2c6dd3616070251acdb83b9a6c362d14e",
       "description": "VSS and EVPI intervals, cost and penalty decomposition, and source digests.",
       "redistribution_review": "pending_source_terms_and_author_approval"
+    },
+    {
+      "file": "mvp3_case_controls.csv",
+      "group": "mvp3_case_controls",
+      "origin": "data/mvp3_zenodo/mvp3_case_controls.csv",
+      "git_blob": "f9fa41c9373ad831c34097e592de4c4638e30a8e",
+      "bytes": 3892,
+      "sha256": "340800b619d8e7c96d9b0b441987b0ae2912ed2ba698d057fafa6928c7a00350",
+      "description": "Case-level alpha, beta and K for 40 observed, reused or censored records.",
+      "derived_from_package_members": [
+        "A5_coordinates_intervals.csv",
+        "P5_P8_reuse_certificates.json",
+        "h215_run_resources.csv",
+        "mvp3_sto_scale_synthesis_20261207.json",
+        "s6-component-bounds.csv"
+      ],
+      "redistribution_review": "pending_source_terms_and_author_approval"
+    },
+    {
+      "file": "agrologistic_effective_baseline_v2.xlsx",
+      "group": "mvp3_original_inputs",
+      "origin": "Author-supplied frozen MVP3.0 workbook",
+      "qualification_record": "docs/evidence/workbook_v2_qualification_20261124.json",
+      "bytes": 4104165,
+      "sha256": "92698e05b869d67292cf7b080f56b43f7ccc93a27470b2eee559eadbeebd4a3d",
+      "sheet_count": 20,
+      "saved_error_cells": 0,
+      "redistribution_review": "pending_source_terms_and_author_approval"
+    },
+    {
+      "file": "agrologistic_warehouse_registry_v2.xlsx",
+      "group": "mvp3_original_inputs",
+      "origin": "Author-supplied frozen MVP3.0 workbook",
+      "qualification_record": "docs/evidence/workbook_v2_qualification_20261124.json",
+      "bytes": 2634214,
+      "sha256": "68b9933cc171541b151b7ea60c5d0501d5cecc01675819777af1ffefc11cbe7b",
+      "sheet_count": 3,
+      "saved_error_cells": 0,
+      "redistribution_review": "pending_source_terms_and_author_approval"
     }
-  ]
+  ],
+  "original_inputs_scope": "Two complete, byte-identical v2 workbooks. The observed controls are recorded separately."
 }
