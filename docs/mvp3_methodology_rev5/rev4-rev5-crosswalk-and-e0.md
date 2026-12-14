@@ -4,6 +4,8 @@
 
 The editable source is [Rev5 in Quarto](Agrologistic_MVP3_Methodological_Plan_EN_Rev5_20261214.qmd). Render it from its directory with `quarto render Agrologistic_MVP3_Methodological_Plan_EN_Rev5_20261214.qmd`. The source uses Quarto's Typst PDF output and requires neither Gurobi nor the experimental inputs.
 
+The [review PDF](Agrologistic_MVP3_Methodological_Plan_EN_Rev5_20261214.pdf) has eight pages and SHA-256 `088d8f7b0eff5aa3c939f9f8da67d8d4d6fea489c51ffa74c48975ad820b26db`. The documentary build check inspected all rendered pages, including the objective and policy equations and the resource tables.
+
 The baseline is the 36-page EN Rev4 approved as an experimental design, with PDF SHA-256 `63a467115b1b8cfd8f91097c01966fa25b60a14e3ed2b7d4552499c513b4c7e5`. Rev5 follows its progression from research question through methods, experiments, data, analysis and governable extension. Its compact evidence summaries supersede prospective settings. Rev4 remains available as its original source and PDF. [Rev4 artifact receipt](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/e4d5c56b28d033ff78bc084a169f3e9cf325a5ba/docs/mvp3_methodology_20261123/artifacts-rev4.json)
 
 | Rev4 section or appendix | Rev5 location | Change and retained decision | Evidence |
