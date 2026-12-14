@@ -88,7 +88,10 @@ e os balanços mensais alimentam a comparação.
 
 Os 30 objetivos nativos reconciliaram com suas parcelas. O maior resíduo
 absoluto foi BRL 0,1328125, em STO/P4/K4. A tolerância do validador usada nas comparações
-é `1e-5 + 1e-8 × max(|Z|, |soma reconstruída|)` BRL. O recibo registra os resíduos em precisão integral da reconstrução. A subtração entre valores grandes de magnitude próxima pode arredondar alguns resíduos pequenos no Excel. O relatório indica
+é `1e-5 + 1e-8 × max(|Z|, |soma reconstruída|)` BRL. O recibo registra os
+resíduos em precisão integral da reconstrução. A subtração entre valores
+de magnitude próxima pode arredondar alguns resíduos pequenos no Excel.
+O relatório indica
 quando a soma vem do validador independente, e quando a conferência
 combina cabeçalho nativo, soma e certificação já arquivada. O OOM de
 STO/K2 (2305552), a recuperação aceita (2306130) e sua réplica (2315696)
@@ -126,6 +129,10 @@ Os controles P5–P8 apontam aos vetores reutilizados e os registros
 históricos sem medição preservam campos em branco. O [recibo de
 verificação](evidence/mvp3_outputs_verification_20261214.json)
 identifica o workbook e seu ZIP tabular.
+
+Os totais buscam investimento e transporte pela chave caso e job. A
+verificação por reordenação das abas de origem preservou os 30 objetivos e
+os limites de VSS e EVPI.
 
 A reprodução offline usa os scripts em `scripts/mvp3_outputs/`, na ordem abaixo.
 

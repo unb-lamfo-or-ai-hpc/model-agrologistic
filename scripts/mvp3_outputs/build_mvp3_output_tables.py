@@ -57,6 +57,14 @@ def bounded_counts(warehouse, size):
     must(len({r["warehouse"] for r in warehouse}) == len(warehouse) == size, "Warehouse keys")
 
 
+def case_amount(sheet, column, row, case_count):
+    last_row = case_count + 6
+    return (
+        f"=SUMIFS('{sheet}'!${column}$7:${column}${last_row},"
+        f"'{sheet}'!$B$7:$B${last_row},B{row},'{sheet}'!$C$7:$C${last_row},C{row})"
+    )
+
+
 def make_tables(args):
     evidence = args.repo / "docs/evidence"
     accounts = evidence / "mvp3_a1_a5_20261203"
@@ -176,8 +184,8 @@ def make_tables(args):
                 *identity,
                 row["solver_status"],
                 row["validation"],
-                {"formula": f"='Investment Costs'!J{ix}"},
-                {"formula": f"='Transportation Costs'!H{ix}"},
+                {"formula": case_amount("Investment Costs", "J", ix, len(a["economics"]))},
+                {"formula": case_amount("Transportation Costs", "H", ix, len(a["economics"]))},
                 amount["storage"],
                 {"formula": f"=SUM(F{ix}:H{ix})"},
                 *(amount[k] for k in PENALTIES),
@@ -673,8 +681,8 @@ def make_tables(args):
                 None,
                 None,
                 None,
-                {"formula": "=SUMPRODUCT(E10:E18,I10:I18)"},
-                {"formula": "=SUMPRODUCT(E10:E18,J10:J18)"},
+                {"formula": "=SUMPRODUCT(E7:E18,I7:I18)"},
+                {"formula": "=SUMPRODUCT(E7:E18,J7:J18)"},
                 "Nine weighted WS cases",
             ],
             [
@@ -685,8 +693,8 @@ def make_tables(args):
                 None,
                 None,
                 None,
-                {"formula": "=I9-J7"},
-                {"formula": "=J9-I7"},
+                {"formula": '=SUMIF(B7:B18,"eev",I7:I18)-SUMIF(B7:B18,"rp",J7:J18)'},
+                {"formula": '=SUMIF(B7:B18,"eev",J7:J18)-SUMIF(B7:B18,"rp",I7:I18)'},
                 "EEV minus RP for the selected EV plan",
             ],
             [
@@ -697,8 +705,8 @@ def make_tables(args):
                 None,
                 None,
                 None,
-                {"formula": "=I7-J19"},
-                {"formula": "=J7-I19"},
+                {"formula": '=SUMIF(B7:B18,"rp",I7:I18)-J19'},
+                {"formula": '=SUMIF(B7:B18,"rp",J7:J18)-I19'},
                 "RP minus expected WS",
             ],
         ]

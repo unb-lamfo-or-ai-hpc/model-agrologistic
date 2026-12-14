@@ -1,7 +1,7 @@
 {
   "date": "2026-12-14",
-  "workbook_sha256": "1555553bdf22cf15ec62e90bebddb405317b092fa14e65b52a78c1ec29cc8051",
-  "csv_archive_sha256": "4966a2a1e2ba97118def62c68e2dc533c555cb4a0845cf00f7e1bea6da814a03",
+  "workbook_sha256": "c680f9ad42bb73de8c42a7d5ee0e0bbaf62127dba319b89ae686580a7e5b90a6",
+  "csv_archive_sha256": "280440a5ac42822faea4fd2db2d2cb36051ce42ca3606581362fff2fcddb3103",
   "sheet_count": 24,
   "verified_formulas": 246,
   "rows_by_sheet": {

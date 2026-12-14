@@ -90,7 +90,7 @@ for (const [name, spec] of Object.entries(data)) {
   for (const [i, j, f] of formulaPositions) {
     const cell = sheet.getCell(i + 6, j + 1);
     cell.formulas = [[f]];
-    if (f.startsWith("='")) cell.format.font = { name: font, size: 10, color: blue };
+    if (f.startsWith("=SUMIFS(")) cell.format.font = { name: font, size: 10, color: blue };
   }
   headings.forEach((heading, j) => {
     const dataRange = sheet.getRangeByIndexes(6, j + 1, rowCount, 1);
@@ -102,11 +102,17 @@ for (const [name, spec] of Object.entries(data)) {
     }
   });
   if (!["README", "Data Dictionary"].includes(name)) {
-    const block = sheet.getRangeByIndexes(5, 1, rowCount + 1, cols);
+    const summaryRows = name === "Stochastic Analysis" ? 3 : 0;
+    const block = sheet.getRangeByIndexes(5, 1, rowCount + 1 - summaryRows, cols);
     const table = sheet.tables.add(block, true, `MVP3${name.replace(/[^A-Za-z]/g, "")}`);
     table.style = "TableStyleLight9";
     table.showFilterButton = true;
     sheet.freezePanes.freezeRows(6);
+    if (summaryRows) {
+      const summary = sheet.getRangeByIndexes(6 + rowCount - summaryRows, 1, summaryRows, cols);
+      summary.format.fill = "#E6F0F5";
+      summary.format.font = { name: font, size: 10, bold: true, color: navy };
+    }
   } else {
     sheet.getRangeByIndexes(6, 1, rowCount, cols).format.rowHeight = name === "README" ? 21 : 27;
     sheet.getRangeByIndexes(6, 2, rowCount, 1).format.wrapText = true;
