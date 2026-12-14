@@ -1,0 +1,230 @@
+{
+  "date": "2026-12-14",
+  "workbook_sha256": "1555553bdf22cf15ec62e90bebddb405317b092fa14e65b52a78c1ec29cc8051",
+  "csv_archive_sha256": "4966a2a1e2ba97118def62c68e2dc533c555cb4a0845cf00f7e1bea6da814a03",
+  "sheet_count": 24,
+  "verified_formulas": 246,
+  "rows_by_sheet": {
+    "README": 12,
+    "Data Dictionary": 22,
+    "Experiment Register": 44,
+    "Objective Function": 30,
+    "Transportation Costs": 30,
+    "Investment Costs": 30,
+    "Cost Components": 450,
+    "Hub Decisions": 4640,
+    "Static Capacity": 4640,
+    "Receiving Capacity": 4640,
+    "Shipping Capacity": 4640,
+    "Candidate Opening Audit": 4,
+    "Domestic Demand": 12840,
+    "Exports": 12840,
+    "Monthly Stocks": 12840,
+    "Mass Balance": 12840,
+    "Horizon Service": 214,
+    "Penalties": 1756,
+    "Efficiency Coordinates": 16,
+    "Stochastic Analysis": 15,
+    "Stochastic Cost Contrast": 2,
+    "Computational Performance": 31,
+    "Phase Telemetry": 304,
+    "Gap Milestones": 132
+  },
+  "objective_cases": 30,
+  "max_absolute_objective_residual_BRL": 0.1328125,
+  "objective_residuals_BRL": [
+    {
+      "case": "det/P0/K1",
+      "job": "2305143",
+      "residual": -0.015625,
+      "tolerance": 109543.43103787371
+    },
+    {
+      "case": "det/P0/K2",
+      "job": "2305301",
+      "residual": 0.001953125,
+      "tolerance": 36511.65680728515
+    },
+    {
+      "case": "det/P0/K3",
+      "job": "2305326",
+      "residual": -0.002197265625,
+      "tolerance": 5888.682512774949
+    },
+    {
+      "case": "det/P0/K4",
+      "job": "2305484",
+      "residual": -0.00201416015625,
+      "tolerance": 3834.5265289835243
+    },
+    {
+      "case": "sto/P0/K1",
+      "job": "2305292",
+      "residual": 0.0,
+      "tolerance": 116498.79175315786
+    },
+    {
+      "case": "sto/P0/K2",
+      "job": "2306130",
+      "residual": -0.00146484375,
+      "tolerance": 36903.6644395498
+    },
+    {
+      "case": "sto/P0/K3",
+      "job": "2306597",
+      "residual": 0.011474609375,
+      "tolerance": 7028.312537124968
+    },
+    {
+      "case": "sto/P0/K4",
+      "job": "2307824",
+      "residual": 0.0111083984375,
+      "tolerance": 3887.469333287726
+    },
+    {
+      "case": "det/P3/K4",
+      "job": "2309699",
+      "residual": -0.00146484375,
+      "tolerance": 26411.88888551675
+    },
+    {
+      "case": "det/P4/K4",
+      "job": "2309700",
+      "residual": -0.046875,
+      "tolerance": 352204.09491908597
+    },
+    {
+      "case": "sto/P3/K4",
+      "job": "2309701",
+      "residual": 0.021484375,
+      "tolerance": 83005.40152255546
+    },
+    {
+      "case": "sto/P4/K4",
+      "job": "2309702",
+      "residual": -0.1328125,
+      "tolerance": 364209.8386047051
+    },
+    {
+      "case": "det/P1/K1",
+      "job": "2309971",
+      "residual": -0.001953125,
+      "tolerance": 111732.36225465048
+    },
+    {
+      "case": "sto/P1/K1",
+      "job": "2309972",
+      "residual": -0.00390625,
+      "tolerance": 118752.23836376907
+    },
+    {
+      "case": "det/P2/K1",
+      "job": "2309973",
+      "residual": -0.001953125,
+      "tolerance": 119896.86867330242
+    },
+    {
+      "case": "sto/P2/K1",
+      "job": "2309974",
+      "residual": -0.03125,
+      "tolerance": 126830.393840921
+    },
+    {
+      "case": "h300/sto/P0/K4",
+      "job": "2316808",
+      "residual": 0.01165771484375,
+      "tolerance": 3840.8616345050277
+    },
+    {
+      "case": "h400/sto/P0/K4",
+      "job": "2316809",
+      "residual": 0.0150146484375,
+      "tolerance": 3796.8452019110355
+    },
+    {
+      "case": "h500/sto/P0/K4",
+      "job": "2316810",
+      "residual": 0.00762939453125,
+      "tolerance": 3738.9460278366623
+    },
+    {
+      "case": "ev",
+      "job": "2327727",
+      "residual": -0.002685546875,
+      "tolerance": 3834.556065605314
+    },
+    {
+      "case": "eev",
+      "job": "2327765",
+      "residual": 0.0098876953125,
+      "tolerance": 4507.691193052758
+    },
+    {
+      "case": "ws-01",
+      "job": "2327789",
+      "residual": -0.00079345703125,
+      "tolerance": 3348.1595129052766
+    },
+    {
+      "case": "ws-02",
+      "job": "2327793",
+      "residual": -0.00018310546875,
+      "tolerance": 3421.4941962930266
+    },
+    {
+      "case": "ws-03",
+      "job": "2327794",
+      "residual": -0.00177001953125,
+      "tolerance": 3504.092758624053
+    },
+    {
+      "case": "ws-04",
+      "job": "2327797",
+      "residual": 0.00030517578125,
+      "tolerance": 3777.3202501031346
+    },
+    {
+      "case": "ws-06",
+      "job": "2327798",
+      "residual": -0.00213623046875,
+      "tolerance": 3898.174699676204
+    },
+    {
+      "case": "ws-07",
+      "job": "2327801",
+      "residual": 0.00018310546875,
+      "tolerance": 4254.1363903164465
+    },
+    {
+      "case": "ws-08",
+      "job": "2327802",
+      "residual": -0.00164794921875,
+      "tolerance": 4298.932313334418
+    },
+    {
+      "case": "ws-09",
+      "job": "2327832",
+      "residual": -0.00274658203125,
+      "tolerance": 4349.567205209022
+    },
+    {
+      "case": "sto/P0/K2",
+      "job": "2315696",
+      "residual": -0.001953125,
+      "tolerance": 36903.6644395498
+    }
+  ],
+  "numeric_bounds_BRL": {
+    "vss": [
+      62022185976.50437,
+      62036659482.79487
+    ],
+    "evpi": [
+      3327972539.747677,
+      3364284809.1912465
+    ]
+  },
+  "new_optimizer_calls": 0,
+  "normalized_input_manifest_sha256": "4889bfee9928c86d91319edbbfca46c6be847f45898cae40f62f9b17c3861354",
+  "evidence_a1_a5_manifest_sha256": "579133a56ac4a910fe0f78ee32269c0f24b87bff91e89b89307c11d90df9ec4a"
+}

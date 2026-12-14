@@ -2,6 +2,8 @@
 
 Este plano organiza as entregas da reunião de coautores e adota as três correções do autor. A ordem de execução é **auditoria matemática e econômica → planilha de outputs → figuras → fronteiras empíricas → consolidação editorial → decisão sobre novas instâncias**. A campanha já aceita de h215 a h500 e os comparadores da S6 fornecem a base de evidência. A auditoria pode corrigir a interpretação e a contabilização antes que uma conclusão seja incorporada ao artigo.
 
+**Atualização de 14/12/2026.** E01, E03 e E09 concluídos offline. E02 entregue para revisão dos coautores, com 30 objetivos reconciliados, 12.840 chaves mensais e limites VSS/EVPI conferidos. A prioridade seguinte é preparar as figuras E04/E05/E10 com a planilha revisada e os painéis E06. [Auditoria e planilha de outputs](mvp3_audit_outputs_20261214.md)
+
 A ata está em revisão pelos participantes. As responsabilidades e os marcos abaixo servem para coordenar o trabalho. Esta primeira entrega formaliza o plano. A versão do modelo, as planilhas de entrada originais, as soluções, os logs e a edição integral da PR #180 permanecem como referências identificáveis. Execuções científicas, alterações na formulação, merges, depósitos públicos e divulgação externa terão decisões próprias. SDD e Benders ficam registrados como possibilidades futuras, de acordo com a prioridade indicada pelo autor.
 
 ## Contrato matemático e leitura inicial
