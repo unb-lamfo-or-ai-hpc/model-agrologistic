@@ -1,0 +1,161 @@
+---
+title: "Agrologistic MVP3.0"
+subtitle: "Methodological Plan · Revision 5"
+date: "2026-12-14"
+lang: en
+format:
+  typst:
+    papersize: a4
+    fontsize: 11pt
+    toc: true
+    toc-depth: 2
+    number-sections: true
+---
+
+**Project 01 · Research R01 · Working revision for author review**
+
+## Introduction and research purpose
+
+The study examines soybean and maize storage in Brazil as a problem of locating and sizing facilities, allocating stocks and flows, and meeting domestic demand over time. It evaluates the quality of the plans that a native mixed-integer linear programming implementation can deliver as the warehouse network grows, together with the computing resources needed to obtain and validate those plans.
+
+> How do domestic-service requirements, export ceilings and investible-capacity limits shape economically interpretable grain-storage plans, and what computational resources does Gurobi 14 require to identify and validate their economic–service trade-offs as the network grows?
+
+The study has four objectives. It establishes traceable inputs and network construction; explains physical and economic outcomes for investment, logistics and service; compares validated plans over common policy menus; and measures solution quality and computing effort on the cases executed. The analytical output is intended for academic interpretation. Economic coefficients and artificial penalties would require calibration before use in an operational or public-policy decision.
+
+The first two hypotheses from Rev4 concern the role of investible capacity in meeting domestic demand and the allocation effects of domestic-service and export controls. The third concerns computational effort. The executed protocol characterises performance under automatic Gurobi settings. An algorithmic improvement claim would require matched comparative experiments. Section 7 sets out two new agricultural hypotheses and their conditions for testing.
+
+## Planning models and policy controls
+
+### Network and chronology
+
+The validated study uses topology W, with origins supplying warehouses, warehouse transfers and distribution from warehouses to domestic or export destinations. Direct origin-to-customer routes are outside this topology. Soybean and maize balances are chronological across 60 months from January 2021 through December 2025. DET uses one supply–demand trajectory. STO uses nine equiprobable joint trajectories. The first-stage investment decision is common to all STO scenarios. Flow, stock, service and emergency decisions are scenario-specific recourse. DET can be written as the singleton-scenario case with weight one.
+
+The v2 input lineage includes the warehouse registry and effective baseline workbooks, candidate ordering, selected directed road arcs, the effective input bundle and the chronology correction. The historical route selection and connectivity repair apply by the frozen data and network contracts. An absent distance remains an absent route unless supported by the approved reconstruction. A physical zero is a distinct data value. Preserve IDs, coordinates, route selection parameters, return provenance and hashes of both the frozen source and effective chronological case.
+
+### Investment, cost and physical feasibility
+
+Write $x$ for the common first-stage decisions and $z_s$ for recourse. Here $p_s=1/9$ in STO. The native objective minimises
+$$
+Z=C^{\mathrm{inv}}(x)+\sum_s p_s\left[C^{\mathrm{op}}_s(z_s)+
+90{,}000\sum_{p,d,t} u_{pdts}
++45{,}000\sum_{w,t}\bigl(q^{\mathrm{S}}_{wts}+q^{\mathrm{R}}_{wts}+q^{\mathrm{H}}_{wts}\bigr)\right].
+$$
+In this notation $p$ is commodity, $d$ is domestic destination, $w$ is warehouse and $t$ is month. The expression uses the corresponding price per physical unit for each term. Investment is counted once. Economic operating costs include transport and storage. Report economic cost, each penalty charge and the penalised objective separately.
+
+| Symbol | Role | Unit and coefficient |
+|---|---|---|
+| $u$ | Unmet domestic demand | t; BRL 90,000/t |
+| $q^{\mathrm{S}}$ | Excess static occupation | t in a month; BRL 45,000/t for that period |
+| $q^{\mathrm{R}}$ | Excess reception | t of inbound throughput; BRL 45,000/t |
+| $q^{\mathrm{H}}$ | Excess shipping | t of outbound throughput; BRL 45,000/t |
+
+For every warehouse, month and scenario, total stock is bounded by regular static capacity plus $q^{\mathrm{S}}$; inbound and outbound flows are bounded by their own regular capacities plus $q^{\mathrm{R}}$ and $q^{\mathrm{H}}$, respectively. Monthly stock carries forward after inflows and outflows. Exogenous supply is conserved, and terminal inventory is free. A positive terminal stock is neither disposal nor an imposed reserve requirement. Report sums of static exposure in tonne-periods. Flow, shortage and throughput are measured in tonnes.
+
+Existing warehouses enter with positive physical static capacity. A candidate requires an opening decision and positive installed static capacity for material stock, handling or capacity relief. Distinguish a binary opening from a physical installation. Guarded linear links use cumulative supply bounds, the reference installation ceiling and the frozen timing, cost and coupling assumptions. These links preserve the relevant optimum under the documented assumptions. Their applicability requires checking those assumptions when the candidate pool changes. Emergency quantities are planning diagnostics. A solution that uses them requires additional capacity or throughput in the corresponding period.
+
+### K, beta and alpha
+
+For a candidate, $0\leq k_w\leq K\bar k_w y_w$, where $k_w$ is installed static capacity, $\bar k_w$ is the reference investible maximum and $y_w$ is its binary opening. For existing facilities, $0\leq e_w\leq K\bar e_w$ bounds expansion, subject to the remaining installation logic. The multiplier enters these ceilings once. Initial capacities, unit costs and bulkification limits retain their original values. The 30-day and approved daily-coupling coefficients determine the reception and shipping effects of permanent investments.
+
+For commodity $p$ and scenario $s$, let $D_{ps}$ denote total exogenous domestic demand over the horizon, $U_{ps}$ summed shortage, $Q_{ps}$ total exogenous supply and $X_{ps}$ exports. The optional controls are
+$$
+D_{ps}-U_{ps}\geq\beta D_{ps},\qquad X_{ps}\leq\alpha Q_{ps}.
+$$
+Beta is a horizon floor by commodity and scenario. Monthly and local distributions require a separate account of deficits. Alpha limits exports against exogenous supply by commodity and scenario. A tighter export ceiling can retain grain and increase terminal stock and capacity pressure. Service can improve, stay unchanged or worsen within the model depending on those constraints and the allocation chosen.
+
+P0 applies neither control. P1/P2 apply beta of 90%/95%; P3/P4 apply alpha of 60%/50%; P5/P6 combine beta 90% with alpha 60%/50%, and P7/P8 combine beta 95% with alpha 60%/50%.
+
+## Experimental design and completed campaign
+
+Use an identifier containing population, mode, profile, K and attempt, tied to the effective inputs, source, scheduler receipt, solver status, incumbent, bound and validation. Native Gurobi 14 Python uses `Method=-1` and `Threads=0`. The reference native time limit is eight hours. Record job wall-clock separately, including preparation and extraction. Interpret native statuses with tolerances and the remaining MIP gap. Validator row checks use the frozen absolute and relative tolerances, including the rounding budget where relevant. The historical absolute and relative values are $10^{-5}$ and $10^{-8}$; the S1-M zero screen for each physical penalty total uses $10^{-5}/(1-10^{-8})$ in its unit. An accepted vector may be physically penalised. The P0 satisfactory screen requires a validated vector, full domestic service and all four physical penalty totals within the corresponding zero tolerances in every scenario.
+
+| Campaign | Accepted evidence | Interpretation |
+|---|---|---|
+| h215 P0 | Eight DET/STO vectors, K=1, 2, 3, 4 in each mode | K=4 was the first integer level observed to satisfy P0 in each mode. It is an experimental reference for the tested settings. |
+| h215 beta | Four vectors, DET/STO and 90%/95%, all at K=1 | K=1 is the smallest permitted integer and has validated service witnesses with emergency capacity enabled. |
+| h215 alpha | Four vectors, DET/STO and 60%/50%, all at K=4 | Assess stock retention, service and the three capacity exposures separately. |
+| h215 combined policies | Eight P5–P8 certificates | They reuse validated vectors, including their source K and bound provenance. The h215 core cohort has 16 original vectors. |
+| Larger networks | STO/P0/K4 only, h300, h400 and h500 | All three cases met the P0 physical screen. These runs fix K, so the least satisfactory K at these sizes remains an open question. |
+
+Keep the h215 STO/K2 memory failure, its accepted recovery and the instrumented replication as separate attempts. The first AMD scale series failed in the batch wrapper before the Python step and is distinct from the accepted v2 series. For h300, h400 and h500, 138, 206 and 251 candidates had positive installed capacity. Counts of opening flags are separate. The h215 STO/P0/K4 reference was run on Intel with 384 GiB requested. The accepted AMD series requested 960 GiB and 32 CPUs per job. Report cross-platform resource comparisons descriptively.
+
+## Collection, reproducibility and computing resources
+
+1. Capture source commit, sealed effective-case and chronology hashes, model dimensions explicitly labelled as estimated or measured, solver settings, scenario weights and the inputs that can be redistributed.
+2. Preserve scheduler receipts and native logs, complete available solution vectors, bounds and status, and independent accounting for costs, balances, capacities and policy rows. Keep original evidence for failed, censored and reused cases.
+3. Record preparation, model construction, optimisation, extraction and validation separately. Keep any combined or unavailable timings identified. Record the threshold origin and time basis at each relative MIP-gap milestone. Retain cases that never reach a threshold as censored observations.
+4. Distinguish scheduler memory request, effective cgroup limit and peak, sampled process RSS, step MaxRSS and solver-reported memory. Specify the measurement scope and units. Record configured threads, Gurobi header, barrier and final declarations, CPU affinity and sampled equivalent CPUs or per-thread CPU time when available. GRBLogTools is applied offline to archived logs. Treat missing samples and logs with only rounded time markers as such.
+5. Keep the workbooks and route provenance immutable. Document restricted dependencies, allow hash-based verification and cross-reference the original experiments for derived products. Verify the publication status, data terms and DOI before describing a candidate deposit as available.
+
+## Analysis of agricultural and computational outcomes
+
+The A1–A5 evidence spans reconciled commodity/scenario accounts, monthly balances, physical capacity relief, warehouse investment and usage, and comparisons of validated alternatives. Report each of the four penalty quantities independently, with warehouse geography where the join is verified. Compare demand served by product, period and scenario; regular capacity installed and used; investment, transport and storage costs; export flow and terminal stock; and concentration of pressure across facilities or regions.
+
+The empirical comparison uses three coordinates: economic cost, service and monetised capacity exceedances (static, reception and shipping). Retain the underlying physical components and separate the charge for unmet demand. K, beta and alpha are controls. Screen admissibility in a common target menu before applying interval comparisons, keep DET and STO distinct, retain source K, and leave overlaps unresolved. The envelopes represent numerical reconstruction consistency, not statistical confidence intervals or bounds on the optimal economic cost component. The observed finite set supports statements about empirical nondominance within a stated menu.
+
+## Value of stochastic planning and perfect information
+
+For h215/STO/P0/K4, RP gives the common-investment recourse solution. EV selects an investment on the probability-weighted primitive inputs, with derived quantities rebuilt. EEV fixes that EV investment and re-evaluates it over the original nine trajectories. WS allows decisions with perfect foreknowledge of each scenario; its expected value is $\overline{WS}=\sum_s p_s WS_s$. Check the six first-stage decision components and their hash when carrying EV into EEV. Use the same cost scope, policy, probabilities and chronology for all comparisons.
+
+In minimisation the comparable values satisfy $\overline{WS}\leq RP\leq EEV$ for a feasible selected EV investment. Calculate
+$$
+VSS=EEV-RP,\qquad EVPI=RP-\overline{WS}.
+$$
+With component bounds $[L,U]$, the conservative intervals are $[L_{EEV}-U_{RP},\,U_{EEV}-L_{RP}]$ and $[L_{RP}-U_{\overline{WS}},\,U_{RP}-L_{\overline{WS}}]$. Form WS bounds by probability-weighting the matched scenario bounds. A displayed coincidence of EEV bounds is evaluated at the reporting precision. The VSS interval is conditional on the selected EV plan and its achieved quality.
+
+Ten new solves cover EV, EEV and eight WS scenarios. RP and WS-05 reuse earlier evidence under verified equivalence. VSS is **BRL 62.022186–62.036659 billion** and EVPI is **BRL 3.327973–3.364285 billion** in the penalised objective. Both EEV and RP served domestic demand in every scenario. The selected EV plan used about **1.463 million tonne-periods** of expected emergency static capacity. The RP plan brought that exposure within the accepted tolerances, with BRL 3.823 billion higher economic cost and BRL 65.845 billion lower static penalty on the compared incumbents. The result identifies a trade-off between planned investment and exposure to emergency storage under the specified trajectories. Monetary values depend on the artificial penalty schedule and the modelling assumptions.
+
+GRBLogTools processed twelve logs. Ten new cases have instrumented CPU observations; the two reused references retain their original coverage. The Gurobi header ceiling and final declaration were 32 threads in the 12 logs; barrier reported 30 for EEV and 29 for the others. The mean observed use in optimisation was 8.25–15.06 equivalent CPUs across instrumented cases, with peaks of 29.26–31.90. Thread IDs observed active over a window and mean equivalent CPUs answer different questions. These measures belong to the study configurations described here.
+
+## Conditional extension from h500 to h1000
+
+**H4.** Enlarging the candidate set may reduce the first observed satisfactory K for full domestic service without material penalty quantities.
+
+**H5.** Broader geographical coverage may reduce logistics cost and change where investment is physically installed.
+
+Population $h$ determines available sites in a validated network; $K$ changes the investible limits at each site. H4 and H5 are open. Compare different K at common $h$ to isolate the change in the investment ceiling. Compare different $h$ at common K to study geography and capacity distribution. Where a larger network changes connectivity, treat it as a joint network contrast or justify a controlled variant. A reduction in transport cost across the executed h300–h500 configurations is descriptive evidence for those networks. It does not isolate the effect of geography.
+
+| Stage | Proposed design and progression decision |
+|---|---|
+| E0 | Offline audit of eligibility, ordering and physical attributes; reconcile directed route sets, ties and reachability. Check site and arc nesting independently. If the network cannot be reconstructed with valid inputs, stop. |
+| E1 | Look for equivalent h500/STO/P0/K1 evidence. If absent and separately authorised, propose one K1 contrast against h500/K4 with the same inputs, chronology, policy, solver and hardware/resource conditions. |
+| E2 | Pilot h600/STO/P0/K1 only if E0 supports the inputs and E1 leaves a material agricultural question. Specify the information the new comparison can add before requesting execution. |
+| E3 | Consider h800/STO/P0/K1 only after reviewing the h600 vector or censoring, model-size and resource evidence, and expected agricultural information. |
+| E4 | h1000/STO/P0/K1 is optional, subject to the same review and available memory, time and licence. A further K contrast at any size requires a specific question, a frozen comparator and separate approval. |
+
+A validated K=1 witness meeting the physical screen closes the search for that population and design. An incumbent with positive penalty quantities leaves the existence of a penalty-free plan undecided. Timeout, OOM and absent incumbents are censored outcomes. Claiming physical impossibility requires a supported certificate or an explicitly approved feasibility experiment under the zero-penalty conditions. The proposal is finite and avoids a full factorial grid or automatic resource or K increases.
+
+### Resource estimates and checklist
+
+The accepted AMD runs measured native model size and phase resources separately from the pre-flight estimates. Their original column counts matched the pre-flight predictions. Use the observed matrix and phase records when recalibrating projections.
+
+| Accepted case | Native variables | Native rows | Native nonzeros | Optimisation (h) | cgroup peak (GiB) |
+|---|---:|---:|---:|---:|---:|
+| h300 | 25,269,544 | 1,140,122 | 95,296,086 | 0.70 | 72.51 |
+| h400 | 42,322,944 | 1,572,222 | 161,736,086 | 1.78 | 122.17 |
+| h500 | 63,696,344 | 2,004,322 | 245,456,086 | 3.40 | 189.17 |
+
+The mandate supplies the following exploratory inputs for decision-making, pending graph derivation and resource verification.
+
+| Proposed size | Variables | RSS (GiB) | Optimisation (h) |
+|---|---:|---:|---:|
+| h600 | ~89 million | 264–273 | 5.6–6.1 |
+| h800 | ~154 million | 454–492 | 11.6–14.8 |
+| h1000 | ~235 million | 690–780 | 19.7–29.6 |
+
+These ranges are planning hypotheses. They do not represent measured jobs or approved capacity. h800 and h1000 exceed the eight-hour native reference in the scenario model. Proceed only if an eight-hour observation would answer a defined question or a different limit is separately approved. Use the actual scheduler and cgroup envelope for the requested partition. The physical memory of the AMD node, the 960 GiB requested previously, and observed memory peaks describe different quantities.
+
+Before recommending a run, record the workbook and route hashes, ordered and eligible facility lists, capacity and cost schema, directed OD/DC/DD coverage and connectivity, site and arc set differences, frozen-formulation guards, estimated rows/columns/nonzeros, matched reference case, allocation and wall-clock envelope, and planned telemetry and acceptance checks. Record which evidence is unavailable. No input qualification for h600–h1000 is implied by this plan.
+
+## Stages and review decisions
+
+The completed chronology covers S1–S5 and the scientific evidence of S6. The S6 analysis is supported by the draft PR #180 and its recorded evidence, while the published edition is versioned separately. S7-M delivers this Rev5, the Rev4 crosswalk and a documentary eligibility/resource review. S7-A evaluates traceability from requirements through scientific evidence. S7-E inventories the source manuscript and supplement for a focused submission package. S8 is conditional. The first execution candidate, if needed after documentary review, is the matched h500/K1 contrast. New data preparation requiring source changes, new execution and publication have their own approval decisions.
+
+## Pinned references and evidence
+
+- [Approved methodological Rev4 sources and provenance, PR #166](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/pull/166).
+- [S1-M specification](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/e4d5c56b28d033ff78bc084a169f3e9cf325a5ba/docs/mvp3_s1m_specification_20261128.md) and [native integration, PR #167](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/pull/167).
+- [Chronological integration and policy evidence, PR #168](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/pull/168) and [A1–A5 evidence](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/tree/e4d5c56b28d033ff78bc084a169f3e9cf325a5ba/docs/evidence/mvp3_a1_a5_20261203).
+- [Scale synthesis](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/e4d5c56b28d033ff78bc084a169f3e9cf325a5ba/docs/evidence/mvp3_sto_scale_synthesis_20261207.json) and [scale and replication integration, PRs #170](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/pull/170) [and #171](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/pull/171).
+- [S6 component bounds, validation and telemetric evidence](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/tree/3c3d64c476df3728e14cd90e72ba1ff0ea7e3aa0/docs/evidence/mvp3_s6_20261211) and [PR #180](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/pull/180).
+- [MVP3.0 candidate data inventory, PR #181](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/pull/181).
