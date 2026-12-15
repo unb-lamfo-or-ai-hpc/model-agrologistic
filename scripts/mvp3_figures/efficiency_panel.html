@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observed efficiency of h215 plans</title>
+<style>
+  :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #122c3c; background: #f2f6f7; }
+  body { margin: 0; }
+  main { max-width: 1240px; margin: 0 auto; padding: clamp(16px, 4vw, 42px); }
+  h1 { font-size: clamp(1.55rem, 4vw, 2.2rem); letter-spacing: -.03em; margin: 0 0 6px; }
+  h2 { font-size: 1.05rem; margin: 20px 0 6px; }
+  p { margin: 0 0 13px; }
+  label { display: flex; flex-direction: column; font-size: .875rem; font-weight: 650; gap: 4px; }
+  select { color: inherit; border: 1px solid #7493a4; background: white; border-radius: 7px; padding: 8px; font: inherit; max-width: 100%; }
+  :focus-visible { outline: 2px solid #285e9b; outline-offset: 3px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 15px; margin: 18px 0 10px; }
+  .plots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr)); gap: 12px; }
+  .plot { background: white; border: 1px solid #dae6e9; border-radius: 9px; min-width: 0; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; background: white; font-size: .9rem; }
+  th, td { padding: 7px 11px; text-align: left; border-bottom: 1px solid #dbe4e8; vertical-align: top; }
+  th { background: #e5eef1; }
+  .value { text-align: right; font-variant-numeric: tabular-nums; }
+  .method { max-width: 94ch; color: #3f5f6e; font-size: .9rem; }
+  details { margin: 15px 0; }
+  summary { font-weight: 650; }
+  .selected { background: #d9f1eb; }
+</style>
+<script>@@PLOTLY@@</script>
+</head>
+<body>
+<main>
+  <h1>Observed efficiency of h215 plans</h1>
+  <p>Economic cost, domestic service and capacity penalties in the accepted chronological vectors.</p>
+  <div class="controls">
+    <label>Mode
+      <select id="mode"><option>DET</option><option>STO</option></select>
+    </label>
+    <label>Comparison
+      <select id="comparison"></select>
+    </label>
+    <label>Plan details
+      <select id="plan"></select>
+    </label>
+  </div>
+  <p id="scope" class="method" aria-live="polite"></p>
+  <div class="plots">
+    <div id="service" class="plot" aria-label="Domestic service and economic cost"></div>
+    <div id="penalty" class="plot" aria-label="Capacity penalties and economic cost"></div>
+  </div>
+  <h2>Plans in this comparison</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Source plan</th><th>Job</th><th class="value">Economic cost (BRL bn)</th>
+      <th class="value">Service (%)</th><th class="value">Capacity penalties (BRL bn)</th>
+      <th>Interval evidence</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <h2 id="selected-title">Physical quantities</h2>
+  <p id="quantities" class="method" aria-live="polite"></p>
+  <details>
+    <summary>Comparison method</summary>
+    <p class="method">In a common menu, target K4 relaxes installation and expansion ceilings. Each included vector satisfies the target alpha and beta constraints using its original decisions. P5 to P8 reuse certified vectors. The plot keeps the original K and job.</p>
+    <p class="method">A certified dominator must have a worst bound at least as favorable as the other plan’s best bound in all three coordinates, with a strict improvement in at least one. Those bounds describe reconstruction consistency. The panels contain only the observed vectors.</p>
+  </details>
+</main>
+<script>
+  "use strict";
+  const data = @@DATA@@;
+  const el = id => document.getElementById(id);
+  const comp = el("comparison"), mode = el("mode"), plan = el("plan");
+  const targets = {
+    P0: "Controls disabled", P1: "Beta 90%", P2: "Beta 95%",
+    P3: "Alpha 60%", P4: "Alpha 50%", P5: "Beta 90%, alpha 60%",
+    P6: "Beta 90%, alpha 50%", P7: "Beta 95%, alpha 60%", P8: "Beta 95%, alpha 50%",
+  };
+  const order = ["k", "beta", "alpha", ...Object.keys(targets)];
+  for (const k of order) {
+    comp.add(new Option(targets[k] ? `${data.labels[k]} · ${targets[k]}` : data.labels[k], k));
+  }
+  comp.value = "k";
+  const f = (v, n = 3) => v.toLocaleString("en", {minimumFractionDigits: n, maximumFractionDigits: n});
+  const quantity = v => v !== 0 && Math.abs(v) < .001 ? v.toExponential(3) : f(v);
+  const color = () => mode.value === "DET" ? "#285E9B" : "#007F79";
+  function active() { return data.menus[mode.value][comp.value]; }
+  function drawPlot(id, rows, chart, menu) {
+    const series = [false, true].map(certificate => {
+      const subset = rows.filter(r => Boolean(menu[r.case].length) === certificate);
+      return {
+        type: "scatter", mode: "markers", name: certificate ? "Certified dominated" : "No certified dominator",
+        x: subset.map(r => r.economic), y: subset.map(r => r[chart]),
+        customdata: subset.map(r => r.case), text: subset.map(r => r.label),
+        marker: {
+          size: subset.map(r => r.case === plan.value ? 15 : 10),
+          color: color(), symbol: certificate ? "circle-open" : "circle",
+          line: {width: 2, color: color()},
+        },
+        hovertemplate: "%{text}<br>Economic cost %{x:.6f} BRL bn<br>%{y:.6f}<extra></extra>",
+        error_x: {type: "data", symmetric: false, color: "#8198a5", thickness: 1,
+          array: subset.map(r => r.economic_high - r.economic),
+          arrayminus: subset.map(r => r.economic - r.economic_low)},
+        error_y: {type: "data", symmetric: false, color: "#8198a5", thickness: 1,
+          array: subset.map(r => r[chart + "_high"] - r[chart]),
+          arrayminus: subset.map(r => r[chart] - r[chart + "_low"])},
+      };
+    });
+    const title = chart === "service" ? "Aggregate domestic service (%)" : "Capacity penalties (BRL bn)";
+    const values = rows.map(r => r[chart]);
+    const delta = Math.max((Math.max(...values) - Math.min(...values)) * .12,
+      chart === "service" ? .03 : .001);
+    const node = el(id);
+    return Plotly.react(node, series, {
+      height: 330, margin: {l: 65, r: 18, t: 22, b: 86},
+      paper_bgcolor: "white", plot_bgcolor: "white",
+      legend: {orientation: "h", y: -.26, font: {size: 10}},
+      xaxis: {title: {text: "Economic cost (BRL bn)"}, gridcolor: "#e2eaee"},
+      yaxis: {title: {text: title}, gridcolor: "#e2eaee",
+        range: [Math.min(...values) - delta, Math.max(...values) + delta]},
+      font: {family: "system-ui, sans-serif", color: "#122c3c"},
+      uirevision: `${mode.value}/${comp.value}`,
+    }, {responsive: true, displayModeBar: false});
+  }
+  function render(reset) {
+    const menu = active(), rows = Object.keys(menu).map(k => data.coordinates[k]);
+    if (reset) {
+      plan.replaceChildren(...rows.map(r => new Option(r.label, r.case)));
+      plan.value = rows.find(r => r.label === "P0/K4")?.case || rows[0].case;
+    }
+    const row = data.coordinates[plan.value];
+    el("scope").textContent = targets[comp.value] ?
+      `Common target K4. ${targets[comp.value]}. Original K and job appear in the table.` :
+      `${data.labels[comp.value]}. Interval comparisons are confined to the displayed vectors.`;
+    el("rows").replaceChildren(...rows.map(r => {
+      const tr = document.createElement("tr");
+      if (r.case === row.case) tr.classList.add("selected");
+      const ds = menu[r.case];
+      [r.label, r.job, f(r.economic), f(r.service, 5), f(r.capacity),
+        ds.length ? "Dominated by " + ds.map(k => data.coordinates[k].label).join(", ") :
+          "No certified dominator"].forEach((value, i) => {
+        const cell = document.createElement(i === 0 ? "th" : "td");
+        if (i === 0) cell.scope = "row";
+        if (i >= 2 && i <= 4) cell.className = "value";
+        cell.textContent = value;
+        tr.appendChild(cell);
+      });
+      return tr;
+    }));
+    el("selected-title").textContent = `Physical quantities for ${row.label}`;
+    el("quantities").textContent = `Shortage ${quantity(row.physical.domestic)} t; static excess ${quantity(row.physical.static)} t-periods; receiving excess ${quantity(row.physical.reception)} t; shipping excess ${quantity(row.physical.shipping)} t. Minimum product-scenario service ${f(row.minimum_service, 5)}%.`;
+    Promise.all([drawPlot("service", rows, "service", menu), drawPlot("penalty", rows, "capacity", menu)])
+      .then(() => {
+        for (const id of ["service", "penalty"]) {
+          const node = el(id);
+          if (node.dataset.selectBound) continue;
+          node.on("plotly_click", event => {
+            const clicked = event.points[0]?.customdata;
+            if (clicked && clicked in active()) { plan.value = clicked; render(false); }
+          });
+          node.dataset.selectBound = "1";
+        }
+      });
+  }
+  mode.addEventListener("change", () => render(true));
+  comp.addEventListener("change", () => render(true));
+  plan.addEventListener("change", () => render(false));
+  render(true);
+</script>
+</body>
+</html>
