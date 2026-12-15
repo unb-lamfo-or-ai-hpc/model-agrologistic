@@ -1,0 +1,22 @@
+{
+  "registry_v2_sha256": "68b9933cc171541b151b7ea60c5d0501d5cecc01675819777af1ffefc11cbe7b",
+  "warehouse_evidence_sha256": "e19ff630e2654ef9576e66de446113850687285855c7f010ad65ff4e1abd83fe",
+  "ibge_boundary_file_sha256": "213a51af66a63736e8bb31e6160e2817514247be431e9eb0bc91c4a439abe449",
+  "reference_cases": {
+    "det/P0/K4": {
+      "sites": 215,
+      "installed_candidates": 65
+    },
+    "sto/P0/K4": {
+      "sites": 215,
+      "installed_candidates": 69
+    }
+  },
+  "memberships": [
+    215,
+    300,
+    400,
+    500
+  ],
+  "coverage_map_scope": "Set differences in registry site membership. No claim of nested road arcs or installed capacity h300-h500."
+}

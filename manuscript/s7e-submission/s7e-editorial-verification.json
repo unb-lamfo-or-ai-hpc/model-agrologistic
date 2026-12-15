@@ -1,0 +1,248 @@
+{
+  "pinned_pr180_base": "3c3d64c476df3728e14cd90e72ba1ff0ea7e3aa0",
+  "pdfs": {
+    "article": {
+      "file": "Agrologistic-MVP3-EN-Article-S7E-20261214.pdf",
+      "sha256": "98618b9ea54cdda1948266fdf9dab9385d4d921a9a3a79e4e96ba41f959a2572",
+      "pages": 29
+    },
+    "appendices": {
+      "file": "Agrologistic-MVP3-EN-Appendices-S7E-20261214.pdf",
+      "sha256": "c66b1c4cce2332ade0a7a93eb89d7c1247c13f3ba742d69fcd1fe981f16e5730",
+      "pages": 48
+    }
+  },
+  "frozen_appendix_a_sha256": "859dc52b64b6bcf471f7616182d8cadf2b693dbfd19ad4b9248637b5c231b3ed",
+  "frozen_appendix_a_first_page_in_new_supplement": 4,
+  "frozen_appendix_a_pages_with_matching_text_and_render": 19,
+  "frontmatter_title_authors_abstract_keywords_unchanged": true,
+  "untouched_research_question_and_central_objective": true,
+  "visual_roles_and_order": {
+    "article": [
+      {
+        "label": "tbl-objectives",
+        "environment": "longtable",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "tbl-closest-precedents",
+        "environment": "longtable",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "tbl-literature",
+        "environment": "longtable",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "tbl-computational-literature",
+        "environment": "longtable",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "tbl-sets",
+        "environment": "longtable",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "tbl-parameters",
+        "environment": "longtable",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "tbl-variables",
+        "environment": "longtable",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "tbl-mvp3-populations",
+        "environment": "table",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "fig-human-ai",
+        "environment": "figure",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "tab:mvp3-policy",
+        "environment": "table",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "fig:mvp3-grain",
+        "environment": "figure",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "fig:mvp3-menu",
+        "environment": "figure",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "fig:s7e-reference-investment",
+        "environment": "figure",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "tab:mvp3-scale-accepted",
+        "environment": "table",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "fig:s7e-coverage",
+        "environment": "figure",
+        "lead_caption_interpretation_in_pdf_order": true
+      }
+    ],
+    "supplement": [
+      {
+        "label": "Table B.1.",
+        "environment": "longtable",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "Figure B.1.",
+        "environment": "figure",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "Table B.2.",
+        "environment": "longtable",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "Table D.1.",
+        "environment": "longtable",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "tab:s7e-penalty-schedule",
+        "environment": "table",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "Table D.4.",
+        "environment": "longtable",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "Table D.6.",
+        "environment": "longtable",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "Table D.8.",
+        "environment": "longtable",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "fig:s7e-reference-investment",
+        "environment": "figure",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "fig:s7e-coverage",
+        "environment": "figure",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "fig:mvp3-inventory",
+        "environment": "figure",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "tab:mvp3-handling",
+        "environment": "table",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "fig:mvp3-admission",
+        "environment": "figure",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "tab:mvp3-phase-times",
+        "environment": "table",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "tab:mvp3-gap-times",
+        "environment": "table",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "tab:mvp3-resource-use",
+        "environment": "table",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "Application times and sampled process-tree RSS",
+        "environment": "table",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "Expected costs",
+        "environment": "table",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "Matrix and resource",
+        "environment": "table",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "First observed native seconds",
+        "environment": "table",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "AMD application phases",
+        "environment": "table",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "tab:g6-voi-components",
+        "environment": "table",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "tab:g7-voi-phases",
+        "environment": "table",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "tab:g7-voi-threads",
+        "environment": "table",
+        "lead_caption_interpretation_in_pdf_order": true
+      },
+      {
+        "label": "tab:g7-voi-gap",
+        "environment": "table",
+        "lead_caption_interpretation_in_pdf_order": true
+      }
+    ]
+  },
+  "map_provenance": {
+    "registry_v2_sha256": "68b9933cc171541b151b7ea60c5d0501d5cecc01675819777af1ffefc11cbe7b",
+    "warehouse_evidence_sha256": "e19ff630e2654ef9576e66de446113850687285855c7f010ad65ff4e1abd83fe",
+    "ibge_boundary_file_sha256": "213a51af66a63736e8bb31e6160e2817514247be431e9eb0bc91c4a439abe449",
+    "reference_cases": {
+      "det/P0/K4": {
+        "sites": 215,
+        "installed_candidates": 65
+      },
+      "sto/P0/K4": {
+        "sites": 215,
+        "installed_candidates": 69
+      }
+    },
+    "memberships": [
+      215,
+      300,
+      400,
+      500
+    ],
+    "coverage_map_scope": "Set differences in registry site membership. No claim of nested road arcs or installed capacity h300-h500."
+  }
+}
