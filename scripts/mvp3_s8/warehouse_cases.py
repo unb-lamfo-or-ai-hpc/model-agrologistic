@@ -27,6 +27,7 @@ FAMILIES = {
 }
 FROZEN_FAMILY = {"OW": "OD", "WD": "DC", "WW": "DD"}
 REFERENCE_DISTANCE_LAYER = "mvp3-v2-selected"
+ARCHIVED_DISTANCE_LAYER = "mvp3-v020-archived-h500"
 SCHEMA = """
 PRAGMA user_version=1;
 CREATE TABLE metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL);
@@ -309,15 +310,18 @@ def create_database(args):
 
 def insert_routes(args):
     """Ingest a separately measured road matrix without replacing frozen rows."""
-    check(args.layer != REFERENCE_DISTANCE_LAYER, "Choose a new source layer")
+    check(
+        args.layer not in {REFERENCE_DISTANCE_LAYER, ARCHIVED_DISTANCE_LAYER},
+        "Choose a new source layer",
+    )
     check(args.layer.strip() and args.engine_version.strip(), "Layer and engine version required")
     check(re.fullmatch(r"[0-9a-f]{64}", args.graph_sha256), "Require a road-graph SHA-256")
-    source = (
-        args.layer,
-        "OSRM Table driving / CSV sha256 " + hash_file(args.csv),
-        args.engine_version,
-        args.graph_sha256,
-    )
+    provenance = {
+        "method": "OSRM Table driving",
+        "first_csv_sha256": hash_file(args.csv),
+        "dataset_id": args.dataset_id,
+    }
+    source = (args.layer, json.dumps(provenance), args.engine_version, args.graph_sha256)
     with closing(sqlite3.connect(args.database.as_uri() + "?mode=rw", uri=True)) as db, db:
         db.execute("PRAGMA foreign_keys=ON")
         exists = db.execute("SELECT * FROM road_layer WHERE id=?", (args.layer,)).fetchone()
@@ -325,6 +329,12 @@ def insert_routes(args):
             check(
                 exists[2:] == source[2:], "Layer belongs to a different road graph or OSRM version"
             )
+            if args.dataset_id:
+                check(
+                    exists[1].startswith("{")
+                    and json.loads(exists[1]).get("dataset_id") == args.dataset_id,
+                    "Layer belongs to a different OSRM dataset",
+                )
         else:
             db.execute("INSERT INTO road_layer VALUES (?,?,?,?)", source)
         with args.csv.open(encoding="utf-8-sig", newline="") as stream:
@@ -375,6 +385,80 @@ def insert_routes(args):
         return coverage(db, args.layer)
 
 
+def export_incremental_matrix(args):
+    """Export the complete directed matrix once the historical and new pairs reconcile."""
+    with closing(sqlite3.connect(args.database.as_uri() + "?mode=ro", uri=True)) as db:
+        archived = db.execute(
+            "SELECT provenance,engine_version FROM road_layer WHERE id=?",
+            (ARCHIVED_DISTANCE_LAYER,),
+        ).fetchone()
+        measured = db.execute(
+            "SELECT provenance,engine_version,graph_sha256 FROM road_layer WHERE id=?",
+            (args.layer,),
+        ).fetchone()
+        check(
+            archived and measured and measured[0].startswith("{"),
+            "Expected the archived layer and a new provenance-bound OSRM layer",
+        )
+        check(
+            json.loads(measured[0]).get("dataset_id") == archived[0]
+            and measured[1] == archived[1]
+            and re.fullmatch(r"[0-9a-f]{64}", measured[2] or ""),
+            "Archive and extension require the same OSRM dataset and engine",
+        )
+        joins = """
+            FROM route_requirement r
+            LEFT JOIN road_distance a
+            ON a.layer=? AND (a.family,a.origin,a.destination)=(r.family,r.origin,r.destination)
+            LEFT JOIN road_distance n
+            ON n.layer=? AND (n.family,n.origin,n.destination)=(r.family,r.origin,r.destination)
+            WHERE r.first_h<=?
+        """
+        params = (ARCHIVED_DISTANCE_LAYER, args.layer, args.h)
+        counts = db.execute(
+            """SELECT r.family,count(*),count(a.distance_km),count(n.distance_km),
+                count(CASE WHEN a.distance_km IS NOT NULL AND n.distance_km IS NOT NULL THEN 1 END),
+                count(CASE WHEN a.distance_km IS NULL AND n.distance_km IS NULL THEN 1 END)
+            """
+            + joins
+            + " GROUP BY r.family ORDER BY r.family",
+            params,
+        ).fetchall()
+        report = {
+            family: dict(
+                required=required, historic=historic, new=new, overlap=overlap, missing=missing
+            )
+            for family, required, historic, new, overlap, missing in counts
+        }
+        check(
+            set(report) == set(FAMILIES)
+            and all(v["overlap"] == v["missing"] == 0 for v in report.values()),
+            f"Matrix unavailable for complete incremental export: {report}",
+        )
+        rows = db.execute(
+            """SELECT r.family,r.origin,r.destination,coalesce(a.distance_km,n.distance_km),
+                CASE WHEN a.distance_km IS NOT NULL THEN a.duration_s ELSE n.duration_s END,
+                coalesce(a.layer,n.layer)
+            """
+            + joins
+            + " ORDER BY r.family,r.origin,r.destination",
+            params,
+        )
+        with args.output.open("x", encoding="utf-8", newline="") as stream:
+            writer = csv.writer(stream)
+            writer.writerow(
+                ["family", "origin", "destination", "distance_km", "duration_s", "layer"]
+            )
+            writer.writerows(rows)
+        return {
+            "h": args.h,
+            "coverage": report,
+            "dataset_id": archived[0],
+            "graph_sha256": measured[2],
+            "csv_sha256": hash_file(args.output),
+        }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_subparsers(dest="command", required=True)
@@ -387,13 +471,21 @@ def main():
     route.add_argument("--layer", required=True)
     route.add_argument("--graph-sha256", required=True)
     route.add_argument("--engine-version", required=True)
+    route.add_argument("--dataset-id", help="Attach the immutable OSRM identity to this layer")
+    export = action.add_parser("export-incremental")
+    export.add_argument("database", type=lambda p: Path(p).resolve())
+    export.add_argument("output", type=Path)
+    export.add_argument("--h", required=True, type=int, choices=EXTENDED)
+    export.add_argument("--layer", required=True)
     args = parser.parse_args()
     if args.command == "build":
         summary = create_database(args)
         with args.receipt.open("x", encoding="utf-8") as stream:
             json.dump(summary, stream, indent=2)
-    else:
+    elif args.command == "import-osrm":
         print(json.dumps(insert_routes(args), indent=2))
+    else:
+        print(json.dumps(export_incremental_matrix(args), indent=2))
 
 
 if __name__ == "__main__":
