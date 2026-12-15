@@ -1,5 +1,11 @@
 # S8 · Dimensão da rede, recepção e localização de investimentos
 
+## Atualização da integração e da seleção cadastral
+
+As PRs #184 e #180 foram integradas em `develop` pelos commits `78f9d38` e `559990c`. A #183 foi redirecionada para `develop`. As PRs #181 e #179 mantêm suas revisões de depósito e documentação. A #185 tem o pacote manual do piloto h500/K1 verificado.
+
+O [protocolo S8-C](mvp3_s8_capacity_and_roads_20261215.md) estabelece quatro populações aninhadas, h600, h700, h800 e h900, pela maior capacidade estática cadastrada a partir de h500. Os percentuais da projeção estratificada abaixo correspondem à análise exploratória anterior. O piloto usa a identidade histórica de h500. A malha rodoviária das quatro extensões permanece em qualificação.
+
 ## Escopo e ordem de integração
 
 A S8 investiga o efeito da dimensão e da composição da rede em STO/P0/K1. A base comparável é a campanha cronológica já validada em h215 a h500, preservada pelos commits originais e consolidada nas PRs existentes. Os resultados novos da S8 entram nesta PR. As referências abaixo permitem reproduzir o estudo a partir de `develop` enquanto as revisões da base avançam.
