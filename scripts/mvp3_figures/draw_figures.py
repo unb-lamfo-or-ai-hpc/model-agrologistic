@@ -142,7 +142,10 @@ def series_lines(pdf, box, cols, lo, hi, colors, label, axis_labels, values=None
                 dot(pdf, fx(i), fy(v), color)
                 if values:
                     dy = 10 if j % 2 == 0 else -16
-                    txt(pdf, fx(i), fy(v) + dy, values.format(v), 8, color, True, "center")
+                    align = "left" if i == 0 else "right" if i == n - 1 else "center"
+                    if (i == 0 and col[1] > v) or (i == n - 1 and col[i - 1] > v):
+                        dy = -13
+                    txt(pdf, fx(i), fy(v) + dy, values.format(v), 8, color, True, align)
 
 
 def draw_money(pdf, data, number):
@@ -354,8 +357,8 @@ def draw_capacity(pdf, data, number):
             pdf,
             "Outputs workbook: Penalties, probability-weighted scenario horizon rows.",
             (
-                "K4 brings all four declared quantities to zero in both modes. The four "
-                "physical units remain separate."
+                "At K4 all four quantities meet the zero tolerance in both modes. Static "
+                "excess uses tonne-periods."
             ),
         )
     elif number == "F07":
@@ -414,7 +417,7 @@ def draw_capacity(pdf, data, number):
             txt(
                 pdf,
                 95 + (i + 0.5) * 657 / 5,
-                91,
+                79,
                 f"{group['Installed']} installed",
                 8,
                 TEAL,

@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-15",
+  "source_pr183_head": "067411616c993e4c14b2c27ad7c14d3074dc0598",
+  "figure_review": {
+    "date": "2026-12-15",
+    "workbook_sha256": "c680f9ad42bb73de8c42a7d5ee0e0bbaf62127dba319b89ae686580a7e5b90a6",
+    "registry_v2_sha256": "68b9933cc171541b151b7ea60c5d0501d5cecc01675819777af1ffefc11cbe7b",
+    "ibge_boundaries_sha256": "213a51af66a63736e8bb31e6160e2817514247be431e9eb0bc91c4a439abe449",
+    "policy_menus_sha256": "49a651ea58ce3be01372567f82660c4d1c3283bd12415c307ae8d49888cc376b",
+    "reuse_certificates_sha256": "5506bdd4ce1cb29e3eaa6f7314a85505298225d40c80323cbeb7f45745a300c6",
+    "figure_pages": 13,
+    "unique_efficiency_vectors": 16,
+    "common_k4_menus_reconciled": 18,
+    "controlled_comparisons": 6,
+    "certified_reuse_links": 8,
+    "mapped_memberships": 1415,
+    "new_optimizer_calls": 0,
+    "outputs": {
+      "agrologistic-mvp3-comparative-figures.pdf": "beb02455e172b649958ea517f6ee061f2dbdde232a781a9dad1f257bd9c0a804",
+      "agrologistic-mvp3-efficiency.html": "084c41ff14ebab60b0a132f0c6385fbad2f48ebb21c17353b73f2fb6903a0514",
+      "agrologistic-mvp3-figures-and-panels.zip": "7d49ada6a606031ad30d6407b4e7d8dec631496c10c14d977c3ca5ef967f5d62"
+    }
+  },
+  "panel_and_decision_tables_byte_identical": true,
+  "article_and_appendices": {
+    "main": {
+      "pages": 29,
+      "old_pages": 29,
+      "edited_pages_rendered": [
+        16,
+        20
+      ],
+      "sha256": "298c077f0acd07fb36d43ee7d701c15191e565be455db518e5548685df89b034"
+    },
+    "supplement": {
+      "pages": 49,
+      "old_pages": 48,
+      "edited_pages_rendered": [
+        40,
+        41
+      ],
+      "sha256": "d5c6bbebd7b4278dff8c2c5d11d11b92037bbb1d64704a66e3e19a9ae56edc43"
+    }
+  },
+  "appendix_a": {
+    "original_sha256": "859dc52b64b6bcf471f7616182d8cadf2b693dbfd19ad4b9248637b5c231b3ed",
+    "pages_pixel_and_text_identical": 19
+  },
+  "editorial_patch_sha256": "85793208888f9c98b733bffda39d48327c18c8ec43ac9b6e4d1dc4b40e2cf735",
+  "editable_sha256": "788a5bf4774ccc371fb6ac2d0c8f024ffc33c519c964dacb206f538d04657b74"
+}

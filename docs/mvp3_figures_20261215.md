@@ -5,6 +5,12 @@ O atlas em inglês e os painéis interativos derivam da planilha
 As tabelas preservam as chaves de caso e job. Os comparadores são os
 incumbentes aceitos com a cronologia de janeiro de 2021 a dezembro de 2025.
 
+A [revisão editorial](mvp3_editorial_20261215/mvp3_editorial_placement_20261215.md)
+registra a seleção para o artigo e os apêndices. O
+[novo recibo](evidence/mvp3_figure_editorial_receipt_20261215.json)
+identifica o atlas com os ajustes de legibilidade. O recibo anterior
+permanece como registro da primeira versão.
+
 ## Figuras comparativas
 
 | Figura | Leitura | Fonte na planilha |
