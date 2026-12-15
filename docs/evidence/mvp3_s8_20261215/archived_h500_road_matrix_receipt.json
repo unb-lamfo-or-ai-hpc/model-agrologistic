@@ -1,0 +1,62 @@
+{
+  "protocol": "S8C-h500-archived-matrix-v1",
+  "workbook_sha256": "888fbff42e4f80817d4d5f0101049495c86c6ed4cda75f00813779dadab41515",
+  "audit_sha256": "997d84446de2b6987cd4af0e07e11b2367efd479ad1a4ae3d50cac95e5c4f19a",
+  "archived_osrm_dataset": "pbf:brazil-260901@sha256:95c432ac3219338bbc7d4f5f7d20a5de709348ea928f656efd34609a51319fde;osrm:v6.0.0;oci:sha256:5116c66d814485be70bc7b239be890e4d36f62b1025a2f1c8139c20fa2697309;sif:sha256:1d6d8c47996ee31d1d2282433e13a94a1d48e9b218912fdf39741bf3b5b05249;profile:driving@sha256:9809a111a8fc8c465c2d6ef3208938a2a7c35fab0d3cda407ffa7ff187a96477;algorithm:MLD",
+  "full_workbook_rows_by_family": {
+    "OD": 18500,
+    "DC": 18500,
+    "DD": 249500,
+    "OC": 1369
+  },
+  "imported_rows_by_family": {
+    "OD": 18500,
+    "DC": 18500,
+    "DD": 249500
+  },
+  "coordinate_conflicts_by_role": {},
+  "coordinate_tolerance_degrees": 1e-10,
+  "selected_distinct_pairs": 60222,
+  "selected_pairs_matched": 60222,
+  "selected_pairs_conflicting": 0,
+  "max_selected_difference_km": 0.0,
+  "max_allowed_difference_km": 1e-09,
+  "extension_requirements_coverage": [
+    {
+      "h": 600,
+      "required": 403800,
+      "archived": 286500,
+      "absent_from_archive": 117300
+    },
+    {
+      "h": 700,
+      "required": 541100,
+      "archived": 286500,
+      "absent_from_archive": 254600
+    },
+    {
+      "h": 800,
+      "required": 698400,
+      "archived": 286500,
+      "absent_from_archive": 411900
+    },
+    {
+      "h": 900,
+      "required": 875700,
+      "archived": 286500,
+      "absent_from_archive": 589200
+    }
+  ],
+  "sqlite_integrity": "ok",
+  "osrm_requests": 0,
+  "output_database_sha256": "2edd019db1bb5eb4a903c9d2d72049ab6a56c903ae228fa91fd4c1a68b5d6b6e",
+  "workbook_v5_sha256": "d87b47f9f01938327d2635f0c7c4cea7ee6c3c7de2b4eca49eec7a82b6b01f1a",
+  "verification": {
+    "workbook_registry_and_ranking_unchanged": true,
+    "workbook_counts_reconciled": true,
+    "rejected_simulated_changed_live_anchor": true,
+    "four_incremental_populations_match_required_arc_counts": true,
+    "synthetic_h600_complete_export": true,
+    "synthetic_h700_partial_export_rejected": true
+  }
+}
