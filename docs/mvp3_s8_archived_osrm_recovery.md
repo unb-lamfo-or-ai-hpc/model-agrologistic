@@ -9,7 +9,9 @@ The archived full h500 workbook contains 286,500 directed W road distances and 1
 | h800 | 698,400 | 286,500 | 411,900 |
 | h900 | 875,700 | 286,500 | 589,200 |
 
-The frozen experiment still uses its original selected arcs. The recovered distances fill the historical block for preparing the S8 networks. New measurements need the same OSRM v6.0.0 driving profile, MLD preprocessing and Brazilian extract dated 2026-09-01. The release receipt pins the PBF, container and profile. Keep the SHA-256 of the graph manifest associated with the active endpoint. The previous coverage estimate counted the selected arcs. This recovery used archived measurements.
+The frozen experiment uses its original selected arcs. Replaying the 20% rule and the existing coverage repair from the recovered matrix reproduced all 115,400 product arcs exactly, with 7,400 OD, 8,000 DC and 100,000 DD. The replay preserved their direction and product labels. The recovered distances fill the historical block for preparing the S8 networks.
+
+New measurements need the same OSRM v6.0.0 driving profile, MLD preprocessing and Brazilian extract dated 2026-09-01. The release receipt pins the PBF, container and profile. Keep the SHA-256 of the graph manifest associated with the active endpoint. The previous coverage estimate counted the selected arcs. This recovery used archived measurements.
 
 ## Read-only NPAD inventory
 
