@@ -1,0 +1,58 @@
+[
+  {
+    "h": 215,
+    "candidates": 69,
+    "registry_sum_t": 7408444.0,
+    "extra_t": 0,
+    "status": "matched"
+  },
+  {
+    "h": 300,
+    "candidates": 154,
+    "registry_sum_t": 8522815.0,
+    "extra_t": 0,
+    "status": "matched"
+  },
+  {
+    "h": 400,
+    "candidates": 254,
+    "registry_sum_t": 9552150.0,
+    "extra_t": 0,
+    "status": "matched"
+  },
+  {
+    "h": 500,
+    "candidates": 354,
+    "registry_sum_t": 10992729.0,
+    "extra_t": 0,
+    "status": "matched"
+  },
+  {
+    "h": 600,
+    "candidates": 454,
+    "registry_sum_t": 12187465.0,
+    "extra_t": 1194736.0,
+    "status": "registry_sensitivity_only"
+  },
+  {
+    "h": 800,
+    "candidates": 654,
+    "registry_sum_t": 14316096.0,
+    "extra_t": 3323367.0,
+    "status": "registry_sensitivity_only"
+  },
+  {
+    "h": 900,
+    "candidates": 754,
+    "registry_sum_t": 15505130.0,
+    "extra_t": 4512401.0,
+    "status": "registry_sensitivity_only"
+  },
+  {
+    "h": 1000,
+    "candidates": 854,
+    "registry_sum_t": 16608340.0,
+    "extra_t": 5615611.0,
+    "status": "registry_sensitivity_only"
+  }
+]
