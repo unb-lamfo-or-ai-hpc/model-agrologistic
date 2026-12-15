@@ -1,5 +1,7 @@
 # Plano integral do Model Agrologistic MVP3.0 — 5 de dezembro de 2026
 
+> O [roteiro de encerramento de 14/12/2026](mvp3_closeout_coauthors_20261214.md) incorpora as decisões da reunião de coautores. Ele estabelece a ordem vigente das entregas, os critérios de aceite e o cronograma indicativo até a preparação da submissão. O texto abaixo registra o planejamento anterior.
+
 O MVP3 investiga como o tamanho da rede, a oportunidade de investimento
 e as políticas de serviço e exportação afetam as decisões de armazenagem
 e a qualidade que se consegue atingir dentro de um orçamento de computação.

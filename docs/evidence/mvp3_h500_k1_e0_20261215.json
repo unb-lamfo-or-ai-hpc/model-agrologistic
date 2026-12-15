@@ -1,0 +1,234 @@
+{
+  "population_and_weighted_graphs": {
+    "215": {
+      "warehouses": 215,
+      "existing": 146,
+      "candidates": 69,
+      "arcs": {
+        "OD": 3182,
+        "DC": 3440,
+        "DD": 18490,
+        "OC": 0
+      },
+      "weighted_graph_sha256": "13c785dcff349862210df8e7d6994c819b0f54d4a0d887f7b37d5cd5713b2750"
+    },
+    "300": {
+      "warehouses": 300,
+      "existing": 146,
+      "candidates": 154,
+      "arcs": {
+        "OD": 4440,
+        "DC": 4800,
+        "DD": 36000,
+        "OC": 0
+      },
+      "weighted_graph_sha256": "ee7344f50e6c995e89b97395d6dcc87a3995e2ac94d33c372ae3b590631cf052",
+      "same_existing_sites": true,
+      "previous_candidates_nested": true,
+      "graph_change_from_previous_population": {
+        "od": {
+          "added": 1418,
+          "removed": 160,
+          "common_weight_changed": 0
+        },
+        "dc": {
+          "added": 1360,
+          "removed": 0,
+          "common_weight_changed": 0
+        },
+        "dd": {
+          "added": 18954,
+          "removed": 1444,
+          "common_weight_changed": 0
+        },
+        "oc": {
+          "added": 0,
+          "removed": 0,
+          "common_weight_changed": 0
+        }
+      }
+    },
+    "400": {
+      "warehouses": 400,
+      "existing": 146,
+      "candidates": 254,
+      "arcs": {
+        "OD": 5920,
+        "DC": 6400,
+        "DD": 64000,
+        "OC": 0
+      },
+      "weighted_graph_sha256": "98eb41f21872677af6ab9ba3552f7d20299380e506d15484569a3b353cf79c7d",
+      "same_existing_sites": true,
+      "previous_candidates_nested": true,
+      "graph_change_from_previous_population": {
+        "od": {
+          "added": 1568,
+          "removed": 88,
+          "common_weight_changed": 0
+        },
+        "dc": {
+          "added": 1600,
+          "removed": 0,
+          "common_weight_changed": 0
+        },
+        "dd": {
+          "added": 29336,
+          "removed": 1336,
+          "common_weight_changed": 0
+        },
+        "oc": {
+          "added": 0,
+          "removed": 0,
+          "common_weight_changed": 0
+        }
+      }
+    },
+    "500": {
+      "warehouses": 500,
+      "existing": 146,
+      "candidates": 354,
+      "arcs": {
+        "OD": 7400,
+        "DC": 8000,
+        "DD": 100000,
+        "OC": 0
+      },
+      "weighted_graph_sha256": "335c4ea930127dc177bbe899cde757b373f11603abe31ecea99b55e190b0f118",
+      "same_existing_sites": true,
+      "previous_candidates_nested": true,
+      "graph_change_from_previous_population": {
+        "od": {
+          "added": 1570,
+          "removed": 90,
+          "common_weight_changed": 0
+        },
+        "dc": {
+          "added": 1600,
+          "removed": 0,
+          "common_weight_changed": 0
+        },
+        "dd": {
+          "added": 38080,
+          "removed": 2080,
+          "common_weight_changed": 0
+        },
+        "oc": {
+          "added": 0,
+          "removed": 0,
+          "common_weight_changed": 0
+        }
+      }
+    }
+  },
+  "chronology_sha256": "716fb92cb9ed0e0f5924df665b9119e2c151291aa59114d9a6d7e77fd04fdac8",
+  "frozen_source_sha256": "a24f8c0030f692e1737d5bdce856f06ac5d07348eb64665cba8481cbc978c7d4",
+  "periods": 60,
+  "first_period": "2021-01",
+  "last_period": "2025-12",
+  "scenario_weights": [
+    0.1111111111111111,
+    0.1111111111111111,
+    0.1111111111111111,
+    0.1111111111111111,
+    0.1111111111111111,
+    0.1111111111111111,
+    0.1111111111111111,
+    0.1111111111111111,
+    0.1111111111111111
+  ],
+  "mode": "STO",
+  "warehouse_only": true,
+  "profile": "P0",
+  "alpha": null,
+  "beta": null,
+  "only_changed_model_fields": [
+    "max_candidate_capacity",
+    "max_expand_capacity"
+  ],
+  "k1_effective_input_sha256": "71d018b4a3d81f9212e5d2cde55e1315ad83d8a71ce22b9ea3919ddc38310bc5",
+  "k4_effective_input_sha256": "cb2d6ba2bbd2a08a5d705f180667e4d4468bfbb09eaa56103cd77919e39eb518",
+  "k4_archive_sha256": "2d369f8334de87c0315817f880e22381f12052cdaf7e5f7e82d4d0a1605e39c6",
+  "k4_job": "2316810",
+  "k4_independent_validation": "accepted",
+  "k4_objective_lower_bound_BRL": 373888209805.6636,
+  "structural_reachability": {
+    "all_active_domestic_customers_reachable": true,
+    "all_active_export_customers_reachable": true,
+    "active_supply_origin_product_pairs": 44,
+    "active_domestic_customer_product_pairs": 54,
+    "active_export_customer_product_pairs": 20,
+    "unreachable_domestic_customer_product_pairs": 0,
+    "unreachable_export_customer_product_pairs": 0,
+    "supply_origin_product_pairs_without_domestic_path": 0,
+    "supply_origin_product_pairs_without_export_path": 0
+  },
+  "candidate_and_expansion_ceiling_check": {
+    "unchanged_vector_passes_investment_ceilings": false,
+    "candidate_installation": {
+      "k4_positive_sites": 251,
+      "k4_total_t": 28138923.432974674,
+      "k1_sum_of_site_ceilings_t": 10992729.0,
+      "sites_above_k1_ceiling": 242,
+      "sum_of_excesses_t": 20631901.264700018,
+      "max_site_excess_t": 921237.0
+    },
+    "existing_expansion": {
+      "k4_positive_sites": 119,
+      "k4_total_t": 1884118.6363636365,
+      "k1_sum_of_site_ceilings_t": 506663.75,
+      "sites_above_k1_ceiling": 117,
+      "sum_of_excesses_t": 1412610.0,
+      "max_site_excess_t": 75000.0
+    }
+  },
+  "k1_regular_reception_screen": {
+    "checks": {
+      "all_active_supply": 540,
+      "by_origin": 9594,
+      "by_product": 1080,
+      "by_origin_product": 11529
+    },
+    "tightest_cuts": {
+      "all_active_supply": {
+        "scenario": "oferta_alto__demanda_alto",
+        "period": "2025-03",
+        "supply_t": 84156172.3376776,
+        "optimistic_regular_reception_t": 87574023.0,
+        "reachable_warehouses": 491,
+        "margin_t": 3417850.662322402
+      },
+      "by_origin": {
+        "scenario": "oferta_alto__demanda_alto",
+        "period": "2025-03",
+        "supply_t": 13393166.517050123,
+        "optimistic_regular_reception_t": 12870024.0,
+        "reachable_warehouses": 100,
+        "margin_t": -523142.51705012284
+      },
+      "by_product": {
+        "scenario": "oferta_alto__demanda_alto",
+        "period": "2025-03",
+        "supply_t": 74032409.88996074,
+        "optimistic_regular_reception_t": 84219783.0,
+        "reachable_warehouses": 481,
+        "margin_t": 10187373.110039264
+      },
+      "by_origin_product": {
+        "scenario": "oferta_alto__demanda_alto",
+        "period": "2025-03",
+        "supply_t": 12843109.848646872,
+        "optimistic_regular_reception_t": 12870024.0,
+        "reachable_warehouses": 100,
+        "margin_t": 26914.151353128254
+      }
+    },
+    "emergency_reception_lower_bound_t_in_one_scenario_period": 523142.51705012284,
+    "method": "Mandatory supply and OD-only reception. Independent optimistic investment ceilings honor local expansion/bulkification exclusion and ignore other coupled constraints."
+  },
+  "input_eligible": true,
+  "execution_authorized": false,
+  "native_model_built": false,
+  "new_optimizer_calls": 0,
+  "solver_import_attempts": 0
+}

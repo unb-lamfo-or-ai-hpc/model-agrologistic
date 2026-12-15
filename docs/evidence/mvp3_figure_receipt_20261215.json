@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-15",
+  "workbook_sha256": "c680f9ad42bb73de8c42a7d5ee0e0bbaf62127dba319b89ae686580a7e5b90a6",
+  "registry_v2_sha256": "68b9933cc171541b151b7ea60c5d0501d5cecc01675819777af1ffefc11cbe7b",
+  "ibge_boundaries_sha256": "213a51af66a63736e8bb31e6160e2817514247be431e9eb0bc91c4a439abe449",
+  "policy_menus_sha256": "49a651ea58ce3be01372567f82660c4d1c3283bd12415c307ae8d49888cc376b",
+  "reuse_certificates_sha256": "5506bdd4ce1cb29e3eaa6f7314a85505298225d40c80323cbeb7f45745a300c6",
+  "figure_pages": 13,
+  "unique_efficiency_vectors": 16,
+  "common_k4_menus_reconciled": 18,
+  "controlled_comparisons": 6,
+  "certified_reuse_links": 8,
+  "mapped_memberships": 1415,
+  "new_optimizer_calls": 0,
+  "outputs": {
+    "agrologistic-mvp3-comparative-figures.pdf": "48da17f942a1231a34e0b5c302b77d010ef6539accf869353e15bc6d64a85e3b",
+    "agrologistic-mvp3-efficiency.html": "084c41ff14ebab60b0a132f0c6385fbad2f48ebb21c17353b73f2fb6903a0514",
+    "agrologistic-mvp3-figures-and-panels.zip": "26c70395d1b1254cec16b81484bba1699cb394fadbfa05fd794e31e411de0860"
+  }
+}
