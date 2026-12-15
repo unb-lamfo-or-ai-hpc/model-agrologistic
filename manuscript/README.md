@@ -7,7 +7,9 @@ The published study is **Computational Scalability of Deterministic and Two-Stag
 - [Complete editable LaTeX project](https://unb-lamfo-or-ai-hpc.github.io/model-agrologistic/editable-sources.zip)
 - [Public manifest with the deployed source revision and SHA-256 values](https://unb-lamfo-or-ai-hpc.github.io/model-agrologistic/publication-manifest.json)
 
-The current editorial sources on this branch are the [article in LaTeX](mvp3-review/main.tex) and [supplement in LaTeX](mvp3-review/supplement.tex). Read the [preservation receipt](mvp3-review/preservation-receipt.json) for the relationship to the frozen [PR157 sources](author-review/README.md). The historical [Quarto sources](index.qmd) remain available as a distinct editorial representation.
+The S7-E submission edition is available from the integrated review commit. See the [article in LaTeX](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/e0948c2780d62d6fa6433e010a4b668dfa311201/manuscript/s7e-submission/main.tex), [separate supplement](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/e0948c2780d62d6fa6433e010a4b668dfa311201/manuscript/s7e-submission/supplement.tex) and [compilation receipt](https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/e0948c2780d62d6fa6433e010a4b668dfa311201/manuscript/s7e-submission/s7e-integration-verification-20261215.json). The [public manifest](https://unb-lamfo-or-ai-hpc.github.io/model-agrologistic/publication-manifest.json) identifies the edition currently deployed on GitHub Pages.
+
+The restored [MVP3 review edition](mvp3-review/main.tex) and its [supplement](mvp3-review/supplement.tex) preserve the S6 record. The [preservation receipt](mvp3-review/preservation-receipt.json) traces that edition to the frozen [PR157 sources](author-review/README.md). The [Quarto sources](index.qmd) record the historical editorial representation.
 
 ## Reading route
 
