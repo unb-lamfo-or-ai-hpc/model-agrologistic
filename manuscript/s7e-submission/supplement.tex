@@ -1182,6 +1182,17 @@ to the preceding population. State boundaries are from IBGE (2023), adapted.}
 The panel colours distinguish earlier members from newly available sites. They describe the geographical extent of the opportunity set. The number of installations and the quantity added under the fixed-\(K\) policy are reported in Appendix G.
 
 
+Figure~\ref{fig:pr184-F10} locates the capacity installed at candidate sites in the four accepted STO/P0 reference plans.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{pr184-F10.pdf}
+\caption{Geographic distribution of positive installations in the accepted STO/P0 reference plans.}
+\label{fig:pr184-F10}
+\end{figure}
+
+The points show how investment is distributed at the same reference factor across the four observed networks. The area of a symbol represents installed capacity. Compare the panels alongside the geographic coverage and cost evidence.
+
 \subsection{E3 Historical map provenance}
 
 The \href{https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/tree/3c3d64c476df3728e14cd90e72ba1ff0ea7e3aa0/manuscript/mvp3-review}{complete historical review sources} preserve the 22 earlier solution and capacity maps and
@@ -1384,30 +1395,68 @@ STO & $\alpha=0.50$ & 13.333 & 2,701.723 & 159,749.030\\
 Read the reception and shipping columns as pressure on separate activities. In the 50\% ceiling STO plan, expected domestic shortage remains positive, even though the aggregate service ratio is close to full coverage.
 
 
-\subsection{G3. Policy admissibility and numerical intervals}
+\subsection{G3. Policy admissibility and interval dominance}
+\label{app:mvp3-dominance}
 
-At a common target $K=4$ we first verify each candidate plan against the
-product/scenario policy and keep its source $K$ and mode in the record.
-For a plan's economic and capacity costs we form envelopes of original
-and reconstructed components and include the recorded rounding budget
-and frozen absolute and relative tolerances. We use outward rounding
-when combining those component intervals. For service we compare
-independently reconstructed deliveries with demand minus shortage and
-include the accumulated domestic-balance tolerance in the ratio.
+We screen the validated h215 plans separately for DET and STO. The direct
+comparisons vary $K$ under P0, $\beta$ at $K=1$ with $\alpha$ disabled, and
+$\alpha$ at $K=4$ with $\beta$ disabled. The common policy menus admit plans
+at target $K=4$. A lower source $K$ gives tighter installation and
+expansion ceilings, so an accepted plan keeps its original investment,
+flows, policy of origin, $K$ and job identity in the target menu. For each
+enabled target control we check every product and scenario over the
+horizon. Positive shortage may not exceed $(1-\beta)$ times demand and
+exports may not exceed $\alpha$ times supply, subject to the frozen
+row tolerance $10^{-5}+10^{-8}\max(|\mathrm{lhs}|,|\mathrm{rhs}|)$ tonnes.
 
-Each row of Fig.~\ref{fig:mvp3-admission} shows which observations enter
-the target policy. Within every admissible set the conservative test
-compares one plan's upper cost and penalty bounds and lower service
-bound with the other plan's lower cost and penalty bounds and upper
-service bound. It requires a strict improvement in at least one
-coordinate. As an example, the economic envelope for DET/P0/K4 spans
-383.452648064 to 383.452655733 billion BRL. For STO/P4/K4 the aggregate
-service envelope spans 99.9764271933\% to 99.9764292029\%. These widths
-express numerical consistency. They leave some equal-service relations
-unresolved, independently of the native gap of $Z$.
+Each admissible plan has three coordinates. Economic cost $C$ includes
+investment, transport and handling, and inventory cost. Capacity penalties
+$P$ sum the monetary charges for static, receiving and shipping excess.
+Aggregate domestic service $S$ is delivery divided by demand in DET and
+expected delivery divided by expected demand in STO. The reported minimum
+product--scenario service and the four physical quantities support
+interpretation. A service floor applies to the individual product and
+scenario rows.
+
+For each monetary component the envelope spans the original and
+reconstructed values. We expand it by the recorded sparse-rounding budget
+and the frozen absolute and relative tolerances, and round the component
+aggregates outward. For service, the envelope spans the ratios obtained
+from reconstructed deliveries and from demand minus shortage. We expand it
+by the accumulated domestic-balance tolerance divided by horizon demand.
+These envelopes express reconstruction consistency. Statistical uncertainty
+and the native optimality gap of the penalized objective $Z$ have separate
+interpretations.
+
+For two plans $A$ and $B$ in the same admissible set, write subscripts
+$L$ and $U$ for the lower and upper envelope limits. We certify that $A$
+dominates $B$ when
+\[
+ C_U(A)\le C_L(B), \qquad
+ P_U(A)\le P_L(B), \qquad
+ S_L(A)\ge S_U(B),
+\]
+with at least one strict inequality. This tests the least favorable
+coordinates of $A$ against the most favorable coordinates of $B$. If
+overlap prevents a required inequality, the rule leaves that direction
+uncertified. A plan without a certified dominator remains an observed
+alternative in the screened set. A claim about the global Pareto frontier
+would require evidence over the full set of feasible plans.
+
+For example, the DET/P0/K4 economic envelope spans 383.452648064 to
+383.452655733 billion BRL. The STO/P4/K4 aggregate service envelope spans
+99.9764271933\% to 99.9764292029\%. In the STO menu with a 60\% export
+ceiling, both ceiling plans qualify. STO/P3/K4 dominates STO/P4/K4 because
+its worst economic cost and capacity penalties are lower and its worst
+service is higher than the corresponding best bounds of P4. The 50\%
+ceiling excludes P3. In DET, the two ceiling plans display 100\% service
+and their service envelopes overlap, so better costs alone cannot certify
+the same dominance direction.
 
 
-Figure~\ref{fig:mvp3-admission} displays the policy admissibility checks and the interval-based comparisons for the observed plans.
+\Needspace{.48\textheight}
+Figure~\ref{fig:mvp3-admission} displays the policy admissibility checks
+and the interval-based comparisons for the observed plans.
 
 \begin{figure}[H]
 \centering
@@ -1418,7 +1467,8 @@ retains the original policy and source $K$ of a validated plan.}
 \label{fig:mvp3-admission}
 \end{figure}
 
-Read across a row to identify which source solutions qualify under its target policy. A comparison applies only to that eligible menu. Overlapping coordinate intervals leave an ordering unresolved.
+Read across a row to identify which source solutions qualify under its
+target policy. Each certificate refers to that row and its mode.
 
 
 The reproducibility tables retain all sixteen vectors, twelve conditional
@@ -1427,6 +1477,28 @@ review identifiers. The eight combined-policy certificates reuse the
 appropriate ceiling-only vector and transfer its lower bound. P5 and P7
 reuse P3, and P6 and P8 reuse P4. Positive shortage in STO/P4 remains
 visible even though the minimum service exceeds both policy floors.
+
+Figure~\ref{fig:pr184-F11a} plots the comparisons that vary one control while holding the others fixed.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{pr184-F11a.pdf}
+\caption{Cost, domestic service and capacity penalties in the controlled policy comparisons.}
+\label{fig:pr184-F11a}
+\end{figure}
+
+Each row corresponds to a comparison in the admissibility analysis. Read the horizontal and vertical positions in their own units. The classification compares the underlying three coordinates and their intervals.
+
+Figure~\ref{fig:pr184-F11b} projects the admissible set for the common neutral menu onto the service and economic cost coordinates.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{pr184-F11b.pdf}
+\caption{Projected comparison of the observed plans admitted to the common neutral menu at the reference factor.}
+\label{fig:pr184-F11b}
+\end{figure}
+
+The labels retain the source $K$ of each observed plan. Use the full menu and interval evidence to interpret capacity penalties and dominance.
 
 \subsection{G4. Time to quality and computational resources}
 

@@ -1,0 +1,35 @@
+{
+  "main.pdf": {
+    "pages": 31,
+    "figures": [
+      [
+        19,
+        "Domestic shortage and capacity excesses"
+      ],
+      [
+        24,
+        "Components of the change in objective"
+      ]
+    ],
+    "sha256": "73e9514b2dd6c791a3a50864e90cc743772d4073c5cb4a8d4ae55da1a5c1b84d"
+  },
+  "supplement.pdf": {
+    "pages": 51,
+    "figures": [
+      [
+        36,
+        "Geographic distribution of positive installations"
+      ],
+      [
+        42,
+        "Cost, domestic service and capacity penalties"
+      ],
+      [
+        43,
+        "Projected comparison of the observed plans"
+      ]
+    ],
+    "sha256": "a4042e3a41b66e1e2ef58dd964d0bb01290e0ad42d68286e8d51699a4ad82112"
+  },
+  "appendix_a_pages_pixel_and_text_matched": 19
+}

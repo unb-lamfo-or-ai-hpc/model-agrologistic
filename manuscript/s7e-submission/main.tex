@@ -1291,17 +1291,11 @@ separately. The allocation count, optimizer thread declaration and barrier
 thread declaration describe different quantities. The solver memory
 attribute and Slurm step MaxRSS also have distinct coverage.
 
-We compare validated plans along three coordinates: economic cost, domestic
-service and the monetary sum of the three capacity penalties. Aggregate
-stochastic service is expected delivery divided by expected demand. The
-minimum product/scenario service accompanies this ratio. Before comparing
-plans, we check that each satisfies the target policy at a common investment
-ceiling, keeping its original $K$ visible. We compare the worst coordinate
-of one plan with the best of the other using reconstruction intervals.
-Dominance requires an improvement in at least one dimension and no
-deterioration in the others. The resulting evidence concerns the observed
-menu for each mode and policy. Appendix G gives the interval construction
-and the full interpretation of these comparisons.
+Within each mode and admissible policy menu, we compare validated plans
+on lower economic cost, lower monetary capacity penalties and higher
+aggregate domestic service. A plan dominates another when its worst
+reconstruction bounds are at least as favorable as the other's best bounds
+on all three criteria and strictly better on at least one (Appendix G3).
 
 The serial scale campaign evaluates h300, h400 and h500 using the neutral
 warehouse-only STO policy at the h215 reference value $K=4$. The input
@@ -1431,6 +1425,17 @@ increases static exposure in both modes (Table~\ref{tab:mvp3-policy}).
 The plans rely on substantial reception and shipping excess,
 which Appendix G reports alongside the static exposure.
 
+Figure~\ref{fig:pr184-F06} compares the four physical quantities used to assess each neutral h215 plan.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{pr184-F06.pdf}
+\caption{Domestic shortage and capacity excesses for the neutral h215 plans.}
+\label{fig:pr184-F06}
+\end{figure}
+
+At $K=3$, the deterministic plan serves all domestic demand and still uses excess static capacity. The stochastic plan retains a positive shortage and excess static capacity. Both modes satisfy the four tolerance checks at $K=4$.
+
 The export restrictions change where grain ends up. Under the 50\% ceiling,
 soybean reaches about 99.674 million tonnes of final inventory in both
 modes on the reported aggregate basis (Fig.~\ref{fig:mvp3-grain}).
@@ -1460,32 +1465,26 @@ flows. Stochastic quantities are means across the nine scenarios.}
 Read the end-stock panel on its own scale. It makes the increase in soybean stocks visible as the export ceiling tightens, while the destination-flow panels show how much grain is delivered or exported.
 
 
-Figure~\ref{fig:mvp3-menu} presents the cost and service coordinates and
-the capacity penalty for every accepted vector. The capacity panel retains
-the original monetary dimension without adding incompatible physical units.
-In the broad P0 menu at target $K=4$, the interval rule certifies three
-observed DET plans and five STO plans as dominated. The 60\% export ceiling
-admits both STO ceiling plans, and the 60\% plan dominates the 50\% plan
-there. The stricter policy excludes the former. Identical displayed service
-can leave the interval ordering unresolved. Appendix G provides both the
-admissibility and numerical records for these conclusions.
-
-
-Figure~\ref{fig:mvp3-menu} places the economic, service and capacity-penalty observations together for each mode.
+\Needspace{.55\textheight}
+Figure~\ref{fig:mvp3-menu} plots the three coordinates for the validated h215
+plans. In the neutral P0 menu at target $K=4$, the interval rule identifies
+three of eight DET plans and five of eight STO plans as dominated.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{mvp3_observed_policy_menu.pdf}
 \caption{Observed h215 cost, service and capacity penalty. Each symbol is
-one validated vector with its source policy and investment factor. Open
-symbols identify plans certified dominated in the broad P0 menu at target
-$K=4$. Filled symbols remain in the observed menu after screening. The
-logarithmic portion of the penalty scale retains wide differences, while its
-linear segment includes actual zero.}
+one validated vector with its source policy and investment factor. In the
+cost--service panels, open symbols mark plans with a certified dominator
+in the neutral P0 menu at target $K=4$. The capacity-penalty panels show
+the monetary component for every plan and include zero on the linear
+segment of the scale.}
 \label{fig:mvp3-menu}
 \end{figure}
 
-The open markers identify observed plans screened as dominated only in the broad neutral menu. A narrower export or service policy can change which plans are admissible, so the comparison begins with the menu and then uses the numerical intervals.
+Equal displayed service can hide overlapping intervals and leave a
+comparison unresolved. Appendix G3 shows how changing the admissible set
+affects the result.
 
 
 
@@ -1605,6 +1604,17 @@ The number of physically installed candidates rises from 138 to 251 as
 the total capacity installed at candidate sites moves from 28.181 to
 28.139 million tonnes. The geographic distribution of investment matters
 alongside its aggregate volume.
+
+Figure~\ref{fig:pr184-F03} separates the change in objective between the two networks into its economic components.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{pr184-F03.pdf}
+\caption{Components of the change in objective from the accepted h300 to the h500 network.}
+\label{fig:pr184-F03}
+\end{figure}
+
+Lower transport cost accounts for most of the reduction. Higher storage cost offsets part of this reduction. Each observed network reflects its own selected site and arc sets.
 
 On the common AMD node and allocation, the original matrix grows from
 25.27 to 63.70 million variables, while the native solver time grows
