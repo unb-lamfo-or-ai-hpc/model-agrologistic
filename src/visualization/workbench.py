@@ -6,10 +6,13 @@ import argparse
 import csv
 import json
 from collections import defaultdict
+from functools import partial
 from hashlib import file_digest
 from pathlib import Path
 
 from scripts.mvp3_figures.figure_data import classify
+
+from .workbench_i18n import LOCALES, translator
 
 ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = ROOT / "docs" / "evidence"
@@ -46,8 +49,20 @@ VIEW = {
     "service": "Atendimento doméstico (%)",
     "capacity": "Penalidades de capacidade (R$ bi)",
 }
+GAP_EVIDENCE = {
+    "rounded_log": "linha do log",
+    "terminal_certificate": "certificado terminal",
+    "not_certified_in_retained_records": "Sem comprovação no registro",
+}
 STATES = ("Sem dominador certificado", "Dominada por intervalo")
 COLORS = {"DET": "#216451", "STO": "#276b98"}
+DOMINANCE_HELP = (
+    "Comparamos custo econômico, serviço e penalidades de capacidade. "
+    "Há dominância quando o pior limite de um plano é pelo menos tão "
+    "favorável quanto o melhor limite do outro em todos os critérios "
+    "e estritamente melhor em um deles. Sobreposições podem impedir "
+    "uma conclusão. Os intervalos vêm da reconstrução dos vetores."
+)
 
 
 def csv_rows(path):
@@ -175,8 +190,10 @@ def load_evidence(source=SOURCE, resources=RESOURCE):
     return plans, menus, reuse, runs, monthly
 
 
-def scatter(plans, menu, selected, mode, metric):
+def scatter(plans, menu, selected, mode, metric, locale="en"):
     import plotly.graph_objects as go
+
+    tr = translator(locale)
 
     def error(rows, key):
         return {
@@ -198,7 +215,7 @@ def scatter(plans, menu, selected, mode, metric):
             y=[r[metric] for r in rows],
             customdata=[r["case"] for r in rows],
             text=[r["label"] for r in rows],
-            name=title,
+            name=tr(title),
             mode="markers",
             marker={
                 "color": color,
@@ -208,7 +225,10 @@ def scatter(plans, menu, selected, mode, metric):
             },
             error_x=error(rows, "economic"),
             error_y=error(rows, metric),
-            hovertemplate="%{text}<br>R$ %{x:.3f} bi<br>%{y:.6f}<extra></extra>",
+            hovertemplate=(
+                f"{mode} · %{{text}}<br>{tr('Custo econômico (R$ bi)')}: %{{x:.3f}}"
+                f"<br>{tr(VIEW[metric])}: %{{y:.6f}}<extra></extra>"
+            ),
         )
     plot.update_layout(
         template="simple_white",
@@ -216,8 +236,9 @@ def scatter(plans, menu, selected, mode, metric):
         margin={"l": 62, "r": 15, "t": 12, "b": 90},
         font={"family": "Inter, Segoe UI, sans-serif", "color": "#213a34"},
         legend={"orientation": "h", "y": -0.26},
-        xaxis_title="Custo econômico (R$ bi)",
-        yaxis_title=VIEW[metric],
+        xaxis_title=tr("Custo econômico (R$ bi)"),
+        yaxis_title=tr(VIEW[metric]),
+        separators=".," if locale == "en" else ",.",
         uirevision=f"{mode}/{tuple(menu)}",
     )
     plot.update_xaxes(gridcolor="#e9eeeb")
@@ -225,9 +246,10 @@ def scatter(plans, menu, selected, mode, metric):
     return plot
 
 
-def monthly_figure(rows, product, scenario):
+def monthly_figure(rows, product, scenario, locale="en"):
     import plotly.graph_objects as go
 
+    tr = translator(locale)
     subset = sorted(
         (r for r in rows if r["scenario"] == scenario and r["product"] == product),
         key=lambda row: row["period"],
@@ -242,24 +264,36 @@ def monthly_figure(rows, product, scenario):
         figure.add_scatter(
             x=[r["period"] for r in subset],
             y=[float(r[key]) / 1e6 for r in subset],
-            name=label,
+            name=tr(label),
             mode="lines",
             line={"color": color},
         )
     figure.update_layout(
         template="simple_white",
         height=320,
-        yaxis_title="Milhões de toneladas",
+        yaxis_title=tr("Milhões de toneladas"),
+        separators=".," if locale == "en" else ",.",
         legend={"orientation": "h", "y": -0.24},
         margin={"l": 55, "r": 12, "t": 12, "b": 68},
     )
     return figure
 
 
-def create_app(source=SOURCE, resources=RESOURCE, *, geography_db=None, snapshot=None):
+def create_app(
+    source=SOURCE,
+    resources=RESOURCE,
+    *,
+    geography_db=None,
+    snapshot=None,
+    locale="en",
+    server=True,
+    evidence=None,
+):
     from dash import Dash, Input, Output, State, ctx, dcc, html
 
-    plans, menus, reuse, runs, monthly = load_evidence(source, resources)
+    tr = translator(locale)
+    fmt = partial(number, locale=locale)
+    plans, menus, reuse, runs, monthly = evidence or load_evidence(source, resources)
     geo_cases = set()
     if geography_db is not None:
         from . import geography
@@ -275,15 +309,43 @@ def create_app(source=SOURCE, resources=RESOURCE, *, geography_db=None, snapshot
             and row.get("original_archive_sha256") == runs[row["id"]]["archive_sha256"]
         }
 
-    app = Dash(__name__, assets_folder=str(Path(__file__).with_name("workbench_assets")))
-    app.title = "Agrologistic · Resultados h215"
+    app = Dash(
+        __name__,
+        server=server,
+        url_base_pathname=LOCALES[locale][1],
+        assets_folder=str(Path(__file__).with_name("workbench_assets")),
+    )
+    app.title = f"Agrologistic · {tr('Resultados h215')}"
+    app.index_string = app.index_string.replace("<html>", f'<html lang="{locale}">', 1)
+    labels = {
+        code: f"{tr('Menu K4')} · {code} · {tr(TARGETS[code])}" if code in TARGETS else tr(label)
+        for code, label in COMPARISONS.items()
+    }
     app.layout = html.Main(
         [
             html.Header(
                 [
-                    html.P("MODEL AGROLOGISTIC / MVP3.0", className="project"),
-                    html.H1("Resultados e eficiência"),
-                    html.P("h215 · soja e milho · janeiro de 2021 a dezembro de 2025"),
+                    html.Div(
+                        [
+                            html.P("MODEL AGROLOGISTIC / MVP3.0", className="project"),
+                            html.Nav(
+                                [
+                                    html.A(
+                                        name,
+                                        href=path,
+                                        lang=code,
+                                        **({"aria-current": "page"} if code == locale else {}),
+                                    )
+                                    for code, (name, path) in LOCALES.items()
+                                ],
+                                className="language-bar",
+                                **{"aria-label": tr("Idioma da interface")},
+                            ),
+                        ],
+                        className="hero-top",
+                    ),
+                    html.H1(tr("Resultados e eficiência")),
+                    html.P(tr("h215 · soja e milho · janeiro de 2021 a dezembro de 2025")),
                 ],
                 className="hero",
             ),
@@ -293,16 +355,18 @@ def create_app(source=SOURCE, resources=RESOURCE, *, geography_db=None, snapshot
                         [
                             field(
                                 html,
-                                "Modo",
+                                tr("Modo"),
                                 dcc.Dropdown(list(COLORS), "DET", id="s9-mode", clearable=False),
                             ),
                             field(
                                 html,
-                                "Comparação",
-                                dcc.Dropdown(COMPARISONS, "k", id="s9-menu", clearable=False),
+                                tr("Comparação"),
+                                dcc.Dropdown(labels, "k", id="s9-menu", clearable=False),
                             ),
                             field(
-                                html, "Plano em foco", dcc.Dropdown(id="s9-plan", clearable=False)
+                                html,
+                                tr("Plano em foco"),
+                                dcc.Dropdown(id="s9-plan", clearable=False),
                             ),
                         ],
                         className="filters",
@@ -313,8 +377,8 @@ def create_app(source=SOURCE, resources=RESOURCE, *, geography_db=None, snapshot
             ),
             html.Div(
                 [
-                    card(html, "Custo e atendimento", dcc.Graph(id="s9-service")),
-                    card(html, "Custo e capacidade", dcc.Graph(id="s9-capacity")),
+                    card(html, tr("Custo e atendimento"), graph(dcc, "s9-service")),
+                    card(html, tr("Custo e capacidade"), graph(dcc, "s9-capacity")),
                 ],
                 className="panels",
             ),
@@ -322,8 +386,8 @@ def create_app(source=SOURCE, resources=RESOURCE, *, geography_db=None, snapshot
                 [
                     html.Div(
                         [
-                            html.H2("Planos da comparação"),
-                            html.Button("Baixar CSV", id="s9-download", n_clicks=0),
+                            html.H2(tr("Planos da comparação")),
+                            html.Button(tr("Baixar CSV"), id="s9-download", n_clicks=0),
                         ],
                         className="section-heading",
                     ),
@@ -331,14 +395,8 @@ def create_app(source=SOURCE, resources=RESOURCE, *, geography_db=None, snapshot
                     html.Div(id="s9-table", className="scroll"),
                     html.Details(
                         [
-                            html.Summary("Como interpretar a dominância"),
-                            html.P(
-                                "Comparamos custo econômico, serviço e penalidades de capacidade. "
-                                "Há dominância quando o pior limite de um plano é pelo menos tão "
-                                "favorável quanto o melhor limite do outro em todos os critérios "
-                                "e estritamente melhor em um deles. Sobreposições podem impedir "
-                                "uma conclusão. Os intervalos vêm da reconstrução dos vetores."
-                            ),
+                            html.Summary(tr("Como interpretar a dominância")),
+                            html.P(tr(DOMINANCE_HELP)),
                         ]
                     ),
                 ],
@@ -351,31 +409,31 @@ def create_app(source=SOURCE, resources=RESOURCE, *, geography_db=None, snapshot
                     dcc.Tabs(
                         [
                             dcc.Tab(
-                                label="Séries mensais",
+                                label=tr("Séries mensais"),
                                 children=[
                                     html.Div(
                                         [
                                             field(
                                                 html,
-                                                "Produto",
+                                                tr("Produto"),
                                                 dcc.Dropdown(id="s9-product", clearable=False),
                                             ),
                                             field(
                                                 html,
-                                                "Cenário",
+                                                tr("Cenário"),
                                                 dcc.Dropdown(id="s9-scenario", clearable=False),
                                             ),
                                         ],
                                         className="filters monthly-filters",
                                     ),
-                                    dcc.Graph(id="s9-monthly"),
+                                    graph(dcc, "s9-monthly"),
                                 ],
                             ),
                             dcc.Tab(
-                                label="Recursos computacionais",
+                                label=tr("Recursos computacionais"),
                                 children=html.Div(id="s9-resources"),
                             ),
-                            dcc.Tab(label="Mapa", children=html.Div(id="s9-map")),
+                            dcc.Tab(label=tr("Mapa"), children=html.Div(id="s9-map")),
                         ]
                     ),
                 ],
@@ -412,23 +470,29 @@ def create_app(source=SOURCE, resources=RESOURCE, *, geography_db=None, snapshot
     def comparison_view(mode, comparison, selected):
         menu = menus[mode][comparison]
         scope = (
-            "Menu de admissibilidade no K4. O K original e o job de cada vetor são preservados."
+            f"{comparison} · {tr(TARGETS[comparison])}. "
+            + tr("O menu adota K4 e mostra o K original de cada vetor.")
             if comparison in TARGETS
-            else "Sensibilidade controlada entre os vetores observados."
+            else tr("Sensibilidade controlada entre os vetores observados.")
         )
+        scope = scope + " " + tr("Selecione um ponto ou um plano para ver seus detalhes.")
         compare = []
         for case, witnesses in menu.items():
             plan = plans[case]
-            status = ", ".join(plans[w]["label"] for w in witnesses) if witnesses else STATES[0]
+            status = (
+                tr("Dominada por") + " " + ", ".join(plans[w]["label"] for w in witnesses)
+                if witnesses
+                else tr(STATES[0])
+            )
             compare.append(
                 html.Tr(
                     [
                         html.Th(plan["label"], scope="row"),
                         html.Td(plan["job"]),
-                        html.Td(number(plan["economic"])),
-                        html.Td(number(plan["service"], 5)),
-                        html.Td(number(plan["capacity"])),
-                        html.Td(f"Dominada por {status}" if witnesses else status),
+                        html.Td(fmt(plan["economic"])),
+                        html.Td(fmt(plan["service"], 5)),
+                        html.Td(fmt(plan["capacity"])),
+                        html.Td(status),
                     ],
                     className="selected" if case == selected else None,
                 )
@@ -438,7 +502,7 @@ def create_app(source=SOURCE, resources=RESOURCE, *, geography_db=None, snapshot
                 html.Thead(
                     html.Tr(
                         [
-                            html.Th(h, scope="col")
+                            html.Th(tr(h), scope="col")
                             for h in (
                                 "Plano",
                                 "Job",
@@ -453,7 +517,11 @@ def create_app(source=SOURCE, resources=RESOURCE, *, geography_db=None, snapshot
                 html.Tbody(compare),
             ]
         )
-        return scope, *(scatter(plans, menu, selected, mode, metric) for metric in VIEW), table
+        return (
+            scope,
+            *(scatter(plans, menu, selected, mode, metric, locale) for metric in VIEW),
+            table,
+        )
 
     @app.callback(
         Output("s9-title", "children"),
@@ -465,9 +533,11 @@ def create_app(source=SOURCE, resources=RESOURCE, *, geography_db=None, snapshot
         Output("s9-resources", "children"),
         Output("s9-map", "children"),
         Input("s9-plan", "value"),
+        State("s9-product", "value"),
+        State("s9-scenario", "value"),
         prevent_initial_call=True,
     )
-    def details(case):
+    def details(case, selected_product, selected_scenario):
         from dash.exceptions import PreventUpdate
 
         if case not in plans:
@@ -482,76 +552,91 @@ def create_app(source=SOURCE, resources=RESOURCE, *, geography_db=None, snapshot
             ),
             (
                 "Investimento / custo operacional",
-                f"R$ {number(plan['investment'])} / {number(plan['operation'])} bi",
+                f"{fmt(plan['investment'])} / {fmt(plan['operation'])} {tr('R$ bi')}",
             ),
-            ("Total penalizado", f"R$ {number(plan['penalized_objective'])} bi"),
-            ("Menor atendimento por produto e cenário", f"{number(plan['minimum_service'], 5)}%"),
+            ("Total penalizado", f"{fmt(plan['penalized_objective'])} {tr('R$ bi')}"),
+            ("Menor atendimento por produto e cenário", f"{fmt(plan['minimum_service'], 5)}%"),
             (
                 "Demanda não atendida / exportação",
-                f"{number(plan['shortage'])} / {number(plan['exports'])} t",
+                f"{fmt(plan['shortage'])} / {fmt(plan['exports'])} t",
             ),
-            ("Excesso de armazenagem", f"{number(plan['static'])} t-período"),
+            ("Excesso de armazenagem", f"{fmt(plan['static'])} {tr('t-período')}"),
             (
                 "Excesso de recepção / expedição",
-                f"{number(plan['reception'])} / {number(plan['shipping'])} t",
+                f"{fmt(plan['reception'])} / {fmt(plan['shipping'])} t",
             ),
         ]
         linked = [r["case"].split("/", 1)[1] for r in reuse if r["source_case"] == case]
         if linked:
             metrics.append(("Políticas com reutilização certificada", ", ".join(linked)))
-        resource_rows = [
+        phase_rows = [
+            ("Leitura de entradas", "input_load_s", "s"),
             ("Construção", "model_build_s", "s"),
             ("Otimização", "optimization_wall_s", "s"),
             ("Extração", "result_extraction_s", "s"),
             ("Validação", "validation_only_s", "s"),
-            ("Exportação", "export_only_s", "s"),
+            ("Exportação de resultados", "export_only_s", "s"),
+        ]
+        run_rows = [
+            ("Tempo total no Slurm", "slurm_elapsed_s", "s"),
             ("MaxRSS do passo Slurm", "slurm_step_MaxRSS_GiB", "GiB"),
-            ("Memória declarada pelo Gurobi", "gurobi_peak_memory_decimal_GB", "GB"),
+            ("Pico de memória do Gurobi", "gurobi_peak_memory_decimal_GB", "GB"),
+            ("CPUs alocadas pelo Slurm", "slurm_allocation_cpus", ""),
             ("Limite de threads reportado", "gurobi_threads_up_to", ""),
+            ("Threads de barreira reportadas", "gurobi_barrier_threads", ""),
             ("Threads reportadas ao final", "gurobi_threads_final", ""),
             ("Gap terminal reportado", "terminal_gap_pct", "%"),
-            ("Tempo observado até gap de 10%", "Q10_observed_s", "s"),
-            ("Tempo observado até gap de 5%", "Q05_observed_s", "s"),
-            ("Tempo observado até gap de 1%", "Q01_observed_s", "s"),
-            ("Tempo observado até gap de 0,01%", "Q001_observed_s", "s"),
         ]
+        gap_rows = []
+        for key, threshold in (("Q10", 10), ("Q05", 5), ("Q01", 1), ("Q001", 0.01)):
+            value, basis = run[f"{key}_observed_s"], run[f"{key}_basis"]
+            method = tr(GAP_EVIDENCE.get(basis, basis))
+            value_text = (
+                f"{fmt(float(value), 0)} s · {method}"
+                if value
+                else (tr("Sem comprovação no registro"))
+            )
+            gap_rows.append(
+                metric(html, f"{fmt(threshold, 0 if threshold >= 1 else 2)}%", value_text)
+            )
         resource_view = html.Div(
             [
                 html.P(
-                    f"Job {plan['job']} · estado nativo: {run['native_status']}. "
-                    "As medições disponíveis variam entre os jobs.",
+                    f"Job {plan['job']} · {tr('estado nativo')}: {run['native_status']}.",
                     className="aside",
                 ),
-                html.Div(
-                    [
-                        metric(
-                            html,
-                            label,
-                            f"{number(float(run[key]))} {unit}".strip()
-                            if run[key]
-                            else "Sem medição",
-                        )
-                        for label, key, unit in resource_rows
-                    ],
-                    className="detail-grid",
+                resource_group(html, "Tempos por fase", run, phase_rows, tr, fmt),
+                resource_group(html, "Memória e paralelismo do job", run, run_rows, tr, fmt),
+                html.P(
+                    tr(
+                        "MaxRSS é a memória residente do passo Slurm. O pico do Gurobi "
+                        "usa o alocador do solver. CPUs alocadas e threads declaradas "
+                        "descrevem recursos diferentes."
+                    ),
+                    className="aside",
                 ),
+                html.H3(tr("Tempo de solver até os limiares de gap"), className="resource-heading"),
+                html.Div(gap_rows, className="detail-grid"),
             ]
         )
         map_view = html.P(
-            "Mapa indisponível para este plano no snapshot geográfico local.", className="aside"
+            tr("Mapa indisponível para este plano no snapshot geográfico local."), className="aside"
         )
         if case in geo_cases:
             definition = geography.figure_definition(
                 geography_db, snapshot, population=215, case_id=case
             )
-            map_view = dcc.Graph(figure=geography.plotly_figure(definition))
+            map_view = dcc.Graph(
+                figure=geography.plotly_figure(definition),
+                config={"displayModeBar": False},
+            )
         return (
             f"{plan['mode']} · {plan['label']}",
-            [metric(html, *item) for item in metrics],
-            products,
-            products[0],
-            scenarios,
-            scenarios[0],
+            [metric(html, tr(label), value) for label, value in metrics],
+            [{"label": tr(product), "value": product} for product in products],
+            selected_product if selected_product in products else products[0],
+            [{"label": tr(scenario), "value": scenario} for scenario in scenarios],
+            selected_scenario if selected_scenario in scenarios else scenarios[0],
             resource_view,
             map_view,
         )
@@ -560,10 +645,10 @@ def create_app(source=SOURCE, resources=RESOURCE, *, geography_db=None, snapshot
         Output("s9-monthly", "figure"),
         Input("s9-product", "value"),
         Input("s9-scenario", "value"),
-        State("s9-plan", "value"),
+        Input("s9-plan", "value"),
     )
     def time_series(product, scenario, case):
-        return monthly_figure(monthly.get(case, []), product, scenario)
+        return monthly_figure(monthly.get(case, []), product, scenario, locale)
 
     @app.callback(
         Output("s9-csv", "data"),
@@ -575,7 +660,12 @@ def create_app(source=SOURCE, resources=RESOURCE, *, geography_db=None, snapshot
     def download(_, mode, comparison):
         def emit(stream):
             menu = menus[mode][comparison]
-            keys = list(next(iter(plans.values()))) + ["comparison", "target_k", "dominated_by"]
+            keys = list(next(iter(plans.values()))) + [
+                "comparison",
+                "target_k",
+                "dominated_by",
+                "original_archive_sha256",
+            ]
             writer = csv.DictWriter(stream, keys)
             writer.writeheader()
             writer.writerows(
@@ -584,6 +674,7 @@ def create_app(source=SOURCE, resources=RESOURCE, *, geography_db=None, snapshot
                     "comparison": comparison,
                     "target_k": 4 if comparison in TARGETS else "",
                     "dominated_by": " | ".join(witnesses),
+                    "original_archive_sha256": runs[k]["archive_sha256"],
                 }
                 for k, witnesses in menu.items()
             )
@@ -593,22 +684,62 @@ def create_app(source=SOURCE, resources=RESOURCE, *, geography_db=None, snapshot
     return app
 
 
-def number(value, digits=3):
-    if value != 0 and abs(value) < 10**-digits:
-        return f"{value:.{digits}e}".replace(".", ",")
-    return f"{value:,.{digits}f}".translate(str.maketrans({",": ".", ".": ","}))
+def number(value, digits=3, *, locale="en"):
+    result = (
+        f"{value:.{digits}e}"
+        if value != 0 and abs(value) < 10**-digits
+        else (f"{value:,.{digits}f}")
+    )
+    return result if locale == "en" else result.translate(str.maketrans({",": ".", ".": ","}))
 
 
 def field(html, title, control):
-    return html.Div([html.Label(title, htmlFor=control.id), control])
+    return html.Fieldset([html.Legend(title), control], className="filter-field")
 
 
 def metric(html, label, value):
     return html.Div([html.Span(label), html.Strong(value)], className="metric")
 
 
+def resource_group(html, title, run, rows, tr, fmt):
+    return html.Section(
+        [
+            html.H3(tr(title), className="resource-heading"),
+            html.Div(
+                [
+                    metric(
+                        html,
+                        tr(label),
+                        f"{fmt(float(run[key]), 0 if not unit else 3)} {unit}".strip()
+                        if run[key]
+                        else tr("Sem medição"),
+                    )
+                    for label, key, unit in rows
+                ],
+                className="detail-grid",
+            ),
+        ]
+    )
+
+
 def card(html, title, graph):
     return html.Section([html.H2(title), graph], className="section graph-card")
+
+
+def graph(dcc, name):
+    return dcc.Graph(id=name, config={"displayModeBar": False, "responsive": True})
+
+
+def create_site(**kwargs):
+    from flask import Flask
+
+    server = Flask(__name__)
+    evidence = load_evidence()
+    apps = {
+        locale: create_app(locale=locale, evidence=evidence, server=server, **kwargs)
+        for locale in LOCALES
+    }
+    return apps["en"]
 
 
 def main(argv=None):
@@ -619,7 +750,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if bool(args.geography_db) != bool(args.snapshot):
         parser.error("--geography-db and --snapshot are required together")
-    create_app(geography_db=args.geography_db, snapshot=args.snapshot).run(
+    create_site(geography_db=args.geography_db, snapshot=args.snapshot).run(
         host="127.0.0.1",
         port=args.port,
         debug=False,

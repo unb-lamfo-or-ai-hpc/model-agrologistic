@@ -7,6 +7,7 @@ import pytest
 from src.visualization.workbench import (
     COMPARISONS,
     create_app,
+    create_site,
     load_evidence,
     monthly_figure,
     scatter,
@@ -55,7 +56,7 @@ def test_dash_serves_layout_styles_and_csv_callback():
     client = app.server.test_client()
     assert client.get("/").status_code == 200
     layout = client.get("/_dash-layout").get_json()
-    assert "Resultados e eficiência" in str(layout)
+    assert "Results and efficiency" in str(layout)
     assert client.get("/assets/workbench.css").status_code == 200
     result = client.post(
         "/_dash-update-component",
@@ -75,4 +76,65 @@ def test_dash_serves_layout_styles_and_csv_callback():
     assert download["filename"] == "h215-sto-k.csv"
     rows = {r["case"]: r for r in csv.DictReader(StringIO(download["content"]))}
     assert rows["sto/P0/K2"]["job"] == "2306130"
+    assert len(rows["sto/P0/K2"]["original_archive_sha256"]) == 64
     assert set(rows) == {f"sto/P0/K{k}" for k in range(1, 5)}
+
+
+def test_locale_routes_and_plan_switch_with_existing_monthly_filters():
+    app = create_site()
+    client = app.server.test_client()
+    for prefix, lang, heading in (
+        ("/", "en", "Results and efficiency"),
+        ("/pt-br/", "pt-BR", "Resultados e eficiência"),
+        ("/es/", "es", "Resultados y eficiencia"),
+    ):
+        assert f'<html lang="{lang}">'.encode() in client.get(prefix).data
+        assert heading in str(client.get(prefix + "_dash-layout").get_json())
+
+    details_key = next(key for key in app.callback_map if "s9-title.children" in key)
+    outputs = [
+        {"id": item.component_id, "property": item.component_property}
+        for item in app.callback_map[details_key]["output"]
+    ]
+    choice = client.post(
+        "/_dash-update-component",
+        json={
+            "output": details_key,
+            "outputs": outputs,
+            "inputs": [{"id": "s9-plan", "property": "value", "value": "det/P0/K2"}],
+            "state": [
+                {"id": "s9-product", "property": "value", "value": "Soja"},
+                {"id": "s9-scenario", "property": "value", "value": "deterministic"},
+            ],
+            "changedPropIds": ["s9-plan.value"],
+        },
+    )
+    assert choice.status_code == 200
+    payload = choice.get_json()["response"]
+    assert payload["s9-product"]["value"] == "Soja"
+    assert {"label": "Soybean", "value": "Soja"} in payload["s9-product"]["options"]
+    assert payload["s9-scenario"]["value"] == "deterministic"
+    assert "solver log" in str(payload["s9-resources"])
+
+    def figure_for(case):
+        response = client.post(
+            "/_dash-update-component",
+            json={
+                "output": "s9-monthly.figure",
+                "outputs": {"id": "s9-monthly", "property": "figure"},
+                "inputs": [
+                    {"id": "s9-product", "property": "value", "value": "Soja"},
+                    {"id": "s9-scenario", "property": "value", "value": "deterministic"},
+                    {"id": "s9-plan", "property": "value", "value": case},
+                ],
+                "state": [],
+                "changedPropIds": ["s9-plan.value"],
+            },
+        )
+        assert response.status_code == 200
+        return response.get_json()["response"]["s9-monthly"]["figure"]["data"]
+
+    original = figure_for("det/P0/K1")
+    updated = figure_for("det/P0/K4")
+    assert len(updated[0]["x"]) == 60
+    assert any(before["y"] != after["y"] for before, after in zip(original, updated, strict=True))
