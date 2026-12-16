@@ -1,0 +1,67 @@
+:root {
+  color: #213a34;
+  background: #edf3ef;
+  font: 16px/1.5 Inter, "Segoe UI", sans-serif;
+}
+
+body { margin: 0; }
+main { max-width: 1260px; margin: auto; padding: clamp(14px, 3.7vw, 46px); }
+h1, h2, p { margin: 0; }
+h2 { margin-bottom: 12px; font-size: 1.16rem; }
+
+.hero {
+  padding: clamp(22px, 5vw, 44px);
+  background: #123d32;
+  color: #f8faf4;
+  border-radius: 18px;
+}
+.hero h1 { margin: 3px 0 6px; font-size: clamp(2rem, 6vw, 3.6rem); letter-spacing: -.046em; }
+.hero p:last-child { color: #d7e9df; }
+.project { font-size: .74rem; font-weight: 680; letter-spacing: .13em; }
+.section {
+  margin-top: 16px;
+  padding: clamp(14px, 2vw, 22px);
+  border: 1px solid #d7e2dc;
+  border-radius: 14px;
+  background: #fff;
+  min-width: 0;
+}
+.filters { display: grid; gap: 14px; grid-template-columns: 1fr 3fr 1.4fr; }
+.filters label { display: block; font-size: .85rem; font-weight: 650; margin-bottom: 5px; }
+.monthly-filters { grid-template-columns: 1fr 1fr; margin: 15px 0 5px; }
+.aside { color: #4d665c; margin-top: 10px; font-size: .88rem; }
+.panels { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.graph-card h2 { margin-bottom: 2px; }
+.section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+button {
+  cursor: pointer;
+  color: #164539;
+  background: #edf6f0;
+  border: 1px solid #b4cdc0;
+  border-radius: 7px;
+  padding: 7px 12px;
+  font: 600 .85rem/1.2 Inter, "Segoe UI", sans-serif;
+}
+:focus-visible { outline: 2px solid #247098; outline-offset: 3px; }
+.scroll { overflow-x: auto; }
+table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: .88rem; }
+th, td { text-align: left; padding: 8px 11px; border-bottom: 1px solid #dfe7e2; }
+thead { background: #edf4ef; }
+td { font-variant-numeric: tabular-nums; }
+.selected { background: #dcf0e5; }
+summary { cursor: pointer; font-weight: 650; margin: 12px 0 6px; }
+details p { color: #4d665c; max-width: 90ch; font-size: .88rem; }
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 218px), 1fr));
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+.metric { padding: 8px 11px; border: 1px solid #dce7df; border-radius: 7px; background: #f8faf8; }
+.metric span, .metric strong { display: block; }
+.metric span { color: #4d665c; font-size: .83rem; }
+.metric strong { margin-top: 3px; font-size: .93rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .panels { grid-template-columns: 1fr; gap: 0; }
+  .filters { grid-template-columns: 1fr; }
+}
