@@ -46,6 +46,7 @@ def require_compute():
 
 
 def case_state(request):
+    """Use the next same-mode ledger entry or the pinned h215 STO/K2 replication."""
     from src.logic.mvp3_s1i import initial_state, next_K
 
     previous = request.get("previous_ledger")
@@ -66,6 +67,7 @@ def case_state(request):
 
 
 def historical_sto_k1_state(path):
+    """Read the exact historical STO K1 ledger admitted for the instrumented K2 replication."""
     from src.logic.mathematical_contract import canonical_hash
 
     raw = Path(path).read_bytes()

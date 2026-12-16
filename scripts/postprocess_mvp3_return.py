@@ -90,6 +90,7 @@ def accounting_for(payload, job):
 
 
 def analyze_log(payload, output):
+    """Extract preserved log observations, with versioned fields and printed thread counts."""
     import gurobi_logtools
 
     if version("gurobi-logtools") != LOGTOOLS_VERSION:
@@ -168,6 +169,7 @@ def postprocess(args):
     ):
         raise ValueError("Worker request and archived case name differ.")
     slurm = accounting_for(files.get("accounting.txt", b""), str(args.job))
+    # A scheduler-level memory stop takes precedence over a partial worker summary.
     solver_summary_supported = (
         slurm["root_state"] == "COMPLETED" and slurm["root_exit_code"] == "0:0"
         and not slurm["oom_observed"] and run_status.get("status") == "collected"

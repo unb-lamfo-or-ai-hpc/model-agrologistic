@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "model-agrologistic"
 version = "0.2.0"
-description = "TRL 6 research demonstrator for deterministic and stochastic agricultural logistics optimization."
+description = "Research software for deterministic and two-stage stochastic grain-storage network design."
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
 license = "MIT"
@@ -48,7 +48,7 @@ dependencies = [
     # Canonical Excel workbook ingestion and generation.
     "openpyxl>=3.1,<4",
 
-    # Primary and validated optimization backend for the TRL 6 demonstrator.
+    # Native optimizer interface used by the Gurobi research workflows.
     "gurobipy>=13.0.2,<15",
 
     # Versioned experiment manifests.

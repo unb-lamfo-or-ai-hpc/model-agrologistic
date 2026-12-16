@@ -1,56 +1,15 @@
-# Data lineage and artifact boundaries
+# Inputs, results and reuse
 
-## License and redistribution
+The MVP3.0 experiments depend on the identity of the workbooks, facility registry, normalized bundles, route graph, ordered calendar and scenario definitions. An equal filename or facility count is insufficient to identify an input. Compare the recorded hashes and keys to the case receipt.
 
-Original project-authored metadata is covered by the root MIT License.
-Inputs, source workbooks and derived road databases are not automatically
-MIT-licensed. Preserve source attribution and redistribution restrictions.
-See [licensing boundaries](../LICENSING.md). Frozen evidence and source hashes
-must not change as a consequence of license documentation updates.
+| Material | Where to start | Access and scope |
+| --- | --- | --- |
+| Effective inputs and coefficients | [Versioned manifests](manifests/README.md) | Verify original source hashes, effective coefficients, facility membership and normalization before constructing a case. |
+| Chronological case identities | [Scale input receipts](../docs/evidence/mvp3_sto_scale_inputs_20261206.json) and [MVP3.0 evidence](../docs/mvp3_evidence.md) | Record the normalized-v2 bundle, calendar derivation, scenario set and model variant for each reproduction. |
+| Public historical input deposit | [Zenodo v0.2.0](https://doi.org/10.5281/zenodo.22751909) and [distribution catalogue](manifests/research_data_distribution_v1.json) | The version DOI identifies the historical data release. Follow the catalogue for membership and file-level terms. |
+| MVP3.0 derived results | [Candidate deposit inventory](manifests/mvp3_zenodo_candidate_20261207.json) and [published Appendix F](https://unb-lamfo-or-ai-hpc.github.io/model-agrologistic/supplementary-review.html) | The draft inventory covers eleven derived files. The separate MVP3.0 Zenodo deposit is pending. |
+| Workbook schemas and map inputs | [Templates](templates/README.md) and [cartography](cartography/README.md) | Templates describe the input interface. Cartographic derivatives retain their recorded provenance and attribution. |
 
-Data are part of the experiment, not interchangeable inputs. The
-[frozen source contract](manifests/mvp_data_contract.json) distinguishes historical
-benchmark assets from the canonical expanded workbook. Preserve these identities
-through normalization, scenario construction and road-distance materialization.
+The chronological run records distinguish full road-distance matrices, selected admissible directed arcs and positive solution flows. They also distinguish model input bounds from installed capacity and actual facility use. Follow the [reproduction guide](../docs/mvp3_reproduction.md) when the original workbook or normalized bundle is available under its applicable terms.
 
-| Location | Role | Repository policy |
-|---|---|---|
-| [manifests](manifests/README.md) | Source pins, schema and population contracts | Version controlled |
-| [templates](templates/README.md) | Canonical input workbook | Version controlled; preserve baseline |
-| `raw/` | Acquired source assets and registry copies | Local, ignored; verify source rights and hashes |
-| `processed/` | Normalized instances and OSRM solver workbooks | Generated, ignored; retain transformation audits |
-| `results/` | Runs, validation receipts and presentation outputs | Generated, ignored; archive successful and unsuccessful evidence |
-| `osrm/` | Optional local routing artifacts | Ignored; use approved storage and quota limits |
-
-Acquisition does not prove equivalence with a published generated instance.
-For Artur's source pool, verify the pinned assets before sampling or normalizing
-duplicate keys. Supply and finite domestic-demand totals must remain traceable.
-
-The 215-warehouse anchor contains 146 existing and 69 candidate facilities.
-Additional registry candidates are investment opportunities, not already usable
-capacity. Their base static/reception/shipping capacities are zero; activation,
-maximum capacity and canonical investment costs govern their use. Duplicate
-coordinates need not mean duplicate facilities. Coordinate-pair cache counts
-therefore differ from logical route counts.
-
-OSRM output workbooks have new identities: never substitute a regenerated XLSX
-under a historical run while retaining its old provenance. A cache preserves
-ordered coordinate pairs and routing semantics; it is not the scientific result
-or a guarantee that every possible route will be allowed by the MILP.
-
-Use [repository hygiene](../docs/repository_hygiene.md) for reversible quarantine.
-Do not delete source data, accepted releases, active-run outputs or checkpoints
-needed by the selected pipeline. Compressed files still consume storage quota.
-
-The [final comparison evidence](../docs/evidence/sprint_c_final_20260920/comparison_summary.md)
-is a curated exported-record collection, not a replacement for source workbooks
-or full solution archives. Source hashes, output hashes and run identities have
-different roles; a matching reported workbook hash does not verify absent bytes.
-The [artifact dictionary](../docs/artifact_dictionary.md) specifies these boundaries.
-
-Keep new intermediate material in named project-owned subdirectories. Existing
-virtual environments remain in place. Any later home-directory consolidation
-starts with a read-only inventory and active-reference check. Failed solver
-attempts remain scientific evidence; obsolete launch copies may be compressed
-only after their provenance and replacement are identified. No automatic move,
-deletion, environment relocation or Zenodo publication is implied by this policy.
+Original project assets and third-party sources have separate [licensing and redistribution terms](../LICENSING.md). The published LaTeX package supplies manuscript dependencies. The evidence and data manifests identify the case inputs and access conditions for numerical reproduction.
