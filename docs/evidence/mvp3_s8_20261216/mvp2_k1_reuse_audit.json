@@ -1,0 +1,193 @@
+{
+  "scope": "MVP2 historical evidence and MVP3 reuse audit",
+  "mvp3_manifest_sha256": "4889bfee9928c86d91319edbbfca46c6be847f45898cae40f62f9b17c3861354",
+  "solver_runs": 0,
+  "cases": [
+    {
+      "h": 300,
+      "original_job": 2218193,
+      "source_commit": "04ba9edccc93f40ab36cbc3264039a7edf2f6f51",
+      "archive_sha256": "dc5969fa391dc81590210ef7e6f89abbb5df554e4bc5b2032ba9eafe1a67f3fc",
+      "original_model_scope": "MVP2 STO/W, neutral policy, unscaled investment ceilings",
+      "same_warehouse_membership": true,
+      "same_warehouse_order": true,
+      "first_stage_k1_capacity_checks": {
+        "candidate_capacity": {
+          "rows_over_1e_minus_5_t": 0,
+          "largest_excess_t": 0.0
+        },
+        "expansion_capacity": {
+          "rows_over_1e_minus_5_t": 0,
+          "largest_excess_t": 0.0
+        }
+      },
+      "original_validation": "accepted",
+      "original_penalty_rates": {
+        "reception": 45000,
+        "static": 45000,
+        "unmet": 90000
+      },
+      "original_policy": {
+        "mode": "sto",
+        "objective_policy": "penalty",
+        "terminal_inventory_policy": "free",
+        "capacity_coupling_policy": "daily_factors",
+        "use_direct_origin_customer": false,
+        "use_warehouse_transshipment": true
+      },
+      "original_penalty_scope": "selected_routes_frozen_before_scenario_projection",
+      "observed_original": {
+        "objective_value": 9289108634158.756,
+        "objective_bound": 9288725982804.533,
+        "mip_gap": 4.1193549272912564e-05,
+        "economic_cost": 385502284842.871,
+        "domestic_service_level": 0.9132562288017915,
+        "total_unmet_demand": 58787331.58892084,
+        "emergency_static_capacity": 46444009.17365934,
+        "emergency_reception_capacity": 33839246.52218609
+      },
+      "historical_model_had_shipping_slack": false,
+      "predecessors_changed_by_calendar_sort": 9,
+      "original_period_order_replay": {
+        "rows": 324000,
+        "original_inventory_balance_failures": 0,
+        "max_balance_residual_t": 2.6075213099829853e-09,
+        "negative_slots_if_inventory_rebuilt_with_same_flows": 0,
+        "lowest_inventory_if_rebuilt_t": -2.570232027210295e-09
+      },
+      "mvp3_chronological_order_replay": {
+        "rows": 324000,
+        "original_inventory_balance_failures": 11065,
+        "max_balance_residual_t": 307079.0,
+        "negative_slots_if_inventory_rebuilt_with_same_flows": 45464,
+        "lowest_inventory_if_rebuilt_t": -307079.0
+      },
+      "archived_positive_product_arcs_not_in_mvp3_frozen_graph": 0,
+      "admitted_as_mvp3_k1_result": false
+    },
+    {
+      "h": 400,
+      "original_job": 2219884,
+      "source_commit": "d9ca710dd98b66a4d3421ebccee13d91673d468d",
+      "archive_sha256": "e0b58bb74ac254706d30f0f1863162df5d8a714751eadf43b28e7dbc0c5d5def",
+      "original_model_scope": "MVP2 STO/W, neutral policy, unscaled investment ceilings",
+      "same_warehouse_membership": true,
+      "same_warehouse_order": true,
+      "first_stage_k1_capacity_checks": {
+        "candidate_capacity": {
+          "rows_over_1e_minus_5_t": 0,
+          "largest_excess_t": 0.0
+        },
+        "expansion_capacity": {
+          "rows_over_1e_minus_5_t": 0,
+          "largest_excess_t": 0.0
+        }
+      },
+      "original_validation": "accepted",
+      "original_penalty_rates": {
+        "reception": 45000,
+        "static": 45000,
+        "unmet": 90000
+      },
+      "original_policy": {
+        "mode": "sto",
+        "objective_policy": "penalty",
+        "terminal_inventory_policy": "free",
+        "capacity_coupling_policy": "daily_factors",
+        "use_direct_origin_customer": false,
+        "use_warehouse_transshipment": true
+      },
+      "original_penalty_scope": "selected_routes_frozen_before_scenario_projection",
+      "observed_original": {
+        "objective_value": 7593395049302.773,
+        "objective_bound": 7529854702083.786,
+        "mip_gap": 0.008367844265500395,
+        "economic_cost": 381572750892.545,
+        "domestic_service_level": 0.9133037442273002,
+        "total_unmet_demand": 58755129.79464296,
+        "emergency_static_capacity": 26254751.626092095,
+        "emergency_reception_capacity": 16497706.527072355
+      },
+      "historical_model_had_shipping_slack": false,
+      "predecessors_changed_by_calendar_sort": 9,
+      "original_period_order_replay": {
+        "rows": 432000,
+        "original_inventory_balance_failures": 0,
+        "max_balance_residual_t": 9.604264050722122e-10,
+        "negative_slots_if_inventory_rebuilt_with_same_flows": 0,
+        "lowest_inventory_if_rebuilt_t": -9.604264050722122e-10
+      },
+      "mvp3_chronological_order_replay": {
+        "rows": 432000,
+        "original_inventory_balance_failures": 13978,
+        "max_balance_residual_t": 307079.0,
+        "negative_slots_if_inventory_rebuilt_with_same_flows": 58689,
+        "lowest_inventory_if_rebuilt_t": -307079.0
+      },
+      "archived_positive_product_arcs_not_in_mvp3_frozen_graph": 0,
+      "admitted_as_mvp3_k1_result": false
+    },
+    {
+      "h": 500,
+      "original_job": 2220382,
+      "source_commit": "fce341dfff1792d08b20eac132c6ada29f4326d2",
+      "archive_sha256": "34346c318b0335e70c56984d8394dd9d00a4ca4ee7d004149c3d3f154cbf2238",
+      "original_model_scope": "MVP2 STO/W, neutral policy, unscaled investment ceilings",
+      "same_warehouse_membership": true,
+      "same_warehouse_order": true,
+      "first_stage_k1_capacity_checks": {
+        "candidate_capacity": {
+          "rows_over_1e_minus_5_t": 0,
+          "largest_excess_t": 0.0
+        },
+        "expansion_capacity": {
+          "rows_over_1e_minus_5_t": 0,
+          "largest_excess_t": 0.0
+        }
+      },
+      "original_validation": "accepted",
+      "original_penalty_rates": {
+        "reception": 45000,
+        "static": 45000,
+        "unmet": 90000
+      },
+      "original_policy": {
+        "mode": "sto",
+        "objective_policy": "penalty",
+        "terminal_inventory_policy": "free",
+        "capacity_coupling_policy": "daily_factors",
+        "use_direct_origin_customer": false,
+        "use_warehouse_transshipment": true
+      },
+      "original_penalty_scope": "selected_routes_frozen_before_scenario_projection",
+      "observed_original": {
+        "objective_value": 6297240401530.439,
+        "objective_bound": 6284177906042.628,
+        "mip_gap": 0.0020743205999626283,
+        "economic_cost": 373173328842.9897,
+        "domestic_service_level": 0.9163597801291653,
+        "total_unmet_demand": 56684016.29071105,
+        "emergency_static_capacity": 14202542.227865396,
+        "emergency_reception_capacity": 4075360.1393231913
+      },
+      "historical_model_had_shipping_slack": false,
+      "predecessors_changed_by_calendar_sort": 9,
+      "original_period_order_replay": {
+        "rows": 540000,
+        "original_inventory_balance_failures": 0,
+        "max_balance_residual_t": 7.130438461899757e-10,
+        "negative_slots_if_inventory_rebuilt_with_same_flows": 0,
+        "lowest_inventory_if_rebuilt_t": -8.094502845779061e-10
+      },
+      "mvp3_chronological_order_replay": {
+        "rows": 540000,
+        "original_inventory_balance_failures": 16035,
+        "max_balance_residual_t": 307079.0,
+        "negative_slots_if_inventory_rebuilt_with_same_flows": 75199,
+        "lowest_inventory_if_rebuilt_t": -307079.0
+      },
+      "archived_positive_product_arcs_not_in_mvp3_frozen_graph": 0,
+      "admitted_as_mvp3_k1_result": false
+    }
+  ]
+}
