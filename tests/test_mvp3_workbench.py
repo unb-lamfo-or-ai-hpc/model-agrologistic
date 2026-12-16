@@ -12,6 +12,7 @@ from src.visualization.workbench import (
     monthly_figure,
     scatter,
 )
+from src.visualization.workbench_i18n import scenario_label
 
 
 @pytest.fixture(scope="module")
@@ -90,6 +91,11 @@ def test_locale_routes_and_plan_switch_with_existing_monthly_filters():
     ):
         assert f'<html lang="{lang}">'.encode() in client.get(prefix).data
         assert heading in str(client.get(prefix + "_dash-layout").get_json())
+
+    scenario = "oferta_alto__demanda_baixo"
+    assert scenario_label(scenario, "en") == "High supply · low demand"
+    assert scenario_label(scenario, "pt-BR") == "Oferta alta · demanda baixa"
+    assert scenario_label(scenario, "es") == "Oferta alta · demanda baja"
 
     details_key = next(key for key in app.callback_map if "s9-title.children" in key)
     outputs = [

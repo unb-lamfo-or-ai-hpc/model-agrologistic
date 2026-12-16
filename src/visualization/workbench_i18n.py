@@ -100,3 +100,23 @@ def translator(locale):
         return TRANSLATIONS.get(label, {}).get(locale, label)
 
     return translate
+
+
+def scenario_label(value, locale):
+    if value == "deterministic":
+        return translator(locale)(value)
+    supply, separator, demand = value.partition("__")
+    if not separator or not supply.startswith("oferta_") or not demand.startswith("demanda_"):
+        return value
+    levels = {
+        "en": {"alto": "high", "baixo": "low", "base": "baseline"},
+        "pt-BR": {"alto": "alta", "baixo": "baixa", "base": "de referência"},
+        "es": {"alto": "alta", "baixo": "baja", "base": "de referencia"},
+    }[locale]
+    left = levels.get(supply.removeprefix("oferta_"))
+    right = levels.get(demand.removeprefix("demanda_"))
+    if not left or not right:
+        return value
+    if locale == "en":
+        return f"{left.capitalize()} supply · {right} demand"
+    return f"Oferta {left} · demanda {right}"

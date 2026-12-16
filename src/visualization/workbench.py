@@ -12,7 +12,7 @@ from pathlib import Path
 
 from scripts.mvp3_figures.figure_data import classify
 
-from .workbench_i18n import LOCALES, translator
+from .workbench_i18n import LOCALES, scenario_label, translator
 
 ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = ROOT / "docs" / "evidence"
@@ -635,7 +635,10 @@ def create_app(
             [metric(html, tr(label), value) for label, value in metrics],
             [{"label": tr(product), "value": product} for product in products],
             selected_product if selected_product in products else products[0],
-            [{"label": tr(scenario), "value": scenario} for scenario in scenarios],
+            [
+                {"label": scenario_label(scenario, locale), "value": scenario}
+                for scenario in scenarios
+            ],
             selected_scenario if selected_scenario in scenarios else scenarios[0],
             resource_view,
             map_view,
