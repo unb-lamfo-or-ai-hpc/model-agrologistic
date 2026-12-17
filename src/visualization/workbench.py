@@ -232,17 +232,17 @@ def scatter(plans, menu, selected, mode, metric, locale="en"):
         )
     plot.update_layout(
         template="simple_white",
-        height=330,
-        margin={"l": 62, "r": 15, "t": 12, "b": 90},
+        autosize=True,
+        margin={"l": 64, "r": 16, "t": 64, "b": 54},
         font={"family": "Inter, Segoe UI, sans-serif", "color": "#213a34"},
-        legend={"orientation": "h", "y": -0.26},
+        legend={"orientation": "h", "x": 0, "y": 1.03, "yanchor": "bottom"},
         xaxis_title=tr("Custo econômico (R$ bi)"),
-        yaxis_title=tr(VIEW[metric]),
+        yaxis_title=tr(VIEW[metric]).replace(" (", "<br>(", 1),
         separators=".," if locale == "en" else ",.",
         uirevision=f"{mode}/{tuple(menu)}",
     )
-    plot.update_xaxes(gridcolor="#e9eeeb")
-    plot.update_yaxes(gridcolor="#e9eeeb", showgrid=True)
+    plot.update_xaxes(gridcolor="#e9eeeb", automargin=True, title_standoff=10)
+    plot.update_yaxes(gridcolor="#e9eeeb", showgrid=True, automargin=True, title_standoff=10)
     return plot
 
 
@@ -270,12 +270,14 @@ def monthly_figure(rows, product, scenario, locale="en"):
         )
     figure.update_layout(
         template="simple_white",
-        height=320,
+        autosize=True,
         yaxis_title=tr("Milhões de toneladas"),
         separators=".," if locale == "en" else ",.",
-        legend={"orientation": "h", "y": -0.24},
-        margin={"l": 55, "r": 12, "t": 12, "b": 68},
+        legend={"orientation": "h", "x": 0, "y": 1.03, "yanchor": "bottom"},
+        margin={"l": 58, "r": 16, "t": 72, "b": 46},
     )
+    figure.update_xaxes(automargin=True)
+    figure.update_yaxes(automargin=True, title_standoff=10)
     return figure
 
 
@@ -377,8 +379,8 @@ def create_app(
             ),
             html.Div(
                 [
-                    card(html, tr("Custo e atendimento"), graph(dcc, "s9-service")),
-                    card(html, tr("Custo e capacidade"), graph(dcc, "s9-capacity")),
+                    card(html, tr("Custo e atendimento"), graph(html, dcc, "s9-service")),
+                    card(html, tr("Custo e capacidade"), graph(html, dcc, "s9-capacity")),
                 ],
                 className="panels",
             ),
@@ -426,7 +428,7 @@ def create_app(
                                         ],
                                         className="filters monthly-filters",
                                     ),
-                                    graph(dcc, "s9-monthly"),
+                                    graph(html, dcc, "s9-monthly"),
                                 ],
                             ),
                             dcc.Tab(
@@ -729,8 +731,17 @@ def card(html, title, graph):
     return html.Section([html.H2(title), graph], className="section graph-card")
 
 
-def graph(dcc, name):
-    return dcc.Graph(id=name, config={"displayModeBar": False, "responsive": True})
+def graph(html, dcc, name):
+    return html.Div(
+        dcc.Graph(
+            id=name,
+            className="workbench-chart",
+            responsive=True,
+            style={"height": "100%", "width": "100%"},
+            config={"displayModeBar": False},
+        ),
+        className="chart-frame",
+    )
 
 
 def create_site(**kwargs):

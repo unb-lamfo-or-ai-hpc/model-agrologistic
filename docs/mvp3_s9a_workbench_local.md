@@ -11,6 +11,8 @@ python -m src.visualization.workbench
 Open [the local workbench](http://127.0.0.1:8050) in a browser on the
 same machine. Pass `--port 8051` if the default port is occupied. The
 workbench binds to the loopback address and reads the tracked h215 evidence.
+Keep the terminal running while using the panel. If the workstation restarts
+or the server exits, start it again and reload the browser tab.
 S9-A can run offline. English is the default. The header switches to
 Portuguese (Brazil) or Spanish with the same scientific data and filters.
 Switching languages opens the selected view at its default comparison.

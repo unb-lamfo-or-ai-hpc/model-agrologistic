@@ -40,6 +40,9 @@ def test_chart_selection_intervals_and_monthly_sources(evidence):
     plans, menus, _, _, monthly = evidence
     menu = menus["DET"]["k"]
     plotted = scatter(plans, menu, "det/P0/K4", "DET", "service")
+    assert plotted.layout.autosize is True
+    assert plotted.layout.legend.yanchor == "bottom" and plotted.layout.legend.y > 1
+    assert plotted.layout.xaxis.automargin and plotted.layout.yaxis.automargin
     assert {case for trace in plotted.data for case in trace.customdata} == set(menu)
     for trace in plotted.data:
         assert all(value >= 0 for value in trace.error_x.array)
@@ -47,6 +50,8 @@ def test_chart_selection_intervals_and_monthly_sources(evidence):
         if "det/P0/K4" in trace.customdata:
             assert trace.marker.size[trace.customdata.index("det/P0/K4")] == 16
     chart = monthly_figure(monthly["det/P0/K4"], "Milho", "deterministic")
+    assert chart.layout.autosize is True
+    assert chart.layout.legend.yanchor == "bottom" and chart.layout.legend.y > 1
     assert len(chart.data) == 4
     assert chart.data[0].x[0] == "2021-01"
     assert chart.data[0].x[-1] == "2025-12"
@@ -91,6 +96,10 @@ def test_locale_routes_and_plan_switch_with_existing_monthly_filters():
     ):
         assert f'<html lang="{lang}">'.encode() in client.get(prefix).data
         assert heading in str(client.get(prefix + "_dash-layout").get_json())
+        for asset in ("async-dropdown.js", "async-graph.js"):
+            response = client.get(prefix + "_dash-component-suites/dash/dcc/" + asset)
+            assert response.status_code == 200
+            assert "javascript" in response.content_type
 
     scenario = "oferta_alto__demanda_baixo"
     assert scenario_label(scenario, "en") == "High supply · low demand"

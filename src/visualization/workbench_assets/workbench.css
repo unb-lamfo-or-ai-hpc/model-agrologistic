@@ -37,8 +37,9 @@ h2 { margin-bottom: 12px; font-size: 1.16rem; }
 .filter-field legend { font-size: .85rem; font-weight: 650; margin-bottom: 5px; padding: 0; }
 .monthly-filters { grid-template-columns: 1fr 1fr; margin: 15px 0 5px; }
 .aside { color: #4d665c; margin-top: 10px; font-size: .88rem; }
-.panels { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .graph-card h2 { margin-bottom: 2px; }
+.chart-frame { width: 100%; min-width: 0; height: 365px; }
 .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 button {
   cursor: pointer;
@@ -69,8 +70,10 @@ details p { color: #4d665c; max-width: 90ch; font-size: .88rem; }
 .metric span { color: #4d665c; font-size: .83rem; }
 .metric strong { margin-top: 3px; font-size: .93rem; font-variant-numeric: tabular-nums; }
 .resource-heading { margin: 18px 0 4px; font-size: .98rem; }
+@media (max-width: 1050px) {
+  .panels { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
 @media (max-width: 760px) {
-  .panels { grid-template-columns: 1fr; gap: 0; }
   .hero { padding: 22px; }
   .filters { grid-template-columns: 1fr 2fr; }
   .filters > :nth-child(3) { grid-column: 1 / -1; }
