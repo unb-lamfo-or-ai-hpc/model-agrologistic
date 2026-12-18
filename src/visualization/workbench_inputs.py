@@ -29,8 +29,10 @@ def prepare_draft(data, config, csv_text):
     for number, row in enumerate(reader, 2):
         name = row.get("field")
         try:
-            if set(row) != set(COLUMNS) or name not in maps or row["unit"] != "t":
-                raise ValueError("Unknown quantity field or unit. Use tonnes (t).")
+            if set(row) != set(COLUMNS) or name not in maps or row["unit"] not in {"t/period", "t"}:
+                raise ValueError(
+                    "Unknown quantity field or unit. Use tonnes per period (t/period)."
+                )
             key = decoded_key(row["key_json"])
             if key not in maps[name]:
                 raise ValueError("Unknown node, product, month, or scenario key.")
@@ -47,7 +49,7 @@ def prepare_draft(data, config, csv_text):
                 {
                     "field": name,
                     "key": key,
-                    "unit": "t",
+                    "unit": "t/period",
                     "previous_value": maps[name][key],
                     "value": value,
                 }
@@ -71,6 +73,7 @@ def prepare_draft(data, config, csv_text):
                 "domestic_demand_t": domestic,
                 "export_demand_t": export,
                 "supply_minus_total_demand_t": supply - domestic - export,
+                "supply_minus_domestic_demand_t": supply - domestic,
             }
         )
     return {
