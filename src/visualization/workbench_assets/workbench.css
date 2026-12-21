@@ -70,6 +70,20 @@ details p { color: #4d665c; max-width: 90ch; font-size: .88rem; }
 .metric span { color: #4d665c; font-size: .83rem; }
 .metric strong { margin-top: 3px; font-size: .93rem; font-variant-numeric: tabular-nums; }
 .resource-heading { margin: 18px 0 4px; font-size: .98rem; }
+.results-nav { display: flex; gap: 12px; flex-wrap: wrap; margin: 14px 0; }
+.results-nav a, .download-link {
+  color: #164539;
+  background: #e6f1eb;
+  border-radius: 7px;
+  padding: 7px 12px;
+  font-size: .88rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.results-nav a:hover, .download-link:hover { text-decoration: underline; }
+.scale-section table { min-width: min(100%, 450px); }
+.scale-section h3 { margin: 18px 0 0; font-size: 1rem; }
+.scale-section > p { max-width: 90ch; }
 @media (max-width: 1050px) {
   .panels { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }

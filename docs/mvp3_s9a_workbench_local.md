@@ -1,4 +1,4 @@
-# Run the h215 evidence workbench
+# Run the agricultural evidence workbench
 
 Run the Dash server on your workstation, from the repository root in a
 Python 3.13 environment with the existing geographic dependencies.
@@ -44,6 +44,17 @@ declarations, and the basis for each observed gap milestone.
 The download contains the visible menu, source jobs, source K, physical
 quantities, all interval endpoints, the certified dominators and the SHA-256
 of each original archive.
+
+The **Agricultural scale** link opens the separate S8 comparison within
+the same page. It pairs h500/STO/P0/K4 with h700/STO/P0/K1 using the
+validated terminal evidence, shows candidate installations by state,
+and separates opening indicators, installed capacity, investment,
+operating cost and observed compute resources. Both vectors deliver
+full domestic service and keep all four quantities within tolerance
+in all nine scenarios. The scale CSV preserves both source jobs and
+archive hashes. The two configurations have different candidate sets,
+selected routes and investment multipliers. Their comparison describes
+observed outcomes with these joint changes.
 
 The maps are optional. Supply an already qualified geographic SQLite snapshot
 with `--geography-db PATH --snapshot KEY`. A plan map appears only for an

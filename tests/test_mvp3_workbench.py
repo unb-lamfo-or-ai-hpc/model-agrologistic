@@ -12,7 +12,8 @@ from src.visualization.workbench import (
     monthly_figure,
     scatter,
 )
-from src.visualization.workbench_i18n import scenario_label
+from src.visualization.workbench_i18n import scenario_label, translator
+from src.visualization.workbench_scale import read_scale, state_capacity_figure
 
 
 @pytest.fixture(scope="module")
@@ -153,3 +154,30 @@ def test_locale_routes_and_plan_switch_with_existing_monthly_filters():
     updated = figure_for("det/P0/K4")
     assert len(updated[0]["x"]) == 60
     assert any(before["y"] != after["y"] for before, after in zip(original, updated, strict=True))
+
+
+def test_scale_pair_has_validated_service_and_reconciled_state_totals():
+    cases = read_scale()
+    assert [row["case"] for row in cases] == ["h500/K4", "h700/K1"]
+    assert [row["installed_candidates"] for row in cases] == [251, 477]
+    assert [row["open_candidates"] for row in cases] == [354, 554]
+    assert {row["service_ratio"] for row in cases} == {1.0}
+    plot = state_capacity_figure(cases, translator("es"), "es")
+    assert plot.layout.autosize and plot.layout.xaxis.automargin
+    assert plot.layout.legend.yanchor == "bottom"
+    assert plot.layout.xaxis.title.text == "Millones de toneladas"
+    assert all(
+        isclose(sum(trace.x) * 1e6, row["candidate_static_t"])
+        for trace, row in zip(plot.data, cases, strict=True)
+    )
+    client = create_site().server.test_client()
+    for prefix, title in (
+        ("/", "Agricultural scale"),
+        ("/pt-br/", "Escala agrícola"),
+        ("/es/", "Escala agrícola"),
+    ):
+        payload = str(client.get(prefix + "_dash-layout").get_json())
+        assert title in payload
+        assert "h500/K4" in payload and "h700/K1" in payload
+        assert "mvp3-sto-p0-scale-comparison.csv" in payload
+        assert "h600" not in payload

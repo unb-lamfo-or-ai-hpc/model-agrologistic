@@ -31,6 +31,29 @@ Milhões de toneladas|Million tonnes|Millones de toneladas
 Resultados h215|h215 results|Resultados h215
 Resultados e eficiência|Results and efficiency|Resultados y eficiencia
 h215 · soja e milho · janeiro de 2021 a dezembro de 2025|h215 · soybean and maize · January 2021 to December 2025|h215 · soja y maíz · enero de 2021 a diciembre de 2025
+Soja e milho · janeiro de 2021 a dezembro de 2025|Soybean and maize · January 2021 to December 2025|Soja y maíz · enero de 2021 a diciembre de 2025
+Seções de resultados|Result sections|Secciones de resultados
+Escala agrícola|Agricultural scale|Escala agrícola
+Indicador|Measure|Indicador
+O par compara duas redes STO/P0 da mesma janela de 60 meses.|The pair compares two STO/P0 networks over the same 60-month window.|El par compara dos redes STO/P0 durante los mismos 60 meses.
+Atendimento doméstico nos nove cenários|Domestic service in all nine scenarios|Servicio interno en los nueve escenarios
+Candidatos instalados|Candidates with installed capacity|Candidatos con capacidad instalada
+Capacidade instalada em candidatos|Installed candidate capacity|Capacidad instalada en candidatos
+Indicadores de abertura|Opening indicators|Indicadores de apertura
+Investimento (R$ bi)|Investment (BRL bn)|Inversión (miles de millones de BRL)
+Custo operacional (R$ bi)|Operating cost (BRL bn)|Coste operativo (miles de millones de BRL)
+Gap final (%)|Final gap (%)|Brecha final (%)
+A falta doméstica e as três folgas de capacidade ficaram dentro das tolerâncias nos dois casos.|Domestic shortfall and the three emergency capacity quantities were within tolerance in both cases.|La demanda interna no atendida y los tres excesos de capacidad quedaron dentro de las tolerancias en ambos casos.
+Capacidade estática instalada por UF|Installed static capacity by state|Capacidad estática instalada por estado
+Mato Grosso concentra o maior aumento de capacidade entre os planos comparados.|Mato Grosso shows the largest increase in installed capacity between the observed plans.|Mato Grosso registra el mayor aumento de capacidad instalada entre los planes observados.
+As duas redes diferem no cadastro, nos arcos selecionados e no teto de investimento K. A comparação descreve os planos observados.|The two networks differ in their candidate registry, selected routes and investment multiplier K. The comparison describes the observed plans.|Las dos redes difieren en el registro de candidatos, los arcos seleccionados y el multiplicador de inversión K. La comparación describe los planes observados.
+Tempo Slurm|Slurm wall time|Tiempo total de Slurm
+Memória RSS do passo (GiB)|Step MaxRSS (GiB)|MaxRSS del paso (GiB)
+Threads na barreira|Barrier threads|Hilos en la barrera
+Threads no final|Final thread count|Hilos al finalizar
+Construção (min)|Model build (min)|Construcción del modelo (min)
+Otimização (min)|Optimization (min)|Optimización (min)
+Validação (min)|Validation (min)|Validación (min)
 Idioma da interface|Interface language|Idioma de la interfaz
 Modo|Mode|Modo
 Comparação|Comparison|Comparación

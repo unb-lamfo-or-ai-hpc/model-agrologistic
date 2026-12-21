@@ -13,6 +13,7 @@ from pathlib import Path
 from scripts.mvp3_figures.figure_data import classify
 
 from .workbench_i18n import LOCALES, scenario_label, translator
+from .workbench_scale import comparison_section
 
 ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = ROOT / "docs" / "evidence"
@@ -347,9 +348,17 @@ def create_app(
                         className="hero-top",
                     ),
                     html.H1(tr("Resultados e eficiência")),
-                    html.P(tr("h215 · soja e milho · janeiro de 2021 a dezembro de 2025")),
+                    html.P(tr("Soja e milho · janeiro de 2021 a dezembro de 2025")),
                 ],
                 className="hero",
+            ),
+            html.Nav(
+                [
+                    html.A(tr("Resultados h215"), href="#s9-h215"),
+                    html.A(tr("Escala agrícola"), href="#s9-scale"),
+                ],
+                className="results-nav",
+                **{"aria-label": tr("Seções de resultados")},
             ),
             html.Section(
                 [
@@ -376,6 +385,7 @@ def create_app(
                     html.P(id="s9-scope", className="aside", role="status"),
                 ],
                 className="section",
+                id="s9-h215",
             ),
             html.Div(
                 [
@@ -441,6 +451,7 @@ def create_app(
                 ],
                 className="section",
             ),
+            comparison_section(html, dcc, tr, fmt, locale),
         ]
     )
 
