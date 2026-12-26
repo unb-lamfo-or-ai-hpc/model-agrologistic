@@ -35,18 +35,25 @@ Soja e milho · janeiro de 2021 a dezembro de 2025|Soybean and maize · January 
 Seções de resultados|Result sections|Secciones de resultados
 Escala agrícola|Agricultural scale|Escala agrícola
 Indicador|Measure|Indicador
-O par compara duas redes STO/P0 da mesma janela de 60 meses.|The pair compares two STO/P0 networks over the same 60-month window.|El par compara dos redes STO/P0 durante los mismos 60 meses.
-Atendimento doméstico nos nove cenários|Domestic service in all nine scenarios|Servicio interno en los nueve escenarios
+A comparação reúne três configurações STO/P0 ao longo dos mesmos 60 meses.|The comparison covers three STO/P0 configurations over the same 60 months.|La comparación evalúa tres configuraciones STO/P0 durante los mismos 60 meses.
+Atendimento doméstico agregado|Aggregate domestic service|Servicio interno agregado
 Candidatos instalados|Candidates with installed capacity|Candidatos con capacidad instalada
 Capacidade instalada em candidatos|Installed candidate capacity|Capacidad instalada en candidatos
 Indicadores de abertura|Opening indicators|Indicadores de apertura
 Investimento (R$ bi)|Investment (BRL bn)|Inversión (miles de millones de BRL)
 Custo operacional (R$ bi)|Operating cost (BRL bn)|Coste operativo (miles de millones de BRL)
 Gap final (%)|Final gap (%)|Brecha final (%)
-A falta doméstica e as três folgas de capacidade ficaram dentro das tolerâncias nos dois casos.|Domestic shortfall and the three emergency capacity quantities were within tolerance in both cases.|La demanda interna no atendida y los tres excesos de capacidad quedaron dentro de las tolerancias en ambos casos.
+Demanda doméstica não atendida esperada (t)|Expected unmet domestic demand (t)|Demanda interna no atendida esperada (t)
+Armazenagem emergencial esperada|Expected emergency storage|Almacenamiento de emergencia esperado
+Recepção emergencial esperada (t)|Expected emergency receiving (t)|Recepción de emergencia esperada (t)
+Expedição emergencial esperada (t)|Expected emergency shipping (t)|Expedición de emergencia esperada (t)
+Cumpre as quatro tolerâncias físicas|Meets all four physical tolerances|Cumple las cuatro tolerancias físicas
+Sim|Yes|Sí
+Não|No|No
+h500/K4 e h700/K1 cumprem as quatro tolerâncias nos nove cenários. h600/K1 mantém falta doméstica e armazenagem emergencial.|h500/K4 and h700/K1 meet all four tolerances in the nine scenarios. h600/K1 retains unmet domestic demand and emergency storage.|h500/K4 y h700/K1 cumplen las cuatro tolerancias en los nueve escenarios. h600/K1 conserva demanda interna no atendida y almacenamiento de emergencia.
 Capacidade estática instalada por UF|Installed static capacity by state|Capacidad estática instalada por estado
 Mato Grosso concentra o maior aumento de capacidade entre os planos comparados.|Mato Grosso shows the largest increase in installed capacity between the observed plans.|Mato Grosso registra el mayor aumento de capacidad instalada entre los planes observados.
-As duas redes diferem no cadastro, nos arcos selecionados e no teto de investimento K. A comparação descreve os planos observados.|The two networks differ in their candidate registry, selected routes and investment multiplier K. The comparison describes the observed plans.|Las dos redes difieren en el registro de candidatos, los arcos seleccionados y el multiplicador de inversión K. La comparación describe los planes observados.
+O cadastro, os arcos selecionados e o teto de investimento K variam entre as configurações. Os resultados descrevem os planos observados.|The candidate registry, selected routes and investment multiplier K vary across configurations. The results describe observed plans.|El registro de candidatos, las rutas seleccionadas y el multiplicador de inversión K varían entre configuraciones. Los resultados describen los planes observados.
 Tempo Slurm|Slurm wall time|Tiempo total de Slurm
 Memória RSS do passo (GiB)|Step MaxRSS (GiB)|MaxRSS del paso (GiB)
 Threads na barreira|Barrier threads|Hilos en la barrera

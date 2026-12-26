@@ -1,4 +1,4 @@
-"""Read and display the two validated zero-residual S8 configurations."""
+"""Compare validated S8 plans with their observed physical residuals."""
 
 import csv
 import io
@@ -8,31 +8,45 @@ from pathlib import Path
 from urllib.parse import quote
 
 SOURCE = (
-    Path(__file__).resolve().parents[2] / "docs/evidence/mvp3_s8_agricultural/scale-comparison.json"
+    Path(__file__).resolve().parents[2] / "docs/evidence/mvp3_s9/scale-observations.json"
 )
+RESIDUALS = {
+    "domestic": "unmet_t",
+    "static": "static_t_period",
+    "reception": "reception_t",
+    "shipping": "shipping_t",
+}
 
 
 def read_scale(path=SOURCE):
     report = json.loads(path.read_bytes())
     cases = report["cases"]
     if (
-        report["schema"] != "mvp3-s8-observed-pair-v1"
+        report["schema"] != "mvp3-s9-observed-scale-v1"
         or (report["mode"], report["policy"], report["horizon_months"]) != ("STO", "P0", 60)
         or [(r["case"], r["job"]) for r in cases]
-        != [("h500/K4", "2316810"), ("h700/K1", "2343744")]
+        != [("h500/K4", "2316810"), ("h600/K1", "2346064"), ("h700/K1", "2343744")]
     ):
         raise ValueError("Unexpected S8 comparison pairs.")
-    for case in cases:
+    for case, meets_tolerances in zip(cases, (True, False, True), strict=True):
         regions = case["installed_by_state"]
+        residuals = case["physical_expected"]
+        service = case["service_ratio"]
         if (
             case["scenario_count"] != 9
-            or case["service_ratio"] != 1
-            or not case["four_zero"]
-            or case["physical_expected"]
-            != dict.fromkeys(("domestic", "static", "reception", "shipping"), 0)
+            or case["four_zero"] is not meets_tolerances
+            or not 0 <= service <= 1
+            or (service == 1) != meets_tolerances
+            or residuals.keys() != RESIDUALS.keys()
+            or any(not math.isfinite(value) or value < 0 for value in residuals.values())
+            or (meets_tolerances and any(residuals.values()))
+            or (not meets_tolerances and min(residuals["domestic"], residuals["static"]) <= 0)
             or case["open_candidates"] < case["installed_candidates"]
+            or len({row["state"] for row in regions}) != len(regions)
             or sum(r["sites"] for r in regions) != case["installed_candidates"]
-            or not math.isclose(sum(r["static_t"] for r in regions), case["candidate_static_t"])
+            or not math.isclose(
+                math.fsum(r["static_t"] for r in regions), case["candidate_static_t"]
+            )
         ):
             raise ValueError("S8 capacity or service evidence differs from the published totals.")
         case["economic_brl"] = math.fsum([case["investment_brl"], case["operations_brl"]])
@@ -44,11 +58,11 @@ def state_capacity_figure(cases, tr, locale):
 
     grouped = [{r["state"]: r for r in row["installed_by_state"]} for row in cases]
     states = sorted(
-        grouped[0].keys() | grouped[1].keys(),
-        key=lambda state: sum(r.get(state, {}).get("static_t", 0) for r in grouped),
+        set().union(*grouped),
+        key=lambda state: (sum(r.get(state, {}).get("static_t", 0) for r in grouped), state),
     )
     figure = go.Figure()
-    for case, counts, color in zip(cases, grouped, ("#276b98", "#216451"), strict=True):
+    for case, counts, color in zip(cases, grouped, ("#276b98", "#a34b19", "#216451"), strict=True):
         figure.add_bar(
             x=[counts.get(state, {}).get("static_t", 0) / 1e6 for state in states],
             y=states,
@@ -78,7 +92,9 @@ def state_capacity_figure(cases, tr, locale):
 
 
 def comparison_section(html, dcc, tr, fmt, locale):
-    left, right = cases = read_scale()
+    cases = read_scale()
+    for case in cases:
+        case.update({col: case["physical_expected"][key] for key, col in RESIDUALS.items()})
 
     def table(labelled_fields):
         return html.Div(
@@ -115,28 +131,17 @@ def comparison_section(html, dcc, tr, fmt, locale):
     def metric(label, value):
         return html.Div([html.Span(tr(label)), html.Strong(value)], className="metric")
 
-    fields = list(left)
-    fields.remove("installed_by_state")
-    fields.remove("physical_expected")
-    residual_columns = {
-        "domestic": "unmet_t",
-        "static": "static_t_period",
-        "reception": "reception_t",
-        "shipping": "shipping_t",
-    }
+    fields = [key for key in cases[0] if key not in {"installed_by_state", "physical_expected"}]
     export = io.StringIO()
     writer = csv.DictWriter(
-        export, fieldnames=fields + list(residual_columns.values()), extrasaction="ignore"
+        export, fieldnames=fields, extrasaction="ignore"
     )
     writer.writeheader()
-    writer.writerows(
-        {
-            **row,
-            **{column: row["physical_expected"][key] for key, column in residual_columns.items()},
-        }
-        for row in cases
-    )
+    writer.writerows(cases)
     state_count = len({row["state"] for case in cases for row in case["installed_by_state"]})
+    service_labels = [
+        f"{fmt(case['service_ratio'] * 100, 0 if case['four_zero'] else 6)}%" for case in cases
+    ]
     return html.Section(
         [
             html.Div(
@@ -151,14 +156,16 @@ def comparison_section(html, dcc, tr, fmt, locale):
                 ],
                 className="section-heading",
             ),
-            html.P(tr("O par compara duas redes STO/P0 da mesma janela de 60 meses.")),
-            html.P("h500/K4 · h700/K1", className="aside"),
+            html.P(tr(
+                "A comparação reúne três configurações STO/P0 ao longo dos mesmos 60 meses."
+            )),
+            html.P(" · ".join(case["case"] for case in cases), className="aside"),
             html.Div(
                 [
-                    metric("Atendimento doméstico nos nove cenários", "100% · 100%"),
+                    metric("Atendimento doméstico agregado", " · ".join(service_labels)),
                     metric(
                         "Candidatos instalados",
-                        f"{left['installed_candidates']} · {right['installed_candidates']}",
+                        " · ".join(str(case["installed_candidates"]) for case in cases),
                     ),
                     metric(
                         "Capacidade instalada em candidatos",
@@ -176,12 +183,19 @@ def comparison_section(html, dcc, tr, fmt, locale):
                     ("Custo operacional (R$ bi)", "operations_brl", money),
                     ("Custo econômico (R$ bi)", "economic_brl", money),
                     ("Gap final (%)", "gap_fraction", lambda value: fmt(value * 100, 6)),
+                    ("Demanda doméstica não atendida esperada (t)", "unmet_t", lambda v: fmt(v, 2)),
+                    ("Armazenagem emergencial esperada", "static_t_period",
+                     lambda v: f"{fmt(v, 2)} {tr('t-período')}"),
+                    ("Recepção emergencial esperada (t)", "reception_t", lambda v: fmt(v, 2)),
+                    ("Expedição emergencial esperada (t)", "shipping_t", lambda v: fmt(v, 2)),
+                    ("Cumpre as quatro tolerâncias físicas", "four_zero",
+                     lambda v: tr("Sim") if v else tr("Não")),
                 ]
             ),
             html.P(
                 tr(
-                    "A falta doméstica e as três folgas de capacidade "
-                    "ficaram dentro das tolerâncias nos dois casos."
+                    "h500/K4 e h700/K1 cumprem as quatro tolerâncias nos nove cenários. "
+                    "h600/K1 mantém falta doméstica e armazenagem emergencial."
                 ),
                 className="aside",
             ),
@@ -201,8 +215,8 @@ def comparison_section(html, dcc, tr, fmt, locale):
             ),
             html.P(
                 tr(
-                    "As duas redes diferem no cadastro, nos arcos selecionados e no teto de "
-                    "investimento K. A comparação descreve os planos observados."
+                    "O cadastro, os arcos selecionados e o teto de investimento K variam entre "
+                    "as configurações. Os resultados descrevem os planos observados."
                 )
             ),
             html.Details(

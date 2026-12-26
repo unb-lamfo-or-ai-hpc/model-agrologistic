@@ -81,7 +81,9 @@ details p { color: #4d665c; max-width: 90ch; font-size: .88rem; }
   text-decoration: none;
 }
 .results-nav a:hover, .download-link:hover { text-decoration: underline; }
-.scale-section table { min-width: min(100%, 450px); }
+.scale-section .section-heading { flex-wrap: wrap; }
+.scale-section table { min-width: 600px; }
+.scale-section td { white-space: nowrap; }
 .scale-section h3 { margin: 18px 0 0; font-size: 1rem; }
 .scale-section > p { max-width: 90ch; }
 @media (max-width: 1050px) {

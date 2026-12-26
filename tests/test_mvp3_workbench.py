@@ -156,12 +156,17 @@ def test_locale_routes_and_plan_switch_with_existing_monthly_filters():
     assert any(before["y"] != after["y"] for before, after in zip(original, updated, strict=True))
 
 
-def test_scale_pair_has_validated_service_and_reconciled_state_totals():
+def test_scale_preserves_h600_residuals_and_reconciled_state_totals():
     cases = read_scale()
-    assert [row["case"] for row in cases] == ["h500/K4", "h700/K1"]
-    assert [row["installed_candidates"] for row in cases] == [251, 477]
-    assert [row["open_candidates"] for row in cases] == [354, 554]
-    assert {row["service_ratio"] for row in cases} == {1.0}
+    assert [row["case"] for row in cases] == ["h500/K4", "h600/K1", "h700/K1"]
+    assert [row["installed_candidates"] for row in cases] == [251, 454, 477]
+    assert [row["open_candidates"] for row in cases] == [354, 454, 554]
+    assert [row["four_zero"] for row in cases] == [True, False, True]
+    h600 = cases[1]
+    assert h600["job"] == "2346064"
+    assert h600["service_ratio"] < 1.0
+    assert isclose(h600["physical_expected"]["domestic"], 2470.7108400194634)
+    assert isclose(h600["physical_expected"]["static"], 2601375.2923474056)
     plot = state_capacity_figure(cases, translator("es"), "es")
     assert plot.layout.autosize and plot.layout.xaxis.automargin
     assert plot.layout.legend.yanchor == "bottom"
@@ -178,6 +183,7 @@ def test_scale_pair_has_validated_service_and_reconciled_state_totals():
     ):
         payload = str(client.get(prefix + "_dash-layout").get_json())
         assert title in payload
-        assert "h500/K4" in payload and "h700/K1" in payload
+        assert all(case in payload for case in ("h500/K4", "h600/K1", "h700/K1"))
         assert "mvp3-sto-p0-scale-comparison.csv" in payload
-        assert "h600" not in payload
+        assert "2346064" in payload and "2470.7108400194634" in payload
+        assert ("99.999635%" if prefix == "/" else "99,999635%") in payload

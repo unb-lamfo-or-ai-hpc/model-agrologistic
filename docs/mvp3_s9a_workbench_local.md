@@ -46,13 +46,15 @@ quantities, all interval endpoints, the certified dominators and the SHA-256
 of each original archive.
 
 The **Agricultural scale** link opens the separate S8 comparison within
-the same page. It pairs h500/STO/P0/K4 with h700/STO/P0/K1 using the
-validated terminal evidence, shows candidate installations by state,
+the same page. It compares h500/STO/P0/K4, h600/STO/P0/K1 v4 and
+h700/STO/P0/K1 using validated terminal evidence. It shows candidate installations by state
 and separates opening indicators, installed capacity, investment,
-operating cost and observed compute resources. Both vectors deliver
-full domestic service and keep all four quantities within tolerance
-in all nine scenarios. The scale CSV preserves both source jobs and
-archive hashes. The two configurations have different candidate sets,
+operating cost and observed compute resources. h500/K4 and h700/K1 meet
+all four tolerances in the nine scenarios. h600/K1 uses job 2346064 and
+retains expected unmet demand of 2,470.71 t and emergency storage of
+2.601 million tonne-periods. Its aggregate service is 99.999635%.
+The scale CSV preserves all three source jobs, unrounded measures and
+archive hashes. The configurations have different candidate sets,
 selected routes and investment multipliers. Their comparison describes
 observed outcomes with these joint changes.
 
