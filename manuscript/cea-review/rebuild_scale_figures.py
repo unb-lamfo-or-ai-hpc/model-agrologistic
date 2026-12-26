@@ -59,7 +59,10 @@ def render(cases, output, geometry):
                 canvas.drawPath(path, fill=1, stroke=1)
             if code in {"GO", "MG", "MS", "MT", "PR"}:
                 rp = state.representative_point()
-                label(canvas, code, x0 + (rp.x - min_x) * scale - 5, 35 + (rp.y - min_y) * scale, 7, shade > 3)
+                label(
+                    canvas, code, x0 + (rp.x - min_x) * scale - 5,
+                    35 + (rp.y - min_y) * scale, 7, shade > 3,
+                )
     for i, caption in enumerate(("0", ">0–0.25", ">0.25–1", ">1–3", ">3–6", ">6")):
         x = 27 + 120*i
         canvas.setFillColor(HexColor(colors[i]))
@@ -102,7 +105,10 @@ def plot_costs(plans):
         label(canvas, name, label_x, yy + 9, 14)
 
     label(canvas, "Candidate sites with positive installed capacity", 236, 51, 13)
-    label(canvas, "Circle: K4     Square: K1     Filled: meets all four physical tolerances", 79, 21, 12)
+    label(
+        canvas, "Circle: K4     Square: K1     Filled: meets all four physical tolerances",
+        79, 21, 12,
+    )
     canvas.save()
 
 

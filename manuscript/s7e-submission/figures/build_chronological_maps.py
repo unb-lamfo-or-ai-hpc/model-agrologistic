@@ -47,7 +47,9 @@ def main():
         raise ValueError("Warehouse identifiers must be unique.")
     for h in (215, 300, 400, 500):
         col = f"Em_h{h}"
-        registry[col] = registry[col].map(lambda value: str(value).lower() in {"1", "true", "sim", "yes"})
+        registry[col] = registry[col].map(
+            lambda value: str(value).lower() in {"1", "true", "sim", "yes"}
+        )
         assert registry[col].sum() == h, (col, registry[col].sum())
     assert (registry.Em_h215 <= registry.Em_h300).all()
     assert (registry.Em_h300 <= registry.Em_h400).all()
@@ -67,7 +69,11 @@ def main():
                for table in (maps, membership))
 
     ibge = json.loads(gzip.decompress(options.ibge_boundaries.read_bytes()))
-    albers = Transformer.from_crs("EPSG:4326", "+proj=aea +lat_1=-2 +lat_2=-22 +lat_0=-12 +lon_0=-54 +datum=WGS84 +units=km", always_xy=True)
+    albers = Transformer.from_crs(
+        "EPSG:4326",
+        "+proj=aea +lat_1=-2 +lat_2=-22 +lat_0=-12 +lon_0=-54 +datum=WGS84 +units=km",
+        always_xy=True,
+    )
     territories = [transform(albers.transform, shape(f["geometry"]))
                    for f in ibge["features"] if f["level"] == "UF"]
     boundaries = [g.simplify(3.0, preserve_topology=True) for g in territories]
@@ -104,7 +110,7 @@ def main():
         pdf.setFillColor(HexColor(color))
         pdf.setStrokeColor(HexColor(color if hollow else "#ffffff"))
         pdf.setLineWidth(0.40)
-        for px, py, radius in zip(x, y, radii):
+        for px, py, radius in zip(x, y, radii, strict=False):
             pdf.circle(*point(px, py), radius, stroke=1, fill=int(not hollow))
 
     def finish(pdf, legends):
@@ -117,16 +123,22 @@ def main():
             pdf.drawString(x + 7, 24.5, label)
         pdf.setFont("Helvetica", 7.5)
         pdf.setFillColor(HexColor("#475962"))
-        pdf.drawCentredString(270, 8, "State boundaries: IBGE (2023), adapted, CC BY 4.0. Equal-area projection.")
+        pdf.drawCentredString(
+            270, 8, "State boundaries: IBGE (2023), adapted, CC BY 4.0. Equal-area projection."
+        )
         pdf.save()
 
-    fig = canvas.Canvas(str(options.output / "s7e_h215_candidate_investment.pdf"), pagesize=(540, 321), invariant=1)
-    for x0, mode in zip((10, 277), ("det", "sto")):
+    fig = canvas.Canvas(
+        str(options.output / "s7e_h215_candidate_investment.pdf"), pagesize=(540, 321), invariant=1
+    )
+    for x0, mode in zip((10, 277), ("det", "sto"), strict=False):
         group = maps[maps["mode"].eq(mode)]
         existing = group[group.is_existing]
         not_installed = group[group.is_candidate & ~group.installed]
         installed = group[group.installed].sort_values("candidate_capacity", ascending=False)
-        point = panel(fig, x0, 250, f"{mode.upper()}  |  {int(group.installed.sum())} of 69 installed")
+        point = panel(
+            fig, x0, 250, f"{mode.upper()}  |  {int(group.installed.sum())} of 69 installed"
+        )
         scatter(fig, point, existing, "#94aab4", [1.65] * len(existing))
         scatter(fig, point, not_installed, "#ad5632", [3.0] * len(not_installed), hollow=True)
         radii = 5.2 * np.sqrt(installed.candidate_capacity / maps.candidate_capacity.max())
@@ -135,8 +147,10 @@ def main():
                  (166, "#ad5632", "Candidate without capacity", True),
                  (320, "#116e70", "Installed capacity (disc area proportional to tonnes)", False)])
 
-    fig = canvas.Canvas(str(options.output / "s7e_v2_warehouse_coverage.pdf"), pagesize=(540, 233), invariant=1)
-    for x0, earlier, later in zip((7, 187, 367), (215, 300, 400), (300, 400, 500)):
+    fig = canvas.Canvas(
+        str(options.output / "s7e_v2_warehouse_coverage.pdf"), pagesize=(540, 233), invariant=1
+    )
+    for x0, earlier, later in zip((7, 187, 367), (215, 300, 400), (300, 400, 500), strict=False):
         earlier_mask = membership[f"Em_h{earlier}"]
         later_mask = membership[f"Em_h{later}"]
         point = panel(fig, x0, 165, f"h{earlier} to h{later}  |  +{later-earlier} sites")
@@ -154,9 +168,14 @@ def main():
         "reference_cases": {"det/P0/K4": {"sites": 215, "installed_candidates": 65},
                             "sto/P0/K4": {"sites": 215, "installed_candidates": 69}},
         "memberships": [215, 300, 400, 500],
-        "coverage_map_scope": "Set differences in registry site membership. No claim of nested road arcs or installed capacity h300-h500.",
+        "coverage_map_scope": (
+            "Set differences in registry site membership. "
+            "No claim of nested road arcs or installed capacity h300-h500."
+        ),
     }
-    (options.output / "s7e-map-provenance.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    (options.output / "s7e-map-provenance.json").write_text(
+        json.dumps(receipt, indent=2) + "\n", encoding="utf-8"
+    )
     print(json.dumps(receipt, indent=2))
 
 
