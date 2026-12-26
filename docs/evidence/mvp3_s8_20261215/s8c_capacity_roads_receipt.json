@@ -1,0 +1,220 @@
+{
+  "protocol": "S8C-v1",
+  "registry_sha256": "a172e79944f946cbe7371893e57467f0d2a4b99f83fdfea0c3eb3bd61aade59a",
+  "normalized_manifest_sha256": "4889bfee9928c86d91319edbbfca46c6be847f45898cae40f62f9b17c3861354",
+  "historical_product_arcs": 262072,
+  "historical_directed_pairs": 60222,
+  "coverage": [
+    {
+      "h": 600,
+      "family": "DC",
+      "required": 22200,
+      "available": 4000,
+      "missing": 18200
+    },
+    {
+      "h": 600,
+      "family": "DD",
+      "required": 359400,
+      "available": 52364,
+      "missing": 307036
+    },
+    {
+      "h": 600,
+      "family": "OD",
+      "required": 22200,
+      "available": 3858,
+      "missing": 18342
+    },
+    {
+      "h": 700,
+      "family": "DC",
+      "required": 25900,
+      "available": 4000,
+      "missing": 21900
+    },
+    {
+      "h": 700,
+      "family": "DD",
+      "required": 489300,
+      "available": 52364,
+      "missing": 436936
+    },
+    {
+      "h": 700,
+      "family": "OD",
+      "required": 25900,
+      "available": 3858,
+      "missing": 22042
+    },
+    {
+      "h": 800,
+      "family": "DC",
+      "required": 29600,
+      "available": 4000,
+      "missing": 25600
+    },
+    {
+      "h": 800,
+      "family": "DD",
+      "required": 639200,
+      "available": 52364,
+      "missing": 586836
+    },
+    {
+      "h": 800,
+      "family": "OD",
+      "required": 29600,
+      "available": 3858,
+      "missing": 25742
+    },
+    {
+      "h": 900,
+      "family": "DC",
+      "required": 33300,
+      "available": 4000,
+      "missing": 29300
+    },
+    {
+      "h": 900,
+      "family": "DD",
+      "required": 809100,
+      "available": 52364,
+      "missing": 756736
+    },
+    {
+      "h": 900,
+      "family": "OD",
+      "required": 33300,
+      "available": 3858,
+      "missing": 29442
+    }
+  ],
+  "populations": [
+    {
+      "h": 215,
+      "existing": 146,
+      "candidates": 69,
+      "added_static_t": 0.0,
+      "added_min_static_t": null,
+      "candidates_registry_static_t": 7408444.0
+    },
+    {
+      "h": 300,
+      "existing": 146,
+      "candidates": 154,
+      "added_static_t": 0.0,
+      "added_min_static_t": null,
+      "candidates_registry_static_t": 8522815.0
+    },
+    {
+      "h": 400,
+      "existing": 146,
+      "candidates": 254,
+      "added_static_t": 0.0,
+      "added_min_static_t": null,
+      "candidates_registry_static_t": 9552150.0
+    },
+    {
+      "h": 500,
+      "existing": 146,
+      "candidates": 354,
+      "added_static_t": 0.0,
+      "added_min_static_t": null,
+      "candidates_registry_static_t": 10992729.0
+    },
+    {
+      "h": 600,
+      "existing": 146,
+      "candidates": 454,
+      "added_static_t": 13902204.0,
+      "added_min_static_t": 102580,
+      "candidates_registry_static_t": 24894933.0
+    },
+    {
+      "h": 700,
+      "existing": 146,
+      "candidates": 554,
+      "added_static_t": 23385409.0,
+      "added_min_static_t": 88000,
+      "candidates_registry_static_t": 34378138.0
+    },
+    {
+      "h": 800,
+      "existing": 146,
+      "candidates": 654,
+      "added_static_t": 31288624.0,
+      "added_min_static_t": 71730,
+      "candidates_registry_static_t": 42281353.0
+    },
+    {
+      "h": 900,
+      "existing": 146,
+      "candidates": 754,
+      "added_static_t": 38040204.0,
+      "added_min_static_t": 64160,
+      "candidates_registry_static_t": 49032933.0
+    }
+  ],
+  "artifact_sha256": {
+    "agrologistic_warehouse_registry_v4.xlsx": "94368860498b5c2950b155c7471498886e0b9373af4d592b85e64832c5089eb9",
+    "agrologistic_s8_cases_v1.sqlite3": "9a5c354fbe57f17637b02625da42f5a602a6ba5a1d9b099c2ee95523b6281c14",
+    "mvp3-h500-sto-k1-v1.zip": "9ed91ccc963789e4f265e2c7ed7805ba18c09c3447610326b4dd78d8e6e4160d"
+  },
+  "pilot_preflight": {
+    "schema": "mvp3-s4a-h500-input-preflight-v1",
+    "status": "input_qualified_native_resources_pending",
+    "case": {
+      "population": 500,
+      "mode": "sto",
+      "profile": "P0",
+      "K": 1,
+      "role": "matched_h500_K1_contrast",
+      "beta": null,
+      "alpha": null
+    },
+    "existing": 146,
+    "candidates": 354,
+    "baseline_sha256": "0fa80c3dac61bba7248b1f28821c89944a8f5cede34d3e98b660d7fd2b7a0cfe",
+    "chronology_sha256": "716fb92cb9ed0e0f5924df665b9119e2c151291aa59114d9a6d7e77fd04fdac8",
+    "corrected_baseline_sha256": "71d018b4a3d81f9212e5d2cde55e1315ad83d8a71ce22b9ea3919ddc38310bc5",
+    "effective_input_sha256": "71d018b4a3d81f9212e5d2cde55e1315ad83d8a71ce22b9ea3919ddc38310bc5",
+    "source_sha256": "a24f8c0030f692e1737d5bdce856f06ac5d07348eb64665cba8481cbc978c7d4",
+    "estimate_before_shipping": {
+      "scenario_count": 9,
+      "period_count": 60,
+      "routes_od": 7400,
+      "routes_dc": 8000,
+      "routes_dd": 100000,
+      "routes_oc": 0,
+      "base_routes_od": 7400,
+      "base_routes_dc": 8000,
+      "base_routes_dd": 100000,
+      "base_routes_oc": 0,
+      "repair_routes_od": 0,
+      "repair_routes_dc": 0,
+      "repair_routes_dd": 0,
+      "repair_routes_oc": 0,
+      "flow_variables": 62316000,
+      "inventory_variables": 540000,
+      "unmet_demand_variables": 29160,
+      "emergency_capacity_variables": 540000,
+      "investment_variables": 1184,
+      "total_variables": 63426344
+    },
+    "shipping_emergency_columns": 270000,
+    "estimated_columns_s1i": 63696344,
+    "native_rows_nonzeros_measured": false,
+    "native_model_built": false,
+    "optimizer_called": false,
+    "execution_authorized": false
+  },
+  "verification": {
+    "sqlite_integrity": "ok",
+    "workbook_existing_values_and_formulas_reconciled": true,
+    "workbook_ranking_reconciled_with_sqlite": true,
+    "one_batch_import_duplicate_reimport_and_conflict_tested": true,
+    "package_hashes_and_bash_syntax_checked": true,
+    "osrm_service_used": false
+  }
+}

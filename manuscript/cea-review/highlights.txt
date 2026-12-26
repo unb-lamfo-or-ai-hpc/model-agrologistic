@@ -1,0 +1,5 @@
+- A common two-stage model tests investment, service floors and export limits.
+- Independent checks verify grain flows, capacity and costs in large networks.
+- The largest stochastic case has 119 million variables and nine scenarios.
+- Planning for uncertainty avoids emergency storage at a 0.99% economic premium.
+- An expanded network meets domestic demand at the original investment ceilings.

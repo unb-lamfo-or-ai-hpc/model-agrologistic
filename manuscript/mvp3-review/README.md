@@ -1,5 +1,9 @@
 # Agrologistic MVP3.0 coauthor review
 
+The [CEA coauthor edition](../cea-review) contains the updated article,
+separate supplement, h600 v4 evidence and scale-figure data. The
+publication workflow and its existing snapshot are documented below.
+
 The article presents the complete reference experiments from PR157 and
 the chronological MVP3.0 extension. The reference methods, results and
 discussion retain their figures, tables and maps. The chronological

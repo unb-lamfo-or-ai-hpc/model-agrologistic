@@ -1,0 +1,50 @@
+{
+  "article": {
+    "pages": 24,
+    "sha256": "072032eda03d1b7ed3b7e2f2d6cf7eee9d6b990ccd26638fcc7c54d6fe317dba",
+    "checked_markers": {
+      "Shchichko": [
+        6,
+        21,
+        24
+      ],
+      "99.999635": [
+        19
+      ],
+      "Economic cost and number of installations": [
+        20
+      ],
+      "New static capacity installed at candidate warehouses": [
+        20
+      ]
+    },
+    "filename": "Agrologistic-CEA-article-PR185.pdf"
+  },
+  "supplement": {
+    "pages": 81,
+    "sha256": "c889a519b155fd2e91a44839f26cead56ce8a06ebed8417b69c790b5ed567bcf",
+    "checked_markers": {
+      "Application Time and Sampled Memory": [
+        34
+      ],
+      "Original Matrix Dimensions": [
+        32,
+        33
+      ],
+      "Installed Candidate Storage Capacity by State in the Scale Extension": [
+        67
+      ],
+      "Accepted h600 Incumbents": [
+        81
+      ],
+      "0.002471": [
+        81
+      ]
+    },
+    "filename": "Agrologistic-CEA-supplement-PR185.pdf"
+  },
+  "appendix_a_pages_with_identical_text_and_pixels": 19,
+  "appendix_a_source_sha256": "859dc52b64b6bcf471f7616182d8cadf2b693dbfd19ad4b9248637b5c231b3ed",
+  "article_abstract_word_count": 232,
+  "h600_job": "2346064"
+}

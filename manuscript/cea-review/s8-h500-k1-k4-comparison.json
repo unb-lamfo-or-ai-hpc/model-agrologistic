@@ -1,0 +1,66 @@
+{
+  "archive_sha256": "ba9e8b5fea3abb00ede602b7970111df62fdb0d8b85c4dfdea148a75127473a7",
+  "npad_archive_hash_supplied": false,
+  "replay_of_solve": false,
+  "abs_delta_rule_k4": 1.0000000100000002e-05,
+  "observations": {
+    "h500_K1": {
+      "job": 2336345,
+      "service_minimum": 0.9147425077434437,
+      "service_maximum": 0.9386318731531241,
+      "physical_expected": {
+        "domestic": 50112580.2987472,
+        "static": 15884350.363512002,
+        "reception": 4196301.5014968105,
+        "shipping": 667024.120925522
+      },
+      "status": "accepted",
+      "failed_check_count": 0,
+      "costs": {
+        "investment_brl": 14321879475.0,
+        "operations_brl": 361855883313.841,
+        "penalties_brl": {
+          "unmet_demand": 4510132226887.24,
+          "emergency_static": 714795766358.0394,
+          "emergency_reception": 188833567567.35645,
+          "emergency_shipping": 30016085441.648483
+        }
+      },
+      "positive_candidate_capacity": 354,
+      "selected_candidate_flags": 354,
+      "candidate_capacity_t": 10992729.0,
+      "aggregate_service": 0.9260562763762911
+    },
+    "h500_K4": {
+      "job": 2316810,
+      "service_minimum": 1.0,
+      "service_maximum": 1.0,
+      "physical_expected": {
+        "domestic": 3.5265657061245292e-09,
+        "static": 6.265407945546839e-12,
+        "reception": 2.821454674833351e-10,
+        "shipping": 3.593514621671703e-10
+      },
+      "status": "accepted",
+      "failed_check_count": 0,
+      "costs": {
+        "investment_brl": 36937264406.956184,
+        "operations_brl": 336957337376.71,
+        "penalties_brl": {
+          "unmet_demand": 0.0,
+          "emergency_static": 0.0,
+          "emergency_reception": 0.0,
+          "emergency_shipping": 0.0
+        }
+      },
+      "aggregate_service": 1.0,
+      "positive_candidate_capacity": 251,
+      "candidate_capacity_t": 28138923.432974674
+    }
+  },
+  "ordered_scope_for_continuation": [
+    "qualify model arcs and connectivity for extended populations",
+    "reconcile warehouse and bottleneck geography for the matched h500 pair",
+    "review decision questions and select any further scientific experiment manually"
+  ]
+}

@@ -1,0 +1,68 @@
+Table~\ref{tab:native-matrix} reports the original native matrix for each reference case.
+
+\begin{table}[H]
+\centering\small
+\caption{Original Matrix Dimensions for the Native Gurobi 14 Scale Cases}\label{tab:native-matrix}
+\begin{tabular}{lrrrrr}
+\toprule
+Population & \(K\) & Job & Variables & Linear rows & Nonzeros \\ \midrule
+h215 & 4 & 2307824 & 14,170,754 & 772,837 & 52,408,486 \\
+h300 & 4 & 2316808 & 25,269,544 & 1,140,122 & 95,296,086 \\
+h400 & 4 & 2316809 & 42,322,944 & 1,572,222 & 161,736,086 \\
+h500 & 4 & 2316810 & 63,696,344 & 2,004,322 & 245,456,086 \\
+h600 & 1 & 2346064 & 89,389,744 & 2,436,422 & 346,456,086 \\
+h700 & 1 & 2343744 & 119,403,144 & 2,868,522 & 464,736,086 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The number of variables grows from 14.17 to 119.40 million. The increase includes additional candidate decisions and a larger indexed flow network.
+
+Table~\ref{tab:native-resources} separates the native root and solver clocks from sampled or scheduler memory and application phase clocks.
+
+\begin{table}[H]
+\centering\small
+\caption{Root Time, Resource Use, and Attained Gap in the Native Scale Cases}\label{tab:native-resources}
+\begin{tabular}{lrrrrrr}
+\toprule
+Population & Root (s) & Solver (s) & MaxRSS (GiB) & Build (s) & Validation (s) & Gap (\%) \\ \midrule
+h215 & 1,875.38 & 2,452.90 & 40.02 & 267.17 & --- & 0.00372 \\
+h300 & 1,867.89 & 2,524.32 & 71.65 & 313.35 & 164.77 & 0.00436 \\
+h400 & 4,870.98 & 6,405.31 & 118.29 & 537.04 & 273.98 & 0.00397 \\
+h500 & 9,943.34 & 12,254.70 & 187.26 & 806.36 & 414.82 & 0.00171 \\
+h600 & 19,837.08 & 54,970.84 & 263.51 & 1,221.91 & 738.41 & 0.09079 \\
+h700 & 26,864.24 & 28,319.45 & 355.20 & 1,590.38 & 836.76 & 0.09438 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+MaxRSS is the scheduler's process-step measure. A dash indicates unavailable phase coverage. The rows describe accepted terminal vectors. Hardware and execution profiles differ between observations.
+
+Table~\ref{tab:h600-v4-phase} details the application clock and the
+sampled process-tree memory for h600 v4.
+
+\begin{table}[H]
+\centering\small
+\caption{Application Time and Sampled Memory by Phase for h600 v4}
+\label{tab:h600-v4-phase}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Phase & Wall time (s) & Peak process-tree RSS (GiB) \\ \midrule
+Initialization, input preparation and native setup & 239.07 & 0.30 \\
+Matrix construction & 1,221.91 & 69.05 \\
+Optimization & 54,971.17 & 263.62 \\
+Incumbent export & 19.02 & 113.06 \\
+Result extraction & 428.74 & 139.09 \\
+Independent validation & 738.41 & 151.25 \\
+Output writing & 626.99 & 34.24 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The native log records 13 barrier threads and 16 solver threads at
+termination. The Slurm job and step allocations were 48 and 32 CPUs,
+respectively, and worker affinity exposed 16 logical CPUs. The cgroup
+watermark was 264.32 GiB of 960 GiB requested. GRBLogTools identified
+the root relaxation and the native log phases. The same native
+incumbent event first recorded the 10\%, 5\% and 1\% gap thresholds
+at 20,962.49 s. The 0.01\% threshold remained unobserved at termination.

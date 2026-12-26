@@ -1,0 +1,39 @@
+{
+  "protocol": "h500-archival-route-selection-replay-v1",
+  "source_sha256": "a24f8c0030f692e1737d5bdce856f06ac5d07348eb64665cba8481cbc978c7d4",
+  "manifest_sha256": "4889bfee9928c86d91319edbbfca46c6be847f45898cae40f62f9b17c3861354",
+  "policy": "connectivity_preserving_pareto",
+  "fraction": 0.2,
+  "families": {
+    "OD": {
+      "frozen": 7400,
+      "replayed": 7400,
+      "only_frozen": 0,
+      "only_replayed": 0,
+      "repair_replayed": 0
+    },
+    "DC": {
+      "frozen": 8000,
+      "replayed": 8000,
+      "only_frozen": 0,
+      "only_replayed": 0,
+      "repair_replayed": 0
+    },
+    "DD": {
+      "frozen": 100000,
+      "replayed": 100000,
+      "only_frozen": 0,
+      "only_replayed": 0,
+      "repair_replayed": 0
+    },
+    "OC": {
+      "frozen": 0,
+      "replayed": 0,
+      "only_frozen": 0,
+      "only_replayed": 0,
+      "repair_replayed": 0
+    }
+  },
+  "same_frozen_arc_sets": true,
+  "models_solved": 0
+}
