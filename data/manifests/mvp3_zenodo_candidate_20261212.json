@@ -1,0 +1,247 @@
+{
+  "schema": "agrologistic-mvp3-zenodo-candidate-v3",
+  "date": "2026-12-12",
+  "repository": "https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic",
+  "scope": "Chronological MVP3.0 source workbooks, case controls and derived results only",
+  "planned_record_type": "dataset",
+  "deposit_authorized": false,
+  "dataset_license": null,
+  "historical_input_reference": "https://doi.org/10.5281/zenodo.22751909",
+  "historical_input_role": "provenance_reference_only",
+  "previous_candidate": {
+    "origin": "data/manifests/mvp3_zenodo_candidate_20261207.json",
+    "git_blob": "fcf6de9baedd32dda8e45df16ec3177d6c543477",
+    "original_files_retained": 11
+  },
+  "s6_source": {
+    "pull_request": 180,
+    "commit": "3c3d64c476df3728e14cd90e72ba1ff0ea7e3aa0",
+    "review_state": "draft",
+    "study_sha256": "d64c61fde3dbe974885b9ff41a29376f712628bad22b7fa8e1c41b8b7c61eece",
+    "files_added": 5
+  },
+  "not_packaged": [
+    "MVP2 experiment outputs and copies of the historical input dataset",
+    "Other source workbooks and registries, routing matrices and arc-level flows",
+    "Warehouse-level decisions, original vectors and full logs",
+    "Solver licenses, credentials, manuscript PDFs, presentation and source code"
+  ],
+  "files": [
+    {
+      "file": "A1_horizon_product_scenario.csv",
+      "group": "h215_balances_and_costs",
+      "source_commit": "e4d5c56b28d033ff78bc084a169f3e9cf325a5ba",
+      "origin": "docs/evidence/mvp3_a1_a5_20261203/A1_horizon_product_scenario.csv",
+      "git_blob": "619cba65c6ee9654c583c15bbfdced5c5065a7a5",
+      "bytes": 33104,
+      "sha256": "ff3854f7746db8f2d2e44cc1a78d43ccb6b6bfbcab8f2ae74e4ca5e518d32b03",
+      "description": "Balanço nacional por produto e cenário ao longo do horizonte, em toneladas.",
+      "redistribution_review": "pending_source_terms_and_author_approval"
+    },
+    {
+      "file": "A2_monthly_product_scenario.csv",
+      "group": "h215_balances_and_costs",
+      "source_commit": "e4d5c56b28d033ff78bc084a169f3e9cf325a5ba",
+      "origin": "docs/evidence/mvp3_a1_a5_20261203/A2_monthly_product_scenario.csv",
+      "git_blob": "2e1c5b0d6aacd35e10538fba01f635fe14b9733b",
+      "bytes": 2553468,
+      "sha256": "93ffa4c077a2d21e360f0c34d6d2997652cacf7f36b52bed31b546e6ba26f2ad",
+      "description": "Contas nacionais mensais por produto e cenário, em toneladas.",
+      "redistribution_review": "pending_source_terms_and_author_approval"
+    },
+    {
+      "file": "A3_cost_components.csv",
+      "group": "h215_balances_and_costs",
+      "source_commit": "e4d5c56b28d033ff78bc084a169f3e9cf325a5ba",
+      "origin": "docs/evidence/mvp3_a1_a5_20261203/A3_cost_components.csv",
+      "git_blob": "cd12b81583e00a2d84ae3a8072b19b255ddf0c41",
+      "bytes": 19273,
+      "sha256": "a714c7b313c41adfe328bebcaec262f95cd08746c9b5f25d42b3e54790443007",
+      "description": "Componentes econômicos e penalidades nas unidades registradas.",
+      "redistribution_review": "pending_source_terms_and_author_approval"
+    },
+    {
+      "file": "A3_physical_penalties_scenario_month.csv",
+      "group": "h215_balances_and_costs",
+      "source_commit": "e4d5c56b28d033ff78bc084a169f3e9cf325a5ba",
+      "origin": "docs/evidence/mvp3_a1_a5_20261203/A3_physical_penalties_scenario_month.csv",
+      "git_blob": "976fef1683d987c8c3e90bded34a3e69a1d68f50",
+      "bytes": 104516,
+      "sha256": "5ee549ec249d92e77d08c9b8b517cea81756f33fd52eb0c696944280e7f5057f",
+      "description": "Penalidades físicas por cenário e mês, com a unidade de cada componente.",
+      "redistribution_review": "pending_source_terms_and_author_approval"
+    },
+    {
+      "file": "A5_conditional_contrasts.csv",
+      "group": "h215_policy",
+      "source_commit": "e4d5c56b28d033ff78bc084a169f3e9cf325a5ba",
+      "origin": "docs/evidence/mvp3_a1_a5_20261203/A5_conditional_contrasts.csv",
+      "git_blob": "73930eeb1bff23bad281cb060ef9d6d8c082f47b",
+      "bytes": 2835,
+      "sha256": "d95ada16945b5d36975eb0500b79d39b230e0e06371c76d96bd44a5a3798993f",
+      "description": "Contrastes condicionais dentro das políticas avaliadas.",
+      "redistribution_review": "pending_source_terms_and_author_approval"
+    },
+    {
+      "file": "A5_coordinates_intervals.csv",
+      "group": "h215_policy",
+      "source_commit": "e4d5c56b28d033ff78bc084a169f3e9cf325a5ba",
+      "origin": "docs/evidence/mvp3_a1_a5_20261203/A5_coordinates_intervals.csv",
+      "git_blob": "17640923892a983c9a282b030a47b289ed586ea1",
+      "bytes": 8139,
+      "sha256": "c7c2ab6de37cfd630cf7058ce8f7b770312d84990458b21120a1c5a0991a799f",
+      "description": "Coordenadas e envelopes numéricos de reconstrução.",
+      "redistribution_review": "pending_source_terms_and_author_approval"
+    },
+    {
+      "file": "P5_P8_reuse_certificates.json",
+      "group": "h215_policy",
+      "source_commit": "e4d5c56b28d033ff78bc084a169f3e9cf325a5ba",
+      "origin": "docs/evidence/mvp3_a1_a5_20261203/P5_P8_reuse_certificates.json",
+      "git_blob": "b4c3a60708e79aa0577ea08cdf61e0756b8de481",
+      "bytes": 49967,
+      "sha256": "5506bdd4ce1cb29e3eaa6f7314a85505298225d40c80323cbeb7f45745a300c6",
+      "description": "Oito certificados com identificação dos vetores de origem.",
+      "redistribution_review": "pending_source_terms_and_author_approval"
+    },
+    {
+      "file": "robust_pairwise_policy_screen.csv",
+      "group": "h215_policy",
+      "source_commit": "e4d5c56b28d033ff78bc084a169f3e9cf325a5ba",
+      "origin": "docs/evidence/mvp3_a1_a5_20261203/robust_pairwise_policy_screen.csv",
+      "git_blob": "96ae202d1ad9ffed35efc855b315894761a4aa26",
+      "bytes": 7889,
+      "sha256": "f0da620e36b9c289d1e89f82155a9b853b7a01cb8adfd506992e3c617a192320",
+      "description": "Resultados da comparação intervalar entre planos admissíveis.",
+      "redistribution_review": "pending_source_terms_and_author_approval"
+    },
+    {
+      "file": "robust_policy_menus.json",
+      "group": "h215_policy",
+      "source_commit": "e4d5c56b28d033ff78bc084a169f3e9cf325a5ba",
+      "origin": "docs/evidence/mvp3_a1_a5_20261203/robust_policy_menus.json",
+      "git_blob": "fd0afeacb36fafde5cc05c700bbfa6a32289e4af",
+      "bytes": 7145,
+      "sha256": "49a651ea58ce3be01372567f82660c4d1c3283bd12415c307ae8d49888cc376b",
+      "description": "Conjuntos observados por modo e política.",
+      "redistribution_review": "pending_source_terms_and_author_approval"
+    },
+    {
+      "file": "h215_run_resources.csv",
+      "group": "h215_computing",
+      "source_commit": "e4d5c56b28d033ff78bc084a169f3e9cf325a5ba",
+      "origin": "docs/evidence/mvp3_resources_20261205/h215_run_resources.csv",
+      "git_blob": "534e52b3ff8593f2e50c504c6b22c109d8d85eca",
+      "bytes": 9843,
+      "sha256": "53de72eafac471ec38c6253b3386d0c85e13c4411be30f15255669e33c207ea1",
+      "description": "Tempos, qualidade, threads, memória e censura para h215.",
+      "redistribution_review": "pending_source_terms_and_author_approval"
+    },
+    {
+      "file": "mvp3_sto_scale_synthesis_20261207.json",
+      "group": "sto_scale",
+      "source_commit": "e4d5c56b28d033ff78bc084a169f3e9cf325a5ba",
+      "origin": "docs/evidence/mvp3_sto_scale_synthesis_20261207.json",
+      "git_blob": "c761b92c8c009b1f5be761b86a5bd87ea5a8daa3",
+      "bytes": 95187,
+      "sha256": "34e46c2a2fddde0ae5e21a64e2dedf9adc775e9f02bff491d87c5e42bf13fdfb",
+      "description": "Síntese e validação STO/P0/K4 de h215, h300, h400 e h500.",
+      "redistribution_review": "pending_source_terms_and_author_approval"
+    },
+    {
+      "file": "s6-component-bounds.csv",
+      "group": "h215_value_of_information",
+      "source_commit": "3c3d64c476df3728e14cd90e72ba1ff0ea7e3aa0",
+      "origin": "docs/evidence/mvp3_s6_20261211/component-bounds.csv",
+      "git_blob": "03275f37f4b10dfa0cfabf79db2f6d49bbb20566",
+      "bytes": 1720,
+      "sha256": "2011c7e62386ccb30315ddabddaba41b8e70564a0a5c4198573cb9db79d269cd",
+      "description": "Accepted component bounds and scenario probabilities.",
+      "redistribution_review": "pending_source_terms_and_author_approval"
+    },
+    {
+      "file": "s6-gap-milestones.csv",
+      "group": "h215_value_of_information",
+      "source_commit": "3c3d64c476df3728e14cd90e72ba1ff0ea7e3aa0",
+      "origin": "docs/evidence/mvp3_s6_20261211/gap-milestones.csv",
+      "git_blob": "c04bc903b1b71d3768dcddb1f9146a5c0f8b3b8e",
+      "bytes": 2450,
+      "sha256": "ab5c6de7180147e9a8d8f15854861a207ad8d4c587dcabc5c6da2971b69a914a",
+      "description": "First observations at the four relative gap thresholds.",
+      "redistribution_review": "pending_source_terms_and_author_approval"
+    },
+    {
+      "file": "s6-instrumented-runs.csv",
+      "group": "h215_value_of_information",
+      "source_commit": "3c3d64c476df3728e14cd90e72ba1ff0ea7e3aa0",
+      "origin": "docs/evidence/mvp3_s6_20261211/instrumented-runs.csv",
+      "git_blob": "d6cdfcce3d01ab16bba0c243e32ea3597ffc63f4",
+      "bytes": 6445,
+      "sha256": "be095d0b2f4ae0e175f36386da58e3b5841391b6db95c29d62b256f91a6d5a12",
+      "description": "Ten instrumented runs, including measured CPU activity and memory.",
+      "redistribution_review": "pending_source_terms_and_author_approval"
+    },
+    {
+      "file": "s6-phase-resources.csv",
+      "group": "h215_value_of_information",
+      "source_commit": "3c3d64c476df3728e14cd90e72ba1ff0ea7e3aa0",
+      "origin": "docs/evidence/mvp3_s6_20261211/phase-resources.csv",
+      "git_blob": "adf5be553ac0860d0f4e8f3ce4a393b814f5c658",
+      "bytes": 20949,
+      "sha256": "41259e6a4cfcf53566385fef4da3adea21b7c64e2a7085a585d8cb1c70134bc2",
+      "description": "Phase measurements with coverage and clock provenance.",
+      "redistribution_review": "pending_source_terms_and_author_approval"
+    },
+    {
+      "file": "s6-summary.json",
+      "group": "h215_value_of_information",
+      "source_commit": "3c3d64c476df3728e14cd90e72ba1ff0ea7e3aa0",
+      "origin": "docs/evidence/mvp3_s6_20261211/summary.json",
+      "git_blob": "2c7db33b66077b6c4fbbc35b433598f582ebf8c9",
+      "bytes": 30374,
+      "sha256": "2802dfb1829eacfe9560f9bc46a9c9c2c6dd3616070251acdb83b9a6c362d14e",
+      "description": "VSS and EVPI intervals, cost and penalty decomposition, and source digests.",
+      "redistribution_review": "pending_source_terms_and_author_approval"
+    },
+    {
+      "file": "mvp3_case_controls.csv",
+      "group": "mvp3_case_controls",
+      "origin": "data/mvp3_zenodo/mvp3_case_controls.csv",
+      "git_blob": "f9fa41c9373ad831c34097e592de4c4638e30a8e",
+      "bytes": 3892,
+      "sha256": "340800b619d8e7c96d9b0b441987b0ae2912ed2ba698d057fafa6928c7a00350",
+      "description": "Case-level alpha, beta and K for 40 observed, reused or censored records.",
+      "derived_from_package_members": [
+        "A5_coordinates_intervals.csv",
+        "P5_P8_reuse_certificates.json",
+        "h215_run_resources.csv",
+        "mvp3_sto_scale_synthesis_20261207.json",
+        "s6-component-bounds.csv"
+      ],
+      "redistribution_review": "pending_source_terms_and_author_approval"
+    },
+    {
+      "file": "agrologistic_effective_baseline_v2.xlsx",
+      "group": "mvp3_original_inputs",
+      "origin": "Author-supplied frozen MVP3.0 workbook",
+      "qualification_record": "docs/evidence/workbook_v2_qualification_20261124.json",
+      "bytes": 4104165,
+      "sha256": "92698e05b869d67292cf7b080f56b43f7ccc93a27470b2eee559eadbeebd4a3d",
+      "sheet_count": 20,
+      "saved_error_cells": 0,
+      "redistribution_review": "pending_source_terms_and_author_approval"
+    },
+    {
+      "file": "agrologistic_warehouse_registry_v2.xlsx",
+      "group": "mvp3_original_inputs",
+      "origin": "Author-supplied frozen MVP3.0 workbook",
+      "qualification_record": "docs/evidence/workbook_v2_qualification_20261124.json",
+      "bytes": 2634214,
+      "sha256": "68b9933cc171541b151b7ea60c5d0501d5cecc01675819777af1ffefc11cbe7b",
+      "sheet_count": 3,
+      "saved_error_cells": 0,
+      "redistribution_review": "pending_source_terms_and_author_approval"
+    }
+  ],
+  "original_inputs_scope": "Two complete, byte-identical v2 workbooks. The observed controls are recorded separately."
+}

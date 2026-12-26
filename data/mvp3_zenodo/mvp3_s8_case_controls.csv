@@ -1,0 +1,4 @@
+population,mode,profile,K,alpha_fraction,beta_fraction,job,disposition,evidence_file
+500,sto,P0,1,,,2336345,validated_incumbent,s8-h500-k1-k4-comparison.json
+600,sto,P0,1,,,2346064,validated_incumbent,h600-v4-evidence.json
+700,sto,P0,1,,,2343744,validated_incumbent,s8-scale-comparison.json

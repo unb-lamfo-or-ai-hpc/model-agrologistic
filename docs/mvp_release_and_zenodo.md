@@ -1,5 +1,8 @@
 # Versioned research data and Quarto publication plan — 2 November 2026
 
+The [MVP3.0 Zenodo dataset review](mvp3_zenodo_deposit.md) records the current
+chronological candidate. This page preserves the November 2026 release plan.
+
 ## Existing release
 
 Zenodo 0.2.0, [10.5281/zenodo.22751909](https://doi.org/10.5281/zenodo.22751909),
