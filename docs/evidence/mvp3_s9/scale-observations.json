@@ -1,0 +1,383 @@
+{
+  "schema": "mvp3-s9-observed-scale-v1",
+  "mode": "STO",
+  "policy": "P0",
+  "horizon_months": 60,
+  "cases": [
+    {
+      "case": "h500/K4",
+      "population": 500,
+      "K": 4,
+      "job": "2316810",
+      "archive_sha256": "2d369f8334de87c0315817f880e22381f12052cdaf7e5f7e82d4d0a1605e39c6",
+      "input_sha256": "cb2d6ba2bbd2a08a5d705f180667e4d4468bfbb09eaa56103cd77919e39eb518",
+      "scenario_count": 9,
+      "service_ratio": 1.0,
+      "four_zero": true,
+      "physical_expected": {
+        "domestic": 0,
+        "static": 0,
+        "reception": 0,
+        "shipping": 0
+      },
+      "open_candidates": 354,
+      "installed_candidates": 251,
+      "candidate_static_t": 28138923.432974674,
+      "investment_brl": 36937264406.956184,
+      "operations_brl": 336957337376.71,
+      "objective_bound_brl": 373888209805.6636,
+      "gap_fraction": 1.7095668042550716e-05,
+      "slurm_elapsed": "03:54:20",
+      "slurm_step_maxrss_kib": 196357444,
+      "gurobi_threads": 32,
+      "barrier_threads": 29,
+      "model_build_s": 806.3582083713263,
+      "optimization_s": 12254.994537904859,
+      "validation_s": 414.8242116654292,
+      "installed_by_state": [
+        {
+          "state": "AP",
+          "sites": 1,
+          "static_t": 14705.401037477397
+        },
+        {
+          "state": "BA",
+          "sites": 18,
+          "static_t": 2145880.0
+        },
+        {
+          "state": "CE",
+          "sites": 1,
+          "static_t": 3912.0
+        },
+        {
+          "state": "ES",
+          "sites": 6,
+          "static_t": 193600.0
+        },
+        {
+          "state": "GO",
+          "sites": 23,
+          "static_t": 1797540.0
+        },
+        {
+          "state": "MA",
+          "sites": 2,
+          "static_t": 363692.0
+        },
+        {
+          "state": "MG",
+          "sites": 24,
+          "static_t": 1876360.0
+        },
+        {
+          "state": "MS",
+          "sites": 17,
+          "static_t": 4656404.0
+        },
+        {
+          "state": "MT",
+          "sites": 27,
+          "static_t": 4142115.4966846174
+        },
+        {
+          "state": "PA",
+          "sites": 1,
+          "static_t": 81264.0
+        },
+        {
+          "state": "PI",
+          "sites": 3,
+          "static_t": 778440.0
+        },
+        {
+          "state": "PR",
+          "sites": 26,
+          "static_t": 2773310.080086045
+        },
+        {
+          "state": "RO",
+          "sites": 1,
+          "static_t": 2720.0
+        },
+        {
+          "state": "RS",
+          "sites": 51,
+          "static_t": 3367052.710766201
+        },
+        {
+          "state": "SC",
+          "sites": 14,
+          "static_t": 357123.90307857265
+        },
+        {
+          "state": "SP",
+          "sites": 33,
+          "static_t": 5317752.0
+        },
+        {
+          "state": "TO",
+          "sites": 3,
+          "static_t": 267051.8413217607
+        }
+      ]
+    },
+    {
+      "case": "h600/K1",
+      "population": 600,
+      "K": 1,
+      "job": "2346064",
+      "archive_sha256": "365be73e804271c473559130dd78c4146929431ec2c6bcde185e657df18fd9a9",
+      "input_sha256": "1c328b9b51d8daf17fa827a3599f8b5ff08b042c528134d37e4a34220b90f3b8",
+      "scenario_count": 9,
+      "service_ratio": 0.9999963543374054,
+      "four_zero": false,
+      "physical_expected": {
+        "domestic": 2470.7108400194634,
+        "static": 2601375.2923474056,
+        "reception": 2.9174568933538264e-10,
+        "shipping": 4.122032098368638e-10
+      },
+      "open_candidates": 454,
+      "installed_candidates": 454,
+      "candidate_static_t": 24894933.0,
+      "investment_brl": 31588182987.877796,
+      "operations_brl": 351064298648.0416,
+      "objective_bound_brl": 499482841900.98517,
+      "gap_fraction": 0.0009078986110076189,
+      "slurm_elapsed": "16:16:34",
+      "slurm_step_maxrss_kib": 276309624,
+      "gurobi_threads": 16,
+      "barrier_threads": 13,
+      "model_build_s": 1221.914946904406,
+      "optimization_s": 54971.17396680452,
+      "validation_s": 738.4110655840486,
+      "installed_by_state": [
+        {
+          "state": "AM",
+          "sites": 2,
+          "static_t": 209876.0
+        },
+        {
+          "state": "AP",
+          "sites": 1,
+          "static_t": 190610.0
+        },
+        {
+          "state": "BA",
+          "sites": 20,
+          "static_t": 865630.0
+        },
+        {
+          "state": "CE",
+          "sites": 1,
+          "static_t": 978.0
+        },
+        {
+          "state": "ES",
+          "sites": 6,
+          "static_t": 48400.0
+        },
+        {
+          "state": "GO",
+          "sites": 30,
+          "static_t": 1369065.0
+        },
+        {
+          "state": "MA",
+          "sites": 6,
+          "static_t": 610313.0
+        },
+        {
+          "state": "MG",
+          "sites": 29,
+          "static_t": 1074984.0
+        },
+        {
+          "state": "MS",
+          "sites": 24,
+          "static_t": 2066237.0
+        },
+        {
+          "state": "MT",
+          "sites": 102,
+          "static_t": 8280573.0
+        },
+        {
+          "state": "PA",
+          "sites": 4,
+          "static_t": 377606.0
+        },
+        {
+          "state": "PI",
+          "sites": 5,
+          "static_t": 444190.0
+        },
+        {
+          "state": "PR",
+          "sites": 60,
+          "static_t": 2904030.0
+        },
+        {
+          "state": "RO",
+          "sites": 1,
+          "static_t": 680.0
+        },
+        {
+          "state": "RS",
+          "sites": 96,
+          "static_t": 3159797.0
+        },
+        {
+          "state": "SC",
+          "sites": 15,
+          "static_t": 101990.0
+        },
+        {
+          "state": "SP",
+          "sites": 48,
+          "static_t": 2912308.0
+        },
+        {
+          "state": "TO",
+          "sites": 4,
+          "static_t": 277666.0
+        }
+      ]
+    },
+    {
+      "case": "h700/K1",
+      "population": 700,
+      "K": 1,
+      "job": "2343744",
+      "archive_sha256": "33c7c289461f82bc372fc5899444c2209e51e34cd4a1eb1ed37be7265236c30c",
+      "input_sha256": "6d0de37918aca6f34b326ff0afd98c82786363e6a8cc9842f0ee0a979d7f404d",
+      "scenario_count": 9,
+      "service_ratio": 1.0,
+      "four_zero": true,
+      "physical_expected": {
+        "domestic": 0,
+        "static": 0,
+        "reception": 0,
+        "shipping": 0
+      },
+      "open_candidates": 554,
+      "installed_candidates": 477,
+      "candidate_static_t": 29548238.31933831,
+      "investment_brl": 37428890074.17289,
+      "operations_brl": 337217355105.59644,
+      "objective_bound_brl": 374292645984.35815,
+      "gap_fraction": 0.0009438215382130564,
+      "slurm_elapsed": "09:17:20",
+      "slurm_step_maxrss_kib": 372450028,
+      "gurobi_threads": 16,
+      "barrier_threads": 13,
+      "model_build_s": 1590.3806570041925,
+      "optimization_s": 28319.813608927652,
+      "validation_s": 836.7591816857457,
+      "installed_by_state": [
+        {
+          "state": "AL",
+          "sites": 1,
+          "static_t": 88398.0
+        },
+        {
+          "state": "AM",
+          "sites": 2,
+          "static_t": 70355.4376035623
+        },
+        {
+          "state": "AP",
+          "sites": 1,
+          "static_t": 1092.9116082624744
+        },
+        {
+          "state": "BA",
+          "sites": 25,
+          "static_t": 1347450.0
+        },
+        {
+          "state": "CE",
+          "sites": 1,
+          "static_t": 978.0
+        },
+        {
+          "state": "ES",
+          "sites": 6,
+          "static_t": 48400.0
+        },
+        {
+          "state": "GO",
+          "sites": 40,
+          "static_t": 2299005.0
+        },
+        {
+          "state": "MA",
+          "sites": 7,
+          "static_t": 702033.0
+        },
+        {
+          "state": "MG",
+          "sites": 33,
+          "static_t": 1460144.0
+        },
+        {
+          "state": "MS",
+          "sites": 29,
+          "static_t": 2546501.0
+        },
+        {
+          "state": "MT",
+          "sites": 92,
+          "static_t": 8355093.598219515
+        },
+        {
+          "state": "PA",
+          "sites": 4,
+          "static_t": 250990.61660256234
+        },
+        {
+          "state": "PI",
+          "sites": 6,
+          "static_t": 543608.0
+        },
+        {
+          "state": "PR",
+          "sites": 70,
+          "static_t": 3858219.0
+        },
+        {
+          "state": "RO",
+          "sites": 1,
+          "static_t": 680.0
+        },
+        {
+          "state": "RS",
+          "sites": 76,
+          "static_t": 3141295.7553044087
+        },
+        {
+          "state": "SC",
+          "sites": 17,
+          "static_t": 293330.0
+        },
+        {
+          "state": "SP",
+          "sites": 62,
+          "static_t": 4262998.0
+        },
+        {
+          "state": "TO",
+          "sites": 4,
+          "static_t": 277666.0
+        }
+      ]
+    }
+  ],
+  "scope": {
+    "comparison": "Observed STO/P0 configurations at their original K, with independent validation",
+    "h500_h700_source": "docs/evidence/mvp3_s8_agricultural/scale-comparison.json",
+    "h600_v4_source": "https://github.com/unb-lamfo-or-ai-hpc/model-agrologistic/blob/7bbfbfa5a60d2392edb9daa0932877f3f8ef43b6/manuscript/cea-review/h600-v4-evidence.json",
+    "h600_territorial_basis": "Positive installed candidates joined by warehouse identifier to the audited S8 registry"
+  }
+}
