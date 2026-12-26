@@ -1,0 +1,884 @@
+{
+  "job": "2346064",
+  "archive_sha256": "365be73e804271c473559130dd78c4146929431ec2c6bcde185e657df18fd9a9",
+  "archive_bytes": 204416691,
+  "summary": {
+    "population": 600,
+    "mode": "sto",
+    "profile": "P0",
+    "K": 1,
+    "comparison": "h600_capacity_ranked_extension",
+    "execution_profile": "h600_k1_cold_v4",
+    "native_status": "OPTIMAL",
+    "status": "optimal",
+    "has_solution": true,
+    "objective": 499936733767.16406,
+    "common_relative_gap": 0.0009078986110076189,
+    "objective_bound": 499482841900.98517,
+    "independent_validation": "accepted",
+    "satisfactory": false,
+    "effective_input_sha256": "1c328b9b51d8daf17fa827a3599f8b5ff08b042c528134d37e4a34220b90f3b8",
+    "elapsed_seconds": 57640.70170464367
+  },
+  "slurm": {
+    "root_state": "COMPLETED",
+    "root_exit_code": "0:0",
+    "oom_observed": false,
+    "rows": [
+      {
+        "id": "2346064",
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed": "16:16:34",
+        "allocated_cpus": "48",
+        "requested_memory": "960G",
+        "max_rss": "",
+        "node": "fat07"
+      },
+      {
+        "id": "2346064.batch",
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed": "16:16:34",
+        "allocated_cpus": "48",
+        "requested_memory": "",
+        "max_rss": "24604K",
+        "node": "fat07"
+      },
+      {
+        "id": "2346064.extern",
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed": "16:16:34",
+        "allocated_cpus": "48",
+        "requested_memory": "",
+        "max_rss": "1500K",
+        "node": "fat07"
+      },
+      {
+        "id": "2346064.0",
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed": "16:14:39",
+        "allocated_cpus": "32",
+        "requested_memory": "",
+        "max_rss": "276309624K",
+        "node": "fat07"
+      }
+    ]
+  },
+  "h600_K1": {
+    "service_minimum": 0.9999687514634759,
+    "service_maximum": 1.0,
+    "physical_expected": {
+      "domestic": 2470.7108400194634,
+      "static": 2601375.2923474056,
+      "reception": 2.9174568933538264e-10,
+      "shipping": 4.122032098368638e-10
+    },
+    "status": "accepted",
+    "failed_check_count": 0,
+    "costs": {
+      "investment_brl": 31588182987.877796,
+      "operations_brl": 351064298648.0416,
+      "penalties_brl": {
+        "unmet_demand": 222363975.6013958,
+        "emergency_static": 117061888155.63329,
+        "emergency_reception": 0.0,
+        "emergency_shipping": 0.0
+      }
+    },
+    "aggregate_service": 0.9999963543374054,
+    "candidate_capacity_t": 24894933.0,
+    "positive_candidates": 454,
+    "selected_candidate_flags": 454,
+    "service_by_scenario": [
+      {
+        "scenario": "oferta_baixo__demanda_baixo",
+        "probability": 0.1111111111111111,
+        "input_demand_tons": 643826804.3691735,
+        "served_tons": 643826804.3691735,
+        "unmet_tons": 0.0,
+        "service_level": 1.0
+      },
+      {
+        "scenario": "oferta_baixo__demanda_base",
+        "probability": 0.1111111111111111,
+        "input_demand_tons": 677712425.6517606,
+        "served_tons": 677712425.6517606,
+        "unmet_tons": 0.0,
+        "service_level": 1.0
+      },
+      {
+        "scenario": "oferta_baixo__demanda_alto",
+        "probability": 0.1111111111111111,
+        "input_demand_tons": 711598046.9343487,
+        "served_tons": 711575810.5367886,
+        "unmet_tons": 22236.39756013958,
+        "service_level": 0.9999687514634759
+      },
+      {
+        "scenario": "oferta_base__demanda_baixo",
+        "probability": 0.1111111111111111,
+        "input_demand_tons": 643826804.3691735,
+        "served_tons": 643826804.3691735,
+        "unmet_tons": 0.0,
+        "service_level": 1.0
+      },
+      {
+        "scenario": "oferta_base__demanda_base",
+        "probability": 0.1111111111111111,
+        "input_demand_tons": 677712425.6517606,
+        "served_tons": 677712425.6517606,
+        "unmet_tons": 0.0,
+        "service_level": 1.0
+      },
+      {
+        "scenario": "oferta_base__demanda_alto",
+        "probability": 0.1111111111111111,
+        "input_demand_tons": 711598046.9343487,
+        "served_tons": 711598046.9343487,
+        "unmet_tons": 0.0,
+        "service_level": 1.0
+      },
+      {
+        "scenario": "oferta_alto__demanda_baixo",
+        "probability": 0.1111111111111111,
+        "input_demand_tons": 643826804.3691735,
+        "served_tons": 643826804.3691735,
+        "unmet_tons": 0.0,
+        "service_level": 1.0
+      },
+      {
+        "scenario": "oferta_alto__demanda_base",
+        "probability": 0.1111111111111111,
+        "input_demand_tons": 677712425.6517606,
+        "served_tons": 677712425.6517606,
+        "unmet_tons": 0.0,
+        "service_level": 1.0
+      },
+      {
+        "scenario": "oferta_alto__demanda_alto",
+        "probability": 0.1111111111111111,
+        "input_demand_tons": 711598046.9343487,
+        "served_tons": 711598046.9343486,
+        "unmet_tons": 0.0,
+        "service_level": 0.9999999999999998
+      }
+    ],
+    "four_penalties_zero_all_scenarios": false,
+    "zero_penalty_audit": {
+      "satisfactory": false,
+      "threshold": 1.0000000100000002e-05,
+      "scenario_totals": {
+        "oferta_baixo__demanda_baixo": {
+          "domestic": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 3.0729552236152813e-09,
+            "max_local": 0.0
+          },
+          "static": {
+            "declared": 562613.6750510094,
+            "negative_residue": 0.0,
+            "physical": 562613.6750510094,
+            "max_local": 415221.13901151344
+          },
+          "reception": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 4.483808879740536e-10,
+            "max_local": 0.0
+          },
+          "shipping": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 4.1109160520136356e-10,
+            "max_local": 0.0
+          }
+        },
+        "oferta_baixo__demanda_base": {
+          "domestic": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 3.699824446812272e-09,
+            "max_local": 0.0
+          },
+          "static": {
+            "declared": 4050105.2627527164,
+            "negative_residue": 0.0,
+            "physical": 4050105.2627527164,
+            "max_local": 722700.0
+          },
+          "reception": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 5.766196409240365e-10,
+            "max_local": 0.0
+          },
+          "shipping": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 4.5838532969355583e-10,
+            "max_local": 0.0
+          }
+        },
+        "oferta_baixo__demanda_alto": {
+          "domestic": {
+            "declared": 22236.39756013958,
+            "negative_residue": 0.0,
+            "physical": 22236.39756014497,
+            "max_local": 22236.39756013958
+          },
+          "static": {
+            "declared": 12142291.995942846,
+            "negative_residue": 0.0,
+            "physical": 12142291.995942846,
+            "max_local": 722700.0
+          },
+          "reception": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 2.673914423212409e-10,
+            "max_local": 0.0
+          },
+          "shipping": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 6.093614501878619e-10,
+            "max_local": 0.0
+          }
+        },
+        "oferta_base__demanda_baixo": {
+          "domestic": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 3.2091520552057773e-09,
+            "max_local": 0.0
+          },
+          "static": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 1.4551915228366852e-11,
+            "max_local": 0.0
+          },
+          "reception": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 1.7826096154749393e-10,
+            "max_local": 0.0
+          },
+          "shipping": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 2.737579052336514e-10,
+            "max_local": 0.0
+          }
+        },
+        "oferta_base__demanda_base": {
+          "domestic": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 3.987452146247961e-09,
+            "max_local": 0.0
+          },
+          "static": {
+            "declared": 705008.8744278967,
+            "negative_residue": 0.0,
+            "physical": 705008.8744278967,
+            "max_local": 383355.688770437
+          },
+          "reception": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 2.4010660126805305e-10,
+            "max_local": 0.0
+          },
+          "shipping": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 4.43833414465189e-10,
+            "max_local": 0.0
+          }
+        },
+        "oferta_base__demanda_alto": {
+          "domestic": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 4.293724487069994e-09,
+            "max_local": 0.0
+          },
+          "static": {
+            "declared": 5104953.7491473975,
+            "negative_residue": 0.0,
+            "physical": 5104953.7491473975,
+            "max_local": 684722.0183937318
+          },
+          "reception": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 3.055902197957039e-10,
+            "max_local": 0.0
+          },
+          "shipping": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 6.01630745222792e-10,
+            "max_local": 0.0
+          }
+        },
+        "oferta_alto__demanda_baixo": {
+          "domestic": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 3.23325366480276e-09,
+            "max_local": 0.0
+          },
+          "static": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 3.069544618483633e-11,
+            "max_local": 0.0
+          },
+          "reception": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 2.778506313916296e-10,
+            "max_local": 0.0
+          },
+          "shipping": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 2.1782398107461631e-10,
+            "max_local": 0.0
+          }
+        },
+        "oferta_alto__demanda_base": {
+          "domestic": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 5.023593985242769e-09,
+            "max_local": 0.0
+          },
+          "static": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 1.8189894035458565e-12,
+            "max_local": 0.0
+          },
+          "reception": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 4.774847184307873e-11,
+            "max_local": 0.0
+          },
+          "shipping": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 3.774403012357652e-10,
+            "max_local": 0.0
+          }
+        },
+        "oferta_alto__demanda_alto": {
+          "domestic": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 3.6775418266188353e-09,
+            "max_local": 0.0
+          },
+          "static": {
+            "declared": 847404.0738047854,
+            "negative_residue": 0.0,
+            "physical": 847404.0738047854,
+            "max_local": 400672.0183937318
+          },
+          "reception": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 2.837623469531536e-10,
+            "max_local": 0.0
+          },
+          "shipping": {
+            "declared": 0.0,
+            "negative_residue": 0.0,
+            "physical": 3.1650415621697903e-10,
+            "max_local": 0.0
+          }
+        }
+      },
+      "units": {
+        "domestic": "t",
+        "static": "t-period",
+        "reception": "t",
+        "shipping": "t"
+      }
+    }
+  },
+  "residual_aggregates": {
+    "location": {
+      "domestic": [
+        {
+          "key": "Vitória - ES | DOMESTICA",
+          "amount": 2470.710840015509
+        }
+      ],
+      "static": [
+        {
+          "key": "GO",
+          "amount": 1424332.8108934232
+        },
+        {
+          "key": "PR",
+          "amount": 548295.3706028503
+        },
+        {
+          "key": "MG",
+          "amount": 536121.6434834785
+        },
+        {
+          "key": "MS",
+          "amount": 49428.7098653203
+        },
+        {
+          "key": "MT",
+          "amount": 40963.622706776645
+        },
+        {
+          "key": "DF",
+          "amount": 2000.0
+        },
+        {
+          "key": "RO",
+          "amount": 233.13479555690333
+        }
+      ],
+      "reception": [],
+      "shipping": []
+    },
+    "month": {
+      "domestic": [
+        {
+          "key": "2025-12",
+          "amount": 2470.710840015509
+        }
+      ],
+      "static": [
+        {
+          "key": "2025-04",
+          "amount": 1341479.9709808961
+        },
+        {
+          "key": "2023-04",
+          "amount": 483516.5752971387
+        },
+        {
+          "key": "2024-04",
+          "amount": 417127.5088281751
+        },
+        {
+          "key": "2022-04",
+          "amount": 292690.35325485753
+        },
+        {
+          "key": "2021-04",
+          "amount": 66560.88398633782
+        }
+      ],
+      "reception": [],
+      "shipping": []
+    },
+    "scenario": {
+      "domestic": [
+        {
+          "key": "oferta_baixo__demanda_alto",
+          "amount": 22236.39756013958
+        }
+      ],
+      "static": [
+        {
+          "key": "oferta_baixo__demanda_alto",
+          "amount": 12142291.995942846
+        },
+        {
+          "key": "oferta_base__demanda_alto",
+          "amount": 5104953.7491473975
+        },
+        {
+          "key": "oferta_baixo__demanda_base",
+          "amount": 4050105.2627527164
+        },
+        {
+          "key": "oferta_alto__demanda_alto",
+          "amount": 847404.0738047854
+        },
+        {
+          "key": "oferta_base__demanda_base",
+          "amount": 705008.8744278967
+        },
+        {
+          "key": "oferta_baixo__demanda_baixo",
+          "amount": 562613.6750510094
+        }
+      ],
+      "reception": [],
+      "shipping": []
+    }
+  },
+  "telemetry": {
+    "schema": "mvp3-resource-summary-v1",
+    "worker_telemetry_closed": true,
+    "terminal_vector_validation": "accepted",
+    "native_termination": {
+      "elapsed_seconds": "56432.0543954391",
+      "phase": "optimization",
+      "event": "native_termination",
+      "incumbent": "499936733767.16406",
+      "bound": "499482841900.98517",
+      "mip_gap": "",
+      "iterations": "",
+      "nodes": "1.0",
+      "solver_memory_bytes": "",
+      "solver_peak_memory_bytes": "285194316824.0",
+      "status": "2",
+      "python_index_entries": "",
+      "native_seconds": "54970.837362766266",
+      "work": "37002.825698801396",
+      "gap_threshold": ""
+    },
+    "phases": [
+      {
+        "phase": "initialization",
+        "elapsed_seconds": 4.227953445166349,
+        "last_sample_seconds": 4.137271562591195,
+        "samples": 2,
+        "process_tree_rss_bytes": {
+          "sampled_max": 28270592,
+          "samples": 2
+        },
+        "cgroup_current_bytes": {
+          "sampled_max": 45408256,
+          "samples": 2
+        },
+        "root_native_threads": {
+          "sampled_max": 2,
+          "samples": 2
+        }
+      },
+      {
+        "phase": "load_inputs",
+        "elapsed_seconds": 13.266766401007771,
+        "last_sample_seconds": 17.311507791280746,
+        "samples": 4,
+        "process_tree_rss_bytes": {
+          "sampled_max": 299270144,
+          "samples": 4
+        },
+        "cgroup_current_bytes": {
+          "sampled_max": 394829824,
+          "samples": 4
+        },
+        "root_native_threads": {
+          "sampled_max": 2,
+          "samples": 4
+        }
+      },
+      {
+        "phase": "derive_case",
+        "elapsed_seconds": 100.28034544549882,
+        "last_sample_seconds": 117.6860147062689,
+        "samples": 20,
+        "process_tree_rss_bytes": {
+          "sampled_max": 314785792,
+          "samples": 20
+        },
+        "cgroup_current_bytes": {
+          "sampled_max": 410480640,
+          "samples": 20
+        },
+        "root_native_threads": {
+          "sampled_max": 2,
+          "samples": 20
+        }
+      },
+      {
+        "phase": "native_setup",
+        "elapsed_seconds": 121.29562423564494,
+        "last_sample_seconds": 238.9802901186049,
+        "samples": 25,
+        "process_tree_rss_bytes": {
+          "sampled_max": 318681088,
+          "samples": 25
+        },
+        "cgroup_current_bytes": {
+          "sampled_max": 404406272,
+          "samples": 25
+        },
+        "root_native_threads": {
+          "sampled_max": 3,
+          "samples": 25
+        }
+      },
+      {
+        "phase": "model_build",
+        "elapsed_seconds": 1221.914946904406,
+        "last_sample_seconds": 1460.8938424289227,
+        "samples": 24,
+        "process_tree_rss_bytes": {
+          "sampled_max": 74139049984,
+          "samples": 24
+        },
+        "cgroup_current_bytes": {
+          "sampled_max": 74373181440,
+          "samples": 24
+        },
+        "root_native_threads": {
+          "sampled_max": 3,
+          "samples": 24
+        }
+      },
+      {
+        "phase": "optimization",
+        "elapsed_seconds": 54971.17396680452,
+        "last_sample_seconds": 56432.05446394347,
+        "samples": 10755,
+        "process_tree_rss_bytes": {
+          "sampled_max": 283055796224,
+          "samples": 10755
+        },
+        "cgroup_current_bytes": {
+          "sampled_max": 283707596800,
+          "samples": 10755
+        },
+        "root_native_threads": {
+          "sampled_max": 19,
+          "samples": 10755
+        }
+      },
+      {
+        "phase": "native_result_metadata",
+        "elapsed_seconds": 0.20715633779764175,
+        "last_sample_seconds": 56432.26358259842,
+        "samples": 2,
+        "process_tree_rss_bytes": {
+          "sampled_max": 121399635968,
+          "samples": 2
+        },
+        "cgroup_current_bytes": {
+          "sampled_max": 121735409664,
+          "samples": 2
+        },
+        "root_native_threads": {
+          "sampled_max": 3,
+          "samples": 2
+        }
+      },
+      {
+        "phase": "incumbent_export",
+        "elapsed_seconds": 19.024764427915215,
+        "last_sample_seconds": 56451.28473774716,
+        "samples": 3,
+        "process_tree_rss_bytes": {
+          "sampled_max": 121399697408,
+          "samples": 3
+        },
+        "cgroup_current_bytes": {
+          "sampled_max": 121949872128,
+          "samples": 3
+        },
+        "root_native_threads": {
+          "sampled_max": 3,
+          "samples": 3
+        }
+      },
+      {
+        "phase": "result_extraction",
+        "elapsed_seconds": 428.7391388453543,
+        "last_sample_seconds": 56880.022759059444,
+        "samples": 6,
+        "process_tree_rss_bytes": {
+          "sampled_max": 149350363136,
+          "samples": 6
+        },
+        "cgroup_current_bytes": {
+          "sampled_max": 149743120384,
+          "samples": 6
+        },
+        "root_native_threads": {
+          "sampled_max": 3,
+          "samples": 6
+        }
+      },
+      {
+        "phase": "independent_validation",
+        "elapsed_seconds": 738.4110655840486,
+        "last_sample_seconds": 57618.4140851032,
+        "samples": 18,
+        "process_tree_rss_bytes": {
+          "sampled_max": 162398814208,
+          "samples": 18
+        },
+        "cgroup_current_bytes": {
+          "sampled_max": 159324835840,
+          "samples": 18
+        },
+        "root_native_threads": {
+          "sampled_max": 3,
+          "samples": 18
+        }
+      },
+      {
+        "phase": "native_model_disposal",
+        "elapsed_seconds": 22.03203659132123,
+        "last_sample_seconds": 57640.17623955943,
+        "samples": 3,
+        "process_tree_rss_bytes": {
+          "sampled_max": 123659689984,
+          "samples": 3
+        },
+        "cgroup_current_bytes": {
+          "sampled_max": 124007813120,
+          "samples": 3
+        },
+        "root_native_threads": {
+          "sampled_max": 3,
+          "samples": 3
+        }
+      },
+      {
+        "phase": "write_outputs",
+        "elapsed_seconds": 626.9929126650095,
+        "last_sample_seconds": 58267.45980745368,
+        "samples": 95,
+        "process_tree_rss_bytes": {
+          "sampled_max": 36760080384,
+          "samples": 95
+        },
+        "cgroup_current_bytes": {
+          "sampled_max": 37318819840,
+          "samples": 95
+        },
+        "root_native_threads": {
+          "sampled_max": 3,
+          "samples": 95
+        }
+      },
+      {
+        "phase": "outputs_written",
+        "elapsed_seconds": 0.211464773863554,
+        "last_sample_seconds": 58267.672176249325,
+        "samples": 2,
+        "process_tree_rss_bytes": {
+          "sampled_max": 36758556672,
+          "samples": 2
+        },
+        "cgroup_current_bytes": {
+          "sampled_max": 37252087808,
+          "samples": 2
+        },
+        "root_native_threads": {
+          "sampled_max": 3,
+          "samples": 2
+        }
+      }
+    ],
+    "gurobi_log_threads": {
+      "header_ceiling": [
+        16
+      ],
+      "barrier": [
+        13
+      ],
+      "final": [
+        16
+      ]
+    },
+    "gurobi_log_reported_seconds": {
+      "presolve": [
+        699.32
+      ],
+      "root_relaxation": [
+        19837.08
+      ],
+      "search_report": [
+        54970.27
+      ]
+    },
+    "thresholds": [
+      {
+        "gap": 0.1,
+        "status": "MIPSOL_gap_threshold",
+        "native_seconds": 20962.485976934433,
+        "application_seconds": 22423.70288607292
+      },
+      {
+        "gap": 0.05,
+        "status": "MIPSOL_gap_threshold",
+        "native_seconds": 20962.485976934433,
+        "application_seconds": 22423.702986655757
+      },
+      {
+        "gap": 0.01,
+        "status": "MIPSOL_gap_threshold",
+        "native_seconds": 20962.485976934433,
+        "application_seconds": 22423.703001458198
+      },
+      {
+        "gap": 0.0001,
+        "status": "unobserved_censored",
+        "native_seconds": null,
+        "application_seconds": null
+      }
+    ]
+  },
+  "logtools": {
+    "status": "parsed",
+    "version": "4.0.1",
+    "log_sha256": "a4bb97d5df7012ed7efb8e997062b6f3fcf663c249c8adc87422408435d9b401",
+    "mip_runtime_printed_s": 54970.27,
+    "thread_declarations": {
+      "header_ceiling": [
+        16
+      ],
+      "barrier": [
+        13
+      ],
+      "final": [
+        16
+      ]
+    },
+    "warnings": [
+      "Model contains large bounds",
+      "Markowitz tolerance tightened to 0.25",
+      "variable name \"flow_od[oferta_baixo__demanda_baixo,Alto do Rodrigues - RN,36.0287.0002-4,Milho,2021-01]\" has a space",
+      "default variable names used to write solution file"
+    ],
+    "parser_observations": [
+      {
+        "Version": "14.0.0",
+        "Status": "OPTIMAL",
+        "Runtime": 54970.27,
+        "Work": 37002.83,
+        "Threads": 16,
+        "NumConstrs": 2436422,
+        "NumVars": 89389744,
+        "NumNZs": 346456086,
+        "PresolvedNumConstrs": 2407153,
+        "PresolvedNumVars": 85976344,
+        "PresolvedNumNZs": 336218408,
+        "Fingerprint": "0x479d7bf2",
+        "PresolveTime": 699.32,
+        "RelaxTime": 19837.08,
+        "OrderingTime": 1614.74,
+        "BarIterCount": 163,
+        "NodeCount": 1,
+        "SolCount": 3,
+        "ObjVal": 499936733767.2,
+        "ObjBound": 499482841901.0,
+        "MIPGap": 0.000908
+      }
+    ],
+    "rootlp_rows": 171,
+    "nodelog_rows": 24
+  },
+  "telemetry_hashes_verified": true
+}

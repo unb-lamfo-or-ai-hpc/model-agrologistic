@@ -37,6 +37,16 @@ validation of the cadastral records, distances and costs.
 
 ## Evidence and reconciliation
 
+The [CEA scale comparison](../manuscript/cea-review) adds the independently
+validated h600/STO/P0/K1 v4 incumbent between h500 and h700. With 454
+installed candidates, h600 reached 99.999635% aggregate service at a
+0.09079% relative gap. Its expected shortage was 2,470.71 t and its
+emergency storage use was 2.601 million tonne-periods. The original
+ceilings still yielded positive residuals in that observed plan.
+h700 remains the first examined K1 case within all four tolerances.
+The [h600 receipt](../manuscript/cea-review/h600-v4-evidence.json) records
+the archive identity, validation and phase telemetry.
+
 The [paired evidence](evidence/mvp3_s8_agricultural/scale-comparison.json)
 contains the two archive hashes, effective input identities, unrounded
 aggregates and telemetry. For each sealed archive, the warehouse decision

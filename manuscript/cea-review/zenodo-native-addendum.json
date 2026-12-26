@@ -1,0 +1,85 @@
+{
+  "schema": "mvp3-native-s8-addendum-review-v3",
+  "base_zip": "Agrologistic-MVP3-Zenodo-Candidate-Workbooks-v3.zip",
+  "base_zip_sha256": "aec09efd52708a4346dc6b0a8489f2e171af34f0a5d51e91613e806402196e28",
+  "verified_base_entries": 19,
+  "candidate_additions": [
+    {
+      "file": "s8-scale-comparison.json",
+      "bytes": 5967,
+      "sha256": "58a3ce69bfe0328683f58b283e473ec8351760ab5cadec3dd621f938952ef36d",
+      "status": "review_redistribution_and_finalize_after_editorial_reconciliation"
+    },
+    {
+      "file": "s8-h500-k1-k4-comparison.json",
+      "bytes": 2194,
+      "sha256": "1143690f0a9272e4e7f1c100339adb992da54c901a02a22172979c18860808b2",
+      "status": "review_redistribution_and_finalize_after_editorial_reconciliation"
+    },
+    {
+      "file": "h600-v4-evidence.json",
+      "bytes": 24214,
+      "sha256": "c566570825d7f0c39853d12c7d232ac6ba76a40a8cd81214f69185217a3c44c2",
+      "status": "pending scope and rights review"
+    }
+  ],
+  "case_references": [
+    {
+      "case": "h500/STO/P0/K1",
+      "job": 2336345,
+      "archive_sha256": "ba9e8b5fea3abb00ede602b7970111df62fdb0d8b85c4dfdea148a75127473a7",
+      "evidence": "accepted comparison and archived validation",
+      "todo": "identify selected arcs and input manifest and review terms for data and compact return"
+    },
+    {
+      "case": "h700/STO/P0/K1",
+      "job": 2343744,
+      "archive_sha256": "33c7c289461f82bc372fc5899444c2209e51e34cd4a1eb1ed37be7265236c30c",
+      "effective_input_sha256": "6d0de37918aca6f34b326ff0afd98c82786363e6a8cc9842f0ee0a979d7f404d",
+      "evidence": "accepted comparison, phase telemetry, independent validation",
+      "todo": "match sealed case and snapshot of selected arcs, then review data and compact return"
+    },
+    {
+      "case": "h600/STO/P0/K1",
+      "job": 2346064,
+      "archive_sha256": "365be73e804271c473559130dd78c4146929431ec2c6bcde185e657df18fd9a9",
+      "effective_input_sha256": "1c328b9b51d8daf17fa827a3599f8b5ff08b042c528134d37e4a34220b90f3b8",
+      "evidence": "v4 validated incumbent, scenario residuals and phase telemetry",
+      "publication_scope": "candidate derived evidence, subject to terms and scope review"
+    }
+  ],
+  "publication_authorized": false,
+  "reserved_draft_doi": "10.5281/zenodo.25124532",
+  "profile": "native Gurobi 14",
+  "h600_other_attempts": [
+    {
+      "case": "h600/STO/P0/K1",
+      "job": 2345352,
+      "state": "FAILED during SOL import",
+      "archive_sha256": "0e28ee4459da0d45d61c1625adee4156a507e34e94812a4b17f7ad8ba56c9935",
+      "publication_scope": "diagnostic manifest only"
+    },
+    {
+      "case": "h600/STO/P0/K1",
+      "job": 2342819,
+      "archive_sha256": "7a80e0e7d5a6975e8e1d6c551140e3f5cfd00b7fca239841f7ec2ab94f9de2ed",
+      "evidence": "validated time-limited incumbent with positive physical residuals",
+      "effective_input_sha256": "1c328b9b51d8daf17fa827a3599f8b5ff08b042c528134d37e4a34220b90f3b8",
+      "publication_scope": "candidate derived record only, subject to scope and rights review"
+    }
+  ],
+  "editorial_support": [
+    {
+      "file": "h300-h400-by-state.json",
+      "bytes": 738,
+      "sha256": "04ec74550771e3fda8e989eec80337303e5efbfb6aec541e1792b54a4a817403",
+      "use": "derived state totals for the common-ceiling map"
+    },
+    {
+      "file": "scale-figure-data.json",
+      "bytes": 2374,
+      "sha256": "60073038f045b38967d0de5a0c4de0bcc1337c2cc6e891ac1f4d76bf4f41aeeb",
+      "use": "derived state totals and comparison figure"
+    }
+  ]
+}
